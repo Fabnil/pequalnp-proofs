@@ -84,7 +84,11 @@ indicators and exact evaluation on singleton words.
 
 For a digit operation $\circ$, its output indicator at $z$ is the OR
 of $A_a\land B_b$ over pairs with $a\circ b=z$ in $\mathbf F_3$.
-This uses a constant number of binary gates. Multiplication by a nonzero
+Lean verifies that ternary addition and multiplication each use 15 binary
+gates on these indicators, including on inputs with several active
+indicators. [Ternary digit operations](TernaryRails.lean)
+
+Multiplication by a nonzero
 constant permutes indicators. In a fixed basis, field multiplication is
 bilinear with fixed ternary structure constants. Computing all coordinates
 by summing the corresponding digit products takes $O(w^3)$ gates.
