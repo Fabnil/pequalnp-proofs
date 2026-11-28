@@ -285,3 +285,31 @@ Hence $100s<T^{24}=q^3<Nq$ at this order. The hash families at this
 order are chosen by the existence arguments above. The Lean formalization
 remains open.
 [L-meta-17798](https://pequalnp.com/desk/row?gap=L-meta-17798)
+
+## The last-AND case L-meta-17789
+
+The same construction handles the sibling that requires a final marked
+AND with two unsound inputs. Let $A$ and $B$ be the two branches above,
+and use $F=A\lor B$ to denote their Boolean function. Choose an incident
+pair $(p,\ell)$. The function $F$ contains $x_p\land y_\ell$ by
+monotonicity and singleton completeness.
+
+Replace the final OR by four OR gates and one AND. The four ORs compute
+$A\lor x_p$, $(A\lor x_p)\lor B$, $A\lor y_\ell$, and $(A\lor y_\ell)\lor B$.
+The last AND takes the second and fourth wires and computes
+$$
+(F\lor x_p)\land(F\lor y_\ell)=F\lor(x_p\land y_\ell)=F.
+$$
+Each of the four ORs is unsound. For the ORs containing $x_p$, use
+the all-points input with no lines. For the ORs containing $y_\ell$,
+use the single line $\ell$ and the set of all points outside $\ell$.
+Every wire preceding these four ORs still ignores a line of the other
+branch as above. The new last AND belongs to the marked set.
+
+The change adds four gates to the circuit with last OR. At $k=256$ the
+explicit budget leaves $100(s+4)<Nq$. This proves the paper refutation
+for the exact last-AND sibling as well. Lean verifies the transformation
+of the final gate and its output conditions. The construction of the
+full counterexample still has a paper proof.
+[L-meta-17789](https://pequalnp.com/desk/row?gap=L-meta-17789) ·
+[Lean verification](FinalAnd.lean)
