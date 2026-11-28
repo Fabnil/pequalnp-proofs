@@ -280,7 +280,7 @@ at most $32w^2q^2$ gates. The final ORs, the two extra incidence tests,
 the false constant, and the padding cost at most $16q^2+2N$ gates.
 Since $q=T^8$, the sum is less than $2^{100}w^{10}T^{23}$.
 
-For $k=256$ we have $w=2^{11}$ and $100cdot2^{100}w^{10}<2^{217}<T$.
+For $k=256$ we have $w=2^{11}$ and $100\cdot2^{100}w^{10}<2^{217}<T$.
 Hence $100s<T^{24}=q^3<Nq$ at this order. The hash families at this
 order are chosen by the existence arguments above. The Lean formalization
 remains open.
