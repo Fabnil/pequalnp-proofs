@@ -7,3 +7,5 @@ The parent retains the immutable published sparse matching, circuit and polynomi
 The high-girth distance proof is now complete. The checked single file is [GirthSeparatedCovers.lean](../GirthSeparatedCovers.lean). The original checkpoint and modular development are preserved in branch history and in working-sources/girth-distance/.
 
 External paper downloads, build caches, toolchains, runtime logs, Desk lease records, and operational settings are outside this source checkpoint.
+
+Updated at 2026-11-29T12:24:47.014045+00:00. The completed switch size theorem is [HighGirthSwitchSize.lean](../HighGirthSwitchSize.lean). Its source modules and assembler are in working-sources/switch-size/ and use the earlier girth-distance/ and sparse-girth/ source modules in the same snapshot.
