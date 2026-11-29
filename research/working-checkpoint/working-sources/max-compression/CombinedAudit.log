@@ -1,0 +1,26 @@
+'PEqualNP.ResolutionCover.ScaledMaxPlus.cutBias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.ScaledMaxPlus.cutCoeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.ScaledMaxPlus.cutCoeff_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.ScaledMaxPlus.cutCoeff_zero_of_later' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.ScaledMaxPlus.cutAffine_eq_of_known' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.ScaledMaxPlus.prefixMaxCount_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.ScaledMaxPlus.prefixMaxCount_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.ScaledMaxPlus.prefixMaxCount_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.ScaledMaxPlus.compress_to_monotone_real' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.ScaledMaxPlus.binary_signed_maximum_gate_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.ScaledMaxPlus.compressionBudget' does not depend on any axioms
+'PEqualNP.ResolutionCover.MonotoneReal.eval_inputAndZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.MonotoneReal.eval_appendGate_previous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.MonotoneReal.eval_appendGate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.MonotoneReal.appendAffine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.MonotoneReal.appendMaximum' depends on axioms: [propext, Classical.choice, Quot.sound]
