@@ -1,0 +1,37 @@
+'PEqualNP.ResolutionCover.PathScale.Diagram.mem_pathProducts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.PathScale.Diagram.pathProducts_positive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.PathScale.CutForm.cap_clone_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.PathScale.CutForm.clonedForm_bounded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.PathScale.cloneGates_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.PathScale.cloneEquiv_earlier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.PathScale.Diagram.cloneAndCap_bounded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.PathScale.Diagram.cap_cloneAndCap_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.PathScale.Diagram.eval_cloneAndCap_eq_of_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.PathScale.Diagram.pathProducts_pow_of_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.PathScale.Diagram.pathProducts_card_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.PathScale.Diagram.sum_pathProducts_card_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.PathScale.binary_assignment_deficit_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.PathScale.binary_assignment_path_clone_normalization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.PathScale.binary_assignment_power_path_normalization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
