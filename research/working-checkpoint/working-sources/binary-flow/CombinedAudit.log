@@ -1,0 +1,33 @@
+'PEqualNP.ResolutionCover.PerfectCover.modeTap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.PerfectCover.modeTap_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.PerfectCover.modeTap_complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.Polytope.correlation_paired_polytope_projection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.Polytope.binaryBoardWeight_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.Polytope.binaryBoardWeight_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.Polytope.binaryRailWeight_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.Polytope.weightedScore_binary_lipschitz' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.ScaledMaxPlus.ApproximatesBinaryOptimization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.ScaledMaxPlus.BoundedInterceptWitnesses' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.ScaledMaxPlus.boundedInterceptWitnesses_of_nonneg_constants' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.ScaledMaxPlus.binary_flow_near_matching' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.ScaledMaxPlus.binary_approximate_correlation_formulation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.ScaledMaxPlus.binary_approximate_matching_maximum_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.ScaledMaxPlus.binary_approximate_matching_growing_girth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
