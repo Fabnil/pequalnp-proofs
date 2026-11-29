@@ -1360,3 +1360,17 @@ Lean проверил семейство с максимальной степе�
 При точном вычислении разрешено порядка $T/((\log T)^{7/2}(\log\log T)^{11/2})$ уровней, а граница равна $2^{\Omega(\log T\log\log T)}$. [Конечный перенос](https://github.com/Fabnil/pequalnp-proofs/blob/299bfb7035ef130d90ebdc3f45b7139cb0f05e41/research/QuantizedNegationMatchingLowerBound.lean#L735) · [De Rezende–Vinyals](https://doi.org/10.4230/LIPIcs.CCC.2025.36)
 
 На срезе Desk от 2026-11-29T23:27:40.441Z точной карточки не было. Формулировка один раз отправлена в обсуждение. [Обсуждение](https://github.com/open-goat/pequalnp-proofs/discussions/21642#discussioncomment-19996203)
+
+
+## Постоянная ошибка на масштабированных положительных весах
+
+На $r$ копиях у каждой тройки два заранее заданных положительных веса. Верхний вес в копии $j$ равен $1+H2^j$, где $H$ — число троек в полном покрытии.
+Положительный вход даёт массу префикса, отрицательный теряет не меньше $cH2^j$. Масштаб удерживает разрыв при погрешности $1/200$ на каждом интервале. [Вес](https://github.com/Fabnil/pequalnp-proofs/blob/9683a72899b555efe22b0c83111646ffe7db4437/research/ScaledPositiveNegationMatchingLowerBound.lean#L444) · [Разрыв](https://github.com/Fabnil/pequalnp-proofs/blob/9683a72899b555efe22b0c83111646ffe7db4437/research/ScaledPositiveNegationMatchingLowerBound.lean#L230)
+
+Подходит любая ёмкость инверсий, при которой достаточно $r$ интервалов. Это $r$ уровней для одной вещественной инверсии, $b$ внутренних булевых NOT при $2^b\le r$ и послойный бюджет с $\prod_i(p_i+1)\le r$.
+Каждый вес занимает не более $r+\lfloor\log_2(T+1)\rfloor+1$ битов. [Теорема](https://github.com/Fabnil/pequalnp-proofs/blob/9683a72899b555efe22b0c83111646ffe7db4437/research/ScaledPositiveNegationMatchingLowerBound.lean#L650) · [Битовая оценка](https://github.com/Fabnil/pequalnp-proofs/blob/9683a72899b555efe22b0c83111646ffe7db4437/research/ScaledPositiveNegationMatchingLowerBound.lean#L260)
+
+При $r=2^{\lfloor c/\log_2 c\rfloor}$ граница составляет $2^{\Omega(\log T\log\log T)}$ при относительной ошибке $1/200$.
+В одной инверсии допустимо порядка $T/((\log T)^{7/2}(\log\log T)^{11/2})$ уровней. Для булевых инверсий допустимо $\log_2T-O(\log\log T)$ вентилей без ограничения вложения. [De Rezende–Vinyals](https://doi.org/10.4230/LIPIcs.CCC.2025.36)
+
+На срезе Desk от 2026-11-29T23:39:15.762Z точной карточки не было. Формулировка один раз отправлена в обсуждение. [Обсуждение](https://github.com/open-goat/pequalnp-proofs/discussions/21642#discussioncomment-19996203)
