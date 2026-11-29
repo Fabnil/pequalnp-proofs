@@ -1,0 +1,37 @@
+'PEqualNP.ResolutionCover.LevelCircuits.one_le_cutMagnitude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.LevelCircuits.count_mul_add_one_le_cutMagnitude' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.LevelCircuits.nonlinear_rank_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.LevelCircuits.nonlinear_rank_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.LevelCircuits.counted_gate_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.LevelCircuits.affine_cut_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.LevelCircuits.round_mixed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.LevelCircuits.minPlus_propagate_mixed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.LevelCircuits.constant_cutError_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.LevelCircuits.deficit_nonlinear_magnitude' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.LevelCircuits.geometricAlphabet_firstPositive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.LevelCircuits.geometricAlphabet_spacing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.LevelCircuits.geometricAlphabet_ceil_top' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.LevelCircuits.mixed_deficit_compilation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.LevelCircuits.assignment_baseline_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.LevelCircuits.mixed_deficit_assignment_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.LevelCircuits.magnitude_bounded_binary_assignment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
