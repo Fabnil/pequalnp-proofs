@@ -222,6 +222,18 @@ theorem not_eval_fixed_in_interval (C : Circuit V s) (lo w hi : V → ℝ)
 termination_by g.val
 decreasing_by exact before
 
+/-- Agreement of all complement gates at the endpoints permits pinning them throughout the interval. -/
+theorem pin_box_of_endpoint_agreement (C : Circuit V s) (endpoints : Fin (r+1) → V → ℝ)
+    (i : Fin r) (same : ∀ g ∈ C.notGates, eval C (endpoints i.castSucc) g = eval C (endpoints i.succ) g) :
+    ∃ D : AffineMonotone.Circuit V s,
+      D.nonlinearGates = C.nonlinearGates ∧ D.output = C.output ∧
+      ∀ w, endpoints i.castSucc ≤ w → w ≤ endpoints i.succ →
+        ∀ g, AffineMonotone.eval D w g = eval C w g := by
+  let pins := eval C (endpoints i.castSucc)
+  refine ⟨C.pin pins, pin_nonlinearGates C pins, rfl, ?_⟩
+  intro w below above g
+  exact eval_pin C pins w (not_eval_fixed_in_interval C _ w _ below above same) g
+
 private noncomputable def notSignature (C : Circuit V s) (w : V → ℝ) :
     Fin C.notGates.card → Bool := by
   classical
@@ -274,13 +286,8 @@ theorem exists_pinned_box (C : Circuit V s) (endpoints : Fin (r+1) → V → ℝ
       convex different
     omega
   obtain ⟨i, same⟩ := adjacent
-  let pins := eval C (endpoints i.castSucc)
-  refine ⟨i, C.pin pins, pin_nonlinearGates C pins, rfl, ?_⟩
-  intro w below above g
-  apply eval_pin C pins w _ g
-  intro j neg
-  apply not_eval_fixed_in_interval C _ w _ below above _ j neg
-  exact notSignature_reads C _ _ (bits i.castSucc) (bits i.succ) same
+  exact ⟨i, pin_box_of_endpoint_agreement C endpoints i
+    (notSignature_reads C _ _ (bits i.castSucc) (bits i.succ) same)⟩
 
 end PEqualNP.ResolutionCover.InternalNot
 
@@ -610,20 +617,19 @@ open Assignment (specializeAffine specializeAffine_eval
 
 variable {k c m h n r s : ℕ} {N : Fin k → Finset (Fin c)}
 
-/-- One interval of copies can be specialized to an ordinary monotone circuit
-without increasing the nonlinear gate count. -/
-theorem relative_not_band_separator (B : PartiteMarkedBoard (pairs N m) h)
+/-- A pinned interval of copies gives a monotone separator with the same compression budget. -/
+theorem relative_not_band_separator_of_pinned (B : PartiteMarkedBoard (pairs N m) h)
     (ends : Fin (n+1) → Fin (r+1)) (ordered : Monotone ends)
-    (C : InternalNot.Circuit ↥(matchingCopies r B.board) s)
-    (bits : C.BooleanNots) (enough : 2^C.notGates.card ≤ n) (η : ℝ)
+    (C : InternalNot.Circuit ↥(matchingCopies r B.board) s) (η : ℝ)
     (etaNonneg : 0 ≤ η) (cPos : 0 < c) (gap : CopyBandMargin N ends η)
-    (approx : RelativeApproximates (matchingCopies r B.board) (fun w => InternalNot.eval C w C.output) η) :
+    (approx : RelativeApproximates (matchingCopies r B.board) (fun w => InternalNot.eval C w C.output) η)
+    (pinned : ∃ (i : Fin n) (D : AffineMonotone.Circuit ↥(matchingCopies r B.board) s),
+      D.nonlinearGates = C.nonlinearGates ∧ D.output = C.output ∧
+      ∀ w, copyPrefixWeight B r (ends i.castSucc) ≤ w → w ≤ copyPrefixWeight B r (ends i.succ) →
+        ∀ g, AffineMonotone.eval D w g = InternalNot.eval C w g) :
     let u := Fintype.card (Test N m)
     RealColorSeparates (pairs N m) c (ScaledMaxPlus.compressionBudget u C.nonlinearGates.card+1) := by
-  let endpoints := copyPrefixWeight B r ∘ ends
-  have monotone : Monotone endpoints := (copyPrefixWeight_mono B r).comp ordered
-  have binaryAt (j : Fin (n+1)) := bits (endpoints j) (copyPrefixWeight_binary B r (ends j))
-  obtain ⟨j,D,dCount,dOutput,fixed⟩ := InternalNot.exists_pinned_box C endpoints monotone binaryAt enough
+  obtain ⟨j,D,dCount,dOutput,fixed⟩ := pinned
   let lo := ends j.castSucc
   let hi := ends j.succ
   have interval : lo ≤ hi := ordered (by change j.val ≤ j.val+1; omega)
@@ -670,6 +676,22 @@ theorem relative_not_band_separator (B : PartiteMarkedBoard (pairs N m) h)
       rw [value x]
       exact cap.trans_lt (show low < θ by dsimp only [θ]; linarith only [margins])
     simp only [MonotoneReal.eval_withThreshold, MonotoneReal.threshold, ite_eq_right (not_le_of_gt below)]
+
+/-- One interval of copies can be specialized to an ordinary monotone circuit
+without increasing the nonlinear gate count. -/
+theorem relative_not_band_separator (B : PartiteMarkedBoard (pairs N m) h)
+    (ends : Fin (n+1) → Fin (r+1)) (ordered : Monotone ends)
+    (C : InternalNot.Circuit ↥(matchingCopies r B.board) s)
+    (bits : C.BooleanNots) (enough : 2^C.notGates.card ≤ n) (η : ℝ)
+    (etaNonneg : 0 ≤ η) (cPos : 0 < c) (gap : CopyBandMargin N ends η)
+    (approx : RelativeApproximates (matchingCopies r B.board) (fun w => InternalNot.eval C w C.output) η) :
+    let u := Fintype.card (Test N m)
+    RealColorSeparates (pairs N m) c (ScaledMaxPlus.compressionBudget u C.nonlinearGates.card+1) := by
+  let endpoints := copyPrefixWeight B r ∘ ends
+  have monotone : Monotone endpoints := (copyPrefixWeight_mono B r).comp ordered
+  have binaryAt (j : Fin (n+1)) := bits (endpoints j) (copyPrefixWeight_binary B r (ends j))
+  exact relative_not_band_separator_of_pinned B ends ordered C η etaNonneg cPos gap approx
+    (InternalNot.exists_pinned_box C endpoints monotone binaryAt enough)
 
 end PEqualNP.SparsePartite.Collision
 
