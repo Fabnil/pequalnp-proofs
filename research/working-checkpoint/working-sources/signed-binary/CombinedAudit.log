@@ -1,0 +1,33 @@
+'PEqualNP.MonotoneMatching.clique_weight_board' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.PerfectCover.copyRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.PerfectCover.card_matchingCopies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.PerfectCover.card_matchingCopies_shore' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.PerfectCover.degree_matchingCopies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.PerfectCover.noShort_matchingCopies' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.PerfectCover.satisfies_matchingCopies_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.MonotoneReal.Circuit.eval_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.MonotoneReal.eval_project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.MonotoneReal.eval_withThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.MonotoneReal.eval_ofScaledMaxPlus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.MonotoneReal.project_threshold_decides' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.MonotoneReal.scaled_project_threshold_decides' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.MonotoneRealDecides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.BinaryWeights.Approximates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.BinaryWeights.copies_satisfiable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.BinaryWeights.copied_score_threshold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.BinaryWeights.cliqueDecision_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.BinaryWeights.monotone_real_binary_matching_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
