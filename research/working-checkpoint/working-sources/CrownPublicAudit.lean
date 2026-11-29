@@ -1,0 +1,23 @@
+import CrownExact
+import CrownTenExact
+import CrownGridBounds
+import CrownSixteenFrontier
+import CrownSafeOr
+import CrownBlocks
+import CrownQuotient
+
+#print axioms CrownLower.crownSevenMinimum
+#print axioms CrownExact.crownSize27
+#print axioms CrownProduct.crownNineExact
+#print axioms CrownTenExact.crownTenExact
+#print axioms CrownTenExact.crownLowerFromTen
+#print axioms CrownGridBounds.crownSixteenUpper
+#print axioms CrownSixteenFrontier.thresholdFloor_of_exclusion
+#print axioms CrownSafeOr.normalize
+#print axioms CrownBlocks.twoUpper
+#print axioms CrownBlocks.fourUpper
+#print axioms CrownBlocks.twoUpper21
+#print axioms CrownBlocks.fourUpper43
+#print axioms CrownQuotient.pairedPromise_iff
+#print axioms CrownQuotient.visible_of_missing_le_two
+#print axioms CrownQuotient.quotient_of_visible

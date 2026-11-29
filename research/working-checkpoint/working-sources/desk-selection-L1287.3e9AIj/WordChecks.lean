@@ -1,0 +1,19 @@
+import PEqualNP.Defs
+
+#check BitVec.getLsbD_and
+#check BitVec.getLsbD_or
+#check BitVec.getLsbD_not
+#check BitVec.getLsbD_zero
+#check BitVec.eq_of_getLsbD_eq
+#check BitVec.getLsbD_ofNat
+#check List.mem_eraseDups
+#check List.Nodup.length_le_of_subset
+#check List.Nodup.filter
+#check List.mem_flatMap
+#check List.any_eq_true
+#check List.all_eq_true
+#check List.contains_eq_mem
+#check List.getD_eq_getElem?_getD
+#check List.getElem?_map
+#check List.getElem_mem
+#check List.length_eq_two

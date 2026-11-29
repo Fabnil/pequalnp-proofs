@@ -1,0 +1,2 @@
+import CrownBlocks
+#print axioms CrownBlocks.crownFourWithoutFourthPair_correct

@@ -1,0 +1,5 @@
+Exactly five uncovered edges now force the star subgraph to span all 25 vertices in L-meta-9737. This removes the no-isolated-line assumption from the previous result. Every circuit in the five-edge case at budget 58 has a single nonadmissible AND that can fire first, and it does so on all five uncovered edges.
+
+The extra missing edge away from an isolated vertex forces a mixed attachment even when that vertex supplies both operands of the first AND. For an isolated line, the only case with two possible fully raw-reachable ANDs and a spare union has eleven centers and four erased positions. In that case the spare union can supply one extra waiting position or let one erased component feed two attachments. The four neighbors then need four different successful tests, while the rejecting singleton can distinguish at most three of them.
+
+[Proof that the star subgraph spans](https://github.com/Fabnil/pequalnp-proofs/blob/aa3b8998fa1d893e044586b2ad1e59abc860c4d0/research/crown-bounds/first-star-five-spanning.md)

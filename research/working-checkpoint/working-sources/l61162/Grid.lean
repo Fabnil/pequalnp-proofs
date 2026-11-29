@@ -1,0 +1,129 @@
+namespace PEqualNP.Outside.L_meta_61162.Grid
+
+open Base
+
+variable {n : Nat} {D E : Finset (Fin n × Fin n)}
+
+theorem mem_rows {x : Fin n} : x ∈ rows D ↔ ∃ a ∈ D, a.1 = x := Finset.mem_image
+
+theorem mem_cols {y : Fin n} : y ∈ cols D ↔ ∃ a ∈ D, a.2 = y := Finset.mem_image
+
+theorem rows_card (hD : Rook D) : (rows D).card = D.card :=
+  Finset.card_image_of_injOn (fun a ha b hb eq => hD a ha b hb (Or.inl eq))
+
+theorem cols_card (hD : Rook D) : (cols D).card = D.card :=
+  Finset.card_image_of_injOn (fun a ha b hb eq => hD a ha b hb (Or.inr eq))
+
+theorem card_le (hD : Rook D) : D.card ≤ n := by
+  simpa only [rows_card hD, Fintype.card_fin] using (rows D).card_le_univ
+
+theorem row_of_mem {q : Fin n × Fin n} (hq : q ∈ D) : q.1 ∈ rows D :=
+  mem_rows.2 ⟨q,hq,rfl⟩
+
+theorem col_of_mem {q : Fin n × Fin n} (hq : q ∈ D) : q.2 ∈ cols D :=
+  mem_cols.2 ⟨q,hq,rfl⟩
+
+private theorem row_ne {q : Fin n × Fin n} {x : Fin n} (hD : Rook D)
+    (hq : q ∈ D) (hx : q.1 = x) {p : Fin n × Fin n} (hp : p ∈ D) :
+    p.1 ≠ x ↔ p ≠ q := by
+  rw [ne_eq, ne_eq]
+  exact not_congr ⟨fun h => hD p hp q hq (Or.inl (h.trans hx.symm)),
+    fun h => (congrArg Prod.fst h).trans hx⟩
+
+private theorem col_ne {q : Fin n × Fin n} {y : Fin n} (hD : Rook D)
+    (hq : q ∈ D) (hy : q.2 = y) {p : Fin n × Fin n} (hp : p ∈ D) :
+    p.2 ≠ y ↔ p ≠ q := by
+  rw [ne_eq, ne_eq]
+  exact not_congr ⟨fun h => hD p hp q hq (Or.inr (h.trans hy.symm)),
+    fun h => (congrArg Prod.snd h).trans hy⟩
+
+private theorem row_missing {x : Fin n} (h : x ∉ rows D) {p : Fin n × Fin n}
+    (hp : p ∈ D) : p.1 ≠ x := fun he => h (mem_rows.2 ⟨p,hp,he⟩)
+
+private theorem col_missing {y : Fin n} (h : y ∉ cols D) {p : Fin n × Fin n}
+    (hp : p ∈ D) : p.2 ≠ y := fun he => h (mem_cols.2 ⟨p,hp,he⟩)
+
+theorem off_card_ge (z : Fin n × Fin n) (h : Off D z) : 2 ≤ D.card := by
+  obtain ⟨p,hp,pz⟩ := mem_rows.1 h.1
+  obtain ⟨q,hq,qz⟩ := mem_cols.1 h.2.1
+  have hpq : p ≠ q := by
+    intro he
+    have hz : p = z := Prod.ext pz ((congrArg Prod.snd he).trans qz)
+    exact h.2.2 (hz ▸ hp)
+  exact Finset.one_lt_card.mpr ⟨p,hp,q,hq,hpq⟩
+
+theorem residual_card (hD : Rook D) (z : Fin n × Fin n) :
+    letI : ∀ P : Prop, Decidable P := Classical.propDecidable
+    (D.filter fun a => a.1 ≠ z.1 ∧ a.2 ≠ z.2).card =
+      if Off D z then D.card-2 else if Blank D z then D.card else D.card-1 := by
+  classical
+  by_cases hit : z ∈ D
+  · have nooff : ¬ Off D z := fun h => h.2.2 hit
+    have noblank : ¬ Blank D z := fun h => h.1 (row_of_mem hit)
+    rw [ite_eq_right nooff, ite_eq_right noblank, ← Finset.card_erase_of_mem hit]
+    congr 1
+    ext a
+    simp only [Finset.mem_filter, Finset.mem_erase]
+    by_cases ha : a ∈ D
+    · simp [ha,row_ne hD hit rfl ha,col_ne hD hit rfl ha]
+    · simp [ha]
+  · by_cases rx : z.1 ∈ rows D <;> by_cases cy : z.2 ∈ cols D
+    · obtain ⟨p,hp,pz⟩ := mem_rows.1 rx
+      obtain ⟨q,hq,qz⟩ := mem_cols.1 cy
+      have hpq : q ≠ p := by
+        intro he
+        have hz : p = z := Prod.ext pz ((congrArg Prod.snd he.symm).trans qz)
+        exact hit (hz ▸ hp)
+      have hof : Off D z := ⟨rx,cy,hit⟩
+      have erase2 : ((D.erase p).erase q).card = D.card-2 := by
+        rw [Finset.card_erase_of_mem (Finset.mem_erase.mpr ⟨hpq,hq⟩),
+          Finset.card_erase_of_mem hp]
+        omega
+      rw [ite_eq_left hof,← erase2]
+      congr 1
+      ext a
+      simp only [Finset.mem_filter, Finset.mem_erase]
+      by_cases ha : a ∈ D
+      · simp only [ha,true_and,and_true,row_ne hD hp pz ha,col_ne hD hq qz ha]
+        exact and_comm
+      · simp [ha]
+    · obtain ⟨p,hp,pz⟩ := mem_rows.1 rx
+      have nooff : ¬ Off D z := fun h => cy h.2.1
+      have noblank : ¬ Blank D z := fun h => h.1 rx
+      rw [ite_eq_right nooff,ite_eq_right noblank,← Finset.card_erase_of_mem hp]
+      congr 1
+      ext a
+      simp only [Finset.mem_filter, Finset.mem_erase]
+      by_cases ha : a ∈ D
+      · simp [ha,row_ne hD hp pz ha,col_missing cy ha]
+      · simp [ha]
+    · obtain ⟨q,hq,qz⟩ := mem_cols.1 cy
+      have nooff : ¬ Off D z := fun h => rx h.1
+      have noblank : ¬ Blank D z := fun h => h.2 cy
+      rw [ite_eq_right nooff,ite_eq_right noblank,← Finset.card_erase_of_mem hq]
+      congr 1
+      ext a
+      simp only [Finset.mem_filter, Finset.mem_erase]
+      by_cases ha : a ∈ D
+      · simp [ha,col_ne hD hq qz ha,row_missing rx ha]
+      · simp [ha]
+    · have nooff : ¬ Off D z := fun h => rx h.1
+      have hblank : Blank D z := ⟨rx,cy⟩
+      rw [ite_eq_right nooff,ite_eq_left hblank]
+      congr 1
+      ext a
+      simp only [Finset.mem_filter]
+      by_cases ha : a ∈ D
+      · simp [ha,row_missing rx ha,col_missing cy ha]
+      · simp [ha]
+
+
+theorem eq_singletons (hD : D.card = 1) (hE : E.card = 1) (he : rows D = rows E ∧ cols D = cols E) :
+    D = E := by
+  obtain ⟨p,rfl⟩ := Finset.card_eq_one.mp hD
+  obtain ⟨q,rfl⟩ := Finset.card_eq_one.mp hE
+  have e1 : p.1 = q.1 := by simpa [rows] using he.1
+  have e2 : p.2 = q.2 := by simpa [cols] using he.2
+  rw [(Prod.ext e1 e2 : p = q)]
+
+end PEqualNP.Outside.L_meta_61162.Grid

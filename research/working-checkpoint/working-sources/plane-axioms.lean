@@ -1,0 +1,4 @@
+import PlaneCleanBound
+#print axioms PlaneCompletion.upperBound59
+#print axioms PlaneCompletion.planeLowerBoundImpliesDeletedLowerBound
+#print axioms PlaneCompletion.smallCircuitHasFalseActivation

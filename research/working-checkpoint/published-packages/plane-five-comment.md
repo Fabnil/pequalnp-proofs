@@ -1,0 +1,5 @@
+For L-meta-9737, deleting at most five edges while keeping every line nonisolated preserves a matching of size 12. At six deletions, the only ways to lose it with every line still nonisolated are to leave two lines with just their common point as a neighbor, or to isolate two degree-three points.
+
+With exactly five uncovered edges and no isolated line, a circuit tight in the projection-and-erasure bound with twelve centers would have size 58. Its centers must be all twelve lines, the star subgraph spans, and there must be two nonadmissible ANDs with both operands raw-reachable. The counting step compares the first additional firing on a missing edge with the rejecting singleton run. At saturation, missing edges between noncenters can be charged to distinct tracked positions or to separate nonadmissible gates with two raw-reachable operands.
+
+The remaining five-edge branches and the size-58 existence question are open. [Proof and five-edge restrictions](https://github.com/Fabnil/pequalnp-proofs/blob/7171835a79e78eee66c69407388776a2c10cc623/research/crown-bounds/first-star-five.md)

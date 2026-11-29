@@ -1,0 +1,5 @@
+The twelve-center case with exactly five uncovered edges is now excluded for L-meta-9737. A minimum circuit at budget 58 with five uncovered edges would need thirteen or fourteen distinct star centers.
+
+The earlier cover argument leaves all twelve line centers, with the first nonadmissible AND triggering on singleton points. The last cases can be separated by the number of erased unions. When only two are used, every unsplit line has just one center position as its raw support. On a retained line's three neighbor tests, a rejecting destination would need three waiting centers. This exhausts the spare unions. Those unions would then carry enough center positions to reproduce another line's raw support, so they cannot supply the missing leaves on point singletons. The other cases limit the leaf destinations or force a false positive on a crossed test.
+
+[Proof of the twelve-center exclusion](https://github.com/Fabnil/pequalnp-proofs/blob/fdd6b94985c2710cf0e943939d33e2c77ef54330/research/crown-bounds/first-star-five-twelve.md)

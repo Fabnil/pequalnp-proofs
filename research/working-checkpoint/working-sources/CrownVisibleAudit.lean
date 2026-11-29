@@ -1,0 +1,2 @@
+import CrownQuotient
+#print axioms CrownQuotient.quotient_on_visible

@@ -1,0 +1,5 @@
+Equality in the projection-and-erasure bound is now excluded at thirteen centers for L-meta-9737 with five uncovered edges. Every remaining five-edge case has size 58, singly oriented retained edges, and just two raw-reachable operand positions outside the stars. The thirteen-center case has one spare union, and the fourteen-center case is tight.
+
+At equality the five missing edges emanate from singleton triggers within one star's assigned leaves. The accompanying checker enumerates vertex covers subject to this condition and the constraint on missing edges between noncenters. At thirteen centers it leaves all point centers or all line centers and one point center. The first case has one common leaf destination for the ordinary missing tests. For the second case, partitioning the missing lines by the retained leaf of the point center and the possible additional erased position leaves more universal targets than the singleton runs can produce.
+
+[Proof and geometry-checker link](https://github.com/Fabnil/pequalnp-proofs/blob/6450575782643d23cb0d67c13e13cdd29b623adf/research/crown-bounds/first-star-five-thirteen.md)

@@ -1,0 +1,5 @@
+The four-uncovered-edge case now forces the star subgraph to span all 25 vertices. This removes the assumption of no isolated line from the preceding restriction. Any minimum circuit in this case at budget 58 has size 58 and twelve star centers, either all twelve lines or eleven lines and one point.
+
+The raw neighbors of an isolated vertex have pairwise disjoint projected supports. If a nonadmissible AND needs one of its raw positions from every neighbor, each neighbor needs its own mixed attachment. When both positions come from the isolated vertex, a single pure erased union would allow a factoring reduction. After accounting for these unions, the rejecting singleton run has too few pending positions for every neighbor to cause a first additional gate. The argument also covers the two-extra-union budget when a line is isolated.
+
+[Proof of the spanning property](https://github.com/Fabnil/pequalnp-proofs/blob/f50efaa6d0d9f74f236f55d3c068dd8268867154/research/crown-bounds/first-star-spanning.md)

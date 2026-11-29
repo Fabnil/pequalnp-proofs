@@ -1,0 +1,5 @@
+The tight twelve-center case with five uncovered edges and no isolated line is now excluded for L-meta-9737. Thus at most three operand positions outside the raw stars can be reached directly from inputs. The same nonadmissible AND must fire first on all five uncovered edges.
+
+The tight case would have two nonadmissible ANDs whose operands are both raw-reachable. A singleton cannot reach the entire raw support of a different vertex, because it would then accept that vertex's neighbors. This rules out the two line-trigger case and limits the continuation when one AND uses a line-side operand. When both ANDs use only point-side operands, each raw line has just its center position. Every positive test must use the corresponding good gate, and the two nonadmissible ANDs cannot produce enough missing leaves to handle five uncovered edges.
+
+The remaining five-edge cases and the size-58 existence question are open. [Proof of the saturation exclusion](https://github.com/Fabnil/pequalnp-proofs/blob/55944ab24163dcafcea1a0beec5334016d65a8ee/research/crown-bounds/first-star-five-saturation.md)

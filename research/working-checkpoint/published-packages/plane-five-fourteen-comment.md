@@ -1,0 +1,5 @@
+The fourteen-center case with five uncovered edges is excluded for L-meta-9737. Thus a minimum 58-gate circuit with exactly five uncovered edges would have exactly thirteen centers, singly oriented retained edges, and one union beyond the projection-and-erasure bound.
+
+The geometry checker leaves zero, one, ten, or eleven omitted lines at fourteen centers. The one- and ten-line cases reduce to the same configuration after interchanging the two sides. There, the rejecting singleton at one missing edge must stall at a fixed center, limiting the other missing leaves that can be emitted before that stall. For the all-line cover with two point centers, the first emission of a leaf for a plain target forces the relevant singleton runs to use the same trigger. The other positive tests cannot all avoid reproducing that leaf on a nonedge.
+
+[Proof of the fourteen-center exclusion](https://github.com/Fabnil/pequalnp-proofs/blob/b5997b2ebaf4e1ccde758d6786290bc91aff6aa5/research/crown-bounds/first-star-five-fourteen.md)

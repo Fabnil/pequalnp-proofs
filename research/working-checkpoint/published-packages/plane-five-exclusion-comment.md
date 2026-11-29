@@ -1,0 +1,5 @@
+Exactly five uncovered edges are now excluded for L-meta-9737. A minimum circuit of size at most 58 must leave at least six of the 48 edges outside its admissible raw AND stars.
+
+The previous reductions leave all twelve line centers, one point center, and one spare union. If the two operands of the first nonadmissible AND occur together on a line singleton, that singleton cannot reach any other line center without reproducing that line's full raw support. It then has no waiting center that the missing point could enable. For point triggers, a rejecting destination at a plain target line would need two waiting centers for its two quiet retained neighbors. That either forbids using the external union on point singletons, or forces the ordinary targets to accept directly from their destinations. Counting the leaf destinations excludes the external-union and split-star alternatives.
+
+The unrestricted 58-gate existence question remains open. [Proof of the five-edge exclusion](https://github.com/Fabnil/pequalnp-proofs/blob/fa14c27f390f4803a128338e8c525925de1fa329/research/crown-bounds/first-star-five-exclusion.md)

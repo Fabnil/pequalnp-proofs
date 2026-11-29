@@ -1,0 +1,5 @@
+import PlaneCleanBound
+#print axioms MonotoneNormalize.existsStrict
+#print axioms PlaneCompletion.monotoneLower59
+#print axioms PlaneCompletion.smallCircuitHasFalseActivation
+#check PlaneCompletion.smallCircuitHasFalseActivation

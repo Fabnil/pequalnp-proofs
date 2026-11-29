@@ -1,0 +1,5 @@
+import CrownFourthStructure
+
+#print axioms CrownFourthStructure.Case.hidden_reads_missing
+#print axioms CrownFourthStructure.Case.cold_is_visible
+#print axioms CrownFourthStructure.Case.missing_not_implies_both

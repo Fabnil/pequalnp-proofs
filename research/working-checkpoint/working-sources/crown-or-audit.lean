@@ -1,0 +1,5 @@
+import CrownOrPacking
+#print axioms CrownOrPacking.profilePacking
+#print axioms CrownOrPacking.hiddenProfileCannotBeIncluded
+#print axioms CrownOrPacking.repeatedProfileCannotBeIncluded
+#print axioms CrownOrProfiles.noTenWithConnection

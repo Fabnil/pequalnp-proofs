@@ -1,0 +1,3 @@
+import MatchingFormula
+#print axioms MatchingFormula.minimumFormulaLeaves
+#check MatchingFormula.minimumFormulaLeaves

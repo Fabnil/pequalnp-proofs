@@ -1,0 +1,5 @@
+The five-uncovered-edge case for L-meta-9737 now requires all twelve line centers and one point center. The unique first nonadmissible AND fires on a singleton, and its two operands each enter the raw supports through one attachment.
+
+The spare union cannot be used in the erased part of the raw-support calculation. The proof uses a group of assigned leaves that contains one endpoint of each missing edge, even when the AND needs the second raw input to fire. With two erased unions, the extended geometry checker restricts the cover choices. In a mixed cover, two noncenter line singletons that each need two waiting line centers must have the same subsequent firings, or a point center would remain pending in one run. Those two waiting line centers would each have to be split.
+
+The remaining spare union is external to the raw supports or splits a star. The split-star alternative requires point-side singleton triggers. [Proof and updated geometry checker](https://github.com/Fabnil/pequalnp-proofs/blob/fce789925f767635527afaab6874a2b9b4e589b5/research/crown-bounds/first-star-five-spare.md)

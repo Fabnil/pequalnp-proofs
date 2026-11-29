@@ -1,0 +1,26 @@
+import CrownSixteenFrontier
+import CrownNamedStages
+import CrownGridBounds
+import CrownFrozenCost
+#print axioms CrownSubsetRestriction.tightSubset
+#print axioms CrownOrFrontier.prepareAll
+#print axioms CrownSixteenFrontier.crownBudget54
+#print axioms CrownSixteenFrontier.thresholdBudget38
+#print axioms CrownSixteenFrontier.thresholdFloor_of_exclusion
+#print axioms CrownSixteenFrontier.fourSingletons
+#print axioms CrownSixteenFrontier.crownFloorExtend
+#print axioms CrownSixteenFrontier.gates_le_raw_and_surplus
+#print axioms CrownNamedStages.two_shared_arguments
+#print axioms CrownNamedStages.first_and_singletons
+#print axioms CrownNamedStages.replace_by_or
+#print axioms CrownNamedStages.closed_stages_agree
+#print axioms CrownNamedStages.pair_off_of_dominated
+#print axioms CrownNamedStages.pair_on_of_dominates
+#print axioms CrownNamedStages.pair_activation_covered
+#print axioms CrownRedundantReads.cheaper_of_cover
+#print axioms CrownRedundantReads.selects_leaf_of_chain
+#print axioms CrownFrozenCost.fold_eval
+#print axioms CrownFrozenCost.fold_cost
+#print axioms CrownFrozenCost.respects_of_profile
+#print axioms CrownFrozenCost.threshold_budget
+#print axioms CrownGridBounds.crownSixteenUpper

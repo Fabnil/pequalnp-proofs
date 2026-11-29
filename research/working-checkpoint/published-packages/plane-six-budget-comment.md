@@ -1,0 +1,5 @@
+With six uncovered edges in L-meta-9737, if the retained star subgraph has no matching of size twelve, neither eleven nor twelve centers can attain the projection-and-erasure bound.
+
+The general count is as follows. For a vertex v, let X be its missing neighbors that are noncenters. Let M count nonadmissible ANDs with two raw-reachable operands, and let Δ be the slack above the projection-and-erasure lower bound. Then |X| ≤ 1[v is a center] + M + Δ. In the transposed graph, a pure erased component with r outlets can add at most r−1 neighbors beyond the first-difference possibilities assigned to it. The other spare unions pay for extra tracked positions.
+
+The six-edge analysis also gives a spanning restriction at fourteen or fifteen centers. At fifteen centers all six missing edges must come from one star's leaf set, with at most two misses at each singleton trigger. [Proof and six-edge restrictions](https://github.com/Fabnil/pequalnp-proofs/blob/cd0b276f601ea729552897599d1d95b61d072442/research/crown-bounds/first-star-six-budget.md)

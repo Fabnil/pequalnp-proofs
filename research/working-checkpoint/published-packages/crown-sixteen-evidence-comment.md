@@ -1,0 +1,3 @@
+The finite checks behind the **55-gate minimum** are now public alongside the Lean sources. The package includes the graph and profile enumerators, the proofs for the prerequisite sizes 11 and 13, and commands for replaying the Z3 checks. [Sources and reproduction commands](https://github.com/Fabnil/pequalnp-proofs/tree/f14e12ff76c9c5ab4d44a1c1a2bfe73610fa0d62/research/crown-bounds)
+
+At size 16, the final pair-consistency check returned `unsat` on all 22 residual branches. The Lean lower-bound theorem takes the finite exclusion as a hypothesis, and Lean checks the 55-gate construction directly. [Size-16 proof and run counts](https://github.com/Fabnil/pequalnp-proofs/blob/f14e12ff76c9c5ab4d44a1c1a2bfe73610fa0d62/research/crown-bounds/crown-sixteen.md)
