@@ -1,0 +1,32 @@
+'PEqualNP.ResolutionCover.InternalNot.levelRank_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.InternalNot.levelRank_injOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.InternalNot.levelRank_le_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.InternalNot.exists_pinned_quantized_box' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.InternalNot.negative_hamming_needs_levels' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.InternalNot.wireNotDepth_le_notCount' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.InternalNot.complementValues_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.InternalNot.real_negation_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.InternalNot.one_complement_universal_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.InternalNot.quantized_negations_of_single' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.SparsePartite.Collision.relative_quantized_band_separator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.SparsePartite.Collision.relative_quantized_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.SparsePartite.Collision.uniform_quantized_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.SparsePartite.Collision.geometric_quantized_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.SparsePartite.Collision.single_quantized_relative_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.SparsePartite.Collision.single_uniform_quantized_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

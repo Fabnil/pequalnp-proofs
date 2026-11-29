@@ -1346,3 +1346,17 @@ Lean проверил семейство с максимальной степе�
 При одном слое можно взять $b=\lfloor\sqrt c\rfloor=\log_2T-O(\log\log T)$. Тогда при погрешности $1/200$ требуются $2^{\Omega((\log T)^2)}$ вентилей на досках обхвата $\Omega(\log\log T)$. [Один слой](https://github.com/Fabnil/pequalnp-proofs/blob/c0a412f4d8cccba755836a94a7a8a1faecd2220f/research/LayeredNotMatchingLowerBound.lean#L473)
 
 На срезе Desk от 2026-11-29T23:17:17.169Z точной карточки не было. Формулировка один раз отправлена в обсуждение. [Обсуждение](https://github.com/open-goat/pequalnp-proofs/discussions/21642#discussioncomment-19996203)
+
+
+## Точность вещественных инверсий
+
+На слое с конечными множествами значений $A_g$ суммарный бюджет равен $\sum_g(|A_g|-1)$. Целочисленные ранги заменяют булевы значения в подсчёте интервалов.
+При $N=\prod_i(p_i+1)$ геометрические группы на $2^N-1$ копиях дают ошибку $1/200$, а одиночные на $N$ копиях дают $1/(100N)$. [Фиксация](https://github.com/Fabnil/pequalnp-proofs/blob/299bfb7035ef130d90ebdc3f45b7139cb0f05e41/research/QuantizedNegationMatchingLowerBound.lean#L108) · [Геометрическое семейство](https://github.com/Fabnil/pequalnp-proofs/blob/299bfb7035ef130d90ebdc3f45b7139cb0f05e41/research/QuantizedNegationMatchingLowerBound.lean#L713)
+
+Одной вещественной инверсии с $n+1$ уровнями и одного двуместного неубывающего вентиля достаточно для любой функции от $n$ битов. Инверсия читает нормированное число единиц, а аффинное дополнение даёт пару $(z,1-z)$.
+Отрицательный вес Хэмминга требует всех $n+1$ уровней при одной инверсии. [Точная универсальная граница](https://github.com/Fabnil/pequalnp-proofs/blob/299bfb7035ef130d90ebdc3f45b7139cb0f05e41/research/QuantizedNegationMatchingLowerBound.lean#L580)
+
+На досках степени три одна инверсия с $\Theta(\log T)$ уровнями всё ещё даёт границу $2^{\Omega(T^{2/9}/(\log T)^{4/9})}$ при относительной ошибке $1/200$ и обхвате $\Omega(\log T)$.
+При точном вычислении разрешено порядка $T/((\log T)^{7/2}(\log\log T)^{11/2})$ уровней, а граница равна $2^{\Omega(\log T\log\log T)}$. [Конечный перенос](https://github.com/Fabnil/pequalnp-proofs/blob/299bfb7035ef130d90ebdc3f45b7139cb0f05e41/research/QuantizedNegationMatchingLowerBound.lean#L735) · [De Rezende–Vinyals](https://doi.org/10.4230/LIPIcs.CCC.2025.36)
+
+На срезе Desk от 2026-11-29T23:27:40.441Z точной карточки не было. Формулировка один раз отправлена в обсуждение. [Обсуждение](https://github.com/open-goat/pequalnp-proofs/discussions/21642#discussioncomment-19996203)
