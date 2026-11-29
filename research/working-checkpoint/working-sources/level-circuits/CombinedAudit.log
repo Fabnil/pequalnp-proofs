@@ -1,0 +1,27 @@
+'PEqualNP.ResolutionCover.LevelCircuits.delta_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.LevelCircuits.reconstruct_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.LevelCircuits.table_level_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.LevelCircuits.card_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.LevelCircuits.card_thresholdSlots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.LevelCircuits.card_clauseSlots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.LevelCircuits.affineThreshold_accept_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.LevelCircuits.compile_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.LevelCircuits.compile_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.LevelCircuits.compile_bipartite_perfect' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.LevelCircuits.compile_bipartite_assignment_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.LevelCircuits.Program.level_true_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.LevelCircuits.Program.eval_true_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.Assignment.matrix_assignment_threshold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.Assignment.matrix_assignment_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
