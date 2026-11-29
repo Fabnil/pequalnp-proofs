@@ -1,0 +1,22 @@
+'PEqualNP.ResolutionCover.InternalNot.eval_pin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.InternalNot.eval_not_antitone_of_earlier_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.InternalNot.not_eval_fixed_in_interval' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.InternalNot.exists_pinned_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.SparsePartite.Collision.copyActiveWeight_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.SparsePartite.Collision.copy_relative_color_caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.SparsePartite.Collision.uniform_copy_band_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.SparsePartite.Collision.geometric_copy_band_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.SparsePartite.Collision.relative_not_band_separator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.SparsePartite.Collision.relative_not_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.SparsePartite.Collision.uniform_relative_not_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.SparsePartite.Collision.geometric_relative_not_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1317,3 +1317,19 @@ Lean проверил семейство с максимальной степе�
 
 В последнем доступном срезе Desk от 2026-11-29T22:30:34.925Z точной карточки не было. Повторная сверка завершилась HTTP 503.
 Формулировка один раз отправлена в обсуждение. [Обсуждение](https://github.com/open-goat/pequalnp-proofs/discussions/21642#discussioncomment-19996203)
+
+
+## Приближение максимума 3DM с внутренними NOT
+
+Совпадение выходов всех NOT в концах интервала фиксирует их внутри. Лемма о сигнатурах из принятой L-lib-1196 даёт подходящий интервал среди $2^b$ соседних интервалов для $b$ булевых NOT.
+Полные и активные копии дают вес $jI$ на положительных входах, а активные $a$ копий сохраняют разрыв $ac$. Замена NOT на константы сохраняет число учитываемых вентилей. [Интервал](https://github.com/Fabnil/pequalnp-proofs/blob/0358fb8d46d24c9e9815593b9ebffb0adec0ea21/research/InternalNotMatchingLowerBound.lean#L254) · [Разрыв](https://github.com/Fabnil/pequalnp-proofs/blob/0358fb8d46d24c9e9815593b9ebffb0adec0ea21/research/InternalNotMatchingLowerBound.lean#L474)
+
+На $2^b$ копиях с одиночными интервалами подходит относительная погрешность $1/(100\cdot2^b)$.
+Группы размеров $1,2,4,\ldots$ дают постоянную относительную погрешность $1/200$ на $2^{2^b}-1$ копиях. [Равные группы](https://github.com/Fabnil/pequalnp-proofs/blob/0358fb8d46d24c9e9815593b9ebffb0adec0ea21/research/InternalNotMatchingLowerBound.lean#L730) · [Геометрические группы](https://github.com/Fabnil/pequalnp-proofs/blob/0358fb8d46d24c9e9815593b9ebffb0adec0ea21/research/InternalNotMatchingLowerBound.lean#L743)
+
+Для четырёхцветных расширяющихся списков и логарифмического обхвата внешняя граница даёт $2^{\Omega(T^{2/9}/(\log T)^{4/9})}$ вентилей при погрешности $1/200$ и $\log_2\log_2 T-O(1)$ внутренних NOT.
+На равных группах при $b=\lfloor\log_2 c/2\rfloor$ получается $2^{\Omega(T^{1/4}/(\log T)^{1/2})}$ с погрешностью $1/(100\cdot2^b)$. [De Rezende–Vinyals](https://doi.org/10.4230/LIPIcs.CCC.2025.36)
+
+При $b=\lfloor\sqrt c\rfloor$ равные группы дают $\log_2T=b+O(\log c)$. Это покрывает $\log_2T-O(\log\log T)$ внутренних NOT и даёт $2^{\Omega((\log T)^2)}$ вентилей для точного значения при обхвате $\Omega(\log\log T)$. [Равные группы](https://github.com/Fabnil/pequalnp-proofs/blob/0358fb8d46d24c9e9815593b9ebffb0adec0ea21/research/InternalNotMatchingLowerBound.lean#L730)
+
+На срезе Desk от 2026-11-29T22:59:57.502Z точной карточки не было. Формулировка один раз отправлена в обсуждение. [Обсуждение](https://github.com/open-goat/pequalnp-proofs/discussions/21642#discussioncomment-19996203)
