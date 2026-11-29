@@ -1302,3 +1302,18 @@ Lean проверил семейство с максимальной степе�
 Для четырёхцветных списков с $m=\Theta(c\log c)$, $p=m$ и логарифмическим обхватом внешняя граница для разделителя даёт $2^{\Omega(T^{2/7}/(\log T)^{4/7})}$ вентилей. По прямым входам можно дать порядка $T^{2/7}(\log T)^{3/7}$ дополнений. [Семейство](https://github.com/Fabnil/pequalnp-proofs/blob/2a4ad2f9817ecf881fe0018256da85666adbba7d/research/InputComplementMatchingLowerBound.lean#L470) · [De Rezende–Vinyals](https://doi.org/10.4230/LIPIcs.CCC.2025.36)
 
 В срезе Desk от 2026-11-29T22:26:28.827Z точной карточки не было. Формулировка один раз добавлена в обсуждение. [Обсуждение](https://github.com/open-goat/pequalnp-proofs/discussions/21642#discussioncomment-19996203)
+
+
+## Положительные веса с растущим бюджетом дополнений
+
+При удвоении ширины долей отключено не более $dp/(m+1)$ пар. Все заданные дополнения входных весов становятся константами.
+Полный штраф для невложенных тестов позволяет восстановить компактный выбор без увеличения стоимости. Вложения и восстановление сохраняют минимум задачи по оставленным парам. [Вложение](https://github.com/Fabnil/pequalnp-proofs/blob/0e7938419c2184915c67cb5e33669729547ea236/research/BudgetedComplementMatchingLowerBound.lean#L57) · [Восстановление](https://github.com/Fabnil/pequalnp-proofs/blob/0e7938419c2184915c67cb5e33669729547ea236/research/BudgetedComplementMatchingLowerBound.lean#L391)
+
+При $2dp\le c(m+1)$ отрицательные входы сохраняют как минимум $c-\lfloor c/2\rfloor$ штрафов. Два положительных веса $1$ и $1+q$ дают строгий разрыв при $R<1+\lceil c/2\rceil$. На весах $0/1$ подходит любой конечный множитель. [Теорема](https://github.com/Fabnil/pequalnp-proofs/blob/0e7938419c2184915c67cb5e33669729547ea236/research/BudgetedComplementMatchingLowerBound.lean#L545)
+
+Четыре непересекающиеся палитры с восемью назначениями каждого цвета дают $d\le28$ и линейный диапазон расширения. Lean проверил бюджет $\lfloor c(m+1)/56\rfloor$ и $T\le278124\cdot2^hcm^2$.
+При $m=\Theta(c\log c)$ и $h=\lfloor\log_2(c)/2\rfloor$ внешняя граница для разделителя даёт $2^{\Omega(T^{2/7}/(\log T)^{4/7})}$ вентилей на положительных весах при факторе $c/2$.
+Допустимо любое множество дополнений весов размера до $\kappa T^{4/7}/(\log T)^{1/7}$ при достаточно малой константе $\kappa>0$. [Параметры](https://github.com/Fabnil/pequalnp-proofs/blob/0e7938419c2184915c67cb5e33669729547ea236/research/BudgetedComplementMatchingLowerBound.lean#L724) · [De Rezende–Vinyals](https://doi.org/10.4230/LIPIcs.CCC.2025.36)
+
+В последнем доступном срезе Desk от 2026-11-29T22:30:34.925Z точной карточки не было. Повторная сверка завершилась HTTP 503.
+Формулировка один раз отправлена в обсуждение. [Обсуждение](https://github.com/open-goat/pequalnp-proofs/discussions/21642#discussioncomment-19996203)
