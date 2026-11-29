@@ -1,0 +1,24 @@
+'PEqualNP.ResolutionCover.AffineMonotone.cutBias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.AffineMonotone.cutCoeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.AffineMonotone.cutCoeff_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.AffineMonotone.cutCoeff_zero_of_later' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.AffineMonotone.cutAffine_eq_of_known' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.AffineMonotone.compress_to_monotone_real' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.AffineMonotone.eval_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.AffineMonotone.eval_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.AffineMonotone.eval_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.AffineMonotone.eval_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.AffineMonotone.eval_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.SparsePartite.sparse_partite_affine_monotone_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.Assignment.assignment_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.Assignment.assignment_affine_monotone_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
