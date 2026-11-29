@@ -1,0 +1,21 @@
+'PEqualNP.ResolutionCover.BinaryWeights.projected_zero_marked_score' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.SparsePartite.Collision.unique_positive_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.SparsePartite.Collision.card_positive_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.SparsePartite.Collision.zero_projected_partite_score' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.SparsePartite.Collision.relative_projected_color_caps' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.SparsePartite.Collision.relative_partite_color_separator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.SparsePartite.Collision.collision_relative_color_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.SparsePartite.Collision.balanced_list_relative_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.SparsePartite.Collision.balanced_relative_log_girth_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
