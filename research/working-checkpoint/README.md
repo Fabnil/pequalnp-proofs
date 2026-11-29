@@ -13,3 +13,5 @@ Updated at 2026-11-29T12:24:47.014045+00:00. The completed switch size theorem i
 Updated at 2026-11-29T12:50:47.287062+00:00. The checked [ResolutionWidthTripleCover.lean](../ResolutionWidthTripleCover.lean) contains the resolution lower bound and its concrete family. The working proof modules, along with the assembler used in the original workspace, are in working-sources/resolution-cover/.
 
 Updated at 2026-11-29T13:08:41.484698+00:00. The checked [ExpanderResolutionTripleCover.lean](../ExpanderResolutionTripleCover.lean) gives the exponential length lower bound using the previous resolution-cover package. The working modules and assembler are in working-sources/linear-cover/.
+
+Updated at 2026-11-29T13:24:06.884848+00:00. The checked [HighGirthResolutionTripleCover.lean](../HighGirthResolutionTripleCover.lean) gives lower bounds for fixed and growing incidence girth. Its working modules and assembler are in working-sources/girth-width/.
