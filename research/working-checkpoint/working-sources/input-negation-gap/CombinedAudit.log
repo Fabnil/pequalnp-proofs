@@ -1,0 +1,20 @@
+'PEqualNP.SparsePartite.pick_test_board' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.SparsePartite.pick_test_reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.SparsePartite.pick_test_lifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.SparsePartite.Collision.pairs_embedTests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.SparsePartite.Collision.exists_embedding_avoiding_tests' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.SparsePartite.Collision.domainBoardWeight_binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.SparsePartite.Collision.domainWires_constant_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.SparsePartite.Collision.domain_score_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.SparsePartite.Collision.domain_score_ge_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.SparsePartite.Collision.restricted_minimum_color_separator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.SparsePartite.Collision.minimum_family_with_input_complements' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.BinaryWeights.fixedComplementWires_eval' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

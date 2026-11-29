@@ -1291,3 +1291,14 @@ Lean построил обычную монотонную AND/OR-схему, к�
 При $R=c$ и логарифмическом обхвате это даёт растущий множитель не меньше порядка $T^{2/7}/(\log T)^{4/7}$. Нижняя граница на число вентилей $2^{\Omega(T^{2/7}/(\log T)^{4/7})}$ использует внешнюю границу для разделителя. [Семейство](https://github.com/Fabnil/pequalnp-proofs/blob/2ca22c771e9c4be12898c45429bebbc30d9fbe10/research/MinimumColorGapMatching.lean#L341) · [De Rezende–Vinyals](https://doi.org/10.4230/LIPIcs.CCC.2025.36)
 
 В срезе Desk от 2026-11-29T22:17:44.714Z точной карточки не было. Формулировка один раз добавлена в обсуждение. [Обсуждение](https://github.com/open-goat/pequalnp-proofs/discussions/21642#discussioncomment-19996203)
+
+
+## Дополнения входных весов в задаче минимального покрытия
+
+Построена одна доска с $m+p$ вершинами в каждой доле. Для любого множества из не более $p$ весов с доступными дополнениями исключаем левые концы соответствующих тестов и вкладываем по $m$ вершин в каждую долю.
+Дополнения на этой проекции становятся константами. Положительный вход даёт покрытие веса ноль. При отрицательном входе любой выход за диапазон вложения или выбранный отсутствующий тест даёт вес не меньше единицы. [Ограничение](https://github.com/Fabnil/pequalnp-proofs/blob/2a4ad2f9817ecf881fe0018256da85666adbba7d/research/InputComplementMatchingLowerBound.lean#L133) · [Счёт веса](https://github.com/Fabnil/pequalnp-proofs/blob/2a4ad2f9817ecf881fe0018256da85666adbba7d/research/InputComplementMatchingLowerBound.lean#L318)
+
+Lean проверил семейство с максимальной степенью три, обхватом больше $2h$ и оценкой $L\le2(a+1)(u+a+1)+2u+2$ при любом конечном множителе на весах $0/1$.
+Для четырёхцветных списков с $m=\Theta(c\log c)$, $p=m$ и логарифмическим обхватом внешняя граница для разделителя даёт $2^{\Omega(T^{2/7}/(\log T)^{4/7})}$ вентилей. По прямым входам можно дать порядка $T^{2/7}(\log T)^{3/7}$ дополнений. [Семейство](https://github.com/Fabnil/pequalnp-proofs/blob/2a4ad2f9817ecf881fe0018256da85666adbba7d/research/InputComplementMatchingLowerBound.lean#L470) · [De Rezende–Vinyals](https://doi.org/10.4230/LIPIcs.CCC.2025.36)
+
+В срезе Desk от 2026-11-29T22:26:28.827Z точной карточки не было. Формулировка один раз добавлена в обсуждение. [Обсуждение](https://github.com/open-goat/pequalnp-proofs/discussions/21642#discussioncomment-19996203)
