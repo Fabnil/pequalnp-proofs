@@ -1,0 +1,26 @@
+'PEqualNP.ResolutionCover.CliqueValue.selectedEdges_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.CliqueValue.score_deficit_eq_missing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.CliqueValue.color_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.CliqueValue.color_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.CliqueValue.clique_marked_weight_board' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.CliqueValue.projected_cover_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.CliqueValue.clique_approximates_of_board' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.CliqueValue.projected_clique_color_caps' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.CliqueValue.clique_color_separator_of_board' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.CliqueValue.clique_color_degree_three_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.CliqueValue.power_clique_error_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.CliqueValue.power_clique_degree_three_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
