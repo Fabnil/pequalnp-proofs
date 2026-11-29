@@ -1,0 +1,31 @@
+'PEqualNP.ResolutionCover.Assignment.context_weight_recovers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.Assignment.positive_context_weight_disjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.Assignment.balanced_policy_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.Assignment.policyDisjointBinary_of_raw_supports' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.Assignment.fixed_image_permutation_count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.Assignment.relative_small_exit_permutation_count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.Assignment.smallSets_card_512' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.Assignment.half_subset_choose_bound' depends on axioms: [propext, Quot.sound]
+'PEqualNP.ResolutionCover.Assignment.near_invariant_permutation_count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.Assignment.balanced_assignment_gate_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.Assignment.disjoint_binary_assignment_gate_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.Assignment.disjoint_binary_assignment_small_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.Assignment.disjoint_binary_assignment_larger_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
