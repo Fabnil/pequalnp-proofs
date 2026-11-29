@@ -1,0 +1,30 @@
+'PEqualNP.ResolutionCover.Saturation.exists_equiv_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.Saturation.exists_perm_trans_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.Saturation.disjoin_copies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.Saturation.relabel_atMostMatched' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.Saturation.covered_assignment_compiler' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.Saturation.partial_saturation_approx_assignment_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.Saturation.density_cover_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.Saturation.dense_saturation_approx_assignment_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.Saturation.saturation_density_tradeoff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.Saturation.edgeBoost_approximates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.Saturation.edgeBoost_saturators_count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.Saturation.edgeBoost_misses_some_permutation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SparseAssignment.assignment_board_dense_saturation_maxima_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SparseAssignment.degree_three_dense_saturation_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
