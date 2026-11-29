@@ -1,0 +1,28 @@
+'PEqualNP.ResolutionCover.Assignment.cut_atBaseline_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.Assignment.max_atBaseline_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.Assignment.matrix_saturation_of_integral_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.Saturation.appendConjunction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.Saturation.compile_baseline_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.Saturation.saturated_assignment_compiler' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.Saturation.saturated_approx_assignment_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.Saturation.exact_assignment_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.Saturation.integral_assignment_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.Saturation.calibrated_assignment_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SparseAssignment.assignment_board_exact_maxima_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SparseAssignment.degree_three_exact_saturation_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
