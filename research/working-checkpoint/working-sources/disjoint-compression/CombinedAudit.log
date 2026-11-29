@@ -1,0 +1,19 @@
+'PEqualNP.ResolutionCover.Assignment.BinaryDisjointMax.policy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.Assignment.cutInputSupport_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.Assignment.cutInputSupport_disjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.Assignment.appendDisjointMaximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.Assignment.appendDisjointAffine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.Assignment.compress_disjoint_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.Assignment.compressed_disjoint_assignment_gate_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.Assignment.disjoint_assignment_maxima_large_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.Assignment.disjoint_assignment_maxima_small_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
