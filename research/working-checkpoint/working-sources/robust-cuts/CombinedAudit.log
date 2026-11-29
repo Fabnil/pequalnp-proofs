@@ -1,0 +1,13 @@
+'PEqualNP.ResolutionCover.Assignment.policyPiece_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.Assignment.context_recovers_policy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.Assignment.context_swap_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.Assignment.score_swapMask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.Assignment.swap_near_perfect_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.Assignment.piece_trim_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.Assignment.attaining_piece_row_deficit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.Assignment.ordered_scale_swap_score' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.Assignment.common_cut_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
