@@ -1,0 +1,28 @@
+'PEqualNP.ResolutionCover.InternalNot.wireNotDepth_pos_of_not' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.InternalNot.eval_not_antitone_of_depth_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.InternalNot.exists_equal_adjacent_layer_states' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.InternalNot.notDepthBudget_of_total' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.InternalNot.notDepthBudget_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.InternalNot.exists_pinned_depth_box' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.SparsePartite.Collision.relative_not_depth_band_separator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.SparsePartite.Collision.relative_not_depth_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.SparsePartite.Collision.uniform_not_depth_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.SparsePartite.Collision.geometric_not_depth_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.SparsePartite.Collision.geometric_bounded_not_depth_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.SparsePartite.Collision.parallel_not_relative_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

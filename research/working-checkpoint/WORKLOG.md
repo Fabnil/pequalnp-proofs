@@ -1333,3 +1333,16 @@ Lean проверил семейство с максимальной степе�
 При $b=\lfloor\sqrt c\rfloor$ равные группы дают $\log_2T=b+O(\log c)$. Это покрывает $\log_2T-O(\log\log T)$ внутренних NOT и даёт $2^{\Omega((\log T)^2)}$ вентилей для точного значения при обхвате $\Omega(\log\log T)$. [Равные группы](https://github.com/Fabnil/pequalnp-proofs/blob/0358fb8d46d24c9e9815593b9ebffb0adec0ea21/research/InternalNotMatchingLowerBound.lean#L730)
 
 На срезе Desk от 2026-11-29T22:59:57.502Z точной карточки не было. Формулировка один раз отправлена в обсуждение. [Обсуждение](https://github.com/open-goat/pequalnp-proofs/discussions/21642#discussioncomment-19996203)
+
+
+## Приближение 3DM при ограниченной глубине NOT
+
+Глубина провода считает NOT на пути по зависимостям и пропускает аффинные рёбра нулевого веса. При совпадении значений меньшей глубины NOT следующего слоя антимонотонны.
+Поэтому $n=\prod_i(p_i+1)$ интервалов достаточно для фиксации всех инверсий. Учитываемые вентили сохраняются. [Глубина](https://github.com/Fabnil/pequalnp-proofs/blob/c0a412f4d8cccba755836a94a7a8a1faecd2220f/research/LayeredNotMatchingLowerBound.lean#L121) · [Подсчёт](https://github.com/Fabnil/pequalnp-proofs/blob/c0a412f4d8cccba755836a94a7a8a1faecd2220f/research/LayeredNotMatchingLowerBound.lean#L149)
+
+Геометрические группы на $2^n-1$ копиях сохраняют относительную погрешность $1/200$. Одиночные группы на $n$ копиях дают $1/(100n)$.
+На фиксированной глубине $d$ первый вариант даёт $2^{\Omega(T^{2/9}/(\log T)^{4/9})}$ вентилей при $\Theta((\log T)^{1/d})$ NOT на слой и логарифмическом обхвате. [Геометрическая семья](https://github.com/Fabnil/pequalnp-proofs/blob/c0a412f4d8cccba755836a94a7a8a1faecd2220f/research/LayeredNotMatchingLowerBound.lean#L447) · [De Rezende–Vinyals](https://doi.org/10.4230/LIPIcs.CCC.2025.36)
+
+При одном слое можно взять $b=\lfloor\sqrt c\rfloor=\log_2T-O(\log\log T)$. Тогда при погрешности $1/200$ требуются $2^{\Omega((\log T)^2)}$ вентилей на досках обхвата $\Omega(\log\log T)$. [Один слой](https://github.com/Fabnil/pequalnp-proofs/blob/c0a412f4d8cccba755836a94a7a8a1faecd2220f/research/LayeredNotMatchingLowerBound.lean#L473)
+
+На срезе Desk от 2026-11-29T23:17:17.169Z точной карточки не было. Формулировка один раз отправлена в обсуждение. [Обсуждение](https://github.com/open-goat/pequalnp-proofs/discussions/21642#discussioncomment-19996203)
