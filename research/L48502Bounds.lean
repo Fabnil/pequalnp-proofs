@@ -1,5 +1,10 @@
 import PEqualNP.Defs
 
+-- This file adapts the five-input certificate from L_meta_42450.lean (PR 50958)
+-- and the gate-elimination lemmas from L_meta_34908.lean (PR 46269).
+-- The original sources are distributed under the repository's Apache-2.0 license.
+-- Changes for L-meta-48502 specialize the domain to six inputs and add the cofactor proofs and witness.
+
 namespace PEqualNP.Outside.L_meta_48502_bounds.FiveInputCertificate
 
 section Live
