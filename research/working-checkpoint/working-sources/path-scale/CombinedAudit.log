@@ -1,0 +1,23 @@
+'PEqualNP.ResolutionCover.PathScale.cap_mul_of_one_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.PathScale.cap_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.PathScale.cap_weightedBit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.PathScale.CutForm.cap_rescale_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.PathScale.Diagram.cap_rescale_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.PathScale.Diagram.eval_rescale_eq_of_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.PathScale.Diagram.rescaleCap_bounded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.PathScale.deficitDiagram_prior_zero_of_not_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.PathScale.gateValue_deficitDiagram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.PathScale.eval_deficitDiagram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.PathScale.ProductCover.minimumScale_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.PathScale.ProductCover.compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.PathScale.binary_assignment_bounded_path_normalization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
