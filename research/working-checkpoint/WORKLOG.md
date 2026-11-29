@@ -1280,3 +1280,14 @@ Lean построил обычную монотонную AND/OR-схему, к�
 Из внешней нижней границы для разделителя следует $2^{\Omega((\log T/\log\log T)^2)}$ на число учитываемых вентилей при факторе $2^{\Theta(\log T/\log\log T)}$. [De Rezende–Vinyals](https://doi.org/10.4230/LIPIcs.CCC.2025.36)
 
 В срезе Desk от 2026-11-29T22:05:34.162Z точной карточки не было. Формулировка один раз добавлена в обсуждение. [Обсуждение](https://github.com/open-goat/pequalnp-proofs/discussions/21642#discussioncomment-19996203)
+
+
+## Минимальный вес на двух положительных уровнях
+
+Вес каждого покрытия на проекции равен $bq+\lambda\ell$, где $q$ — число троек в покрытии, а $\ell$ — число отсутствующих выбранных тестов.
+В положительном случае минимум равен $bq$, в отрицательном не меньше $bq+\lambda c$. Отражение вентилей сохраняет монотонность, сдвиг входов и порог добавляют не более $2u+2$ вершин. [Точный вес](https://github.com/Fabnil/pequalnp-proofs/blob/2ca22c771e9c4be12898c45429bebbc30d9fbe10/research/MinimumColorGapMatching.lean#L71) · [Порог](https://github.com/Fabnil/pequalnp-proofs/blob/2ca22c771e9c4be12898c45429bebbc30d9fbe10/research/MinimumColorGapMatching.lean#L252)
+
+Одна доска поддерживает все конечные множители при весах $0/1$. Для положительных весов $1$ и $1+\lfloor(R-1)q/c\rfloor+1$ Lean проверил тот же перенос и верхний уровень $T+1$ при $R\le c$.
+При $R=c$ и логарифмическом обхвате это даёт растущий множитель не меньше порядка $T^{2/7}/(\log T)^{4/7}$. Нижняя граница на число вентилей $2^{\Omega(T^{2/7}/(\log T)^{4/7})}$ использует внешнюю границу для разделителя. [Семейство](https://github.com/Fabnil/pequalnp-proofs/blob/2ca22c771e9c4be12898c45429bebbc30d9fbe10/research/MinimumColorGapMatching.lean#L341) · [De Rezende–Vinyals](https://doi.org/10.4230/LIPIcs.CCC.2025.36)
+
+В срезе Desk от 2026-11-29T22:17:44.714Z точной карточки не было. Формулировка один раз добавлена в обсуждение. [Обсуждение](https://github.com/open-goat/pequalnp-proofs/discussions/21642#discussioncomment-19996203)

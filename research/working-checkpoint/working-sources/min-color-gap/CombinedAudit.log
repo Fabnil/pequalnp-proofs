@@ -1,0 +1,19 @@
+'PEqualNP.ResolutionCover.BinaryWeights.minimumWeightWires_levels' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.BinaryWeights.minimumWeightWires_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.MonotoneReal.eval_reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.MonotoneReal.reflect_shifted_input_real' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.MonotoneReal.reflect_shifted_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.SparsePartite.projected_minimum_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.SparsePartite.projected_minimum_color_caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.SparsePartite.minimum_color_separator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.SparsePartite.Collision.positive_penalty_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.SparsePartite.Collision.positive_penalty_le_shore' depends on axioms: [propext, Quot.sound]
+'PEqualNP.SparsePartite.Collision.balanced_minimum_color_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
