@@ -20,7 +20,7 @@ this file under the project's Lean toolchain.
 -/
 /-! The assignment-indicator lemmas from `PEqualNP/ProofComplexity/Helpers/DegSizeArith.lean`. -/
 
-namespace PEqualNP.ProofComplexity.DegSizeArith
+namespace PEqualNP.ResolutionCover.PCLocal
 
 open MvPolynomial
 
@@ -55,12 +55,11 @@ theorem eval_fac (a : V → Bool) (x : V → ZMod 2) (v : V) :
   have h11 : (1 : ZMod 2) + 1 = 0 := by decide
   rcases hx with h | h <;> cases a v <;> simp [h, h11]
 
-end PEqualNP.ProofComplexity.DegSizeArith
+end PEqualNP.ResolutionCover.PCLocal
 
 namespace PEqualNP.ResolutionCover.PCLocal
 
 open MvPolynomial PEqualNP.ProofComplexity PEqualNP.ProofComplexity.Helpers
-open PEqualNP.ProofComplexity.DegSizeArith (fac totalDegree_prod_fac_le eval_fac)
 
 variable {V W : Type}
 
