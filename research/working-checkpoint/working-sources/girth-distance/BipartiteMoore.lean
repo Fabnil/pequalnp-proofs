@@ -40,6 +40,7 @@ private theorem parity_lower (G : SimpleGraph V)
     (cubic : ∀ v, (G.neighborSet v).ncard=3) (u : V) (r : Nat)
     (girth : ((2*r : Nat) : ℕ∞) < G.egirth) :
     ∀ d ≤ r, 2^(d+1) ≤ (parityLayers G u d).card+1 := by
+  classical
   intro d
   induction d using Nat.twoStepInduction with
   | zero =>
@@ -59,12 +60,14 @@ private theorem parity_lower (G : SimpleGraph V)
   | more d ih _ =>
     intro within
     have smaller := ih (by omega)
-    have shell := layer_lower G cubic u girth (d+1) within
+    have shell : 3*2^(d+1) ≤ (layer G u (d+2)).card :=
+      layer_lower G cubic u girth (d+1) within
     rw [parityLayers,Finset.card_union_of_disjoint (parity_disjoint G u d)]
     rw [show d+2+1=(d+1)+2 by omega,pow_add]
     norm_num
     omega
 
+omit [Fintype V] in
 private theorem walk_color {G : SimpleGraph V} (color : V → Bool)
     (other : ∀ {a b}, G.Adj a b → color a ≠ color b)
     {u v : V} (p : G.Walk u v) :
