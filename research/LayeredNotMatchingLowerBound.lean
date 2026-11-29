@@ -144,47 +144,34 @@ private theorem induction_on_layer {I : Type} {d : ℕ} (layer : I → Fin d) (P
   refine (measure (fun u : I => (layer u).val)).wf.induction (C := P) g ?_
   exact fun u ih => step u (fun v lower => ih v lower)
 
-/-- Record one true-bit count per layer. Equal counts determine all bits
-along the chain, since every layer decreases while earlier layers agree. -/
-theorem exists_equal_adjacent_layer_states {I : Type} [Fintype I] {d r : ℕ}
-    (layer : I → Fin d) (states : Fin (r+1) → I → Bool) (cap : Fin d → ℕ)
-    (bounded : ∀ i, (Finset.univ.filter (fun g => layer g = i)).card ≤ cap i)
+/-- Record the sum of the ranks in each layer. Equal sums determine every
+rank along the chain, since ranks decrease while earlier layers agree. -/
+theorem exists_equal_adjacent_layer_ranks {I : Type} [Fintype I] {d r : ℕ}
+    (layer : I → Fin d) (states : Fin (r+1) → I → ℕ) (width : I → ℕ) (cap : Fin d → ℕ)
+    (valid : ∀ a g, states a g ≤ width g)
+    (bounded : ∀ i, (∑ g ∈ Finset.univ.filter (fun g => layer g = i), width g) ≤ cap i)
     (descending : ∀ a b, a ≤ b → ∀ i, (∀ g, layer g < i → states a g = states b g) →
       ∀ g, layer g = i → states b g ≤ states a g)
     (enough : (∏ i, (cap i+1)) ≤ r) :
     ∃ j : Fin r, states j.castSucc = states j.succ := by
   classical
-  let selected (a : Fin (r+1)) (i : Fin d) :=
-    (Finset.univ : Finset I).filter (fun g => layer g = i ∧ states a g = true)
-  have limited (a : Fin (r+1)) (i : Fin d) : (selected a i).card ≤ cap i := by
-    refine (Finset.card_le_card ?_).trans (bounded i)
-    intro g member
-    exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, (Finset.mem_filter.mp member).2.1⟩
+  let members (i : Fin d) := (Finset.univ : Finset I).filter (fun g => layer g = i)
+  have limited (a : Fin (r+1)) (i : Fin d) : (∑ g ∈ members i, states a g) ≤ cap i :=
+    (Finset.sum_le_sum (fun g _ => valid a g)).trans (bounded i)
   let code (a : Fin (r+1)) (i : Fin d) : Fin (cap i+1) :=
-    ⟨(selected a i).card, Nat.lt_succ_of_le (limited a i)⟩
+    ⟨∑ g ∈ members i, states a g, Nat.lt_succ_of_le (limited a i)⟩
   have equalOfCode (a b : Fin (r+1)) (order : a ≤ b) (same : code a = code b) :
       states a = states b := by
     apply funext
     refine induction_on_layer layer (fun g => states a g = states b g) ?_
     intro g earlier
     let i := layer g
-    have monotoneHere := descending a b order i earlier
-    have included : selected b i ⊆ selected a i := by
-      intro u member
-      obtain ⟨inLayer, isTrue⟩ := (Finset.mem_filter.mp member).2
-      exact Finset.mem_filter.mpr
-        ⟨Finset.mem_univ _, inLayer, Bool.le_iff_imp.mp (monotoneHere u inLayer) isTrue⟩
-    have count : (selected a i).card = (selected b i).card :=
-      congrArg (fun z : Fin (cap i+1) => z.val) (congrFun same i)
-    have sameSelection : selected b i = selected a i :=
-      Finset.eq_of_subset_of_card_le included count.le
-    apply Bool.eq_iff_iff.mpr
-    constructor
-    · intro isTrue
-      have member : g ∈ selected a i := Finset.mem_filter.mpr ⟨Finset.mem_univ _, rfl, isTrue⟩
-      have member' : g ∈ selected b i := sameSelection.symm ▸ member
-      exact (Finset.mem_filter.mp member').2.2
-    · exact Bool.le_iff_imp.mp (monotoneHere g rfl)
+    have termwise (u : I) (member : u ∈ members i) : states b u ≤ states a u :=
+      descending a b order i earlier u (Finset.mem_filter.mp member).2
+    have count : (∑ u ∈ members i, states b u) = (∑ u ∈ members i, states a u) :=
+      congrArg (fun z : Fin (cap i+1) => z.val) (congrFun same.symm i)
+    have member : g ∈ members i := Finset.mem_filter.mpr ⟨Finset.mem_univ _, rfl⟩
+    exact ((Finset.sum_eq_sum_iff_of_le termwise).mp count g member).symm
   have convex (a b c : Fin (r+1)) (ab : a ≤ b) (bc : b ≤ c) (same : states a = states c) :
       states a = states b := by
     apply funext
@@ -222,6 +209,30 @@ theorem exists_equal_adjacent_layer_states {I : Type} [Fintype I] {d r : ℕ}
   simp only [Fintype.card_pi, Fintype.card_fin] at count
   omega
 
+/-- Boolean states are ranks of width one. -/
+theorem exists_equal_adjacent_layer_states {I : Type} [Fintype I] {d r : ℕ}
+    (layer : I → Fin d) (states : Fin (r+1) → I → Bool) (cap : Fin d → ℕ)
+    (bounded : ∀ i, (Finset.univ.filter (fun g => layer g = i)).card ≤ cap i)
+    (descending : ∀ a b, a ≤ b → ∀ i, (∀ g, layer g < i → states a g = states b g) →
+      ∀ g, layer g = i → states b g ≤ states a g)
+    (enough : (∏ i, (cap i+1)) ≤ r) :
+    ∃ j : Fin r, states j.castSucc = states j.succ := by
+  let toRank (x : Bool) : ℕ := if x then 1 else 0
+  have rankBound (x : Bool) : toRank x ≤ 1 := by cases x <;> simp [toRank]
+  have rankMono : Monotone toRank := by
+    intro x y ordered
+    cases x <;> cases y <;> simp_all [toRank, Bool.le_iff_imp]
+  have rankInj : Function.Injective toRank := by
+    intro x y equal
+    cases x <;> cases y <;> simp_all [toRank]
+  let ranks (a : Fin (r+1)) (g : I) := toRank (states a g)
+  obtain ⟨j, same⟩ := exists_equal_adjacent_layer_ranks layer ranks (fun _ => 1) cap
+    (fun a g => rankBound (states a g)) (fun i => by simpa using bounded i)
+    (fun a b ordered i earlier g member => rankMono
+      (descending a b ordered i (fun u before => rankInj (earlier u before)) g member))
+    enough
+  exact ⟨j, funext fun g => rankInj (congrFun same g)⟩
+
 end PEqualNP.ResolutionCover.InternalNot
 
 namespace PEqualNP.ResolutionCover.InternalNot
@@ -257,14 +268,14 @@ theorem notDepthBudget_one_iff (C : Circuit V s) (b : ℕ) :
   · rintro ⟨depth,count⟩
     exact notDepthBudget_of_total C b depth count
 
-private noncomputable def notLayer (C : Circuit V s)
+noncomputable def notLayer (C : Circuit V s)
     (depth : ∀ g ∈ C.notGates, wireNotDepth C g ≤ d) (g : ↥C.notGates) : Fin d :=
   ⟨wireNotDepth C g.val-1, by
     have positive := wireNotDepth_pos_of_not C g.val g.property
     have upper := depth g.val g.property
     omega⟩
 
-private theorem notLayer_depth (C : Circuit V s)
+theorem notLayer_depth (C : Circuit V s)
     (depth : ∀ g ∈ C.notGates, wireNotDepth C g ≤ d) (g : ↥C.notGates) :
     (notLayer C depth g).val+1 = wireNotDepth C g.val := by
   have positive := wireNotDepth_pos_of_not C g.val g.property
