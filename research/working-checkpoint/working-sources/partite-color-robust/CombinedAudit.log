@@ -1,0 +1,21 @@
+'PEqualNP.ResolutionCover.BinaryWeights.projected_marked_score' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.SparsePartite.sparse_partite_marked_board' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.SparsePartite.partite_projected_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.SparsePartite.sum_lostTests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.SparsePartite.feasible_lostTests_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.SparsePartite.color_lostTests_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.SparsePartite.projected_partite_color_caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.SparsePartite.partite_color_separator_of_board' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.SparsePartite.sparse_partite_color_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.SparsePartite.Collision.card_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.SparsePartite.Collision.negative_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.SparsePartite.Collision.positive_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.SparsePartite.Collision.collision_of_answers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.SparsePartite.Collision.list_lower_of_color_separator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.SparsePartite.Collision.collision_color_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.SparsePartite.Collision.partite_power_error_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.SparsePartite.Collision.collision_power_family' depends on axioms: [propext, Classical.choice, Quot.sound]
