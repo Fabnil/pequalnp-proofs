@@ -1266,3 +1266,17 @@ Lean построил обычную монотонную AND/OR-схему, к�
 Четырёхэлементные случайные списки позволяют совместить $I\le64c$ и расширение до $\lfloor c/512\rfloor$. При $m=\Theta(c\log c)$ внешняя граница de Rezende–Vinyals даёт $2^{\Omega(T^{2/7}/(\log T)^{4/7})}$ на число учитываемых бинарных вентилей. В Lean нижняя граница для исходного разделителя задана гипотезой. [De Rezende–Vinyals](https://doi.org/10.4230/LIPIcs.CCC.2025.36)
 
 В срезе Desk от 2026-11-29T21:49:02.098Z точной карточки не было. Формулировка один раз добавлена в обсуждение. [Обсуждение](https://github.com/open-goat/pequalnp-proofs/discussions/21642#discussioncomment-19996203)
+
+
+## Степенное усиление относительной ошибки
+
+Для $u$ переменных рёбер добавлено $u^r$ битов конъюнкций по упорядоченным кортежам и $(3r+1)u^r$ вхождений литералов.
+Вес отмеченной тройки равен конъюнкции соответствующих входов. Lean проверил, что вес покрытия равен степени $r$ исходного веса. [Вес покрытия](https://github.com/Fabnil/pequalnp-proofs/blob/c848a5d7e104a0533df889fa7b637f881d74cda9/research/PoweredRelativeMatching.lean#L658)
+
+Разделитель на исходном входе имеет не более $2(a+1)(u^r+a+1)+2+u+ru^r$ вершин. Включена цена конъюнкций.
+Для каждого целого фактора $R\ge2$ подходит $r=64(\lfloor\log_2R\rfloor+2)$ при $2c$ долях, $c$ цветах и не более $64c$ пересекающихся пар списков. [Перенос](https://github.com/Fabnil/pequalnp-proofs/blob/c848a5d7e104a0533df889fa7b637f881d74cda9/research/PoweredRelativeMatching.lean#L789) · [Выбор показателя](https://github.com/Fabnil/pequalnp-proofs/blob/c848a5d7e104a0533df889fa7b637f881d74cda9/research/PoweredRelativeMatching.lean#L889)
+
+При $R=2^{\lfloor\sqrt c\rfloor}$ получаются $\log T=\Theta(\sqrt c\log c)$ и обхват $\Omega(\log T)$.
+Из внешней нижней границы для разделителя следует $2^{\Omega((\log T/\log\log T)^2)}$ на число учитываемых вентилей при факторе $2^{\Theta(\log T/\log\log T)}$. [De Rezende–Vinyals](https://doi.org/10.4230/LIPIcs.CCC.2025.36)
+
+В срезе Desk от 2026-11-29T22:05:34.162Z точной карточки не было. Формулировка один раз добавлена в обсуждение. [Обсуждение](https://github.com/open-goat/pequalnp-proofs/discussions/21642#discussioncomment-19996203)
