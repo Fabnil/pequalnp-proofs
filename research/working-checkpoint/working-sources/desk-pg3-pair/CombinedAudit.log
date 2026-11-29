@@ -1,0 +1,21 @@
+'PnpResearch.PG3Maximal.thin_in_four_stars' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PnpResearch.PG3Maximal.fiveStar_exception' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PnpResearch.PG3Maximal.fiveStar_no_desk_degenerate_dominates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PnpResearch.PG3Maximal.avoidingLines_card_eq_natCard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PnpResearch.PG3Maximal.thin_negative_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PnpResearch.PG3Maximal.four_star_restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PnpResearch.PG3Maximal.opposing_pair_certificates_force_edge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PnpResearch.PG3Maximal.crossing_of_extra_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PnpResearch.PG3Maximal.and_cross_pair_tests_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PnpResearch.PG3Maximal.two_taps_exact_on_four_stars' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PnpResearch.PG3Maximal.covered_by_cardThin_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PnpResearch.PG3Maximal.mem_uncoveredFiveStarCases_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PnpResearch.PG3Maximal.uncoveredFiveStarCases_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PnpResearch.PG3Maximal.uncoveredFiveStarCases_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PnpResearch.PG3Maximal.five_star_exact_off_optional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PnpResearch.PG3Maximal.five_star_optional_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PnpResearch.PG3Maximal.uncoveredFiveStarPatterns_card' depends on axioms: [propext, Classical.choice, Quot.sound]
