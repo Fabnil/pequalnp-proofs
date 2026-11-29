@@ -1,0 +1,31 @@
+'PEqualNP.ResolutionCover.AffineMonotone.deficit_nonlinearGates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.AffineMonotone.deficit_cutBias_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.AffineMonotone.eval_deficit_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.AffineMonotone.nonlinear_slacks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.AffineMonotone.deficit_nonlinear_shape' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.AffineMonotone.eval_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.AffineMonotone.eval_deficit_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.LevelCircuits.relative_roundDown' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.LevelCircuits.relative_roundDown_with_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.LevelCircuits.affine_cut_relative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.LevelCircuits.relative_compilation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.LevelCircuits.minPlus_positiveScale' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.LevelCircuits.deficit_relative_certificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.LevelCircuits.assignment_deficit_caps' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.LevelCircuits.relative_deficit_assignment_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
