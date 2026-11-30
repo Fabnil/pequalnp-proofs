@@ -1,0 +1,25 @@
+'PEqualNP.ResolutionCover.BalancedSlice.card_le_affine_terms_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.PaddedClique.DistanceCode.rotated_agreement_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.singleton_code_board_with' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.code_clique_gap_encodings_with_total' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.ConnectedGap.FixedCoverExtension.extendInputWeights_sum_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.ConnectedGap.FixedCoverExtension.extendInputWeights_score' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.ConnectedGap.FixedCoverExtension.balanced_extendInputWeights' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.BalancedSlice.exists_balanced_affine_extension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.BalancedSlice.exists_balanced_affine_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -20,6 +20,19 @@ open PEqualNP.PaddedClique.CodeCliqueCNF
 open PEqualNP.PaddedClique.DistanceCode
 open PerfectCover BinaryWeights Polytope
 
+abbrev CodeMark (c R : ℕ) := Fin c × (Fin R × Bool)
+
+noncomputable def codedProbe {V : Type} {c R : ℕ} (wires : V → Bool ⊕ (CodeMark c R × Bool))
+    (z : CodeMark c R → Bool) : V → ℝ :=
+  oneTwoProbe wires (fun p => z p.1 == p.2)
+
+def codeAgreement {c R : ℕ} (y : Fin c → Bool) (z : CodeMark c R → Bool) : ℕ :=
+  (Finset.univ.filter (fun i : CodeMark c R => y i.1 = z i)).card
+
+theorem codeAgreement_self {c R : ℕ} (y : Fin c → Bool) :
+    codeAgreement (R := R) y (fun i => y i.1) = Fintype.card (CodeMark c R) := by
+  simp [codeAgreement]
+
 private theorem mark_card_le_slots {n c : ℕ} (k : Fin (n+1)) (A : Fin c → Edge n → Bool) :
     Fintype.card (Marked k A) ≤ slots (vars n c) (lengths k A) := by
   have cap := Fintype.card_le_of_injective (mark k A) (mark k A).injective
@@ -62,15 +75,12 @@ private theorem source_model_of_perfect {n c h s : ℕ} (hs : 0<s) (K : Switch h
 /-- The marked switch phases score the repeated code coordinates of the
 accepted input word carried by the perfect cover. -/
 private theorem code_score {n c h s : ℕ} (hs : 0<s) (K : Switch h s)
-    (k : Fin (n+1)) (A : Fin c → Edge n → Bool) (x : Edge n → Bool)
+    (k : Fin (n+1)) (A : Fin c → Edge n → Bool) (z : Marked k A → Bool)
     (flags : ↥(occurrenceBoard hs K (formula k A)) → Bool)
     (valid : Satisfies flags (perfectCNF (occurrenceBoard hs K (formula k A)))) :
-    weightedScore (oneTwoProbe (occurrenceWires hs K (formula k A) (mark k A))
-      (fun p : Marked k A × Bool => encodeOn A x p.1.1 == p.2)) (point flags) =
+    weightedScore (codedProbe (occurrenceWires hs K (formula k A) (mark k A)) z) (point flags) =
       (occurrenceCoverSize s (formula k A):ℝ) + (s:ℝ)*
-        ((Finset.univ.filter (fun i : Marked k A =>
-          encodeOn A (raw (fun j => flags (tap hs K (formula k A) j))) i.1 =
-            encodeOn A x i.1)).card:ℝ) := by
+        (codeAgreement (encodeOn A (raw (fun j => flags (tap hs K (formula k A) j)))) z : ℝ) := by
   let Y := fun j => flags (tap hs K (formula k A) j)
   have model := source_model_of_perfect hs K k A flags valid
   have observed (i : Marked k A) :
@@ -79,8 +89,8 @@ private theorem code_score {n c h s : ℕ} (hs : 0<s) (K : Switch h s)
     rw [owner_mark k A i]
     exact (model_code k A model i.1).trans (congrFun (code_eq_encoder A (raw Y)) _)
   have score := occurrence_agreement_score hs K (formula k A) (source_satisfiable k A)
-    (mark k A) (fun i => encodeOn A x i.1) flags valid
-  simpa only [observed, Y] using score
+    (mark k A) z flags valid
+  simpa only [observed, Y, codeAgreement, codedProbe] using score
 
 private theorem code_quarter_gap {n c h s : ℕ} (hs : 0<s) (K : Switch h s)
     (k : Fin (n+1)) (A : Fin c → Edge n → Bool) (cPos : 0<c)
@@ -102,8 +112,9 @@ private theorem code_quarter_gap {n c h s : ℕ} (hs : 0<s) (K : Switch h s)
     obtain ⟨flags, valid, read⟩ := source_lifts_perfect hs K (formula k A) Y source
     refine ⟨flags, valid, ?_⟩
     have same : (fun j => flags (tap hs K (formula k A) j)) = Y := funext read
-    rw [code_score hs K k A x flags valid, same, raw_eq_of_pinned k A model]
-    simp [Nat.cast_mul]
+    have score := code_score hs K k A (fun i => encodeOn A x i.1) flags valid
+    rw [same, raw_eq_of_pinned k A model, codeAgreement_self] at score
+    exact le_of_eq (by simpa only [codedProbe, Nat.cast_mul] using score.symm)
   · intro x no flags valid
     let Y := fun j => flags (tap hs K (formula k A) j)
     have model := source_model_of_perfect hs K k A flags valid
@@ -123,20 +134,34 @@ private theorem code_quarter_gap {n c h s : ℕ} (hs : 0<s) (K : Switch h s)
       _ ≤ s*(3*Fintype.card (Marked k A)) := Nat.mul_le_mul_left s cap
       _ = _ := by ring
     have real : 4*((s:ℝ)*equal)≤3*((s:ℝ)*Fintype.card (Marked k A)) := by exact_mod_cast scaled
-    rw [code_score hs K k A x flags valid]
+    change weightedScore (codedProbe (occurrenceWires hs K (formula k A) (mark k A))
+      (fun i => encodeOn A x i.1)) (point flags) ≤ _
+    rw [code_score hs K k A (fun i => encodeOn A x i.1) flags valid]
     change (occurrenceCoverSize s (formula k A):ℝ)+(s:ℝ)*equal ≤ _
     push_cast
     linarith only [real]
 
-/-- The fixed-board construction bounds the row count and has constant total probe weight. -/
-theorem code_clique_gap_encodings_with_total (boardProperty : Finset Triple → Prop)
-    (holds : ∀ {v m h s : ℕ} {len : Fin m → ℕ} (hs : 0<s) (K : Switch h s)
-      (F : PEqualNP.SparseTriples.Formula v m len), boardProperty (occurrenceBoard hs K F))
-    (n : ℕ) (k : Fin (n+1)) (h : ℕ) (hTwo : 2≤h) :
-    ∃ encoding : CliqueGapEncoding k h (2^h*encodingRows.eval n) (encodingGates.eval n),
-      boardProperty encoding.board ∧ encoding.board.card ≤ 42*encoding.bonus ∧
-      4 ≤ encoding.bonus ∧ ∀ x, (∑ t, oneTwoProbe encoding.wires (encoding.prepare x) t) =
-        ((encoding.board.card + encoding.bonus : ℕ) : ℝ) := by
+private abbrev codeWidth (n : ℕ) := codeLength (Fintype.card (Edge n))
+
+private structure CodeBoardData {n : ℕ} (k : Fin (n+1)) (h : ℕ) where
+  A : Fin (codeWidth n) → Edge n → Bool
+  s : ℕ
+  hs : 0 < s
+  K : Switch h s
+  c_ge : 8 ≤ codeWidth n
+  apart : ∀ x y : Edge n → Bool, x ≠ y → codeWidth n ≤ 4*distance (encodeOn A x) (encodeOn A y)
+  rows : (occurrenceBoard hs K (formula k A)).card ≤ 2^h*encodingRows.eval n
+  row_bonus : (occurrenceBoard hs K (formula k A)).card ≤ 42*(s*Fintype.card (Marked k A))
+  bonus_ge : 4 ≤ s*Fintype.card (Marked k A)
+  preprocessing : Cmp (Edge n) (Marked k A × Bool) (encodingGates.eval n)
+    (fun x p => encodeOn A x p.1.1 == p.2)
+  gap : OneTwoQuarterGap (occurrenceBoard hs K (formula k A))
+    (occurrenceWires hs K (formula k A) (mark k A))
+    (fun x (p : Marked k A × Bool) => encodeOn A x p.1.1 == p.2)
+    (cliqueDecision k) (occurrenceCoverSize s (formula k A)) (s*Fintype.card (Marked k A))
+
+private theorem code_board_data (n : ℕ) (k : Fin (n+1)) (h : ℕ) (hTwo : 2≤h) :
+    Nonempty (CodeBoardData k h) := by
   obtain ⟨A, calculator, distanceProof⟩ := exists_uniform_encoder_on (Edge n)
   let c := codeLength (Fintype.card (Edge n))
   have cEight : 8≤c := by dsimp [c, codeLength]; omega
@@ -159,7 +184,6 @@ theorem code_clique_gap_encodings_with_total (boardProperty : Finset Triple → 
   have bonusLarge : 4 ≤ s*M := calc
     _ ≤ 1*16 := by decide
     _ ≤ _ := Nat.mul_le_mul hs markedLarge
-  have geometry := occurrence_board_geometry hs K F
   have gap := code_quarter_gap hs K k A cPos apart
   have markCap : M≤7290*(n+1)^6 := calc
     _ ≤ slots (vars n c) (lengths k A) := mark_card_le_slots k A
@@ -188,22 +212,49 @@ theorem code_clique_gap_encodings_with_total (boardProperty : Finset Triple → 
       _ ≤ 40*e^2+16*e^2 := by gcongr
       _ ≤ 40*((n+1)^2)^2+16*((n+1)^2)^2 := by gcongr
       _ = _ := by simp [encodingGates, Polynomial.eval_mul, Polynomial.eval_pow]; ring
-  refine ⟨{
-    Ports := Marked k A × Bool
-    board := B
-    wires := occurrenceWires hs K F (mark k A)
-    prepare := fun x p => encodeOn A x p.1.1 == p.2
-    q := occurrenceCoverSize s F
-    bonus := s*M
+  exact ⟨{
+    A := A
+    s := s
+    hs := hs
+    K := K
+    c_ge := cEight
+    apart := apart
     rows := rowCap
+    row_bonus := code_occurrence_board_cap hTwo hs K k A cEight
+    bonus_ge := bonusLarge
+    preprocessing := computation.mono cost
+    gap := gap }⟩
+
+/-- The fixed-board construction bounds the row count and has constant total probe weight. -/
+theorem code_clique_gap_encodings_with_total (boardProperty : Finset Triple → Prop)
+    (holds : ∀ {v m h s : ℕ} {len : Fin m → ℕ} (hs : 0<s) (K : Switch h s)
+      (F : PEqualNP.SparseTriples.Formula v m len), boardProperty (occurrenceBoard hs K F))
+    (n : ℕ) (k : Fin (n+1)) (h : ℕ) (hTwo : 2≤h) :
+    ∃ encoding : CliqueGapEncoding k h (2^h*encodingRows.eval n) (encodingGates.eval n),
+      boardProperty encoding.board ∧ encoding.board.card ≤ 42*encoding.bonus ∧
+      4 ≤ encoding.bonus ∧ ∀ x, (∑ t, oneTwoProbe encoding.wires (encoding.prepare x) t) =
+        ((encoding.board.card + encoding.bonus : ℕ) : ℝ) := by
+  obtain ⟨D⟩ := code_board_data n k h hTwo
+  let F := formula k D.A
+  let B := occurrenceBoard D.hs D.K F
+  let M := Fintype.card (Marked k D.A)
+  have geometry := occurrence_board_geometry D.hs D.K F
+  refine ⟨{
+    Ports := Marked k D.A × Bool
+    board := B
+    wires := occurrenceWires D.hs D.K F (mark k D.A)
+    prepare := fun x p => encodeOn D.A x p.1.1 == p.2
+    q := occurrenceCoverSize D.s F
+    bonus := D.s*M
+    rows := D.rows
     girth := geometry.1
     degree := geometry.2.1
-    possible := occurrence_board_satisfiable hs K F (source_satisfiable k A)
-    preprocessing := computation.mono cost
-    gap := gap }, holds hs K F, code_occurrence_board_cap hTwo hs K k A cEight, bonusLarge, ?_⟩
+    possible := occurrence_board_satisfiable D.hs D.K F (source_satisfiable k D.A)
+    preprocessing := D.preprocessing
+    gap := D.gap }, holds D.hs D.K F, D.row_bonus, D.bonus_ge, ?_⟩
   intro x
   simpa only [B, M, Nat.cast_add, Nat.cast_mul] using
-    occurrence_probe_total hs K F (mark k A) (fun i : Marked k A => encodeOn A x i.1)
+    occurrence_probe_total D.hs D.K F (mark k D.A) (fun i : Marked k D.A => encodeOn D.A x i.1)
 
 /-- Preserve a property of the underlying board and bound its row count by 42 times the bonus. -/
 theorem code_clique_gap_encodings_with (boardProperty : Finset Triple → Prop)
@@ -215,6 +266,111 @@ theorem code_clique_gap_encodings_with (boardProperty : Finset Triple → Prop)
   obtain ⟨encoding, property, cap, _, _⟩ :=
     code_clique_gap_encodings_with_total boardProperty holds n k h hTwo
   exact ⟨encoding, property, cap⟩
+
+/-- A fixed board in which every graph word can be read from a perfect cover. -/
+structure SingletonCodeBoard (n h : ℕ) where
+  c : ℕ
+  R : ℕ
+  s : ℕ
+  q : ℕ
+  bonus : ℕ
+  enc : (Edge n → Bool) → Fin c → Bool
+  board : Finset Triple
+  wires : ↥board → Bool ⊕ (CodeMark c R × Bool)
+  rows : board.card ≤ 2^h*encodingRows.eval n
+  row_bonus : board.card ≤ 42*bonus
+  girth : PEqualNP.Outside.L_meta_61145.NoShort h board
+  degree : ∀ i j, (degreeFiber board i j).card ≤ 3
+  possible : Satisfiable (perfectCNF board)
+  c_ge : 8 ≤ c
+  copies_ge : n ≤ R
+  switch_pos : 0 < s
+  base_le : q ≤ board.card
+  bonus_le : bonus ≤ board.card
+  bonus_ge : 4 ≤ bonus
+  bonus_eq : bonus = s*Fintype.card (CodeMark c R)
+  apart : ∀ x y, x ≠ y → c ≤ 4*distance (enc x) (enc y)
+  probe_total : ∀ z, (∑ t, codedProbe wires z t) = ((board.card + bonus : ℕ) : ℝ)
+  diagonal : ∀ x, ∃ flags, Satisfies flags (perfectCNF board) ∧
+    weightedScore (codedProbe wires (fun i => enc x i.1)) (point flags) = (q:ℝ) + bonus
+  score_of_cover : ∀ flags, Satisfies flags (perfectCNF board) → ∃ y : Edge n → Bool,
+    ∀ z, weightedScore (codedProbe wires z) (point flags) = (q:ℝ) + (s:ℝ)*codeAgreement (enc y) z
+
+private theorem exists_one_clique (n : ℕ) (nPos : 0<n) (x : Edge n → Bool) :
+    ∃ S : Fin n → Bool, PEqualNP.MonotoneMatching.IsClique (⟨1, by omega⟩ : Fin (n+1)) x S := by
+  let v : Fin n := ⟨0,nPos⟩
+  let S (i : Fin n) : Bool := decide (i=v)
+  have hit (i : Fin n) : S i = true ↔ i=v := by simp [S]
+  have selected : PEqualNP.MonotoneMatching.Selected S = {v} := by
+    ext i
+    simp [PEqualNP.MonotoneMatching.Selected, hit]
+  refine ⟨S, ⟨?_, ?_⟩⟩
+  · simp [selected]
+  · intro e h₁ h₂
+    exact (ne_of_lt e.property (((hit e.val.1).mp h₁).trans ((hit e.val.2).mp h₂).symm)).elim
+
+private theorem copies_ge_vertices {n c : ℕ} (k : Fin (n+1)) (A : Fin c → Edge n → Bool) :
+    n ≤ copies k A := by
+  have injective : Function.Injective (selectVar (n:=n) (c:=c)) := by
+    intro i j same
+    simpa only [selectVar, Sum.inr.injEq, Sum.inl.injEq] using same
+  have count : n ≤ vars n c := by
+    simpa only [Fintype.card_fin] using Fintype.card_le_of_injective _ injective
+  exact count.trans (by unfold copies; omega)
+
+/-- The singleton-clique specialization supports arbitrary marked probe words. -/
+theorem singleton_code_board_with (boardProperty : Finset Triple → Prop)
+    (holds : ∀ {v m h s : ℕ} {len : Fin m → ℕ} (hs : 0<s) (K : Switch h s)
+      (F : PEqualNP.SparseTriples.Formula v m len), boardProperty (occurrenceBoard hs K F))
+    (n h : ℕ) (nPos : 0<n) (hTwo : 2≤h) : ∃ E : SingletonCodeBoard n h, boardProperty E.board := by
+  let k : Fin (n+1) := ⟨1,by omega⟩
+  obtain ⟨D⟩ := code_board_data n k h hTwo
+  let F := formula k D.A
+  let B := occurrenceBoard D.hs D.K F
+  let M := Fintype.card (Marked k D.A)
+  have geometry := occurrence_board_geometry D.hs D.K F
+  refine ⟨{
+    c := codeWidth n
+    R := copies k D.A
+    s := D.s
+    q := occurrenceCoverSize D.s F
+    bonus := D.s*M
+    enc := encodeOn D.A
+    board := B
+    wires := occurrenceWires D.hs D.K F (mark k D.A)
+    rows := D.rows
+    row_bonus := D.row_bonus
+    girth := geometry.1
+    degree := geometry.2.1
+    possible := occurrence_board_satisfiable D.hs D.K F (source_satisfiable k D.A)
+    c_ge := D.c_ge
+    copies_ge := copies_ge_vertices k D.A
+    switch_pos := D.hs
+    base_le := D.gap.base_le
+    bonus_le := D.gap.bonus_le
+    bonus_ge := D.bonus_ge
+    bonus_eq := rfl
+    apart := D.apart
+    probe_total := ?_
+    diagonal := ?_
+    score_of_cover := ?_ }, holds D.hs D.K F⟩
+  · intro z
+    simpa only [B, M, Nat.cast_add, Nat.cast_mul, codedProbe] using
+      occurrence_probe_total D.hs D.K F (mark k D.A) z
+  · intro x
+    obtain ⟨Y, model⟩ := (accepts_iff_clique k D.A x).mpr (exists_one_clique n nPos x)
+    have source := (source_satisfies F Y).mpr model.2
+    obtain ⟨flags, valid, read⟩ := source_lifts_perfect D.hs D.K F Y source
+    refine ⟨flags, valid, ?_⟩
+    have same : (fun j => flags (tap D.hs D.K F j)) = Y := funext read
+    have score := code_score D.hs D.K k D.A (fun i => encodeOn D.A x i.1) flags valid
+    change (fun j => flags (tap D.hs D.K (formula k D.A) j)) = Y at same
+    rw [same, raw_eq_of_pinned k D.A model, codeAgreement_self] at score
+    simpa only [M, Nat.cast_mul] using score
+  · intro flags valid
+    refine ⟨raw (fun j => flags (tap D.hs D.K F j)), ?_⟩
+    intro z
+    exact code_score D.hs D.K k D.A z flags valid
 
 /-- A fixed logarithmic-girth board decides any clique slice with a constant
 relative score gap after Boolean preprocessing. -/
