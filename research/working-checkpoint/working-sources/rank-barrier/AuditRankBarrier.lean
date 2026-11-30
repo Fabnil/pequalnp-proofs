@@ -1,0 +1,33 @@
+import RankBarrierSeparation
+
+#print axioms PEqualNP.ResolutionCover.SliceComparator.dropScore_mono
+#print axioms PEqualNP.ResolutionCover.SliceComparator.dropScore_parity
+#print axioms PEqualNP.ResolutionCover.SliceComparator.perTargetSeed_card_of_pos
+#print axioms PEqualNP.ResolutionCover.SliceComparator.compressedDropScore_mono
+#print axioms PEqualNP.ResolutionCover.SliceComparator.perTargetApprox_error_card
+#print axioms PEqualNP.ResolutionCover.SliceComparator.negation_compiles_perTargetApprox
+#print axioms PEqualNP.ResolutionCover.SliceComparator.negation_compiles_dropApprox_unconditional
+#print axioms PEqualNP.ResolutionCover.SliceComparator.perTargetUniformMass_total
+#print axioms PEqualNP.ResolutionCover.SliceComparator.perTargetApprox_pointwise_error_le
+#print axioms PEqualNP.ResolutionCover.SliceComparator.pointwise_not_error_ge
+#print axioms PEqualNP.ResolutionCover.SliceComparator.pointwise_not_error_iff
+#print axioms PEqualNP.ResolutionCover.SliceComparator.expected_rank_probe_bounds
+#print axioms PEqualNP.ResolutionCover.SliceComparator.optimal_actual_rank_probe_eq
+#print axioms PEqualNP.ResolutionCover.SliceComparator.monotone_of_optimal_rank_probe_at_sample
+#print axioms PEqualNP.ResolutionCover.SliceComparator.exists_finite_samples_of_mean_margin
+#print axioms PEqualNP.ResolutionCover.SliceComparator.monotone_of_rank_sum
+#print axioms PEqualNP.ResolutionCover.SliceComparator.monotone_of_rank_probe_with_margin
+#print axioms PEqualNP.ResolutionCover.SliceComparator.RankBarrier.pivot_mono
+#print axioms PEqualNP.ResolutionCover.SliceComparator.RankBarrier.pivot_eq_project
+#print axioms PEqualNP.ResolutionCover.SliceComparator.RankBarrier.target_dropCount
+#print axioms PEqualNP.ResolutionCover.SliceComparator.RankBarrier.target_dropCount_pivot
+#print axioms PEqualNP.ResolutionCover.SliceComparator.RankBarrier.exists_cheap_score
+#print axioms PEqualNP.ResolutionCover.SliceComparator.RankBarrier.negation_compiles_target
+#print axioms PEqualNP.ResolutionCover.SliceComparator.RankBarrier.target_positive_pairs
+#print axioms PEqualNP.ResolutionCover.SliceComparator.RankBarrier.target_negative_pairs
+#print axioms PEqualNP.ResolutionCover.SliceComparator.RankBarrier.optimal_target_sample_decides_source
+#print axioms PEqualNP.ResolutionCover.SliceComparator.RankBarrier.target_error_decides_source
+#print axioms PEqualNP.ResolutionCover.SliceComparator.RankBarrier.target_quarter_gap_decides_source
+#print axioms PEqualNP.ResolutionCover.SliceComparator.RankBarrier.target_canonical_threshold_decides_source
+#print axioms PEqualNP.ResolutionCover.SliceComparator.RankBarrier.target_approximation
+#print axioms PEqualNP.ResolutionCover.SliceComparator.RankBarrier.target_approximation_quarter
