@@ -1,0 +1,47 @@
+../../.pnp-local/tmp/active-desk-followup/value-94929/Audit.lean:229:72: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+../../.pnp-local/tmp/active-desk-followup/value-94929/Audit.lean:229:76: warning: Unused tactic linter: `omega` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+../../.pnp-local/tmp/active-desk-followup/value-94929/Audit.lean:229:76: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+../../.pnp-local/tmp/active-desk-followup/value-94929/Audit.lean:302:27: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+../../.pnp-local/tmp/active-desk-followup/value-94929/Audit.lean:304:26: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+../../.pnp-local/tmp/active-desk-followup/value-94929/Audit.lean:306:27: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+../../.pnp-local/tmp/active-desk-followup/value-94929/Audit.lean:302:27: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+../../.pnp-local/tmp/active-desk-followup/value-94929/Audit.lean:304:26: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+../../.pnp-local/tmp/active-desk-followup/value-94929/Audit.lean:306:27: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+../../.pnp-local/tmp/active-desk-followup/value-94929/Audit.lean:352:31: warning: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+../../.pnp-local/tmp/active-desk-followup/value-94929/Audit.lean:352:63: warning: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+../../.pnp-local/tmp/active-desk-followup/value-94929/Audit.lean:358:31: warning: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+../../.pnp-local/tmp/active-desk-followup/value-94929/Audit.lean:358:63: warning: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+../../.pnp-local/tmp/active-desk-followup/value-94929/Audit.lean:1580:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+../../.pnp-local/tmp/active-desk-followup/value-94929/Audit.lean:1954:8: warning: The declaration 'PEqualNP.Outside.V_meta_94929__k9' contains '__', which does not follow the mathlib naming conventions. Consider using single underscores instead.
+
+Note: This linter can be disabled with `set_option linter.style.nameCheck false`
+'PEqualNP.Outside.V_meta_94929__k9' depends on axioms: [propext, Classical.choice, Quot.sound]
