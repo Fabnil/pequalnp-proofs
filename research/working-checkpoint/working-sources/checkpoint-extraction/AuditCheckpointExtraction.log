@@ -1,0 +1,68 @@
+'PEqualNP.ResolutionCover.SliceComparator.notTranscriptRank_order' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.monotone_rank_guards_of_negationComputes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.CriticalPair.branchSelector_succeeds_of_prefixBranch_separators' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.CriticalPair.selector_of_prefixBranch_separators' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.CriticalPair.checkpointBit_separates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.CriticalPair.checkpointSelector_accepts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.CriticalPair.prefixBranchAt_disjoint_iff' depends on axioms: [propext]
+'PEqualNP.ResolutionCover.SliceComparator.CriticalPair.totalOracleSelector_accepts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.CriticalPair.indexedPrefixBranch_exists_iff' depends on axioms: [propext,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.CriticalPair.indexedCheckpointSelector_accepts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.CriticalPair.verifierCircuit_indexedPrefixBranch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.rankGuard_criticalRankOfCut_eq_score' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.cb_criticalScore_threshold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.monotone_criticalScore_threshold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.negation_compiles_of_criticalCut_width_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.criticalScoreNegationBudget_le_polynomial' depends on axioms: [propext,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.CriticalPair.checkpoint_completion_mask_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.CriticalPair.fixedUniversalCheckpoint_completion_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.CriticalPair.universalCheckpoint_fallback' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.CriticalPair.pairParity_negation_compiles_width_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.CriticalPair.checkpoint_completion_compiles_width_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.CriticalPair.fixedUniversalCheckpoint_candidate_width_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.CriticalPair.checkpoint_queries_complete' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.CriticalPair.checkpoint_query_card' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

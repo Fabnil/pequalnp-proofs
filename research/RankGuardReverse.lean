@@ -77,6 +77,29 @@ private theorem rank_tests (C : Circuit) (fit : Admissible n s C) (i : ℕ) :
     · exact constant.congr (fun X => by simp [rankThreshold,rankGuard,
         not_lt_of_ge (below X).le,not_le_of_gt (below X)])
 
+/-- The rank of the actual NOT probes is monotone and increases at every
+1-to-0 change. The statement uses the given gate list as its evaluator. -/
+theorem notTranscriptRank_order (C : Circuit) (fit : Admissible n s C) :
+    Monotone (notTranscriptRank n C) ∧
+      ∀ ⦃X Y : Fin n → Bool⦄, X ≤ Y → C.eval (input X) = true → C.eval (input Y) = false →
+        notTranscriptRank n C X < notTranscriptRank n C Y := by
+  let R := notTranscriptRank n C
+  have grows : Monotone R := by
+    intro X Y ordered
+    by_contra! decrease
+    have yes : rankThreshold R (R Y) X = true := by
+      simp [rankThreshold,decrease]
+    have no := Bool.le_iff_imp.mp ((rank_tests C fit (R Y)).1.monotone ordered) yes
+    simp [rankThreshold,R] at no
+  refine ⟨grows, ?_⟩
+  intro X Y ordered one zero
+  by_contra! reverse
+  have same : R X = R Y := (grows ordered).antisymm reverse
+  have yes : rankGuard R (fun X => C.eval (input X)) (R Y) X = true := by
+    simp [rankGuard,rankThreshold,same,one]
+  have no := Bool.le_iff_imp.mp ((rank_tests C fit (R Y)).2.monotone ordered) yes
+  simp [rankGuard,rankThreshold,R,zero] at no
+
 /-- A single rank extracted from the circuit gives small monotone
 thresholds and guards. -/
 theorem monotone_rank_guards_of_negationComputes {f : (Fin n → Bool) → Bool}
@@ -95,22 +118,11 @@ theorem monotone_rank_guards_of_negationComputes {f : (Fin n → Bool) → Bool}
     apply MonotoneComputes.congr ((rank_tests C fit i).2.mono budget)
     intro X
     simp only [rankGuard,correct,R]
-  have grows : Monotone R := by
-    intro X Y ordered
-    by_contra! decrease
-    have yes : rankThreshold R (R Y) X = true := by
-      simp [rankThreshold,decrease]
-    have no := Bool.le_iff_imp.mp ((thresholds (R Y)).monotone ordered) yes
-    simp [rankThreshold] at no
+  obtain ⟨grows, drops⟩ := notTranscriptRank_order C fit
   refine ⟨R,grows,?_,fun X => (notTranscriptRank_lt C X).trans_le
     (Nat.pow_le_pow_right (by decide) nots),thresholds,guards⟩
   intro X Y ordered one zero
-  by_contra! reverse
-  have same : R X = R Y := (grows ordered).antisymm reverse
-  have yes : rankGuard R f (R Y) X = true := by
-    simp [rankGuard,rankThreshold,same,one]
-  have no := Bool.le_iff_imp.mp ((guards (R Y)).monotone ordered) yes
-  simp [rankGuard,rankThreshold,zero] at no
+  exact drops ordered ((correct X).trans one) ((correct Y).trans zero)
 
 def rankGuardNormalFormBudget (r a : ℕ) : ℕ :=
   (2^r-1)*a+2^r*a+4*(2^r-1)+2*2^r
