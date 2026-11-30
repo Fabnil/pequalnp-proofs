@@ -1,0 +1,23 @@
+'PEqualNP.ResolutionCover.RationalSimulation.exists_clique_charged_code_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.exists_replicated_unit_cost_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.ConnectedGap.exists_linear_gap_padding_radius' depends on axioms: [propext, Quot.sound]
+'PEqualNP.ResolutionCover.ConnectedGap.exists_next_multiple' depends on axioms: [propext]
+'PEqualNP.ResolutionCover.ConnectedGap.exists_linear_gap_threshold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.exists_balanced_clique_linear_probe' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.clique_fixed_size_of_balanced_positive_linear_optimizers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.np_subset_pPoly_iff_balanced_positive_min_plus_linear' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.p_ne_np_of_no_balanced_positive_min_plus_linear' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
