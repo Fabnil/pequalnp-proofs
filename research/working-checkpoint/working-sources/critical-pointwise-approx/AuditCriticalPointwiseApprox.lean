@@ -1,0 +1,16 @@
+import CheckpointPointwiseError
+
+#print axioms PEqualNP.ResolutionCover.SliceComparator.eraseParityLayer_error_card
+#print axioms PEqualNP.ResolutionCover.SliceComparator.eraseParityLayer_cut
+#print axioms PEqualNP.ResolutionCover.SliceComparator.cb_eraseParityLayer
+#print axioms PEqualNP.ResolutionCover.SliceComparator.negation_compiles_eraseParityLayer
+#print axioms PEqualNP.ResolutionCover.SliceComparator.sampleMass_le_sum_pointwiseErrorMass
+#print axioms PEqualNP.ResolutionCover.SliceComparator.misses_fullParityChain
+#print axioms PEqualNP.ResolutionCover.SliceComparator.critical_pointwise_error_of_fullParityChain
+#print axioms PEqualNP.ResolutionCover.SliceComparator.critical_parity_pointwise_error
+#print axioms PEqualNP.ResolutionCover.SliceComparator.criticalInfeasible_hasFullParityChain
+#print axioms PEqualNP.ResolutionCover.SliceComparator.critical_infeasible_pointwise_error
+#print axioms PEqualNP.ResolutionCover.SliceComparator.critical_uniform_layer_error
+#print axioms PEqualNP.ResolutionCover.SliceComparator.CriticalPair.exists_balanced_critical_padding
+#print axioms PEqualNP.ResolutionCover.SliceComparator.CriticalPair.exists_balanced_checkpoint_support
+#print axioms PEqualNP.ResolutionCover.SliceComparator.CriticalPair.checkpointBit_errorMass_le
