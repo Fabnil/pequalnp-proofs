@@ -1,0 +1,15 @@
+import NPFromOptimizers
+import ThresholdLength
+
+#print axioms PEqualNP.PaddedClique.GuardCircuit.cb_valid
+#print axioms PEqualNP.PaddedClique.TokenWindows.cb_digitAt
+#print axioms PEqualNP.PaddedClique.BoundedCursor.cmp_states
+#print axioms PEqualNP.PaddedClique.VertexSignals.cmp_signals
+#print axioms PEqualNP.PaddedClique.RawEdgeCompiler.cmp_rawEdgeSlice
+#print axioms PEqualNP.PaddedClique.RawEdgeCompiler.polynomial_rawEdgeSlice
+#print axioms PEqualNP.PaddedClique.ksat3_in_PPoly_of_clique_slices
+#print axioms PEqualNP.PaddedClique.RawCliqueGraph.np_subset_pPoly_of_root_optimizers_and_encoder
+#print axioms PEqualNP.ResolutionCover.RationalSimulation.np_subset_pPoly_of_root_error_optimizers
+#print axioms PEqualNP.ResolutionCover.RationalSimulation.ThresholdCNF.board_ksat_iff_threshold
+#print axioms PEqualNP.ResolutionCover.RationalSimulation.ThresholdCNF.boardProjection_word
+#print axioms PEqualNP.ResolutionCover.RationalSimulation.ThresholdCNF.boardProjection_length_le

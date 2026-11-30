@@ -1,0 +1,24 @@
+'PEqualNP.PaddedClique.GuardCircuit.cb_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.PaddedClique.TokenWindows.cb_digitAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.PaddedClique.BoundedCursor.cmp_states' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.PaddedClique.VertexSignals.cmp_signals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.PaddedClique.RawEdgeCompiler.cmp_rawEdgeSlice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.PaddedClique.RawEdgeCompiler.polynomial_rawEdgeSlice' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.PaddedClique.ksat3_in_PPoly_of_clique_slices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.PaddedClique.RawCliqueGraph.np_subset_pPoly_of_root_optimizers_and_encoder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.np_subset_pPoly_of_root_error_optimizers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.ThresholdCNF.board_ksat_iff_threshold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.ThresholdCNF.boardProjection_word' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.ThresholdCNF.boardProjection_length_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
