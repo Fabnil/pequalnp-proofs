@@ -1,0 +1,65 @@
+'PEqualNP.ResolutionCover.MinPlus.Circuit.eval_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.MinPlus.exists_bounded_of_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.ScaledMaxPlus.exists_bounded_minPlus_deficit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.MinPlus.exists_shared_minus_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.balancedInput_complement_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.weightedScore_binary_complement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.weightedScore_le_cover_size' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.exactBalancedCost_le_cover_size' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.exactBalancedCost_iff_approximatesBalanced_complement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.exists_min_plus_of_exact_top' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.exists_boundedConstants_of_exactBalancedCost' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.np_subset_pPoly_iff_balanced_min_plus_optimizers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.p_ne_np_of_no_balanced_min_plus_optimizers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.boardThresholdBit_eval' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.exists_min_plus_of_balanced_boolean_thresholds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.exists_min_plus_of_boolean_thresholds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.MinPlus.Circuit.zeroTest_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.MinPlus.monotone_decides_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.MatchingStarCNF.matching_cover_allowed_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.MatchingStarCNF.weightedScore_zeroCosts_eq_zero_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.MatchingStarCNF.exactBinaryCost_eq_zero_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.MatchingStarCNF.monotone_matching_of_binary_min_plus_zero_test' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.MatchingStarCNF.monotone_matching_of_exact_binary_min_plus' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.MatchingStarCNF.matching_board_binary_min_plus_separation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.Polytope.exists_point_supported_of_convexHull' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
