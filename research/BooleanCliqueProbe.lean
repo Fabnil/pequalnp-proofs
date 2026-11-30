@@ -98,9 +98,9 @@ theorem hasCircuitSize_of_bit_taps {ι : Type} {m size : ℕ} {test : (ι → Bo
   rw [same]
 
 /-- On the fixed high-girth boards, an explicit rational optimizer yields
-a Boolean circuit for the corresponding clique slice. Its word width
-and gate budget both follow from the optimizer's description bound. -/
-theorem clique_one_two_boolean_transfer {n : ℕ} (k : Fin (n+1)) (h : ℕ) (hTwo : 2 ≤ h) :
+a Boolean circuit for the corresponding clique slice, ready for composition
+with an edge encoder. -/
+theorem clique_one_two_cb_transfer {n : ℕ} (k : Fin (n+1)) (h : ℕ) (hTwo : 2 ≤ h) :
     ∃ (B : Finset Triple) (q : ℕ),
       Fintype.card (Edge n)≤B.card ∧ B.card≤5880*2^h*(n+1)^2 ∧
       NoShort h B ∧ (∀ i j, (degreeFiber B i j).card≤3) ∧
@@ -108,16 +108,15 @@ theorem clique_one_two_boolean_transfer {n : ℕ} (k : Fin (n+1)) (h : ℕ) (hTw
       ∀ (s : ℕ) (C : ExplicitReal.Circuit ↥B s) (S t : ℕ), DescriptionBound C S →
         (4*(q:ℤ)-1).natAbs≤2^t → 2≤2^t → ∀ ε : ℝ, ε<1/2 →
         ApproximatesOneTwo B (fun w => eval C w C.output) ε →
-        ∀ (m : ℕ) (inputAt : Edge n → Fin m),
-          let w := fractionMagnitudeBits s S (2*S+1) 1 t
-          HasCircuitSize m (fun x => cliqueDecision k (fun e => x (inputAt e)))
-            (B.card*(w+1)*6+wordThresholdCost (C.integerize C.commonDenom) w+1) := by
+        let w := fractionMagnitudeBits s S (2*S+1) 1 t
+        Cb (Edge n) (B.card*(w+1)*6+wordThresholdCost (C.integerize C.commonDenom) w)
+          (cliqueDecision k) := by
   classical
   obtain ⟨B, wires, q, lower, upper, girth, degree, possible, qPos, balanced, reads⟩ :=
     clique_one_two_threshold_board k h hTwo
   have cover_le : q≤B.card := (balanced 0).symm ▸ Finset.card_image_le
   refine ⟨B, q, lower, upper, girth, degree, possible, qPos, cover_le, ?_⟩
-  intro s C S t size pWidth qWidth ε small approx m inputAt
+  intro s C S t size pWidth qWidth ε small approx
   let w := fractionMagnitudeBits s S (2*S+1) 1 t
   let p : ℤ := 4*(q:ℤ)-1
   obtain ⟨test, compiled, agreement⟩ := compile_fraction_threshold C (2^S) 2 S (2*S+1) 1 t
@@ -135,6 +134,25 @@ theorem clique_one_two_boolean_transfer {n : ℕ} (k : Fin (n+1)) (h : ℕ) (hTw
       ring
     rw [threshold, Bool.eq_iff_iff, decide_eq_true_eq, cliqueDecision_true]
     exact reads (fun w => eval C w C.output) ε small approx x)
-  simpa only [Fintype.card_coe] using hasCircuitSize_of_bit_taps inputAt decision
+  simpa only [Fintype.card_coe] using decision
+
+/-- Extract a raw fan-in-two witness for a clique slice with fixed edge addresses. -/
+theorem clique_one_two_boolean_transfer {n : ℕ} (k : Fin (n+1)) (h : ℕ) (hTwo : 2 ≤ h) :
+    ∃ (B : Finset Triple) (q : ℕ),
+      Fintype.card (Edge n)≤B.card ∧ B.card≤5880*2^h*(n+1)^2 ∧
+      NoShort h B ∧ (∀ i j, (degreeFiber B i j).card≤3) ∧
+      Satisfiable (perfectCNF B) ∧ 0<q ∧ q≤B.card ∧
+      ∀ (s : ℕ) (C : ExplicitReal.Circuit ↥B s) (S t : ℕ), DescriptionBound C S →
+        (4*(q:ℤ)-1).natAbs≤2^t → 2≤2^t → ∀ ε : ℝ, ε<1/2 →
+        ApproximatesOneTwo B (fun w => eval C w C.output) ε →
+        ∀ (m : ℕ) (inputAt : Edge n → Fin m),
+          let w := fractionMagnitudeBits s S (2*S+1) 1 t
+          HasCircuitSize m (fun x => cliqueDecision k (fun e => x (inputAt e)))
+            (B.card*(w+1)*6+wordThresholdCost (C.integerize C.commonDenom) w+1) := by
+  obtain ⟨B, q, lower, upper, girth, degree, possible, qPos, qLe, transfer⟩ :=
+    clique_one_two_cb_transfer k h hTwo
+  refine ⟨B, q, lower, upper, girth, degree, possible, qPos, qLe, ?_⟩
+  intro s C S t size pWidth qWidth ε small approx m inputAt
+  exact hasCircuitSize_of_bit_taps inputAt (transfer s C S t size pWidth qWidth ε small approx)
 
 end PEqualNP.ResolutionCover.RationalSimulation

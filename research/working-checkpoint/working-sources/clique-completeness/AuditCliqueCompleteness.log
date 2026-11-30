@@ -1,0 +1,19 @@
+'PEqualNP.ResolutionCover.RationalSimulation.clique_one_two_cb_transfer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.clique_one_two_boolean_transfer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.clique_fixed_size_of_oneTwo_optimizers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.variableCliqueDecision_true' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.paddedClique_in_PPoly_of_oneTwo_optimizers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.PaddedClique.clique_iff_satisfiable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.PaddedClique.ksat3_iff_graphOfDecoding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.PaddedClique.graphAtWidth_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.PaddedClique.ksat3_in_PPoly_of_graph_circuits' depends on axioms: [propext, Classical.choice, Quot.sound]

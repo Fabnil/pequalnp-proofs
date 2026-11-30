@@ -1,0 +1,12 @@
+import PaddedCliqueLanguage
+import KSATCliqueCircuits
+
+#print axioms PEqualNP.ResolutionCover.RationalSimulation.clique_one_two_cb_transfer
+#print axioms PEqualNP.ResolutionCover.RationalSimulation.clique_one_two_boolean_transfer
+#print axioms PEqualNP.ResolutionCover.RationalSimulation.clique_fixed_size_of_oneTwo_optimizers
+#print axioms PEqualNP.ResolutionCover.RationalSimulation.variableCliqueDecision_true
+#print axioms PEqualNP.ResolutionCover.RationalSimulation.paddedClique_in_PPoly_of_oneTwo_optimizers
+#print axioms PEqualNP.PaddedClique.clique_iff_satisfiable
+#print axioms PEqualNP.PaddedClique.ksat3_iff_graphOfDecoding
+#print axioms PEqualNP.PaddedClique.graphAtWidth_correct
+#print axioms PEqualNP.PaddedClique.ksat3_in_PPoly_of_graph_circuits
