@@ -1,0 +1,15 @@
+import AmplifiedCliqueTransfer
+import ClassBridge
+import RawCliqueGraph
+import FiniteScan
+
+#print axioms PEqualNP.ResolutionCover.RationalSimulation.cb_oneTwo_fraction
+#print axioms PEqualNP.ResolutionCover.RationalSimulation.clique_fixed_size_of_oneTwo_optimizers
+#print axioms PEqualNP.ResolutionCover.RationalSimulation.clique_fixed_size_of_oneTwo_root_error_optimizers
+#print axioms PEqualNP.ResolutionCover.RationalSimulation.paddedClique_in_PPoly_of_oneTwo_root_error_optimizers
+#print axioms PEqualNP.ResolutionCover.ClassBridge.pPoly_of_polyTimeReducible
+#print axioms PEqualNP.ResolutionCover.ClassBridge.np_subset_pPoly_of_npHard
+#print axioms PEqualNP.PaddedClique.CanonicalSlots.mem_scan_encodeCNF
+#print axioms PEqualNP.PaddedClique.CanonicalGuard.valid_iff
+#print axioms PEqualNP.PaddedClique.RawCliqueGraph.ksat3_iff_edgeMask
+#print axioms PEqualNP.PaddedClique.FiniteScan.cmp_prefixes

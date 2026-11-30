@@ -1,0 +1,22 @@
+'PEqualNP.ResolutionCover.RationalSimulation.cb_oneTwo_fraction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.clique_fixed_size_of_oneTwo_optimizers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.clique_fixed_size_of_oneTwo_root_error_optimizers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.paddedClique_in_PPoly_of_oneTwo_root_error_optimizers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.ClassBridge.pPoly_of_polyTimeReducible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.ClassBridge.np_subset_pPoly_of_npHard' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.PaddedClique.CanonicalSlots.mem_scan_encodeCNF' depends on axioms: [propext, Quot.sound]
+'PEqualNP.PaddedClique.CanonicalGuard.valid_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.PaddedClique.RawCliqueGraph.ksat3_iff_edgeMask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.PaddedClique.FiniteScan.cmp_prefixes' depends on axioms: [propext, Classical.choice, Quot.sound]
