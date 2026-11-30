@@ -1,0 +1,16 @@
+import SumNegationNormalForm
+
+open PEqualNP.ResolutionCover.ExplicitReal
+open PEqualNP.ResolutionCover.ExplicitReal.NegationElimination
+open PEqualNP.ResolutionCover.RationalSimulation
+
+#print axioms GlobalSumNegation.build
+#print axioms eval_graft_rails
+#print axioms notGates_graft
+#print axioms graft_descriptionBound
+#print axioms exists_single_sum_negation_circuit
+#print axioms card_sumNegationLevels_le
+#print axioms sumNegation_mem_levels_of_oneTwo
+#print axioms eq_of_ordered_of_sumNegation_eq
+#print axioms np_subset_pPoly_iff_single_sum_negation_optimizers
+#print axioms p_ne_np_of_no_single_sum_negation_optimizers
