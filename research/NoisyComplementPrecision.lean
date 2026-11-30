@@ -218,27 +218,27 @@ private theorem scaled_margin_with_noise (H I c : ℕ) (j : Fin r)
   change 2*(1/200 : ℝ)*scaledPrefixMass H I j + 2*ε < a*(c:ℝ)
   nlinarith only [mass, error, positive]
 
-/-- The same positive two-weight reduction tolerates an additive error in
-the complement alphabet, with the sensitivity propagated to the output. -/
-theorem noisy_scaled_positive_separator (B : PartiteMarkedBoard (pairs N m) h)
-    (rPos : 0 < r) (C : InternalNot.Circuit ↥(matchingCopies r B.board) s)
-    (g : Fin s) (sole : C.notGates = {g}) (L : Fin s → ℝ) (lip : C.GateLipschitz L)
-    (A : Finset ℝ) (few : A.card ≤ r) (δ : ℝ) (δnonneg : 0 ≤ δ)
-    (close : ∀ j, ∃ a ∈ A, |InternalNot.eval C (positivePrefixWeight B r j) g-a| ≤ δ)
-    (tolerance : δ*InternalNot.pinSensitivity C L C.output ≤ ((r*B.q:ℕ):ℝ)*(c:ℝ)/5)
+/-- A monotone approximation on the active weights of one box yields the
+same separator whenever its absolute error fits inside the remaining margin. -/
+theorem scaled_positive_separator_of_noisy_box (B : PartiteMarkedBoard (pairs N m) h)
+    (rPos : 0 < r) (C : InternalNot.Circuit ↥(matchingCopies r B.board) s) (j : Fin r)
+    (D : AffineMonotone.Circuit ↥(matchingCopies r B.board) s)
+    (dCount : D.nonlinearGates = C.nonlinearGates)
+    (ε : ℝ)
+    (closeOnWeights : ∀ x : Test N m → Bool,
+      |AffineMonotone.eval D (positiveActiveWeight B r j x) D.output -
+        InternalNot.eval C (positiveActiveWeight B r j x) C.output| ≤ ε)
+    (tolerance : ε ≤ ((r*B.q:ℕ):ℝ)*(c:ℝ)/5)
     (cPos : 0 < c) (small : collisionPairCount N ≤ 28*c)
     (approx : RelativeApproximatesOn (matchingCopies r B.board) (TwoPositiveWeights (positiveSpan B r))
       (fun w => InternalNot.eval C w C.output) (1/200)) :
     let u := Fintype.card (Test N m)
     RealColorSeparates (pairs N m) c (ScaledMaxPlus.compressionBudget u C.nonlinearGates.card+2*u+2) := by
-  obtain ⟨j,D,dCount,dOutput,pinned⟩ := InternalNot.exists_pinned_noisy_box C L lip g sole
-    (positivePrefixWeight B r) (positivePrefixWeight_mono B r) A few δ δnonneg close
   let σ := positiveActiveWires B r j
   let D' := specializeAffine D σ
   let H := r*B.q
   let scale : ℝ := (positiveCopyScale H j : ℝ)
   let η : ℝ := 1/200
-  let ε := δ*InternalNot.pinSensitivity C L C.output
   have hPos : 0 < H := Nat.mul_pos rPos B.qPos
   have scaleNonneg : 0 ≤ scale := Nat.cast_nonneg _
   have etaNonneg : 0 ≤ η := by dsimp only [η]; norm_num
@@ -248,14 +248,13 @@ theorem noisy_scaled_positive_separator (B : PartiteMarkedBoard (pairs N m) h)
   obtain ⟨v,R,extra,shift⟩ := affine_shift_input_real E 1 scale scaleNonneg
   have value (x : Test N m → Bool) :
       |R.eval (binary x) R.output - InternalNot.eval C (positiveActiveWeight B r j x) C.output| ≤ ε := by
-    obtain ⟨below,above⟩ := positiveActiveWeight_between B r j x
     rw [shift, same]
     have proj := specializeAffine_eval D σ (fun i => 1+scale*binary x i) D.output
     change AffineMonotone.eval D' (fun i => 1+scale*binary x i) D.output = _ at proj
     change |AffineMonotone.eval D' (fun i => 1+scale*binary x i) D.output - _| ≤ _
     rw [proj]
     change |AffineMonotone.eval D (positiveActiveWeight B r j x) D.output - _| ≤ _
-    simpa only [dOutput, ε] using pinned _ below above D.output
+    exact closeOnWeights x
   let mass := scaledPrefixMass H (collisionPairCount N) j
   let high := (1-η)*mass-ε
   let low := (1+η)*(mass-scale*(c:ℝ))+ε
@@ -287,5 +286,25 @@ theorem noisy_scaled_positive_separator (B : PartiteMarkedBoard (pairs N m) h)
     have rejects : R.eval (binary x) R.output < θ :=
       ceil.trans_lt (show low < θ by dsimp only [θ]; linarith only [margins])
     simp only [MonotoneReal.eval_withThreshold, MonotoneReal.threshold, ite_eq_right (not_le_of_gt rejects)]
+
+/-- The same positive two-weight reduction tolerates an additive error in
+the complement alphabet, with the sensitivity propagated to the output. -/
+theorem noisy_scaled_positive_separator (B : PartiteMarkedBoard (pairs N m) h)
+    (rPos : 0 < r) (C : InternalNot.Circuit ↥(matchingCopies r B.board) s)
+    (g : Fin s) (sole : C.notGates = {g}) (L : Fin s → ℝ) (lip : C.GateLipschitz L)
+    (A : Finset ℝ) (few : A.card ≤ r) (δ : ℝ) (δnonneg : 0 ≤ δ)
+    (close : ∀ j, ∃ a ∈ A, |InternalNot.eval C (positivePrefixWeight B r j) g-a| ≤ δ)
+    (tolerance : δ*InternalNot.pinSensitivity C L C.output ≤ ((r*B.q:ℕ):ℝ)*(c:ℝ)/5)
+    (cPos : 0 < c) (small : collisionPairCount N ≤ 28*c)
+    (approx : RelativeApproximatesOn (matchingCopies r B.board) (TwoPositiveWeights (positiveSpan B r))
+      (fun w => InternalNot.eval C w C.output) (1/200)) :
+    let u := Fintype.card (Test N m)
+    RealColorSeparates (pairs N m) c (ScaledMaxPlus.compressionBudget u C.nonlinearGates.card+2*u+2) := by
+  obtain ⟨j,D,dCount,dOutput,pinned⟩ := InternalNot.exists_pinned_noisy_box C L lip g sole
+    (positivePrefixWeight B r) (positivePrefixWeight_mono B r) A few δ δnonneg close
+  apply scaled_positive_separator_of_noisy_box B rPos C j D dCount _ _ tolerance cPos small approx
+  intro x
+  obtain ⟨below,above⟩ := positiveActiveWeight_between B r j x
+  simpa only [dOutput] using pinned _ below above D.output
 
 end PEqualNP.SparsePartite.Collision
