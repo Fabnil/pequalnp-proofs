@@ -1,0 +1,14 @@
+'PEqualNP.ResolutionCover.ConnectedGap.rowRank_predecessor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.ConnectedGap.nearestRow_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.ConnectedGap.mem_degreeThreeLabels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.ConnectedGap.exists_cover_readout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.ConnectedGap.card_perfectCovers_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.ExplicitReal.exists_listed_cover_optimizer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.exact_optimizer_of_degreeThree_count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.exact_optimizer_of_logarithmic_degreeThree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
