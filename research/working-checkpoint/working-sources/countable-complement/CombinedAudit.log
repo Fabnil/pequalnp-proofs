@@ -1,0 +1,15 @@
+'PEqualNP.ResolutionCover.CountableComplement.mul_le_pow_level' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.CountableComplement.bounded_geometric_table' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.CountableComplement.weighted_family_countable_complement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.CountableComplement.perfect3dm_countable_complement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.SparsePartite.Collision.finite_countable_complement_separation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
