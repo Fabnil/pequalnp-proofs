@@ -27,7 +27,7 @@ private theorem guardCircuit_mono : Monotone2 guardCircuit := by
 private theorem guard_value (x y z : Bool) : guardCircuit.eval [x,y,z] = (z || (x && y)) := by
   cases x <;> cases y <;> cases z <;> rfl
 
-private theorem monotone_guard_test {p q r : (Fin n → Bool) → Bool}
+theorem monotone_guard_test {p q r : (Fin n → Bool) → Bool}
     (hp : MonotoneComputes a p) (hq : MonotoneComputes a q) (hr : MonotoneComputes a r) :
     MonotoneComputes (3*a+2) (fun X => p X || (q X && r X)) := by
   let tests : Fin 3 → (Fin n → Bool) → Bool := ![q,r,p]
@@ -46,7 +46,7 @@ private theorem monotone_guard_test {p q r : (Fin n → Bool) → Bool}
     simp [source,tests,List.ofFn_succ]
   rw [feeds,guard_value]
 
-private theorem rankGuard_eq_threshold_with_bit (R : (Fin n → Bool) → ℕ)
+theorem rankGuard_eq_threshold_with_bit (R : (Fin n → Bool) → ℕ)
     (f : (Fin n → Bool) → Bool) (i : ℕ) (X : Fin n → Bool) :
     rankGuard R f i X = rankThreshold (fun X => R X+(f X).toNat) i X := by
   apply Bool.eq_iff_iff.mpr
@@ -56,7 +56,7 @@ private theorem rankGuard_eq_threshold_with_bit (R : (Fin n → Bool) → ℕ)
   · simp
     omega
 
-private theorem empirical_ones (F : Fin l → (Fin n → Bool) → Bool) (X : Fin n → Bool)
+theorem empirical_ones (F : Fin l → (Fin n → Bool) → Bool) (X : Fin n → Bool)
     (errors : (Finset.univ.filter (fun j => F j X ≠ f X)).card ≤ e) :
     (f X = false → (∑ j, (F j X).toNat) ≤ e) ∧
     (f X = true → l-e ≤ ∑ j, (F j X).toNat) := by
