@@ -854,3 +854,141 @@ theorem matching_ternary_maximum_growing_girth (h : ℕ) (hTwo : 2 ≤ h) :
     upper.trans bound, girth, kpos, parts, degree, sat, hard⟩
 
 end PEqualNP.ResolutionCover.ScaledMaxPlus
+
+namespace PEqualNP.ResolutionCover.ScaledMaxPlus
+
+open scoped BigOperators
+
+variable {V : Type} {s : ℕ}
+
+/-- A homogeneous circuit with natural scaling factors. Positivity of the
+scale is already part of the gate representation. -/
+def NatMaxPlus (C : Circuit V s) : Prop := ∀ g,
+  match C.gates g with
+  | .constant c => c = 0
+  | .scale c _ _ => ∃ n : ℕ, c = (n : ℝ)
+  | _ => True
+
+private def HasNatValue (x : ℝ) : Prop := ∃ n : ℕ, x = (n : ℝ)
+
+private theorem nat_value_zero : HasNatValue 0 := ⟨0,by simp⟩
+private theorem nat_value_one : HasNatValue 1 := ⟨1,by simp⟩
+
+private theorem nat_value_add {a b : ℝ} (ha : HasNatValue a) (hb : HasNatValue b) :
+    HasNatValue (a+b) := by
+  obtain ⟨m,rfl⟩ := ha
+  obtain ⟨n,rfl⟩ := hb
+  exact ⟨m+n,by simp⟩
+
+private theorem nat_value_mul {a b : ℝ} (ha : HasNatValue a) (hb : HasNatValue b) :
+    HasNatValue (a*b) := by
+  obtain ⟨m,rfl⟩ := ha
+  obtain ⟨n,rfl⟩ := hb
+  exact ⟨m*n,by simp⟩
+
+private theorem nat_value_sum {I : Type} (S : Finset I) (f : I → ℝ)
+    (h : ∀ i∈S, HasNatValue (f i)) : HasNatValue (∑ i∈S, f i) := by
+  classical
+  induction S using Finset.induction_on with
+  | empty => simpa using nat_value_zero
+  | @insert i S absent ih =>
+    rw [Finset.sum_insert absent]
+    exact nat_value_add (h i (Finset.mem_insert_self _ _))
+      (ih (fun j hj => h j (Finset.mem_insert_of_mem hj)))
+
+private theorem ratios_nat (C : Circuit V s) (shape : NatMaxPlus C) (w : V → ℝ) (g : Fin s) :
+    HasNatValue (ratios C w g).1 ∧ HasNatValue (ratios C w g).2 := by
+  cases gate : C.gates g with
+  | input _ | constant _ =>
+    simpa only [ratios,gate] using And.intro nat_value_zero nat_value_zero
+  | maximum l r =>
+    simp only [ratios,gate]
+    split
+    · exact ⟨nat_value_one,nat_value_zero⟩
+    · exact ⟨nat_value_zero,nat_value_one⟩
+  | add _ _ =>
+    simpa only [ratios,gate] using And.intro nat_value_one nat_value_one
+  | scale c positive ref =>
+    have natural := shape g
+    rw [gate] at natural
+    simpa only [ratios,gate] using (show HasNatValue c ∧ HasNatValue 0 from
+      ⟨natural,nat_value_zero⟩)
+
+private theorem demand_nat (C : Circuit V s) (shape : NatMaxPlus C)
+    (root : Fin s) (w : V → ℝ) (g : Fin s) : HasNatValue (demand C root w g) := by
+  rw [demand]
+  apply nat_value_add
+  · unfold impulse
+    split
+    · exact nat_value_one
+    · exact nat_value_zero
+  · apply nat_value_sum
+    intro p _
+    by_cases earlier : g.val < p.val
+    · have hp := demand_nat C shape root w p
+      obtain ⟨left,right⟩ := ratios_nat C shape w p
+      simp only [dite_eq_left earlier]
+      apply nat_value_add
+      · split
+        · exact nat_value_mul hp left
+        · exact nat_value_zero
+      · split
+        · exact nat_value_mul hp right
+        · exact nat_value_zero
+    · rw [dite_eq_right earlier]
+      exact nat_value_zero
+termination_by s - g.val
+decreasing_by have := p.isLt; omega
+
+/-- The intercept vanishes for every flow, independently of feasibility. -/
+theorem flowPoint_none_of_natMaxPlus (C : Circuit V s) (shape : NatMaxPlus C) (z : Flow s) :
+    flowPoint C z none = 0 := by
+  classical
+  simp only [flowPoint,Finset.sum_apply,Pi.smul_apply,smul_eq_mul]
+  apply Finset.sum_eq_zero
+  intro g _
+  have leaf : C.leafVector g none = 0 := by
+    cases gate : C.gates g with
+    | constant c =>
+      have zero : c=0 := by
+        have h := shape g
+        rw [gate] at h
+        exact h
+      simp [Circuit.leafVector,gate,zero]
+    | input _ | maximum _ _ | add _ _ | scale _ _ _ => simp [Circuit.leafVector,gate]
+  rw [leaf,mul_zero]
+
+private theorem optimal_slopes_nat (C : Circuit V s) (shape : NatMaxPlus C)
+    (root : Fin s) (w : V → ℝ) (v : V) : HasNatValue (flowPoint C (optimalFlow C root w) (some v)) := by
+  classical
+  simp only [flowPoint,Finset.sum_apply,Pi.smul_apply,smul_eq_mul,optimal_use]
+  apply nat_value_sum
+  intro g _
+  apply nat_value_mul (demand_nat C shape root w g)
+  cases gate : C.gates g with
+  | input i =>
+    by_cases equal : v=i
+    · simpa [Circuit.leafVector,gate,equal] using nat_value_one
+    · simpa [Circuit.leafVector,gate,equal] using nat_value_zero
+  | constant _ | maximum _ _ | add _ _ | scale _ _ _ =>
+    simpa [Circuit.leafVector,gate] using nat_value_zero
+
+/-- At any real input, an attaining flow can be chosen with natural slopes. -/
+theorem flow_attains_integral [Fintype V] (C : Circuit V s) (shape : NatMaxPlus C)
+    (root : Fin s) (w : V → ℝ) :
+    ∃ (z : Flow s) (p : V → ℕ), Feasible C root z ∧
+      affineEval w (flowPoint C z) = eval C w root ∧
+      ∀ v, flowPoint C z (some v) = (p v : ℝ) := by
+  classical
+  let z := optimalFlow C root w
+  have feasible : Feasible C root z := by
+    refine ⟨fun g _ => ?_, fun g => optimal_local C root g w, fun g => optimal_mass C root g w⟩
+    have u := demand_nonneg C root w g
+    have rates := ratios_nonneg C w g
+    exact ⟨by simpa [z] using mul_nonneg u rates.1, by simpa [z] using mul_nonneg u rates.2⟩
+  choose p coeff using fun v => optimal_slopes_nat C shape root w v
+  refine ⟨z,p,feasible,?_,coeff⟩
+  apply flow_attains_of_maxima C root z feasible w
+  exact fun g l r h => optimum_max_value C root g w l r h
+
+end PEqualNP.ResolutionCover.ScaledMaxPlus

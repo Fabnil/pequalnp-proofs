@@ -1,0 +1,37 @@
+import ScaledMaxPlusTernaryMatching
+import MatchingSupportSeparation
+import BinaryCoverSlopes
+import RankCoverFace
+import RankCorrelationBoards
+import RankCircuitLowerBound
+import CoverTrimLoss
+import RawCoverSurplus
+import HalfCoverPadding
+import HalfCoverFace
+import HalfCorrelationBoards
+import HalfCircuitLowerBound
+
+#print axioms PEqualNP.ResolutionCover.ScaledMaxPlus.flowPoint_none_of_natMaxPlus
+#print axioms PEqualNP.ResolutionCover.ScaledMaxPlus.flow_attains_integral
+#print axioms PEqualNP.ResolutionCover.Polytope.mem_matchingPolytope_of_scores
+#print axioms PEqualNP.ResolutionCover.BalancedSlice.rank_slope_mass_le
+#print axioms PEqualNP.ResolutionCover.BalancedSlice.rank_slope_of_mass_eq
+#print axioms PEqualNP.ResolutionCover.BalancedSlice.rank_slope_eq_cover_of_attains
+#print axioms PEqualNP.ResolutionCover.ScaledMaxPlus.massSlopes_formulation
+#print axioms PEqualNP.ResolutionCover.ScaledMaxPlus.all_slopes_mass_le
+#print axioms PEqualNP.ResolutionCover.ScaledMaxPlus.massSlopes_eq_matchingPolytope
+#print axioms PEqualNP.ResolutionCover.ScaledMaxPlus.rank_optimizer_matching_formulation
+#print axioms PEqualNP.ResolutionCover.Polytope.rank_correlation_polytope_projection
+#print axioms PEqualNP.ResolutionCover.ScaledMaxPlus.matching_rank_maximum_lower_bound
+#print axioms PEqualNP.ResolutionCover.ScaledMaxPlus.matching_rank_maximum_log_girth
+#print axioms PEqualNP.ResolutionCover.ScaledMaxPlus.exactRankOptimizer_of_error_lt_one
+#print axioms PEqualNP.ResolutionCover.Polytope.card_coverBoard_le_trim_add_variables
+#print axioms PEqualNP.ResolutionCover.Polytope.raw_cover_surplus
+#print axioms PEqualNP.ResolutionCover.Polytope.correlation_lengths_ge_two
+#print axioms PEqualNP.ResolutionCover.ConnectedGap.exists_half_connected_extension
+#print axioms PEqualNP.ResolutionCover.ScaledMaxPlus.rankInput_iff_balancedInput
+#print axioms PEqualNP.ResolutionCover.ScaledMaxPlus.balanced_optimizer_matching_formulation
+#print axioms PEqualNP.ResolutionCover.Polytope.surplus_cnf_polytope_projection
+#print axioms PEqualNP.ResolutionCover.Polytope.half_correlation_polytope_projection
+#print axioms PEqualNP.ResolutionCover.ScaledMaxPlus.matching_half_maximum_lower_bound
+#print axioms PEqualNP.ResolutionCover.ScaledMaxPlus.matching_half_maximum_log_girth
