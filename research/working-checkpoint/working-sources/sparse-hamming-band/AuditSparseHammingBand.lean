@@ -1,0 +1,26 @@
+import SparseBandMinPlus
+import CentralBandPadding
+import DenseBandMonotoneCompiler
+
+#print axioms PEqualNP.ResolutionCover.SliceComparator.exists_sparse_perfect_hash_family
+#print axioms PEqualNP.ResolutionCover.SliceComparator.not_colorCollision_iff
+#print axioms PEqualNP.ResolutionCover.SliceComparator.sparse_hash_interpolation
+#print axioms PEqualNP.ResolutionCover.MinPlus.monotone_decides_forall
+#print axioms PEqualNP.ResolutionCover.SliceComparator.monotone_decides_sparse_band
+#print axioms PEqualNP.ResolutionCover.SliceComparator.monotone_decides_sparse_promise
+#print axioms PEqualNP.ResolutionCover.SliceComparator.monotone_compiles_sparse_band
+#print axioms PEqualNP.ResolutionCover.SliceComparator.sparseBandBudget_le_exp
+#print axioms PEqualNP.ResolutionCover.SliceComparator.sparseBandBudget_le_polynomial
+#print axioms PEqualNP.ResolutionCover.MinPlus.exists_min_plus_of_bounded_sparse_band
+#print axioms PEqualNP.ResolutionCover.MinPlus.binaryBoardMinimum_le_weight
+#print axioms PEqualNP.ResolutionCover.MinPlus.exists_min_plus_for_board_cost_on_sparse_band
+#print axioms PEqualNP.ResolutionCover.SliceComparator.deMorganDual_cb
+#print axioms PEqualNP.ResolutionCover.SliceComparator.monotone_decides_deMorganDual
+#print axioms PEqualNP.ResolutionCover.SliceComparator.monotone_decides_dense_band
+#print axioms PEqualNP.ResolutionCover.SliceComparator.monotone_decides_band_by_extremes
+#print axioms PEqualNP.ResolutionCover.SliceComparator.centralBandLift_monotone
+#print axioms PEqualNP.ResolutionCover.SliceComparator.centralBandLift_cb
+#print axioms PEqualNP.ResolutionCover.SliceComparator.centralBandInput_weight
+#print axioms PEqualNP.ResolutionCover.SliceComparator.centralBandInput_inside
+#print axioms PEqualNP.ResolutionCover.SliceComparator.monotone_central_band_restrict
+#print axioms PEqualNP.ResolutionCover.SliceComparator.monotone_central_band_extension_restrict

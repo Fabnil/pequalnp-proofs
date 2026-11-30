@@ -1,0 +1,54 @@
+'PEqualNP.ResolutionCover.SliceComparator.exists_sparse_perfect_hash_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.not_colorCollision_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.sparse_hash_interpolation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.MinPlus.monotone_decides_forall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.monotone_decides_sparse_band' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.monotone_decides_sparse_promise' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.monotone_compiles_sparse_band' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.sparseBandBudget_le_exp' depends on axioms: [propext, Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.sparseBandBudget_le_polynomial' depends on axioms: [propext, Quot.sound]
+'PEqualNP.ResolutionCover.MinPlus.exists_min_plus_of_bounded_sparse_band' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.MinPlus.binaryBoardMinimum_le_weight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.MinPlus.exists_min_plus_for_board_cost_on_sparse_band' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.deMorganDual_cb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.monotone_decides_deMorganDual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.monotone_decides_dense_band' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.monotone_decides_band_by_extremes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.centralBandLift_monotone' depends on axioms: [propext]
+'PEqualNP.ResolutionCover.SliceComparator.centralBandLift_cb' depends on axioms: [propext]
+'PEqualNP.ResolutionCover.SliceComparator.centralBandInput_weight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.centralBandInput_inside' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.monotone_central_band_restrict' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.monotone_central_band_extension_restrict' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
