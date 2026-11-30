@@ -1,0 +1,105 @@
+'PEqualNP.ResolutionCover.SliceComparator.NotTranscript.compare_frozen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.NotTranscript.compare_frozen_eval' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.NotTranscript.frozen_wires_of_transcript_eq' depends on axioms: [propext,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.NotTranscript.transcriptRank_lt' depends on axioms: [propext, Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.NotTranscript.transcriptRank_code' depends on axioms: [propext, Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.NotTranscript.compareTranscript_eq_of_length' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.NotTranscript.freezeNotCode_readsBack' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.NotTranscript.freezeNotCode_monotone' depends on axioms: [propext, Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.NotTranscript.freezeNotCode_wires' depends on axioms: [propext, Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.NotTranscript.frozenTranscript_probes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.NotTranscript.monotone_compare_not_transcript' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.MonotoneComputes.monotone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.notTranscriptRank_lt' depends on axioms: [propext, Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.monotone_rank_guards_of_negationComputes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.negationComputes_of_monotone_rank_guards' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.criticalCutOfRank_valid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.criticalScoreOfCut_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.criticalScoreOfCut_mono' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.criticalRankOfCut_lt_of_drop' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.criticalRankOfCut_bounds_nearFischerRank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.cb_criticalCutOfRank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.cb_of_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.MonotoneComputes.toCb' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.cb_criticalRankOfCut_threshold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.negation_compiles_of_criticalCut' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.exists_criticalCut_iff_no_parity_path' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.CriticalCut.true_of_parity_prefix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.CriticalCut.false_of_parity_suffix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.parityReach_iff_fullParityChain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.criticalCut_of_negationComputes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.exists_negationComputes_iff_no_parity_path' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.not_np_subset_ppoly_of_critical_cut_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.p_ne_np_of_critical_cut_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.dropCount_forces_rank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.dualDropCount_forces_rank_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.critical_drop_shape_overlap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.criticalCut_of_excluded_boundary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.boundaryParity_layers_nonempty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.cb_boundaryParity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.negation_compiles_boundaryParity_explicit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
