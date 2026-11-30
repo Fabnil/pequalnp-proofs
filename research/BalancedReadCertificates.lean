@@ -32,22 +32,21 @@ theorem weightedScore_le_add_raisedWeights {V : Type} [Fintype V] (low w : V →
       Finset.sum_le_sum fun v _ => score v
     _ = _ := by rw [Finset.sum_add_distrib, count]; rfl
 
-/-- A set of coordinates that fixes the estimated value at one high input
-must be large if another input of the same rank has a substantially lower
-support value. -/
-theorem card_read_certificate_ge {B : Finset Triple} {F : (↥B → ℝ) → ℝ} {ε : ℝ}
+/-- A set of coordinates that prevents the estimate from decreasing at a
+high input must be large if a same-rank input has a lower support value. -/
+theorem card_one_sided_read_certificate_ge {B : Finset Triple} {F : (↥B → ℝ) → ℝ} {ε : ℝ}
     (approx : ApproximatesBalanced B F ε) {high low : ↥B → ℝ}
     (highOn : BalancedInput B high) (lowOn : BalancedInput B low) {a b : ℝ}
     (above : ∃ flags, Satisfies flags (perfectCNF B) ∧ a≤weightedScore high (point flags))
     (below : ∀ flags, Satisfies flags (perfectCNF B) → weightedScore low (point flags)≤b)
     (S : Finset ↥B)
-    (determines : ∀ w, BalancedInput B w → (∀ t∈S, w t=high t) → F w=F high) :
+    (preserves : ∀ w, BalancedInput B w → (∀ t∈S, w t=high t) → F high≤F w) :
     a-b-2*ε ≤ (S.card:ℝ) := by
   classical
   obtain ⟨w,binary,total,repaired,changes⟩ := exists_repaired_binary_weights high low S highOn.1 lowOn.1
     (highOn.2.trans lowOn.2.symm)
   have onLayer : BalancedInput B w := ⟨binary,total.trans lowOn.2⟩
-  have equal := determines w onLayer repaired
+  have retained := preserves w onLayer repaired
   obtain ⟨highFlags,highFit,highScore⟩ := above
   have upper := (approx high highOn).1 highFlags highFit
   obtain ⟨lowFlags,lowFit,approxLow⟩ := (approx w onLayer).2
@@ -55,6 +54,18 @@ theorem card_read_certificate_ge {B : Finset Triple} {F : (↥B → ℝ) → ℝ
   have changes_real : ((raisedWeights low w).card:ℝ) ≤ S.card := by
     exact_mod_cast (show (raisedWeights low w).card≤S.card from changes)
   have change_score := weightedScore_le_add_raisedWeights low w lowOn.1 binary lowFlags
-  linarith only [equal, highScore, upper, approxLow, witness, changes_real, change_score]
+  linarith only [retained, highScore, upper, approxLow, witness, changes_real, change_score]
+
+/-- In particular, any set fixing the estimated value must obey this bound. -/
+theorem card_read_certificate_ge {B : Finset Triple} {F : (↥B → ℝ) → ℝ} {ε : ℝ}
+    (approx : ApproximatesBalanced B F ε) {high low : ↥B → ℝ}
+    (highOn : BalancedInput B high) (lowOn : BalancedInput B low) {a b : ℝ}
+    (above : ∃ flags, Satisfies flags (perfectCNF B) ∧ a≤weightedScore high (point flags))
+    (below : ∀ flags, Satisfies flags (perfectCNF B) → weightedScore low (point flags)≤b)
+    (S : Finset ↥B)
+    (determines : ∀ w, BalancedInput B w → (∀ t∈S, w t=high t) → F w=F high) :
+    a-b-2*ε ≤ (S.card:ℝ) :=
+  card_one_sided_read_certificate_ge approx highOn lowOn above below S
+    (fun w balanced agrees => (determines w balanced agrees).symm.le)
 
 end PEqualNP.ResolutionCover.BalancedSlice
