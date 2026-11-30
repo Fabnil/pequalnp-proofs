@@ -5,34 +5,33 @@ namespace PEqualNP.ResolutionCover.SliceComparator.CriticalPair
 
 open scoped BigOperators
 
-variable {m p M : ℕ} {V W : PairVerifier m} {I : Type*} [Fintype I]
+variable {m p M K : ℕ} {V W : PairVerifier m} {I : Type*} [Fintype I]
 
 noncomputable def intactSampleMass (C : CheckpointWitnessPairs p V W M)
     (F : I → PivotInput m p → Bool) (mass : I → ℝ) (i : Fin (M-1)) : ℝ :=
   ∑ j, if C.Intact (F j) i then mass j else 0
 
 /-- At maximal endpoint improvement, the first pair has survival
-mass 2/M and each remaining pair has survival mass 1/M. -/
-theorem checkpoint_pair_mass_at_optimal_endpoint
+mass 2K/M and each remaining pair has survival mass K/M. -/
+theorem checkpoint_capacity_pair_mass (K : ℕ)
     (C : CheckpointWitnessPairs p V W M) (large : 2 ≤ M)
     (F : I → PivotInput m p → Bool) (R : I → PivotInput m p → ℕ)
     (mono : ∀ j, Monotone (R j))
     (drops : ∀ j ⦃X Y⦄, X ≤ Y → F j X = true → F j Y = false → R j X < R j Y)
-    (bounded : ∀ j X, R j X ≤ 1)
+    (bounded : ∀ j X, R j X ≤ K)
     (mass : I → ℝ) (nonneg : ∀ j, 0 ≤ mass j) (total : ∑ j, mass j = 1)
+    (ε : ℝ) (bias : 1-2*ε = (K : ℝ)/(M : ℝ))
     (error : ∀ X, CheckpointPromise p V W X →
-      checkpointPointError V W F mass X ≤ endpointRoundBoundaryError M)
+      checkpointPointError V W F mass X ≤ ε)
     (improved : checkpointPointError V W F mass (fun _ => false) ≤
-      endpointRoundBoundaryError M-1/(M : ℝ)) :
-    C.Saturation F R 1 mass ∧ ∀ i : Fin (M-1),
-      intactSampleMass C F mass i = 1/(M : ℝ)+(if i.val=0 then 1/(M : ℝ) else 0) := by
+      ε-(K : ℝ)/(M : ℝ)) :
+    C.Saturation F R K mass ∧ ∀ i : Fin (M-1),
+      intactSampleMass C F mass i = (K : ℝ)/(M : ℝ)+(if i.val=0 then (K : ℝ)/(M : ℝ) else 0) := by
   classical
-  let ε := endpointRoundBoundaryError M
-  let γ : ℝ := 1/(M : ℝ)
+  let γ : ℝ := (K : ℝ)/(M : ℝ)
   let gain (i : Fin (M-1)) : ℝ := if i.val=0 then γ else 0
-  have bias : 1-2*ε = γ := endpoint_boundary_bias (by omega)
-  have realM : 0 < (M : ℝ) := by exact_mod_cast (show 0 < M by omega)
-  have full : (M : ℝ)*γ = 1 := by dsimp [γ]; field_simp
+  have realM : (M : ℝ) ≠ 0 := by exact_mod_cast (show M ≠ 0 by omega)
+  have full : (M : ℝ)*γ = (K : ℝ) := by dsimp [γ]; field_simp
   have leftCap (i : Fin (M-1)) : checkpointPointError V W F mass (C.left i) ≤ ε-gain i := by
     by_cases first : i.val=0
     · simpa only [gain,first,ite_true,C.first i first] using improved
@@ -45,15 +44,15 @@ theorem checkpoint_pair_mass_at_optimal_endpoint
   simp only [Finset.sum_sub_distrib,gainTotal,Finset.sum_const,Finset.card_univ,Fintype.card_fin,
     nsmul_eq_mul] at leftTotal rightTotal
   have dCast : ((M-1 : ℕ) : ℝ) = (M : ℝ)-1 := by rw [Nat.cast_sub (by omega : 1 ≤ M),Nat.cast_one]
-  have arithmetic : 2*((M-1 : ℕ) : ℝ)*ε-γ = ((M-1 : ℕ) : ℝ)-1 := by
+  have arithmetic : 2*((M-1 : ℕ) : ℝ)*ε-γ = ((M-1 : ℕ) : ℝ)-(K : ℝ) := by
     rw [dCast]
     nlinarith [bias,full]
   have tight :
       (∑ i, checkpointPointError V W F mass (C.left i)) +
-        (∑ i, checkpointPointError V W F mass (C.right i)) ≤ ((M-1 : ℕ) : ℝ)-(1 : ℝ) := by
+        (∑ i, checkpointPointError V W F mass (C.right i)) ≤ ((M-1 : ℕ) : ℝ)-(K : ℝ) := by
     rw [← arithmetic]
     linarith
-  have sat := C.saturation_of_summed_errors_le F R 1 mono (fun j => drops j) bounded mass nonneg total
+  have sat := C.saturation_of_summed_errors_le F R K mono (fun j => drops j) bounded mass nonneg total
     (by exact tight)
   refine ⟨sat,?_⟩
   have lower (i : Fin (M-1)) : γ+gain i ≤ intactSampleMass C F mass i := by
@@ -61,24 +60,26 @@ theorem checkpoint_pair_mass_at_optimal_endpoint
     rw [sat.intact_mass]
     linarith [leftCap i,rightCap i]
   let last : Fin (M-1) := ⟨M-2,by omega⟩
-  have topMean : meanProbeRank R mass (fun _ => true) = 1 := by
-    rw [meanProbeRank,← total]
-    apply Finset.sum_congr rfl
-    intro j _
-    by_cases live : 0 < mass j
-    · simp [(sat.sample live).endpoint_ranks large |>.2]
-    · simp [(not_lt.mp live).antisymm (nonneg j)]
+  have topMean : meanProbeRank R mass (fun _ => true) = (K : ℝ) := by
+    calc
+      _ = ∑ j, mass j*(K : ℝ) := by
+        apply Finset.sum_congr rfl
+        intro j _
+        by_cases live : 0 < mass j
+        · simp [(sat.sample live).endpoint_ranks large |>.2]
+        · simp [(not_lt.mp live).antisymm (nonneg j)]
+      _ = _ := by rw [← Finset.sum_mul,total,one_mul]
   have all : (Finset.univ.filter (· ≤ last)) = Finset.univ := by
     ext i
     simp only [Finset.mem_filter,Finset.mem_univ,true_and,iff_true]
     change i.val ≤ M-2
     have := i.isLt
     omega
-  have allMass : (∑ i, intactSampleMass C F mass i) = 1 := by
+  have allMass : (∑ i, intactSampleMass C F mass i) = (K : ℝ) := by
     have right := sat.mean_right_rank_eq_sum_intact_le last
     rw [C.last last (by dsimp [last]; omega),all] at right
     exact right.symm.trans topMean
-  have targetMass : (∑ i, (γ+gain i)) = 1 := by
+  have targetMass : (∑ i, (γ+gain i)) = (K : ℝ) := by
     simp only [Finset.sum_add_distrib,Finset.sum_const,Finset.card_univ,Fintype.card_fin,
       nsmul_eq_mul,gainTotal,dCast]
     linarith [full]
@@ -90,16 +91,16 @@ theorem checkpoint_pair_mass_at_optimal_endpoint
   exact sub_eq_zero.mp zero
 
 /-- The exact means on the two sides of any noninitial pair. -/
-theorem checkpoint_pair_mean_calibration (C : CheckpointWitnessPairs p V W M)
+theorem checkpoint_capacity_pair_calibration (C : CheckpointWitnessPairs p V W M)
     (F : I → PivotInput m p → Bool) (R : I → PivotInput m p → ℕ) (mass : I → ℝ)
-    (sat : C.Saturation F R 1 mass)
+    (sat : C.Saturation F R K mass)
     (intact : ∀ i : Fin (M-1), intactSampleMass C F mass i =
-      1/(M : ℝ)+(if i.val=0 then 1/(M : ℝ) else 0))
+      (K : ℝ)/(M : ℝ)+(if i.val=0 then (K : ℝ)/(M : ℝ) else 0))
     (i : Fin (M-1)) (nonfirst : 0 < i.val) :
-    meanProbeRank R mass (C.left i) = ((i.val : ℝ)+1)/(M : ℝ) ∧
-      meanProbeRank R mass (C.right i) = ((i.val : ℝ)+2)/(M : ℝ) := by
+    meanProbeRank R mass (C.left i) = ((i.val : ℝ)+1)*((K : ℝ)/(M : ℝ)) ∧
+      meanProbeRank R mass (C.right i) = ((i.val : ℝ)+2)*((K : ℝ)/(M : ℝ)) := by
   classical
-  let γ : ℝ := 1/(M : ℝ)
+  let γ : ℝ := (K : ℝ)/(M : ℝ)
   let first : Fin (M-1) := ⟨0,by have := i.isLt; omega⟩
   have lower : first < i := nonfirst
   have leftCard : (Finset.univ.filter (· < i)).card = i.val := by
@@ -152,25 +153,22 @@ private theorem rank_agrees_on_live_sample {A B : I → ℕ} (mass : I → ℝ)
 
 /-- If the pivot lies between calibrated sample ranks, the live samples
 that cross the calibrated pair compute the correct branch. -/
-theorem checkpoint_separator_of_calibrated_sample
+theorem checkpoint_capacity_separator
     (C : CheckpointWitnessPairs p V W M) (i : Fin (M-1)) (index : i.val+1=(3*m+1)/2)
     (F : I → PivotInput m p → Bool) (R : I → PivotInput m p → ℕ)
-    (mass : I → ℝ) (sat : C.Saturation F R 1 mass)
+    (mass : I → ℝ) (sat : C.Saturation F R K mass)
     (intact : ∀ i : Fin (M-1), intactSampleMass C F mass i =
-      1/(M : ℝ)+(if i.val=0 then 1/(M : ℝ) else 0))
+      (K : ℝ)/(M : ℝ)+(if i.val=0 then (K : ℝ)/(M : ℝ) else 0))
     (nonfirst : 0 < i.val)
     (around : ∀ j, 0 < mass j → ∀ z, R j (C.left i) ≤ R j (pivotWord p z) ∧
       R j (pivotWord p z) ≤ R j (C.right i))
-    (bounded : ∀ j X, R j X ≤ 1)
     (positiveMean : ∀ z, ConflictFree V W z → (∃ u, V z u = true) →
-      ((((3*m+1)/2 : ℕ) : ℝ)+1)/(M : ℝ) ≤ meanProbeRank R mass (pivotWord p z))
+      ((((3*m+1)/2 : ℕ) : ℝ)+1)*((K : ℝ)/(M : ℝ)) ≤ meanProbeRank R mass (pivotWord p z))
     (negativeMean : ∀ z, ConflictFree V W z → (∃ v, W z v = true) →
-      meanProbeRank R mass (pivotWord p z) ≤ (((3*m+1)/2 : ℕ) : ℝ)/(M : ℝ))
+      meanProbeRank R mass (pivotWord p z) ≤ (((3*m+1)/2 : ℕ) : ℝ)*((K : ℝ)/(M : ℝ)))
     {sample : I} (live : 0 < mass sample) (crosses : R sample (C.left i) < R sample (C.right i)) :
-    SeparatesConflictFree V W (fun z => decide (1 ≤ R sample (pivotWord p z))) := by
-  obtain ⟨lower,upper⟩ := checkpoint_pair_mean_calibration C F R mass sat intact i nonfirst
-  have atLo : R sample (C.left i) = 0 := by have := bounded sample (C.right i); omega
-  have atHi : R sample (C.right i) = 1 := by have := bounded sample (C.right i); omega
+    SeparatesConflictFree V W (fun z => decide (R sample (C.left i) < R sample (pivotWord p z))) := by
+  obtain ⟨lower,upper⟩ := checkpoint_capacity_pair_calibration C F R mass sat intact i nonfirst
   have mean_le {A B : PivotInput m p} (bound : ∀ j, 0 < mass j → R j A ≤ R j B) :
       meanProbeRank R mass A ≤ meanProbeRank R mass B := by
     apply Finset.sum_le_sum
@@ -190,7 +188,7 @@ theorem checkpoint_separator_of_calibrated_sample
       rw [upper]
       exact le_antisymm le (by simpa only [add_assoc,one_add_one_eq_two] using ge)
     have hit := rank_agrees_on_live_sample mass sat.mass_nonneg bound exactMean live
-    simp [hit,atHi]
+    exact decide_eq_true (hit.symm ▸ crosses)
   · intro z v free accepted
     have bound j active := (around j active z).1
     have le := mean_le bound
@@ -202,6 +200,59 @@ theorem checkpoint_separator_of_calibrated_sample
       rw [lower]
       exact le_antisymm le ge
     have hit := rank_agrees_on_live_sample mass sat.mass_nonneg bound exactMean live
-    simp [← hit,atLo]
+    simp [← hit]
+
+theorem checkpoint_pair_mass_at_optimal_endpoint
+    (C : CheckpointWitnessPairs p V W M) (large : 2 ≤ M)
+    (F : I → PivotInput m p → Bool) (R : I → PivotInput m p → ℕ)
+    (mono : ∀ j, Monotone (R j))
+    (drops : ∀ j ⦃X Y⦄, X ≤ Y → F j X = true → F j Y = false → R j X < R j Y)
+    (bounded : ∀ j X, R j X ≤ 1)
+    (mass : I → ℝ) (nonneg : ∀ j, 0 ≤ mass j) (total : ∑ j, mass j = 1)
+    (error : ∀ X, CheckpointPromise p V W X →
+      checkpointPointError V W F mass X ≤ endpointRoundBoundaryError M)
+    (improved : checkpointPointError V W F mass (fun _ => false) ≤
+      endpointRoundBoundaryError M-1/(M : ℝ)) :
+    C.Saturation F R 1 mass ∧ ∀ i : Fin (M-1),
+      intactSampleMass C F mass i = 1/(M : ℝ)+(if i.val=0 then 1/(M : ℝ) else 0) := by
+  simpa only [Nat.cast_one] using checkpoint_capacity_pair_mass 1 C large F R mono
+    (fun j => drops j) bounded mass nonneg total (endpointRoundBoundaryError M)
+    (by simpa only [Nat.cast_one] using endpoint_boundary_bias (M:=M) (by omega)) error
+    (by simpa only [Nat.cast_one] using improved)
+
+theorem checkpoint_pair_mean_calibration (C : CheckpointWitnessPairs p V W M)
+    (F : I → PivotInput m p → Bool) (R : I → PivotInput m p → ℕ) (mass : I → ℝ)
+    (sat : C.Saturation F R 1 mass)
+    (intact : ∀ i : Fin (M-1), intactSampleMass C F mass i =
+      1/(M : ℝ)+(if i.val=0 then 1/(M : ℝ) else 0))
+    (i : Fin (M-1)) (nonfirst : 0 < i.val) :
+    meanProbeRank R mass (C.left i) = ((i.val : ℝ)+1)/(M : ℝ) ∧
+      meanProbeRank R mass (C.right i) = ((i.val : ℝ)+2)/(M : ℝ) := by
+  simpa only [Nat.cast_one,div_eq_mul_inv,one_mul] using
+    checkpoint_capacity_pair_calibration C F R mass sat
+      (by simpa only [Nat.cast_one] using intact) i nonfirst
+
+theorem checkpoint_separator_of_calibrated_sample
+    (C : CheckpointWitnessPairs p V W M) (i : Fin (M-1)) (index : i.val+1=(3*m+1)/2)
+    (F : I → PivotInput m p → Bool) (R : I → PivotInput m p → ℕ)
+    (mass : I → ℝ) (sat : C.Saturation F R 1 mass)
+    (intact : ∀ i : Fin (M-1), intactSampleMass C F mass i =
+      1/(M : ℝ)+(if i.val=0 then 1/(M : ℝ) else 0))
+    (nonfirst : 0 < i.val)
+    (around : ∀ j, 0 < mass j → ∀ z, R j (C.left i) ≤ R j (pivotWord p z) ∧
+      R j (pivotWord p z) ≤ R j (C.right i))
+    (bounded : ∀ j X, R j X ≤ 1)
+    (positiveMean : ∀ z, ConflictFree V W z → (∃ u, V z u = true) →
+      ((((3*m+1)/2 : ℕ) : ℝ)+1)/(M : ℝ) ≤ meanProbeRank R mass (pivotWord p z))
+    (negativeMean : ∀ z, ConflictFree V W z → (∃ v, W z v = true) →
+      meanProbeRank R mass (pivotWord p z) ≤ (((3*m+1)/2 : ℕ) : ℝ)/(M : ℝ))
+    {sample : I} (live : 0 < mass sample) (crosses : R sample (C.left i) < R sample (C.right i)) :
+    SeparatesConflictFree V W (fun z => decide (1 ≤ R sample (pivotWord p z))) := by
+  have atZero : R sample (C.left i) = 0 := by have := bounded sample (C.right i); omega
+  have exactSeparator := checkpoint_capacity_separator C i index F R mass sat
+    (by simpa only [Nat.cast_one] using intact) nonfirst around
+    (by simpa only [Nat.cast_one,div_eq_mul_inv,one_mul] using positiveMean)
+    (by simpa only [Nat.cast_one,div_eq_mul_inv,one_mul] using negativeMean) live crosses
+  simpa only [atZero,Nat.lt_iff_add_one_le,Nat.zero_add] using exactSeparator
 
 end PEqualNP.ResolutionCover.SliceComparator.CriticalPair

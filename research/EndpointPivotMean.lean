@@ -71,31 +71,31 @@ theorem sum_gain_at_first {k : ℕ} (positive : 0 < k) (gain : ℝ) :
 
 /-- An optimal improvement at the bottom raises the positive mean
 rank by one full unit of pair survival mass for either parity of m. -/
-theorem checkpoint_endpoint_mean_bounds (positive : 0 < m) (shape : 6*m+p+1 = 2*M)
+theorem checkpoint_capacity_mean_bounds (K : ℕ) (positive : 0 < m) (shape : 6*m+p+1 = 2*M)
     (F : I → PivotInput m p → Bool) (R : I → PivotInput m p → ℕ)
     (mono : ∀ j, Monotone (R j))
     (drops : ∀ j ⦃X Y⦄, X ≤ Y → F j X = true → F j Y = false → R j X < R j Y)
-    (bounded : ∀ j X, R j X ≤ 1)
+    (bounded : ∀ j X, R j X ≤ K)
     (mass : I → ℝ) (nonneg : ∀ j, 0 ≤ mass j) (total : ∑ j, mass j = 1)
+    (ε : ℝ) (bias : 1-2*ε = (K : ℝ)/(M : ℝ))
     (error : ∀ X, CheckpointPromise p V W X →
-      checkpointPointError V W F mass X ≤ endpointRoundBoundaryError M)
+      checkpointPointError V W F mass X ≤ ε)
     (improved : checkpointPointError V W F mass (fun _ => false) ≤
-      endpointRoundBoundaryError M-1/(M : ℝ)) :
+      ε-(K : ℝ)/(M : ℝ)) :
     let q := (3*m+1)/2
     (∀ z, ConflictFree V W z → (∃ u, V z u = true) →
-      ((q : ℝ)+1)/(M : ℝ) ≤ meanProbeRank R mass (pivotWord p z)) ∧
+      ((q : ℝ)+1)*((K : ℝ)/(M : ℝ)) ≤ meanProbeRank R mass (pivotWord p z)) ∧
     (∀ z, ConflictFree V W z → (∃ v, W z v = true) →
-      meanProbeRank R mass (pivotWord p z) ≤ (q : ℝ)/(M : ℝ)) := by
+      meanProbeRank R mass (pivotWord p z) ≤ (q : ℝ)*((K : ℝ)/(M : ℝ))) := by
   let q := (3*m+1)/2
-  let ε := endpointRoundBoundaryError M
-  let γ : ℝ := 1/(M : ℝ)
+  let γ : ℝ := (K : ℝ)/(M : ℝ)
   let low : PivotInput m p := fun _ => false
   let high : PivotInput m p := fun _ => true
   have lowWeight : hammingWeight low = 0 := by simp [low,hammingWeight]
   have highWeight : hammingWeight high = 6*m+p := by simp [high,hammingWeight]
   have qpos : 0 < q := by dsimp [q]; omega
   have qle : q ≤ M := by dsimp [q]; omega
-  have phase : 1-2*ε = γ := endpoint_boundary_bias (by omega)
+  have phase : 1-2*ε = γ := bias
   constructor
   · intro z free witness
     let P := pivotWord p z
@@ -143,7 +143,7 @@ theorem checkpoint_endpoint_mean_bounds (positive : 0 < m) (shape : 6*m+p+1 = 2*
         rw [← (rightLabels i).1]
         exact error _ (rightLabels i).2)
     have sum : (∑ i : Fin q, (1 - (ε - (if i.val=0 then γ else 0)) - ε)) =
-        ((q : ℝ)+1)/(M : ℝ) := by
+        ((q : ℝ)+1)*γ := by
       calc
         _ = ∑ i : Fin q, ((1-2*ε)+(if i.val=0 then γ else 0)) := by
           apply Finset.sum_congr rfl
@@ -153,7 +153,7 @@ theorem checkpoint_endpoint_mean_bounds (positive : 0 < m) (shape : 6*m+p+1 = 2*
           rw [Finset.sum_add_distrib,sum_gain_at_first qpos]
           simp [nsmul_eq_mul]
           ring
-        _ = _ := by rw [phase]; dsimp [γ]; ring
+        _ = _ := by rw [phase]; ring
     rw [sum] at gap
     apply gap.trans
     exact Finset.sum_le_sum fun j _ => mul_le_mul_of_nonneg_left
@@ -195,21 +195,45 @@ theorem checkpoint_endpoint_mean_bounds (positive : 0 < m) (shape : 6*m+p+1 = 2*
       F R mono (fun j => drops j) mass nonneg total (fun _ => ε) (fun _ => ε)
       (fun i => by rw [← (leftLabels i).1]; exact error _ (leftLabels i).2)
       (fun i => by rw [← (rightLabels i).1]; exact error _ (rightLabels i).2)
-    have capped : (∑ j, mass j*((R j high : ℝ)-(R j P : ℝ))) ≤ 1-meanProbeRank R mass P := calc
-      _ ≤ ∑ j, mass j*(1-(R j P : ℝ)) := Finset.sum_le_sum fun j _ =>
+    have capped : (∑ j, mass j*((R j high : ℝ)-(R j P : ℝ))) ≤ (K : ℝ)-meanProbeRank R mass P := calc
+      _ ≤ ∑ j, mass j*((K : ℝ)-(R j P : ℝ)) := Finset.sum_le_sum fun j _ =>
         mul_le_mul_of_nonneg_left (sub_le_sub_right (by exact_mod_cast bounded j high) _) (nonneg j)
-      _ = _ := by simp [mul_sub,Finset.sum_sub_distrib,total,meanProbeRank]
-    have sum : (∑ _ : Fin (M-q), (1 - ε - ε)) = ((M : ℝ)-(q : ℝ))/(M : ℝ) := by
+      _ = _ := by
+        rw [meanProbeRank]
+        simp only [mul_sub,Finset.sum_sub_distrib,← Finset.sum_mul,total,one_mul]
+    have sum : (∑ _ : Fin (M-q), (1 - ε - ε)) = ((M : ℝ)-(q : ℝ))*γ := by
       simp only [Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul,Nat.cast_sub qle]
       rw [show 1-ε-ε = γ by linarith]
-      dsimp [γ]
-      ring
     rw [sum] at gap
     change meanProbeRank R mass P ≤ _
-    have cancel : ((M : ℝ)-(q : ℝ))/(M : ℝ) = 1-(q : ℝ)/(M : ℝ) := by
-      rw [sub_div,div_self]
-      exact_mod_cast (show M ≠ 0 by omega)
+    have Mne : (M : ℝ) ≠ 0 := by exact_mod_cast (show M ≠ 0 by omega)
+    have full : (M : ℝ)*γ = (K : ℝ) := by
+      dsimp [γ]
+      field_simp
+    have cancel : ((M : ℝ)-(q : ℝ))*γ = (K : ℝ)-(q : ℝ)*γ := by
+      rw [sub_mul,full]
     linarith [gap.trans capped,cancel]
+
+theorem checkpoint_endpoint_mean_bounds (positive : 0 < m) (shape : 6*m+p+1 = 2*M)
+    (F : I → PivotInput m p → Bool) (R : I → PivotInput m p → ℕ)
+    (mono : ∀ j, Monotone (R j))
+    (drops : ∀ j ⦃X Y⦄, X ≤ Y → F j X = true → F j Y = false → R j X < R j Y)
+    (bounded : ∀ j X, R j X ≤ 1)
+    (mass : I → ℝ) (nonneg : ∀ j, 0 ≤ mass j) (total : ∑ j, mass j = 1)
+    (error : ∀ X, CheckpointPromise p V W X →
+      checkpointPointError V W F mass X ≤ endpointRoundBoundaryError M)
+    (improved : checkpointPointError V W F mass (fun _ => false) ≤
+      endpointRoundBoundaryError M-1/(M : ℝ)) :
+    let q := (3*m+1)/2
+    (∀ z, ConflictFree V W z → (∃ u, V z u = true) →
+      ((q : ℝ)+1)/(M : ℝ) ≤ meanProbeRank R mass (pivotWord p z)) ∧
+    (∀ z, ConflictFree V W z → (∃ v, W z v = true) →
+      meanProbeRank R mass (pivotWord p z) ≤ (q : ℝ)/(M : ℝ)) := by
+  simpa only [Nat.cast_one,div_eq_mul_inv,one_mul] using
+    checkpoint_capacity_mean_bounds 1 positive shape F R mono (fun j => drops j) bounded
+      mass nonneg total (endpointRoundBoundaryError M) (by
+        simpa only [Nat.cast_one] using endpoint_boundary_bias (M:=M) (by omega))
+      error (by simpa only [Nat.cast_one] using improved)
 
 end CriticalPair
 end PEqualNP.ResolutionCover.SliceComparator
