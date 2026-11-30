@@ -2,6 +2,16 @@ import MaxAffineInputRails
 import ExplicitRealCompiler
 import BooleanRealLift
 
+namespace PEqualNP.ResolutionCover.ExplicitReal
+
+/-- Parameters are small integers, and each affine reference has coefficient one. -/
+def IntegralUnitParameters {V : Type} {s : ℕ} (C : Circuit V s) (A : ℕ) : Prop :=
+  (∀ a ∈ C.parameters, a.den=1 ∧ a.num.natAbs≤A) ∧
+    ∀ (g : Fin s) (bias : ℚ) (terms : List (Fin g.val × Weight)),
+      C.gates g = .affine bias terms → ∀ t ∈ terms, t.2.val=1
+
+end PEqualNP.ResolutionCover.ExplicitReal
+
 namespace PEqualNP.ResolutionCover.ExplicitReal.MaxAffineLift
 
 open DualRail (Instr run exists_minMax_suffix_of_hasLitSize)
@@ -258,7 +268,8 @@ private theorem denom_sum (C : Circuit V s) :
 
 private theorem block_parameter_small (taps : Fin n → Fin s) (zero : Fin s) (i : ℕ)
     (op : Instr) (slot : Fin 2) (a : ℚ)
-    (member : a ∈ (block (V := V) taps zero i op slot).parameters) : a.num.natAbs ≤ 1 := by
+    (member : a ∈ (block (V := V) taps zero i op slot).parameters) :
+    a.den=1 ∧ a.num.natAbs≤1 := by
   fin_cases slot <;> cases op <;> simp [block, Gate.parameters, unitWeight] at member
   all_goals first | (subst a; decide) | (rcases member with rfl | rfl <;> decide) |
     (split at member <;> subst a <;> decide)
@@ -305,14 +316,62 @@ private theorem graft_description (P : Circuit V s) (taps : Fin n → Fin s) (ze
     · obtain ⟨⟨i, slot⟩, rfl⟩ := (slotEquiv code.length).surjective j
       change a ∈ ((graft P taps zero code out).gates (atSlot s i slot)).parameters → _
       rw [gate_block]
-      exact fun h => (block_parameter_small taps zero i.val (code.get i) slot a h).trans Nat.one_le_two_pow
+      exact fun h => (block_parameter_small taps zero i.val (code.get i) slot a h).2.trans Nat.one_le_two_pow
 
-/-- On Boolean weights of fixed total, the Boolean evaluator needs only binary
-maximum and nonnegative affine rows with at most two arguments. -/
-theorem exists_fixed_sum_boolean_lift {V : Type} [Fintype V] (taps : Fin n → Bool ⊕ V)
+private def gate_has_unit_coefficients {j : ℕ} (gate : Gate V j) : Prop :=
+  match gate with
+  | .affine _ refs => ∀ t ∈ refs, t.2.val=1
+  | _ => True
+
+private theorem block_has_unit_coefficients (taps : Fin n → Fin s) (zero : Fin s) (i : ℕ)
+    (op : Instr) (slot : Fin 2) :
+    gate_has_unit_coefficients (block (V:=V) taps zero i op slot) := by
+  fin_cases slot <;> cases op <;> simp [block,gate_has_unit_coefficients,unitWeight]
+
+private theorem graft_integral_unit (P : Circuit V s) (taps : Fin n → Fin s) (zero : Fin s)
+    (code : List Instr) (out : ℕ) {A : ℕ} (one : 1≤A) (base : IntegralUnitParameters P A) :
+    IntegralUnitParameters (graft P taps zero code out) A := by
+  constructor
+  · intro a member
+    obtain ⟨l,chosen,inside⟩ := List.mem_flatten.mp member
+    obtain ⟨g,rfl⟩ := List.mem_ofFn.mp chosen
+    revert inside
+    refine Fin.addCases (motive := fun i =>
+      a ∈ ((graft P taps zero code out).gates i).parameters → a.den=1 ∧ a.num.natAbs≤A)
+      (fun i => ?_) (fun j => ?_) g
+    · rw [gate_prefix]
+      exact fun h => base.1 a (P.mem_parameters i h)
+    · obtain ⟨⟨i,slot⟩,rfl⟩ := (slotEquiv code.length).surjective j
+      change a ∈ ((graft P taps zero code out).gates (atSlot s i slot)).parameters →
+        a.den=1 ∧ a.num.natAbs≤A
+      rw [gate_block]
+      intro h
+      obtain ⟨den,small⟩ := block_parameter_small taps zero i.val (code.get i) slot a h
+      exact ⟨den,small.trans one⟩
+  · intro g
+    refine Fin.addCases (motive := fun j =>
+      ∀ (bias : ℚ) (terms : List (Fin j.val × Weight)),
+        (graft P taps zero code out).gates j = .affine bias terms → ∀ t ∈ terms, t.2.val=1)
+      (fun i => ?_) (fun j => ?_) g
+    · rw [gate_prefix]
+      exact base.2 i
+    · obtain ⟨⟨i,slot⟩,rfl⟩ := (slotEquiv code.length).surjective j
+      change ∀ (bias : ℚ) (terms : List (Fin (atSlot s i slot).val × Weight)),
+        (graft P taps zero code out).gates (atSlot s i slot) = .affine bias terms →
+          ∀ t ∈ terms, t.2.val=1
+      rw [gate_block]
+      intro bias terms same
+      have coefficients := block_has_unit_coefficients (V:=V) taps zero i.val (code.get i) slot
+      rw [same] at coefficients
+      exact coefficients
+
+/-- The fixed-rank Boolean evaluator has unit coefficients and integral
+parameters bounded in magnitude by the fixed input total plus two. -/
+theorem exists_fixed_sum_boolean_lift_integral {V : Type} [Fintype V] (taps : Fin n → Bool ⊕ V)
     {g : ℕ} {f : (Fin n → Bool) → Bool} (small : HasCircuitSize n f g)
     (k : ℕ) (kCap : k ≤ 2*Fintype.card V) :
     ∃ (s : ℕ) (C : Circuit V s), BinaryMaxAffine C ∧
+      IntegralUnitParameters C (k+2) ∧
       DescriptionBound C (MaxAffineInputRails.budget (Fintype.card V)+8*g) ∧
       ∀ w, (∀ v, w v=1 ∨ w v=2) → (∑ v, w v)=(k : ℝ) →
         eval C w C.output = bitValue (f (tappedBits taps (decodeWeights w))) := by
@@ -326,6 +385,8 @@ theorem exists_fixed_sum_boolean_lift {V : Type} [Fintype V] (taps : Fin n → B
   have cost : MaxAffineInputRails.budget (Fintype.card V)+4*code.length ≤
       MaxAffineInputRails.budget (Fintype.card V)+8*g := by omega
   refine ⟨_, C, graft_shape P.C pins P.zero code out P.shape,
+    graft_integral_unit P.C pins P.zero code out (A:=k+2) (by omega)
+      ⟨P.parameters_small,P.unit_coefficients⟩,
     ⟨bound.gates.trans cost, bound.references.trans cost, bound.denominatorBits.trans cost,
       fun a ha => (bound.numeratorAbs a ha).trans (Nat.pow_le_pow_right (by decide) cost)⟩, ?_⟩
   intro w binary total
@@ -362,5 +423,17 @@ theorem exists_fixed_sum_boolean_lift {V : Type} [Fintype V] (taps : Fin n → B
   change eval (graft P.C pins P.zero code out) w (graft P.C pins P.zero code out).output = _
   rw [eval_output P.C pins P.zero code out w (P.eval_zero w) bits, starts]
   exact correct b
+
+/-- On Boolean weights of fixed total, the Boolean evaluator needs only binary
+maximum and nonnegative affine rows with at most two arguments. -/
+theorem exists_fixed_sum_boolean_lift {V : Type} [Fintype V] (taps : Fin n → Bool ⊕ V)
+    {g : ℕ} {f : (Fin n → Bool) → Bool} (small : HasCircuitSize n f g)
+    (k : ℕ) (kCap : k ≤ 2*Fintype.card V) :
+    ∃ (s : ℕ) (C : Circuit V s), BinaryMaxAffine C ∧
+      DescriptionBound C (MaxAffineInputRails.budget (Fintype.card V)+8*g) ∧
+      ∀ w, (∀ v, w v=1 ∨ w v=2) → (∑ v, w v)=(k : ℝ) →
+        eval C w C.output = bitValue (f (tappedBits taps (decodeWeights w))) := by
+  obtain ⟨s,C,shape,_,desc,evaluates⟩ := exists_fixed_sum_boolean_lift_integral taps small k kCap
+  exact ⟨s,C,shape,desc,evaluates⟩
 
 end PEqualNP.ResolutionCover.ExplicitReal.MaxAffineLift

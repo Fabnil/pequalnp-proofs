@@ -1,0 +1,30 @@
+'PEqualNP.ResolutionCover.ExplicitReal.MaxAffineLift.exists_fixed_sum_boolean_lift_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.ExplicitReal.MaxAffineLift.exists_fixed_sum_boolean_lift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.exact_balanced_integral_unit_optimizers_of_ksat3_in_PPoly' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.exact_balanced_max_affine_optimizers_of_ksat3_in_PPoly' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.np_subset_pPoly_iff_balanced_max_affine_optimizers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.ScaledMaxPlus.exists_shared_minus_of_binary_max_affine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.ScaledMaxPlus.exists_unit_affine_of_shared_minus' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.exact_balanced_shared_minus_optimizers_of_ksat3_in_PPoly' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.np_subset_pPoly_iff_balanced_shared_minus_optimizers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.p_ne_np_of_no_balanced_shared_minus_optimizers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
