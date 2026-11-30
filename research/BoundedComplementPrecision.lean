@@ -10,7 +10,7 @@ from the same signal. Every pair consisting of the code and its complement
 belongs to an antichain, so a nondecreasing binary gate can read any table.
 
 Two serial complements can split the rank into quotient and remainder.
-Their alphabet sizes are sufficient when their product is at least n*K+1.
+Their alphabet sizes are sufficient when their product is at least n*K+1. The mixed-radix construction below handles any nonempty sequence of alphabets.
 
 Specializing to geometric rounding lets two such gates approximate the least
 and greatest weight of a perfect 3DM on the same fixed board. This is a gate
@@ -857,6 +857,720 @@ theorem finite_grid_tables_two_complements (inputAt : Fin n → V) (Q : Fin n �
   intro w
   exact layered_ranges inputAt Q mono F a b aPos bPos w enough
 
+/-- Product of the radices at positions `j` through `L - 1`. -/
+def tailCapacity {L : ℕ} (base : Fin L → ℕ) (j : ℕ) : ℕ :=
+  ∏ i ∈ Finset.univ.filter (fun i : Fin L => j ≤ i.val), base i
+
+@[simp] theorem tailCapacity_zero {L : ℕ} (base : Fin L → ℕ) :
+    tailCapacity base 0 = ∏ i, base i := by
+  simp [tailCapacity]
+
+@[simp] theorem tailCapacity_end {L : ℕ} (base : Fin L → ℕ) :
+    tailCapacity base L = 1 := by
+  unfold tailCapacity
+  apply Finset.prod_eq_one
+  intro i member
+  have h := (Finset.mem_filter.mp member).2
+  have fits := i.isLt
+  omega
+
+theorem tailCapacity_step {L : ℕ} (base : Fin L → ℕ) (i : Fin L) :
+    tailCapacity base i.val = base i * tailCapacity base (i.val+1) := by
+  let later := Finset.univ.filter (fun j : Fin L => i.val+1 ≤ j.val)
+  have splitTail : Finset.univ.filter (fun j : Fin L => i.val ≤ j.val) = insert i later := by
+    ext j
+    simp only [later, Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_insert, Fin.ext_iff]
+    omega
+  have notLater : i ∉ later := by
+    intro member
+    have h := (Finset.mem_filter.mp member).2
+    omega
+  unfold tailCapacity
+  rw [splitTail, Finset.prod_insert notLater]
+
+theorem tailCapacity_pos {L : ℕ} (base : Fin L → ℕ) (basePos : ∀ i, 0 < base i) (j : ℕ) :
+    0 < tailCapacity base j :=
+  Finset.prod_pos (fun i _ => basePos i)
+
+/-- Normalize digits so that radix two uses the two Boolean values. -/
+def digitDenominator (b : ℕ) : ℕ := max 1 (b-1)
+
+theorem digitDenominator_pos (b : ℕ) : 0 < digitDenominator b :=
+  Nat.zero_lt_one.trans_le (le_max_left _ _)
+
+theorem le_digitDenominator {b q : ℕ} (small : q < b) : q ≤ digitDenominator b :=
+  (show q ≤ b-1 by omega).trans (le_max_right _ _)
+
+@[simp] theorem digitDenominator_two : digitDenominator 2 = 1 := rfl
+
+theorem upperDigit_on_nat (m p R : ℕ) :
+    upperDigit m p (R : ℝ) = ((R / p : ℕ) : ℝ) / (m : ℝ) := by
+  unfold upperDigit
+  rw [Int.floor_div_natCast, Int.floor_natCast, ← Int.natCast_ediv, Int.cast_natCast]
+
+/-- The complement of the normalized quotient recovers the next remainder by an affine gate. -/
+theorem upperDigit_remainder (m p R : ℕ) (mPos : 0 < m) :
+    (R : ℝ) + (m : ℝ)*(p : ℝ)*(1 - upperDigit m p (R : ℝ)) - (m : ℝ)*(p : ℝ) =
+      ((R % p : ℕ) : ℝ) := by
+  have mNe : (m : ℝ) ≠ 0 := ne_of_gt (by exact_mod_cast mPos)
+  have splitRank : (p : ℝ)*((R / p : ℕ) : ℝ) + ((R % p : ℕ) : ℝ) = (R : ℝ) := by
+    exact_mod_cast Nat.div_add_mod R p
+  have cancel : (m : ℝ)*(((R / p : ℕ) : ℝ)/(m : ℝ)) = ((R / p : ℕ) : ℝ) := by
+    rw [mul_comm, div_mul_cancel₀ _ mNe]
+  rw [upperDigit_on_nat]
+  calc
+    _ = (R : ℝ) - (p : ℝ)*((m : ℝ)*(((R / p : ℕ) : ℝ)/(m : ℝ))) := by ring
+    _ = _ := by rw [cancel]; linarith only [splitRank]
+
+/-- Each scaled complement contributes its weight plus the change in the remaining rank. -/
+theorem mixedDigits_decode {L : ℕ} (base : Fin L → ℕ) (R : ℕ → ℕ)
+    (step : ∀ i : Fin L, R (i.val+1) = R i.val % tailCapacity base (i.val+1))
+    (endZero : R L = 0) :
+    let W (i : Fin L) : ℝ := (digitDenominator (base i) : ℝ)*(tailCapacity base (i.val+1) : ℝ)
+    (∑ i : Fin L, W i*(1 - upperDigit (digitDenominator (base i)) (tailCapacity base (i.val+1))
+      (R i.val : ℝ))) = (∑ i : Fin L, W i) - (R 0 : ℝ) := by
+  let W (i : Fin L) : ℝ := (digitDenominator (base i) : ℝ)*(tailCapacity base (i.val+1) : ℝ)
+  let u (i : Fin L) := 1 - upperDigit (digitDenominator (base i)) (tailCapacity base (i.val+1))
+    (R i.val : ℝ)
+  change (∑ i : Fin L, W i*u i) = (∑ i : Fin L, W i) - (R 0 : ℝ)
+  have term (i : Fin L) : W i*u i = W i+((R (i.val+1) : ℝ) - (R i.val : ℝ)) := by
+    have digit := upperDigit_remainder (digitDenominator (base i)) (tailCapacity base (i.val+1))
+      (R i.val) (digitDenominator_pos _)
+    rw [← step i] at digit
+    change (R i.val : ℝ) + W i*u i - W i = (R (i.val+1) : ℝ) at digit
+    linarith only [digit]
+  have telescope : (∑ i : Fin L, ((R (i.val+1) : ℝ) - (R i.val : ℝ))) = -(R 0 : ℝ) := by
+    rw [Fin.sum_univ_eq_sum_range (fun j : ℕ => (R (j+1) : ℝ) - (R j : ℝ)),
+      Finset.sum_range_sub (fun j : ℕ => (R j : ℝ)) L, endZero, Nat.cast_zero, zero_sub]
+  calc
+    _ = ∑ i : Fin L, (W i+((R (i.val+1) : ℝ) - (R i.val : ℝ))) :=
+      Finset.sum_congr rfl (fun i _ => term i)
+    _ = _ := by rw [Finset.sum_add_distrib, telescope, sub_eq_add_neg]
+
+
+section MixedRadix
+
+variable {d : ℕ}
+
+private abbrev mixedSize (n d p : ℕ) := n+n+(2+((d+1)*3+(1+p)))
+
+private def mixedRaw (i : Fin n) : Fin (mixedSize n d p) :=
+  (i.castAdd n).castAdd (2+((d+1)*3+(1+p)))
+
+private def mixedInputDigit (i : Fin n) : Fin (mixedSize n d p) :=
+  (Fin.natAdd n i).castAdd (2+((d+1)*3+(1+p)))
+
+private def mixedHead (n d : ℕ) (i : Fin 2) : Fin (mixedSize n d p) :=
+  Fin.natAdd (n+n) (i.castAdd ((d+1)*3+(1+p)))
+
+private def mixedSlot (i : Fin (d+1)) (k : Fin 3) : Fin ((d+1)*3) :=
+  ⟨i.val*3+k.val, by have := i.isLt; have := k.isLt; omega⟩
+
+private theorem mixedSlot_div (i : Fin (d+1)) (k : Fin 3) : (mixedSlot i k).divNat = i := by
+  apply Fin.ext
+  change (i.val*3+k.val)/3 = i.val
+  have := k.isLt
+  omega
+
+private theorem mixedSlot_mod (i : Fin (d+1)) (k : Fin 3) : (mixedSlot i k).val % 3 = k.val := by
+  change (i.val*3+k.val)%3 = k.val
+  have := k.isLt
+  omega
+
+private def mixedSlotWire (n : ℕ) (r : Fin ((d+1)*3)) : Fin (mixedSize n d p) :=
+  Fin.natAdd (n+n) (Fin.natAdd 2 (r.castAdd (1+p)))
+
+private def mixedDigitWire (n : ℕ) (i : Fin (d+1)) : Fin (mixedSize n d p) :=
+  mixedSlotWire n (mixedSlot i 0)
+
+private def mixedNotWire (n : ℕ) (i : Fin (d+1)) : Fin (mixedSize n d p) :=
+  mixedSlotWire n (mixedSlot i 1)
+
+private def mixedRankWire (n : ℕ) (i : Fin (d+2)) : Fin (mixedSize n d p) :=
+  ⟨n+n+(1+i.val*3), by have := i.isLt; unfold mixedSize; omega⟩
+
+private theorem mixedRank_start (n d : ℕ) :
+    mixedRankWire (d := d) (p := p) n 0 = mixedHead n d 1 := by rfl
+
+private theorem mixedRank_next (n : ℕ) (i : Fin (d+1)) :
+    mixedRankWire (p := p) n i.succ = mixedSlotWire n (mixedSlot i 2) := by
+  apply Fin.ext
+  change n+n+(1+(i.val+1)*3) = n+n+(2+(i.val*3+2))
+  omega
+
+private def mixedBack (n d : ℕ) : Fin (mixedSize n d p) :=
+  Fin.natAdd (n+n) (Fin.natAdd 2 (Fin.natAdd ((d+1)*3) ((0 : Fin 1).castAdd p)))
+
+private def mixedOut (n d : ℕ) (j : Fin p) : Fin (mixedSize n d p) :=
+  Fin.natAdd (n+n) (Fin.natAdd 2 (Fin.natAdd ((d+1)*3) (Fin.natAdd 1 j)))
+
+private def pointWeight {l : ℕ} (i : Fin l) (c : ℝ) (j : Fin l) : ℝ := if j=i then c else 0
+
+private theorem pointWeight_nonneg {l : ℕ} (i : Fin l) {c : ℝ} (nonneg : 0 ≤ c) (j : Fin l) :
+    0 ≤ pointWeight i c j := by
+  by_cases same : j=i <;> simp [pointWeight,same,nonneg]
+
+private theorem sum_pointWeight {l : ℕ} (i : Fin l) (c : ℝ) (f : Fin l → ℝ) :
+    (∑ j, pointWeight i c j*f j) = c*f i := by
+  classical
+  simp [pointWeight,ite_mul]
+
+private def mixedRankArg (n : ℕ) (r : Fin ((d+1)*3)) : Fin (n+n+(2+r.val)) :=
+  ⟨n+n+(1+r.val/3*3), by omega⟩
+
+private def mixedPrevArg (n : ℕ) (r : Fin ((d+1)*3)) : Fin (n+n+(2+r.val)) :=
+  ⟨n+n+(1+r.val), by omega⟩
+
+private noncomputable def mixedCoeff (base : Fin (d+1) → ℕ) (i : Fin (d+1)) : ℝ :=
+  (digitDenominator (base i):ℝ)*(tailCapacity base (i.val+1):ℝ)
+
+private theorem mixedCoeff_pos (base : Fin (d+1) → ℕ) (positive : ∀ i, 0 < base i) (i : Fin (d+1)) :
+    0 < mixedCoeff base i := by
+  unfold mixedCoeff
+  exact mul_pos (by exact_mod_cast digitDenominator_pos (base i))
+    (by exact_mod_cast tailCapacity_pos base positive (i.val+1))
+
+private noncomputable def mixedHeadGate (n K : ℕ) (i : Fin 2) : Gate V (n+n+i.val) :=
+  match i with
+  | ⟨0,_⟩ => .mono (.affine 0 (inputWeights (codeWeight K))
+      (inputWeights_nonneg _ (codeWeight_nonneg K)))
+  | ⟨1,_⟩ => .mono (.affine 0 (rankWeights n) (rankWeights_nonneg n))
+  | ⟨i+2,bad⟩ => False.elim (by omega)
+
+private noncomputable def mixedStepGateAt (n : ℕ) (base : Fin (d+1) → ℕ)
+    (positive : ∀ i, 0 < base i) (r : Fin ((d+1)*3)) (i : Fin (d+1)) :
+    Gate V (n+n+(2+r.val)) :=
+  let scaleDigit := digitDenominator (base i)
+  if r.val % 3 = 0 then
+    if i.val = d then
+      .mono (.affine 0 (pointWeight (mixedRankArg n r) (1/(scaleDigit:ℝ)))
+        (pointWeight_nonneg _ (by positivity)))
+    else
+      .mono (.nonlinear (fun z => upperDigit scaleDigit (tailCapacity base (i.val+1)) z.1)
+        (fun _ _ ordered => upperDigit_mono _ _ (digitDenominator_pos _) (tailCapacity_pos base positive _) ordered.1)
+        (mixedRankArg n r) (mixedRankArg n r))
+  else if r.val % 3 = 1 then
+    .neg (mixedPrevArg n r)
+  else
+    .mono (.affine (-mixedCoeff base i)
+      (fun u => pointWeight (mixedRankArg n r) 1 u+pointWeight (mixedPrevArg n r) (mixedCoeff base i) u)
+      (fun u => add_nonneg (pointWeight_nonneg _ zero_le_one _) (pointWeight_nonneg _ (mixedCoeff_pos base positive i).le _)))
+
+private noncomputable def mixedStepGate (n : ℕ) (base : Fin (d+1) → ℕ)
+    (positive : ∀ i, 0 < base i) (r : Fin ((d+1)*3)) : Gate V (n+n+(2+r.val)) :=
+  mixedStepGateAt n base positive r r.divNat
+
+private def mixedNotBeforeBack (n : ℕ) (i : Fin (d+1)) : Fin (n+n+(2+(d+1)*3)) :=
+  ⟨n+n+(2+(mixedSlot i 1).val), by
+    have limit := (mixedSlot i 1).isLt
+    omega⟩
+
+private noncomputable def mixedBackWeights (n K : ℕ) (base : Fin (d+1) → ℕ) :
+    Fin (n+n+(2+(d+1)*3)) → ℝ :=
+  fun j => Fin.addCases (inputWeights (fun i : Fin n => scale n K-codeWeight K i))
+      (fun _ : Fin (2+(d+1)*3) => 0) j +
+    ∑ i, pointWeight (mixedNotBeforeBack n i) (scale n K*mixedCoeff base i) j
+
+private theorem mixedBackWeights_nonneg (n K : ℕ) (base : Fin (d+1) → ℕ) (positive : ∀ i, 0 < base i)
+    (j : Fin (n+n+(2+(d+1)*3))) : 0 ≤ mixedBackWeights n K base j := by
+  have prefixNonneg (u : Fin (n+n+(2+(d+1)*3))) :
+      (0:ℝ) ≤ (Fin.addCases (inputWeights (fun i : Fin n => scale n K-codeWeight K i))
+        (fun _ : Fin (2+(d+1)*3) => 0) u) := by
+    refine Fin.addCases ?_ ?_ u
+    · intro k
+      simpa only [Fin.addCases_left] using inputWeights_nonneg _ (fun i => sub_nonneg.mpr (codeWeight_le K i)) k
+    · intro k
+      simp only [Fin.addCases_right,le_refl]
+  exact add_nonneg (prefixNonneg j) (Finset.sum_nonneg fun i _ =>
+    pointWeight_nonneg _ (mul_nonneg (scale_pos n K).le (mixedCoeff_pos base positive i).le) _)
+
+private noncomputable def mixedTailGate (n K : ℕ) (base : Fin (d+1) → ℕ) (positive : ∀ i, 0 < base i)
+    (F : Fin p → (Fin n → Fin (K+1)) → ℝ) (i : Fin (1+p)) :
+    Gate V (n+n+(2+((d+1)*3+i.val))) :=
+  Fin.addCases (motive := fun i : Fin (1+p) => Gate V (n+n+(2+((d+1)*3+i.val))))
+    (fun j : Fin 1 => match j with
+      | ⟨0,_⟩ => .mono (.affine (1-scale n K*(∑ k, mixedCoeff base k))
+          (mixedBackWeights n K base) (mixedBackWeights_nonneg n K base positive))
+      | ⟨j+1,impossible⟩ => False.elim (by omega))
+    (fun j : Fin p => .mono (.nonlinear (decoder (F j)) (decoder_mono (F j))
+      ⟨n+n, by change n+n < n+n+(2+((d+1)*3+(1+j.val))); omega⟩
+      ⟨n+n+(2+(d+1)*3), by change n+n+(2+(d+1)*3) < n+n+(2+((d+1)*3+(1+j.val))); omega⟩)) i
+
+private noncomputable def mixedCircuit (inputAt : Fin n → V) (Q : Fin n → ℝ → Fin (K+1))
+    (mono : ∀ i, Monotone (Q i)) (F : Fin p → (Fin n → Fin (K+1)) → ℝ)
+    (base : Fin (d+1) → ℕ) (positive : ∀ i, 0 < base i) : Circuit V (mixedSize n d p) where
+  gates := Fin.addCases (motive := fun g => Gate V g.val)
+    (Fin.addCases (motive := fun g => Gate V g.val)
+      (fun i => .mono (.input (inputAt i))) (fun i => digitGate Q mono i))
+    (Fin.addCases (motive := fun i => Gate V (n+n+i.val)) (mixedHeadGate n K)
+      (Fin.addCases (motive := fun r => Gate V (n+n+(2+r.val))) (mixedStepGate n base positive)
+        (mixedTailGate n K base positive F)))
+  output := mixedHead n d 0
+
+section MixedCircuit
+
+variable (inputAt : Fin n → V) (Q : Fin n → ℝ → Fin (K+1)) (mono : ∀ i, Monotone (Q i))
+  (F : Fin p → (Fin n → Fin (K+1)) → ℝ) (base : Fin (d+1) → ℕ) (positive : ∀ i, 0 < base i)
+
+local notation "M" => mixedCircuit inputAt Q mono F base positive
+
+private theorem mixed_gate_raw (i : Fin n) : (M).gates (mixedRaw i) = .mono (.input (inputAt i)) := by
+  simp only [mixedCircuit,mixedRaw,Fin.addCases_left]
+
+private theorem mixed_gate_input_digit (i : Fin n) : (M).gates (mixedInputDigit i) = digitGate Q mono i := by
+  simp only [mixedCircuit,mixedInputDigit,Fin.addCases_left,Fin.addCases_right]
+
+private theorem mixed_gate_head (i : Fin 2) : (M).gates (mixedHead n d i) = mixedHeadGate n K i := by
+  simp only [mixedCircuit,mixedHead,Fin.addCases_left,Fin.addCases_right]
+
+private theorem mixed_gate_slot (r : Fin ((d+1)*3)) :
+    (M).gates (mixedSlotWire n r) = mixedStepGate n base positive r := by
+  simp only [mixedCircuit,mixedSlotWire,Fin.addCases_left,Fin.addCases_right]
+
+private theorem mixed_gate_back : (M).gates (mixedBack n d) = .mono (.affine
+    (1-scale n K*(∑ k, mixedCoeff base k)) (mixedBackWeights n K base) (mixedBackWeights_nonneg n K base positive)) := by
+  simp only [mixedCircuit,mixedBack,Fin.addCases_left,Fin.addCases_right,mixedTailGate]
+
+private theorem mixed_read_is_not (j : Fin p) : (M).isNot (mixedOut n d j) = false := by
+  simp only [Circuit.isNot,mixedCircuit,mixedOut,Fin.addCases_right,mixedTailGate]
+
+private theorem mixed_slot_is_not (r : Fin ((d+1)*3)) :
+    (M).isNot (mixedSlotWire n r) = decide (r.val%3 = 1) := by
+  rw [Circuit.isNot,mixed_gate_slot]
+  by_cases zero : r.val%3 = 0
+  · by_cases last : r.val/3 = d <;> simp [mixedStepGate,mixedStepGateAt,zero,last]
+  · by_cases one : r.val%3 = 1 <;> simp [mixedStepGate,mixedStepGateAt,zero,one]
+
+
+private theorem mixed_notGates :
+    (M).notGates = Finset.univ.image (mixedNotWire (d := d) (p := p) n) := by
+  ext g
+  constructor
+  · intro member
+    refine Fin.addCases (motive := fun g => g ∈ (M).notGates →
+      g ∈ Finset.univ.image (mixedNotWire (d := d) (p := p) n)) ?_ ?_ g member
+    · intro first
+      refine Fin.addCases (motive := fun i => i.castAdd (2+((d+1)*3+(1+p))) ∈ (M).notGates →
+        i.castAdd (2+((d+1)*3+(1+p))) ∈ Finset.univ.image (mixedNotWire (d := d) (p := p) n))
+        ?_ ?_ first
+      · intro i h
+        change mixedRaw i ∈ (M).notGates at h
+        simp [Circuit.isNot,mixed_gate_raw] at h
+      · intro i h
+        change mixedInputDigit i ∈ (M).notGates at h
+        simp [Circuit.isNot,mixed_gate_input_digit,digitGate] at h
+    · intro tail
+      refine Fin.addCases (motive := fun i => Fin.natAdd (n+n) i ∈ (M).notGates →
+        Fin.natAdd (n+n) i ∈ Finset.univ.image (mixedNotWire (d := d) (p := p) n)) ?_ ?_ tail
+      · intro i h
+        change mixedHead n d i ∈ (M).notGates at h
+        fin_cases i <;> simp [Circuit.isNot,mixed_gate_head,mixedHeadGate] at h
+      · intro rest
+        refine Fin.addCases (motive := fun i => Fin.natAdd (n+n) (Fin.natAdd 2 i) ∈ (M).notGates →
+          Fin.natAdd (n+n) (Fin.natAdd 2 i) ∈ Finset.univ.image (mixedNotWire (d := d) (p := p) n))
+          ?_ ?_ rest
+        · intro r h
+          change mixedSlotWire n r ∈ (M).notGates at h
+          change mixedSlotWire n r ∈ Finset.univ.image (mixedNotWire n)
+          have modOne : r.val%3 = 1 := by simpa only [Circuit.mem_notGates,mixed_slot_is_not,decide_eq_true_eq] using h
+          have recover : r = mixedSlot r.divNat 1 := by
+            apply Fin.ext
+            change r.val = r.val/3*3+1
+            omega
+          rw [recover]
+          exact Finset.mem_image_of_mem (mixedNotWire n) (Finset.mem_univ r.divNat)
+        · intro suffix
+          refine Fin.addCases (motive := fun i =>
+            Fin.natAdd (n+n) (Fin.natAdd 2 (Fin.natAdd ((d+1)*3) i)) ∈ (M).notGates →
+            Fin.natAdd (n+n) (Fin.natAdd 2 (Fin.natAdd ((d+1)*3) i)) ∈
+              Finset.univ.image (mixedNotWire (d := d) (p := p) n)) ?_ ?_ suffix
+          · intro last h
+            fin_cases last
+            change mixedBack n d ∈ (M).notGates at h
+            simp [Circuit.isNot,mixed_gate_back] at h
+          · intro j h
+            change mixedOut n d j ∈ (M).notGates at h
+            simp [mixed_read_is_not] at h
+  · intro member
+    obtain ⟨i,_,rfl⟩ := Finset.mem_image.mp member
+    simp only [mixedNotWire,Circuit.mem_notGates,mixed_slot_is_not,mixedSlot_mod,Fin.val_one,
+      decide_true]
+
+private def mixedFloorWire (n : ℕ) (i : Fin d) : Fin (mixedSize n d p) :=
+  mixedDigitWire n i.castSucc
+
+private theorem mixed_slot_is_nonlinear (r : Fin ((d+1)*3)) :
+    (M).isNonlinear (mixedSlotWire n r) = decide (r.val%3 = 0 ∧ r.divNat.val ≠ d) := by
+  rw [Circuit.isNonlinear,mixed_gate_slot]
+  by_cases isQuotient : r.val%3 = 0
+  · by_cases last : r.val/3 = d <;> simp [mixedStepGate,mixedStepGateAt,isQuotient,last]
+  · by_cases isNot : r.val%3 = 1 <;> simp [mixedStepGate,mixedStepGateAt,isQuotient,isNot]
+
+private theorem mixed_nonlinearGates : (M).nonlinearGates.card ≤ n+p+d := by
+  let left := Finset.univ.image (mixedInputDigit : Fin n → Fin (mixedSize n d p))
+  let right := Finset.univ.image (mixedOut n d : Fin p → Fin (mixedSize n d p))
+  let floors := Finset.univ.image (mixedFloorWire n : Fin d → Fin (mixedSize n d p))
+  have subset : (M).nonlinearGates ⊆ (left ∪ right) ∪ floors := by
+    intro g
+    refine Fin.addCases (motive := fun g => g ∈ (M).nonlinearGates → g ∈ (left ∪ right) ∪ floors) ?_ ?_ g
+    · intro first
+      refine Fin.addCases (motive := fun i => i.castAdd (2+((d+1)*3+(1+p))) ∈ (M).nonlinearGates →
+        i.castAdd (2+((d+1)*3+(1+p))) ∈ (left ∪ right) ∪ floors) ?_ ?_ first
+      · intro i h
+        change mixedRaw i ∈ (M).nonlinearGates at h
+        simp [Circuit.isNonlinear,mixed_gate_raw] at h
+      · intro i _
+        exact Finset.mem_union_left _ (Finset.mem_union_left _ (Finset.mem_image_of_mem _ (Finset.mem_univ i)))
+    · intro tail
+      refine Fin.addCases (motive := fun i => Fin.natAdd (n+n) i ∈ (M).nonlinearGates →
+        Fin.natAdd (n+n) i ∈ (left ∪ right) ∪ floors) ?_ ?_ tail
+      · intro i h
+        change mixedHead n d i ∈ (M).nonlinearGates at h
+        fin_cases i <;> simp [Circuit.isNonlinear,mixed_gate_head,mixedHeadGate] at h
+      · intro rest
+        refine Fin.addCases (motive := fun i => Fin.natAdd (n+n) (Fin.natAdd 2 i) ∈ (M).nonlinearGates →
+          Fin.natAdd (n+n) (Fin.natAdd 2 i) ∈ (left ∪ right) ∪ floors) ?_ ?_ rest
+        · intro r h
+          change mixedSlotWire n r ∈ (M).nonlinearGates at h
+          obtain ⟨modZero,notLast⟩ : r.val%3 = 0 ∧ r.divNat.val ≠ d := by
+            simpa only [Circuit.mem_nonlinearGates,mixed_slot_is_nonlinear,decide_eq_true_eq] using h
+          let i : Fin d := ⟨r.divNat.val, by have := r.divNat.isLt; omega⟩
+          have rEq : r = mixedSlot i.castSucc 0 := by
+            apply Fin.ext
+            change r.val = r.val/3*3
+            omega
+          change mixedSlotWire n r ∈ (left ∪ right) ∪ floors
+          rw [rEq]
+          exact Finset.mem_union_right _ (Finset.mem_image_of_mem (mixedFloorWire n) (Finset.mem_univ i))
+        · intro suffix
+          refine Fin.addCases (motive := fun i =>
+            Fin.natAdd (n+n) (Fin.natAdd 2 (Fin.natAdd ((d+1)*3) i)) ∈ (M).nonlinearGates →
+            Fin.natAdd (n+n) (Fin.natAdd 2 (Fin.natAdd ((d+1)*3) i)) ∈ (left ∪ right) ∪ floors) ?_ ?_ suffix
+          · intro last h
+            fin_cases last
+            change mixedBack n d ∈ (M).nonlinearGates at h
+            simp [Circuit.isNonlinear,mixed_gate_back] at h
+          · intro j _
+            exact Finset.mem_union_left _ (Finset.mem_union_right _ (Finset.mem_image_of_mem _ (Finset.mem_univ j)))
+  have leftCount : left.card ≤ n := Finset.card_image_le.trans (by simp)
+  have rightCount : right.card ≤ p := Finset.card_image_le.trans (by simp)
+  have floorCount : floors.card ≤ d := Finset.card_image_le.trans (by simp)
+  exact (Finset.card_le_card subset).trans ((Finset.card_union_le _ _).trans
+    (Nat.add_le_add ((Finset.card_union_le _ _).trans (Nat.add_le_add leftCount rightCount)) floorCount))
+
+
+private theorem mixed_child_rank (i : Fin (d+1)) (k : Fin 3) :
+    child (mixedSlotWire (p := p) n (mixedSlot i k)) (mixedRankArg n (mixedSlot i k)) =
+      mixedRankWire n i.castSucc := by
+  apply Fin.ext
+  change n+n+(1+(i.val*3+k.val)/3*3) = n+n+(1+i.val*3)
+  have := k.isLt
+  omega
+
+private theorem mixed_child_prev_digit (i : Fin (d+1)) :
+    child (mixedNotWire (p := p) n i) (mixedPrevArg n (mixedSlot i 1)) = mixedDigitWire n i := by
+  apply Fin.ext
+  change n+n+(1+(i.val*3+1)) = n+n+(2+(i.val*3+0))
+  omega
+
+private theorem mixed_child_prev_not (i : Fin (d+1)) :
+    child (mixedSlotWire (p := p) n (mixedSlot i 2)) (mixedPrevArg n (mixedSlot i 2)) =
+      mixedNotWire n i := by
+  apply Fin.ext
+  change n+n+(1+(i.val*3+2)) = n+n+(2+(i.val*3+1))
+  omega
+
+private theorem mixed_gate_not (i : Fin (d+1)) :
+    (M).gates (mixedNotWire n i) = .neg (mixedPrevArg n (mixedSlot i 1)) := by
+  unfold mixedNotWire
+  rw [mixed_gate_slot,mixedStepGate,mixedStepGateAt,mixedSlot_mod]
+  rfl
+
+private theorem mixed_eval_input_digit (w : V → ℝ) (i : Fin n) :
+    eval M w (mixedInputDigit i) = ((Q i (w (inputAt i))).val:ℝ) := by
+  rw [eval,mixed_gate_input_digit]
+  change ((Q i (eval M w (mixedRaw i))).val:ℝ) = _
+  rw [eval,mixed_gate_raw]
+
+private theorem mixed_sum_digits (w : V → ℝ) (a : Fin n → ℝ) :
+    (∑ i : Fin (n+n), inputWeights a i * eval M w (i.castAdd (2+((d+1)*3+(1+p))))) =
+      ∑ i, a i * ((Q i (w (inputAt i))).val:ℝ) := by
+  rw [Fin.sum_univ_add]
+  simp only [inputWeights,Fin.addCases_left,Fin.addCases_right,zero_mul,Finset.sum_const_zero,zero_add]
+  change (∑ i : Fin n, a i*eval M w (mixedInputDigit i)) = _
+  simp only [mixed_eval_input_digit]
+
+private theorem mixed_eval_packed (w : V → ℝ) :
+    eval M w (mixedHead n d 0) = realCode (fun i => Q i (w (inputAt i))) := by
+  rw [eval,mixed_gate_head]
+  change 0+(∑ i : Fin (n+n), inputWeights (codeWeight K) i*
+    eval M w (i.castAdd (2+((d+1)*3+(1+p))))) = _
+  rw [zero_add,mixed_sum_digits,weightedCode]
+
+private theorem mixed_eval_initial (w : V → ℝ) :
+    eval M w (mixedRankWire n (0 : Fin (d+2))) = (totalRank inputAt Q w:ℝ) := by
+  rw [mixedRank_start,eval,mixed_gate_head]
+  change 0+(∑ i : Fin (n+n+1), rankWeights n i*eval M w (child (mixedHead n d 1) i)) = _
+  rw [zero_add,Fin.sum_univ_castSucc]
+  simp only [rankWeights,Fin.lastCases_castSucc,Fin.lastCases_last,zero_mul,add_zero]
+  change (∑ i : Fin (n+n), inputWeights (fun _ : Fin n => 1) i*
+    eval M w (i.castAdd (2+((d+1)*3+(1+p))))) = _
+  rw [mixed_sum_digits]
+  simp [totalRank]
+
+private theorem mixed_eval_quotient (w : V → ℝ) (i : Fin (d+1)) (R : ℕ)
+    (rank : eval M w (mixedRankWire n i.castSucc) = (R:ℝ)) :
+    eval M w (mixedDigitWire n i) =
+      upperDigit (digitDenominator (base i)) (tailCapacity base (i.val+1)) (R:ℝ) := by
+  rw [mixedDigitWire,eval,mixed_gate_slot,mixedStepGate,mixedSlot_div,mixedStepGateAt,mixedSlot_mod]
+  simp only [Fin.val_zero,ite_true]
+  by_cases last : i.val = d
+  · rw [ite_eq_left last]
+    change 0+(∑ j, pointWeight (mixedRankArg n (mixedSlot i 0))
+      (1/(digitDenominator (base i):ℝ)) j*eval M w (child (mixedSlotWire n (mixedSlot i 0)) j)) = _
+    rw [zero_add,sum_pointWeight,mixed_child_rank,rank,last,tailCapacity_end,upperDigit_on_nat,Nat.div_one]
+    ring
+  · rw [ite_eq_right last]
+    change upperDigit (digitDenominator (base i)) (tailCapacity base (i.val+1))
+      (eval M w (child (mixedSlotWire n (mixedSlot i 0)) (mixedRankArg n (mixedSlot i 0)))) = _
+    rw [mixed_child_rank,rank]
+
+private theorem mixed_eval_not (w : V → ℝ) (i : Fin (d+1)) (R : ℕ)
+    (rank : eval M w (mixedRankWire n i.castSucc) = (R:ℝ)) :
+    eval M w (mixedNotWire n i) =
+      1-upperDigit (digitDenominator (base i)) (tailCapacity base (i.val+1)) (R:ℝ) := by
+  rw [eval,mixed_gate_not]
+  change 1-eval M w (child (mixedNotWire n i) (mixedPrevArg n (mixedSlot i 1))) = _
+  rw [mixed_child_prev_digit,mixed_eval_quotient inputAt Q mono F base positive w i R rank]
+
+private theorem mixed_eval_remainder (w : V → ℝ) (i : Fin (d+1)) :
+    eval M w (mixedRankWire n i.succ) =
+      eval M w (mixedRankWire n i.castSucc)+mixedCoeff base i*eval M w (mixedNotWire n i)-mixedCoeff base i := by
+  rw [mixedRank_next,eval,mixed_gate_slot,mixedStepGate,mixedSlot_div,mixedStepGateAt,mixedSlot_mod]
+  simp only [Fin.val_two,show (2:ℕ) ≠ 0 by decide,show (2:ℕ) ≠ 1 by decide,ite_false]
+  change -mixedCoeff base i+(∑ j, (pointWeight (mixedRankArg n (mixedSlot i 2)) 1 j+
+    pointWeight (mixedPrevArg n (mixedSlot i 2)) (mixedCoeff base i) j) *
+      eval M w (child (mixedSlotWire n (mixedSlot i 2)) j)) = _
+  simp only [add_mul,Finset.sum_add_distrib,sum_pointWeight,one_mul]
+  rw [mixed_child_rank,mixed_child_prev_not]
+  ring
+
+private def mixedRemainders (base : Fin (d+1) → ℕ) (R : ℕ) : ℕ → ℕ
+  | 0 => R
+  | j+1 => mixedRemainders base R j % tailCapacity base (j+1)
+
+private theorem mixed_eval_rank (w : V → ℝ) (i : Fin (d+2)) :
+    eval M w (mixedRankWire n i) = (mixedRemainders base (totalRank inputAt Q w) i.val:ℝ) := by
+  refine Fin.induction ?_ ?_ i
+  · rw [mixed_eval_initial]
+    rfl
+  · intro j before
+    let R := mixedRemainders base (totalRank inputAt Q w) j.val
+    change eval M w (mixedRankWire n j.castSucc) = (R:ℝ) at before
+    rw [mixed_eval_remainder,before,mixed_eval_not inputAt Q mono F base positive w j R before]
+    change (R:ℝ)+mixedCoeff base j*
+      (1-upperDigit (digitDenominator (base j)) (tailCapacity base (j.val+1)) (R:ℝ))-
+        mixedCoeff base j = ((R % tailCapacity base (j.val+1):ℕ):ℝ)
+    exact upperDigit_remainder _ _ R (digitDenominator_pos _)
+
+private theorem mixed_eval_all_nots (w : V → ℝ) (i : Fin (d+1)) :
+    eval M w (mixedNotWire n i) = 1-upperDigit (digitDenominator (base i)) (tailCapacity base (i.val+1))
+      (mixedRemainders base (totalRank inputAt Q w) i.val:ℝ) :=
+  mixed_eval_not inputAt Q mono F base positive w i _ (mixed_eval_rank inputAt Q mono F base positive w i.castSucc)
+
+private theorem mixed_eval_back (w : V → ℝ) :
+    eval M w (mixedBack n d) = 1-realCode (fun i => Q i (w (inputAt i))) := by
+  let previous (i : Fin (n+n+(2+(d+1)*3))) := eval M w (child (mixedBack n d) i)
+  let pad := (inputWeights (fun i : Fin n => scale n K-codeWeight K i))
+  have baseSum : (∑ i, (Fin.addCases pad (fun _ : Fin (2+(d+1)*3) => (0:ℝ)) i)*previous i) =
+      scale n K*(totalRank inputAt Q w:ℝ)-realCode (fun i => Q i (w (inputAt i))) := by
+    rw [Fin.sum_univ_add]
+    simp only [Fin.addCases_left,Fin.addCases_right,zero_mul,Finset.sum_const_zero,add_zero]
+    change (∑ i : Fin (n+n), inputWeights (fun i => scale n K-codeWeight K i) i *
+      eval M w (i.castAdd (2+((d+1)*3+(1+p))))) = _
+    rw [mixed_sum_digits,← weightedCode]
+    simp only [sub_mul,Finset.sum_sub_distrib,←Finset.mul_sum,←Nat.cast_sum]
+    rfl
+  have invertSum : (∑ j, (∑ i, pointWeight (mixedNotBeforeBack n i) (scale n K*mixedCoeff base i) j)*previous j) =
+      scale n K*((∑ i, mixedCoeff base i)-(totalRank inputAt Q w:ℝ)) := by
+    simp_rw [Finset.sum_mul]
+    rw [Finset.sum_comm]
+    simp only [sum_pointWeight]
+    change (∑ i, scale n K*mixedCoeff base i*eval M w (mixedNotWire n i)) = _
+    have extract : (∑ i : Fin (d+1), scale n K*mixedCoeff base i*eval M w (mixedNotWire n i)) =
+        scale n K*(∑ i, mixedCoeff base i*eval M w (mixedNotWire n i)) := by
+      rw [Finset.mul_sum]
+      exact Finset.sum_congr rfl (fun _ _ => by ring)
+    rw [extract]
+    let R := mixedRemainders base (totalRank inputAt Q w)
+    have lastZero : R (d+1) = 0 := by
+      dsimp only [R]
+      rw [mixedRemainders,tailCapacity_end,Nat.mod_one]
+    have decoded := mixedDigits_decode base R (fun _ => rfl) lastZero
+    apply congrArg (fun x : ℝ => scale n K*x)
+    simpa only [mixed_eval_all_nots,mixedCoeff,R,mixedRemainders] using decoded
+  rw [eval,mixed_gate_back]
+  change 1-scale n K*(∑ i, mixedCoeff base i)+(∑ j, mixedBackWeights n K base j*previous j) = _
+  simp only [mixedBackWeights,add_mul,Finset.sum_add_distrib]
+  rw [show (∑ i, (Fin.addCases pad (fun _ : Fin (2+(d+1)*3) => (0:ℝ)) i)*previous i) =
+    scale n K*(totalRank inputAt Q w:ℝ)-realCode (fun i => Q i (w (inputAt i))) from baseSum, invertSum]
+  ring
+
+private theorem mixed_eval_output (w : V → ℝ) (j : Fin p) :
+    eval M w (mixedOut n d j) = F j (fun i => Q i (w (inputAt i))) := by
+  rw [eval]
+  simp only [mixedCircuit,mixedOut,Fin.addCases_right,mixedTailGate]
+  change decoder (F j) (eval M w (mixedHead n d 0), eval M w (mixedBack n d)) = _
+  rw [mixed_eval_packed,mixed_eval_back]
+  exact decoder_at_code (F j) _
+
+
+private theorem positive_pointWeight_filter {m : ℕ} (i : Fin m) (c : ℝ) (positive : 0 < c) :
+    (Finset.univ.filter (fun j => 0 < pointWeight i c j)) = {i} := by
+  ext j
+  simp only [Finset.mem_filter,Finset.mem_univ,true_and,Finset.mem_singleton]
+  by_cases same : j=i <;> simp [pointWeight,same,positive]
+
+private theorem positive_pairWeight_filter {m : ℕ} (i j : Fin m) (c e : ℝ)
+    (cPos : 0 < c) (ePos : 0 < e) :
+    (Finset.univ.filter (fun k => 0 < pointWeight i c k+pointWeight j e k)) = {i,j} := by
+  ext k
+  simp only [Finset.mem_filter,Finset.mem_univ,true_and,Finset.mem_insert,Finset.mem_singleton]
+  constructor
+  · intro h
+    by_contra! neither
+    simp [pointWeight,neither.1,neither.2] at h
+  · rintro (first | second)
+    · subst k
+      simpa [pointWeight] using add_pos_of_pos_of_nonneg cPos (pointWeight_nonneg j ePos.le i)
+    · subst k
+      simpa [pointWeight] using add_pos_of_nonneg_of_pos (pointWeight_nonneg i cPos.le j) ePos
+
+private theorem mixed_depth_digit (i : Fin (d+1)) :
+    InternalNot.wireNotDepth M (mixedDigitWire n i) =
+      InternalNot.wireNotDepth M (mixedRankWire n i.castSucc) := by
+  rw [mixedDigitWire,InternalNot.wireNotDepth,mixed_gate_slot,mixedStepGate,mixedSlot_div,mixedStepGateAt,mixedSlot_mod]
+  simp only [Fin.val_zero,ite_true]
+  by_cases last : i.val = d
+  · rw [ite_eq_left last]
+    let z := mixedRankArg n (mixedSlot i 0)
+    let c : ℝ := 1/(digitDenominator (base i):ℝ)
+    have cPos : 0 < c := one_div_pos.mpr (by exact_mod_cast digitDenominator_pos (base i))
+    change (Finset.univ.filter (fun j => 0 < pointWeight z c j)).sup
+        (fun j => InternalNot.wireNotDepth M (child (mixedSlotWire n (mixedSlot i 0)) j)) = _
+    rw [positive_pointWeight_filter z c cPos,Finset.sup_singleton]
+    dsimp only [z]
+    rw [mixed_child_rank]
+  · rw [ite_eq_right last]
+    change max
+      (InternalNot.wireNotDepth M (child (mixedSlotWire n (mixedSlot i 0)) (mixedRankArg n (mixedSlot i 0))))
+      (InternalNot.wireNotDepth M (child (mixedSlotWire n (mixedSlot i 0)) (mixedRankArg n (mixedSlot i 0)))) = _
+    rw [mixed_child_rank,max_self]
+
+private theorem mixed_depth_not_succ (i : Fin (d+1)) :
+    InternalNot.wireNotDepth M (mixedNotWire n i) =
+      InternalNot.wireNotDepth M (mixedRankWire n i.castSucc)+1 := by
+  rw [InternalNot.wireNotDepth_neg _ _ _ (mixed_gate_not inputAt Q mono F base positive i)]
+  rw [mixed_child_prev_digit,mixed_depth_digit]
+
+private theorem mixed_depth_remainder (i : Fin (d+1)) :
+    InternalNot.wireNotDepth M (mixedRankWire n i.succ) = InternalNot.wireNotDepth M (mixedNotWire n i) := by
+  rw [mixedRank_next,InternalNot.wireNotDepth,mixed_gate_slot,mixedStepGate,mixedSlot_div,mixedStepGateAt,mixedSlot_mod]
+  simp only [Fin.val_two,show (2:ℕ) ≠ 0 by decide,show (2:ℕ) ≠ 1 by decide,ite_false]
+  let a := mixedRankArg n (mixedSlot i 2)
+  let b := mixedPrevArg n (mixedSlot i 2)
+  change (Finset.univ.filter (fun j => 0 < pointWeight a 1 j+pointWeight b (mixedCoeff base i) j)).sup
+      (fun j => InternalNot.wireNotDepth M (child (mixedSlotWire n (mixedSlot i 2)) j)) = _
+  rw [positive_pairWeight_filter a b 1 (mixedCoeff base i) zero_lt_one (mixedCoeff_pos base positive i)]
+  simp only [Finset.sup_insert,Finset.sup_singleton]
+  dsimp only [a,b]
+  rw [mixed_child_rank,mixed_child_prev_not,mixed_depth_not_succ]
+  exact max_eq_right (Nat.le_succ _)
+
+private theorem mixed_depth_rank (i : Fin (d+2)) :
+    InternalNot.wireNotDepth M (mixedRankWire n i) = i.val := by
+  refine Fin.induction ?_ ?_ i
+  · apply wire_depth_zero_before_not
+    intro j bound member
+    rw [mixed_notGates inputAt Q mono F base positive] at member
+    obtain ⟨k,_,rfl⟩ := Finset.mem_image.mp member
+    change n+n+(2+(k.val*3+1)) ≤ n+n+(1+0*3) at bound
+    omega
+  · intro j earlier
+    rw [mixed_depth_remainder,mixed_depth_not_succ,earlier]
+    rfl
+
+private theorem mixed_not_depth (i : Fin (d+1)) :
+    InternalNot.wireNotDepth M (mixedNotWire n i) = i.val+1 := by
+  rw [mixed_depth_not_succ,mixed_depth_rank]
+  rfl
+
+
+/-- All possible values of the complement of a normalized digit. -/
+noncomputable def radixAlphabet (b : ℕ) : Finset ℝ :=
+  Finset.univ.image (fun q : Fin b => 1-(q.val:ℝ)/(digitDenominator b:ℝ))
+
+theorem radixAlphabet_card (b : ℕ) : (radixAlphabet b).card ≤ b := by
+  unfold radixAlphabet
+  exact Finset.card_image_le.trans (by simp)
+
+theorem radixAlphabet_mem_unit {b : ℕ} {x : ℝ} (member : x ∈ radixAlphabet b) :
+    x ∈ Set.Icc (0:ℝ) 1 := by
+  classical
+  unfold radixAlphabet at member
+  obtain ⟨q,_,rfl⟩ := Finset.mem_image.mp member
+  have den : 0 < (digitDenominator b:ℝ) := by exact_mod_cast digitDenominator_pos b
+  have bounded : (q.val:ℝ) ≤ (digitDenominator b:ℝ) := by
+    exact_mod_cast le_digitDenominator q.isLt
+  exact ⟨sub_nonneg.mpr ((div_le_one den).mpr bounded),
+    sub_le_self _ (div_nonneg (Nat.cast_nonneg _) den.le)⟩
+
+private theorem mixed_rem_le (basePos : ∀ i, 0 < base i) (R : ℕ) (enough : R < tailCapacity base 0) (i : ℕ) :
+    mixedRemainders base R i < tailCapacity base i := by
+  cases i with
+  | zero => exact enough
+  | succ i =>
+    exact Nat.mod_lt _ (tailCapacity_pos base basePos (i+1))
+
+private theorem mixed_alphabet (w : V → ℝ) (i : Fin (d+1)) (enough : n*K+1 ≤ ∏ i, base i) :
+    eval M w (mixedNotWire n i) ∈ radixAlphabet (base i) := by
+  let start := totalRank inputAt Q w
+  let R := mixedRemainders base start i.val
+  let tail := tailCapacity base (i.val+1)
+  have initBound : start < tailCapacity base 0 := by
+    rw [tailCapacity_zero]
+    exact (Nat.lt_succ_of_le (totalRank_le inputAt Q w)).trans_le enough
+  have here : R < tailCapacity base i.val :=
+    mixed_rem_le base positive start initBound i.val
+  rw [tailCapacity_step base i] at here
+  have small : R/tail < base i :=
+    (Nat.div_lt_iff_lt_mul (tailCapacity_pos base positive _)).mpr here
+  rw [mixed_eval_all_nots, upperDigit_on_nat]
+  unfold radixAlphabet
+  rw [Finset.mem_image]
+  exact ⟨(⟨R/tail,small⟩ : Fin (base i)),Finset.mem_univ _,rfl⟩
+
+end MixedCircuit
+
+/-- A chain of complements with given radix alphabets reads any collection
+of finite-grid tables once the product of the radices covers the rank.
+Only the nonterminal digits need a new counted quotient gate. -/
+theorem finite_grid_tables_mixed_radix (inputAt : Fin n → V) (Q : Fin n → ℝ → Fin (K+1))
+    (mono : ∀ i, Monotone (Q i)) (F : Fin p → (Fin n → Fin (K+1)) → ℝ)
+    (d : ℕ) (base : Fin (d+1) → ℕ) (basePos : ∀ i, 0 < base i) (enough : n*K+1 ≤ ∏ i, base i) :
+    ∃ (s : ℕ) (C : Circuit V s) (neg : Fin (d+1) → Fin s) (out : Fin p → Fin s),
+      C.notGates = Finset.univ.image neg ∧ C.nonlinearGates.card ≤ n+p+d ∧
+      (∀ i, InternalNot.wireNotDepth C (neg i) = i.val+1) ∧
+      (∀ (w : V → ℝ) i, eval C w (neg i) ∈ radixAlphabet (base i)) ∧
+      ∀ (w : V → ℝ) j, eval C w (out j) = F j (fun i => Q i (w (inputAt i))) := by
+  refine ⟨mixedSize n d p,mixedCircuit inputAt Q mono F base basePos,mixedNotWire n,mixedOut n d,
+    mixed_notGates inputAt Q mono F base basePos,mixed_nonlinearGates inputAt Q mono F base basePos,
+    mixed_not_depth inputAt Q mono F base basePos,?_,mixed_eval_output inputAt Q mono F base basePos⟩
+  intro w i
+  exact mixed_alphabet inputAt Q mono F base basePos w i enough
+
+end MixedRadix
+
 private def stairDigit (K j : ℕ) (i : Fin n) : ℕ := min K (j-K*i.val)
 
 private theorem stair_sum (n K j : ℕ) (cap : j ≤ n*K) :
@@ -1231,6 +1945,100 @@ theorem perfect3dm_two_weight_two_complements (B : Finset Triple) (possible : Sa
   · refine ⟨fun b sat => Finset.inf'_le cost ((memW b).mpr sat),?_⟩
     obtain ⟨b,member,atMin⟩ := Finset.exists_mem_eq_inf' present cost
     exact ⟨b,(memW b).mp member,atMin.ge⟩
+
+/-- Both perfect matching extrema on fixed two-choice weights can be read
+using a mixed-radix sequence of complement alphabets. -/
+theorem perfect3dm_two_weight_mixed_radix (B : Finset Triple)
+    (possible : Satisfiable (perfectCNF B)) (span : ↥B → ℕ)
+    (positive : ∀ t, 0 < span t) (d : ℕ) (base : Fin (d+1) → ℕ)
+    (basePos : ∀ i, 0 < base i) (enough : B.card+1 ≤ ∏ i, base i) :
+    ∃ (s : ℕ) (C : Circuit ↥B s) (neg : Fin (d+1) → Fin s) (maxOut minOut : Fin s),
+      C.notGates = Finset.univ.image neg ∧ C.nonlinearGates.card ≤ B.card+d+2 ∧
+      (∀ i, InternalNot.wireNotDepth C (neg i) = i.val+1) ∧
+      (∀ (w : ↥B → ℝ) i, eval C w (neg i) ∈ radixAlphabet (base i)) ∧
+      ApproximatesExtremaOn B (TwoPositiveWeights span)
+        (fun w => eval C w maxOut) (fun w => eval C w minOut) 1 := by
+  classical
+  let W := Finset.univ.filter (fun b : ↥B → Bool => Satisfies b (perfectCNF B))
+  have memW (b : ↥B → Bool) : b ∈ W ↔ Satisfies b (perfectCNF B) := by simp [W]
+  have present : W.Nonempty := by
+    obtain ⟨b, valid⟩ := possible
+    exact ⟨b, (memW b).mpr valid⟩
+  let idx := Fintype.equivFin ↥B
+  let represented (u : Fin (Fintype.card ↥B) → Fin 2) (t : ↥B) :=
+    1 + (span t : ℝ) * ((u (idx t)).val : ℝ)
+  let tables : Fin 2 → (Fin (Fintype.card ↥B) → Fin 2) → ℝ :=
+    ![fun u => W.sup' present (fun b => weightedScore (represented u) (point b)),
+      fun u => W.inf' present (fun b => weightedScore (represented u) (point b))]
+  have fits : Fintype.card ↥B*1+1 ≤ ∏ i, base i := by
+    simpa only [Fintype.card_coe, Nat.mul_one] using enough
+  obtain ⟨s, C, neg, out, negs, count, depth, values, decode⟩ :=
+    finite_grid_tables_mixed_radix (K := 1) idx.symm
+      (fun i => twoLevelDigit (span (idx.symm i)))
+      (fun i => twoLevelDigit_mono (span (idx.symm i))) tables d base basePos fits
+  simp only [Fintype.card_coe] at count
+  refine ⟨s, C, neg, out 0, out 1, negs, by omega, depth, values, ?_⟩
+  unfold ApproximatesExtremaOn
+  intro w legal
+  let digits := fun i => twoLevelDigit (span (idx.symm i)) (w (idx.symm i))
+  have weighs : represented digits = w := by
+    funext t
+    simp only [represented, digits, idx.symm_apply_apply]
+    rcases legal t with low | high
+    · have pos : 0 < (span t : ℝ) := by exact_mod_cast positive t
+      have below : ¬ 1+(span t : ℝ) ≤ 1 := by linarith
+      simp [low, twoLevelDigit, below]
+    · simp [high, twoLevelDigit]
+  let cost (b : ↥B → Bool) := weightedScore w (point b)
+  have maxAt : eval C w (out 0) = W.sup' present cost := by
+    rw [decode w 0]
+    change W.sup' present (fun b => weightedScore (represented digits) (point b)) = _
+    rw [weighs]
+  have minAt : eval C w (out 1) = W.inf' present cost := by
+    rw [decode w 1]
+    change W.inf' present (fun b => weightedScore (represented digits) (point b)) = _
+    rw [weighs]
+  dsimp only
+  rw [maxAt, minAt]
+  simp only [one_mul, div_one]
+  constructor
+  · refine ⟨fun b valid => Finset.le_sup' cost ((memW b).mpr valid), ?_⟩
+    obtain ⟨b, member, atMax⟩ := Finset.exists_mem_eq_sup' present cost
+    exact ⟨b, (memW b).mp member, atMax.le⟩
+  · refine ⟨fun b valid => Finset.inf'_le cost ((memW b).mpr valid), ?_⟩
+    obtain ⟨b, member, atMin⟩ := Finset.exists_mem_eq_inf' present cost
+    exact ⟨b, (memW b).mp member, atMin.ge⟩
+
+private theorem mixed_radix_binary_value {z : ℝ} (h : z ∈ radixAlphabet 2) :
+    z = 0 ∨ z = 1 := by
+  classical
+  unfold radixAlphabet at h
+  obtain ⟨q, _, rfl⟩ := Finset.mem_image.mp h
+  have digit : q.val = 0 ∨ q.val = 1 := by
+    have below := q.isLt
+    omega
+  rcases digit with hq | hq <;> norm_num [hq, digitDenominator]
+
+/-- A binary radix at every depth keeps every complement Boolean on all real
+inputs. For two-choice weights it gives both exact matching extrema. -/
+theorem perfect3dm_two_weight_boolean_complements (B : Finset Triple)
+    (possible : Satisfiable (perfectCNF B)) (span : ↥B → ℕ) (positive : ∀ t, 0 < span t)
+    (d : ℕ) (enough : B.card+1 ≤ 2^(d+1)) :
+    ∃ (s : ℕ) (C : Circuit ↥B s) (neg : Fin (d+1) → Fin s) (maxOut minOut : Fin s),
+      C.notGates = Finset.univ.image neg ∧ C.nonlinearGates.card ≤ B.card+d+2 ∧
+      (∀ i, InternalNot.wireNotDepth C (neg i) = i.val+1) ∧
+      (∀ (w : ↥B → ℝ) g, g ∈ C.notGates → eval C w g = 0 ∨ eval C w g = 1) ∧
+      ApproximatesExtremaOn B (TwoPositiveWeights span)
+        (fun w => eval C w maxOut) (fun w => eval C w minOut) 1 := by
+  have fits : B.card+1 ≤ ∏ _ : Fin (d+1), (2 : ℕ) := by
+    simpa only [Finset.prod_const, Finset.card_univ, Fintype.card_fin] using enough
+  obtain ⟨s, C, neg, maxOut, minOut, negs, count, depth, values, decode⟩ :=
+    perfect3dm_two_weight_mixed_radix B possible span positive d (fun _ => 2) (fun _ => by decide) fits
+  refine ⟨s, C, neg, maxOut, minOut, negs, count, depth, ?_, decode⟩
+  intro w g member
+  rw [negs] at member
+  obtain ⟨i, _, rfl⟩ := Finset.mem_image.mp member
+  exact mixed_radix_binary_value (values w i)
 
 private theorem dyadic_above_geometric {P : ℕ} {w : V → ℝ} (dyadic : DyadicUnitWeights P w) (i : V) :
     (199/200 : ℝ)^(200*P) ≤ w i ∧ w i ≤ 1 := by

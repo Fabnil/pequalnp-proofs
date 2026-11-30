@@ -1,0 +1,12 @@
+'PEqualNP.ResolutionCover.BoundedComplement.finite_grid_tables_mixed_radix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.BoundedComplement.perfect3dm_two_weight_mixed_radix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.BoundedComplement.perfect3dm_two_weight_boolean_complements' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.BoundedComplement.negative_sum_grid_layered_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
