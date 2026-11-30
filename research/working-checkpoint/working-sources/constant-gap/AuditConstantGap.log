@@ -1,0 +1,23 @@
+'PEqualNP.PaddedClique.DistanceCode.exists_uniform_encoder_on' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.PaddedClique.DistanceCode.repeated_agreement_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.PaddedClique.CodeCliqueCNF.accepts_iff_clique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.PaddedClique.CodeCliqueCNF.model_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.PaddedClique.CodeCliqueCNF.owner_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.PaddedClique.CodeCliqueCNF.slots_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.PerfectCover.occurrence_agreement_score' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.cb_of_oneTwo_quarter_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.code_clique_gap_encodings' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.np_subset_pPoly_iff_linear_error_optimizers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.p_ne_np_of_no_linear_error_optimizers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

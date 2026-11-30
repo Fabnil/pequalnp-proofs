@@ -1,0 +1,13 @@
+import CodeBoardGap
+
+#print axioms PEqualNP.PaddedClique.DistanceCode.exists_uniform_encoder_on
+#print axioms PEqualNP.PaddedClique.DistanceCode.repeated_agreement_le
+#print axioms PEqualNP.PaddedClique.CodeCliqueCNF.accepts_iff_clique
+#print axioms PEqualNP.PaddedClique.CodeCliqueCNF.model_code
+#print axioms PEqualNP.PaddedClique.CodeCliqueCNF.owner_mark
+#print axioms PEqualNP.PaddedClique.CodeCliqueCNF.slots_polynomial
+#print axioms PEqualNP.ResolutionCover.PerfectCover.occurrence_agreement_score
+#print axioms PEqualNP.ResolutionCover.RationalSimulation.cb_of_oneTwo_quarter_gap
+#print axioms PEqualNP.ResolutionCover.RationalSimulation.code_clique_gap_encodings
+#print axioms PEqualNP.ResolutionCover.RationalSimulation.np_subset_pPoly_iff_linear_error_optimizers
+#print axioms PEqualNP.ResolutionCover.RationalSimulation.p_ne_np_of_no_linear_error_optimizers
