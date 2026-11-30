@@ -97,6 +97,25 @@ theorem hasCircuitSize_of_bit_taps {ι : Type} {m size : ℕ} {test : (ι → Bo
     simp [(address i).isLt]
   rw [same]
 
+/-- Bind the optimizer's inputs to constants or Boolean input wires and test
+its output against an explicitly described rational threshold. -/
+theorem cb_oneTwo_fraction {V U : Type} [Fintype V] {s : ℕ}
+    (wires : V → Bool ⊕ U) (C : ExplicitReal.Circuit V s) (S t : ℕ)
+    (size : DescriptionBound C S) (p : ℤ) (q : ℕ) (pos : 0<q)
+    (num : p.natAbs≤2^t) (den : q≤2^t) :
+    let w := fractionMagnitudeBits s S (2*S+1) 1 t
+    ∃ test, Cb U (Fintype.card V*(w+1)*6+wordThresholdCost (C.integerize C.commonDenom) w) test ∧
+      ∀ x, test x = true ↔ (p:ℝ)/(q:ℝ) ≤ eval C (oneTwoProbe wires x) C.output := by
+  let w := fractionMagnitudeBits s S (2*S+1) 1 t
+  obtain ⟨test, compiled, agreement⟩ := compile_fraction_threshold C (2^S) 2 S (2*S+1) 1 t
+    (Nat.succ_le_of_lt (Nat.two_pow_pos _)) (by decide) size.coeff_pow
+    size.denom_pow size.base_pow (by decide) C.output p q pos num den
+  refine ⟨_, Cb.comp (cmp_encode_oneTwoProbe w wires) compiled, ?_⟩
+  intro x
+  have bounded (i : V) : (oneTwoIntProbe wires x i).natAbs≤2 := by
+    cases hv : enabled wires x i <;> simp [oneTwoIntProbe, hv]
+  rw [agreement (oneTwoIntProbe wires x) bounded, cast_oneTwoIntProbe, decide_eq_true_eq]
+
 /-- On the fixed high-girth boards, an explicit rational optimizer yields
 a Boolean circuit for the corresponding clique slice, ready for composition
 with an edge encoder. -/
@@ -117,22 +136,16 @@ theorem clique_one_two_cb_transfer {n : ℕ} (k : Fin (n+1)) (h : ℕ) (hTwo : 2
   have cover_le : q≤B.card := (balanced 0).symm ▸ Finset.card_image_le
   refine ⟨B, q, lower, upper, girth, degree, possible, qPos, cover_le, ?_⟩
   intro s C S t size pWidth qWidth ε small approx
-  let w := fractionMagnitudeBits s S (2*S+1) 1 t
   let p : ℤ := 4*(q:ℤ)-1
-  obtain ⟨test, compiled, agreement⟩ := compile_fraction_threshold C (2^S) 2 S (2*S+1) 1 t
-    (Nat.succ_le_of_lt (Nat.two_pow_pos _)) (by decide) size.coeff_pow
-    size.denom_pow size.base_pow (by decide) C.output p 2 (by decide) pWidth qWidth
-  have wired := Cb.comp (cmp_encode_oneTwoProbe w wires) compiled
+  obtain ⟨test, wired, agreement⟩ :=
+    cb_oneTwo_fraction wires C S t size p 2 (by decide) pWidth qWidth
   have decision : Cb (Edge n) _ (cliqueDecision k) := Cb.congr wired (by
     intro x
-    have bounded (i : ↥B) : (oneTwoIntProbe wires x i).natAbs≤2 := by
-      cases hv : enabled wires x i <;> simp [oneTwoIntProbe, hv]
-    rw [agreement (oneTwoIntProbe wires x) bounded, cast_oneTwoIntProbe]
     have threshold : (p:ℝ)/((2:ℕ):ℝ) = 2*(q:ℝ)-1/2 := by
       dsimp [p]
       push_cast
       ring
-    rw [threshold, Bool.eq_iff_iff, decide_eq_true_eq, cliqueDecision_true]
+    rw [Bool.eq_iff_iff, agreement, threshold, cliqueDecision_true]
     exact reads (fun w => eval C w C.output) ε small approx x)
   simpa only [Fintype.card_coe] using decision
 
