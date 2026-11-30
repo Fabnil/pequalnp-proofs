@@ -1,0 +1,49 @@
+'PEqualNP.ResolutionCover.MinPlus.exists_min_plus_literal_wires' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.MinPlus.littleEndian_bitVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.MinPlus.exists_min_plus_binary_value' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.MinPlus.exists_min_plus_of_word_on_promise' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.exists_inverter_of_projected_sorter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.exists_inverter_of_constant_sorter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.exists_slice_inverter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.exists_bitonic_slice_inverter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.MinPlus.Circuit.cw_bounded_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.MinPlus.Circuit.boundedWord_toNat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.MinPlus.Circuit.boundedWord_toNat_of_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.MinPlus.Circuit.cw_bounded_bit_word' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.MinPlus.Circuit.boundedBitWord_toNat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.OptimalCoverWord.cw_word' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.OptimalCoverWord.overhead_le' depends on axioms: [propext, Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.OptimalCoverWord.word_toNat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.OptimalCoverWord.word_realizes_minimum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.exists_fast_balanced_min_plus_of_cover_selector' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.MinPlus.exists_min_plus_of_word_on_hamming_slice' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

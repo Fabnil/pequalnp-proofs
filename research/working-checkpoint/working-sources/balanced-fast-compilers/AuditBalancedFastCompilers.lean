@@ -1,0 +1,22 @@
+import FastBalancedCoverWord
+import MinPlusBoundedWordCompiler
+
+#print axioms PEqualNP.ResolutionCover.MinPlus.exists_min_plus_literal_wires
+#print axioms PEqualNP.ResolutionCover.MinPlus.littleEndian_bitVec
+#print axioms PEqualNP.ResolutionCover.MinPlus.exists_min_plus_binary_value
+#print axioms PEqualNP.ResolutionCover.MinPlus.exists_min_plus_of_word_on_promise
+#print axioms PEqualNP.ResolutionCover.SliceComparator.exists_inverter_of_projected_sorter
+#print axioms PEqualNP.ResolutionCover.SliceComparator.exists_inverter_of_constant_sorter
+#print axioms PEqualNP.ResolutionCover.SliceComparator.exists_slice_inverter
+#print axioms PEqualNP.ResolutionCover.SliceComparator.exists_bitonic_slice_inverter
+#print axioms PEqualNP.ResolutionCover.MinPlus.Circuit.cw_bounded_word
+#print axioms PEqualNP.ResolutionCover.MinPlus.Circuit.boundedWord_toNat
+#print axioms PEqualNP.ResolutionCover.MinPlus.Circuit.boundedWord_toNat_of_le
+#print axioms PEqualNP.ResolutionCover.MinPlus.Circuit.cw_bounded_bit_word
+#print axioms PEqualNP.ResolutionCover.MinPlus.Circuit.boundedBitWord_toNat
+#print axioms PEqualNP.ResolutionCover.RationalSimulation.OptimalCoverWord.cw_word
+#print axioms PEqualNP.ResolutionCover.RationalSimulation.OptimalCoverWord.overhead_le
+#print axioms PEqualNP.ResolutionCover.RationalSimulation.OptimalCoverWord.word_toNat
+#print axioms PEqualNP.ResolutionCover.RationalSimulation.OptimalCoverWord.word_realizes_minimum
+#print axioms PEqualNP.ResolutionCover.RationalSimulation.exists_fast_balanced_min_plus_of_cover_selector
+#print axioms PEqualNP.ResolutionCover.MinPlus.exists_min_plus_of_word_on_hamming_slice
