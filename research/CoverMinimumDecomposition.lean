@@ -75,7 +75,7 @@ theorem weightedScore_separated_union {B P : Finset Triple} (sep : SeparatedLabe
       rw [Finset.sum_map, Finset.sum_map]
       rfl
 
-private theorem restrict_union_right_cover {B P : Finset Triple} (sep : SeparatedLabels B P)
+theorem restrict_union_right_cover {B P : Finset Triple} (sep : SeparatedLabels B P)
     {flags : ↥(B ∪ P) → Bool} (cover : Satisfies flags (perfectCNF (B ∪ P))) :
     Satisfies (flags ∘ boardEmbedding Finset.subset_union_right) (perfectCNF P) := by
   classical
@@ -108,7 +108,7 @@ theorem minimizingCover_union {B P : Finset Triple} (sep : SeparatedLabels B P)
   rw [total, weightedScore_separated_union sep w other]
   exact add_le_add (left.2 _ (restrict_union_cover sep valid)) (right.2 _ (restrict_union_right_cover sep valid))
 
-private theorem cover_from_offsetBoard (k : ℕ) {P : Finset Triple}
+theorem cover_from_offsetBoard (k : ℕ) {P : Finset Triple}
     {flags : ↥(offsetBoard k P) → Bool} (fit : Satisfies flags (perfectCNF (offsetBoard k P))) :
     Satisfies (flags ∘ offsetRows k P) (perfectCNF P) := by
   let e := offsetRows k P

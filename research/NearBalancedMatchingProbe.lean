@@ -23,7 +23,7 @@ def UpperBinaryCostBand (B : Finset Triple) (width : ℕ) (allow : ↥B → Bool
     (∑ t, zeroCosts allow t) ≤ ((B.card/2+width : ℕ) : ℝ)
 
 /-- Extend the anchored matching probes using fixed costs on the unused half. -/
-theorem extend_anchored_matching_gap_probe {m : ℕ} {A B D : Finset Triple}
+theorem extend_anchored_matching_gap_probe_with_spares {m : ℕ} {A B D : Finset Triple}
     (σ : ↥A → Bool ⊕ Fin (Fintype.card (Edge (m+1))))
     (τ : ↥B → Bool ⊕ Fin (Fintype.card (Edge (m+1))))
     (E : ConnectedGap.FixedCoverExtension A B) (pad : ConnectedGap.UnusedPadding B D)
@@ -38,6 +38,7 @@ theorem extend_anchored_matching_gap_probe {m : ℕ} {A B D : Finset Triple}
       weightedScore (zeroCosts (enabled τ X)) (point flags) =
         weightedScore (zeroCosts (enabled σ X)) (point (E.restrict flags))+1) :
     ∃ wires : ↥D → Bool ⊕ Fin (Fintype.card (Edge (m+1))),
+      (∀ t : ↥D, t.val ∈ pad.spare → wires t = .inl false) ∧
       Satisfiable (perfectCNF D) ∧
       (∀ X, UpperBinaryCostBand D (Fintype.card (Edge (m+1))+1) (enabled wires X)) ∧
       (∀ X flags, Satisfies flags (perfectCNF D) →
@@ -53,7 +54,10 @@ theorem extend_anchored_matching_gap_probe {m : ℕ} {A B D : Finset Triple}
     obtain ⟨flags, valid⟩ := E.satisfiable aSat
     obtain ⟨lift, fit, _, _⟩ := pad.extendCover flags valid
     exact ⟨lift, fit⟩
-  refine ⟨wires, possible, ?_, ?_, ?_, ?_⟩
+  refine ⟨wires, ?_, possible, ?_, ?_, ?_, ?_⟩
+  · intro t spare
+    have fresh : t.val ∉ B := (Finset.mem_sdiff.mp (pad.outside spare)).2
+    simp [wires, extendCostWires, fresh, spare]
   · intro X
     unfold UpperBinaryCostBand
     rw [show enabled wires X = enabled (extendCostWires τ pad.spare) X from rfl,
@@ -86,6 +90,34 @@ theorem extend_anchored_matching_gap_probe {m : ℕ} {A B D : Finset Triple}
     rw [bScore X _ fit] at paid
     have lower := aNo d X rejected _ (E.restrict_satisfies fit)
     linarith only [lower, paid]
+
+/-- The anchored probes without retaining their values on the spare rows. -/
+theorem extend_anchored_matching_gap_probe {m : ℕ} {A B D : Finset Triple}
+    (σ : ↥A → Bool ⊕ Fin (Fintype.card (Edge (m+1))))
+    (τ : ↥B → Bool ⊕ Fin (Fintype.card (Edge (m+1))))
+    (E : ConnectedGap.FixedCoverExtension A B) (pad : ConnectedGap.UnusedPadding B D)
+    (aSat : Satisfiable (perfectCNF A))
+    (aMass : ∀ X, (∑ t, zeroCosts (enabled σ X) t) ≤ (Fintype.card (Edge (m+1)) : ℝ))
+    (aYes : ∀ X, MatchingDecision m X → ∃ flags, Satisfies flags (perfectCNF A) ∧
+      weightedScore (zeroCosts (enabled σ X)) (point flags) = 0)
+    (aNo : ∀ d X, MatchingMissingEdgesAtLeast m d X → ∀ flags, Satisfies flags (perfectCNF A) →
+      (d : ℝ) ≤ weightedScore (zeroCosts (enabled σ X)) (point flags))
+    (bMass : ∀ X, (∑ t, zeroCosts (enabled τ X) t) = (∑ t, zeroCosts (enabled σ X) t)+1)
+    (bScore : ∀ X flags, Satisfies flags (perfectCNF B) →
+      weightedScore (zeroCosts (enabled τ X)) (point flags) =
+        weightedScore (zeroCosts (enabled σ X)) (point (E.restrict flags))+1) :
+    ∃ wires : ↥D → Bool ⊕ Fin (Fintype.card (Edge (m+1))),
+      Satisfiable (perfectCNF D) ∧
+      (∀ X, UpperBinaryCostBand D (Fintype.card (Edge (m+1))+1) (enabled wires X)) ∧
+      (∀ X flags, Satisfies flags (perfectCNF D) →
+        1 ≤ weightedScore (zeroCosts (enabled wires X)) (point flags)) ∧
+      (∀ X, MatchingDecision m X → ∃ flags, Satisfies flags (perfectCNF D) ∧
+        weightedScore (zeroCosts (enabled wires X)) (point flags) = 1) ∧
+      ∀ d X, MatchingMissingEdgesAtLeast m d X → ∀ flags, Satisfies flags (perfectCNF D) →
+        (d : ℝ)+1 ≤ weightedScore (zeroCosts (enabled wires X)) (point flags) := by
+  obtain ⟨wires, _, facts⟩ :=
+    extend_anchored_matching_gap_probe_with_spares σ τ E pad aSat aMass aYes aNo bMass bScore
+  exact ⟨wires, facts⟩
 
 /-- A single board supports the perfect-matching promise with minimum one on
 YES and at least `d+1` when each perfect matching needs `d` forbidden edges.

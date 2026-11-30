@@ -1,5 +1,6 @@
 import SeparatedBoardUnion
 import ComponentPorts
+import CoverMinimumDecomposition
 import FixedCoverExtension
 import PerfectCoverTropicalOptimization
 
@@ -22,17 +23,21 @@ structure UnusedPadding (B D : Finset Triple) where
     ∃ lift : ↥D → Bool, Satisfies lift (perfectCNF D) ∧
       lift ∘ boardEmbedding included = flags ∧ ∀ t : ↥D, t.val ∈ spare → lift t = false
 
-/-- The spare padding rows and the unused connectors together occupy exactly half
-    of the final board. The original board's labels and rows stay fixed. -/
-theorem connect_with_unused_padding_and_fixed_covers (B P : Finset Triple) {s h : ℕ}
+/-- The spare padding rows and the unused connectors occupy half the connected
+board. A designated set of universally unused padding rows stays unused. -/
+theorem connect_with_unused_padding_preserving_spares (B P : Finset Triple) {s h : ℕ}
     (sizeP : P.card = 2*s + B.card + 1) (shoreP : (P.image (fun t => t 0)).card = s)
     {padding : ↥P → Bool} (coverP : Satisfies padding (perfectCNF P))
     (spareB : HasSpareComponents B) (spareP : HasSpareComponents P)
     (longB : NoShort h B) (longP : NoShort h P)
     (degreeB : ∀ i j, (degreeFiber B i j).card ≤ 3)
-    (degreeP : ∀ i j, (degreeFiber P i j).card ≤ 3) :
+    (degreeP : ∀ i j, (degreeFiber P i j).card ≤ 3)
+    (U : Finset ↥P) (avoids : ∀ flags, Satisfies flags (perfectCNF P) →
+      ∀ t ∈ U, flags t = false) :
     ∃ D : Finset Triple,
-      Nonempty (UnusedPadding B D × FixedCoverExtension (B ∪ offsetBoard (fresh B) P) D) ∧
+      (∃ (pad : UnusedPadding B D) (_ext : FixedCoverExtension (B ∪ offsetBoard (fresh B) P) D)
+        (V : Finset ↥D), V.card = U.card ∧ (∀ t ∈ V, t.val ∈ pad.spare) ∧
+          ∀ flags, Satisfies flags (perfectCNF D) → ∀ t ∈ V, flags t = false) ∧
       0 < D.card ∧ D.card ≤ 3*(B.card+P.card)+1 ∧ Even D.card ∧
       BoardConnected D ∧ NoShort h D ∧ (∀ i j, (degreeFiber D i j).card ≤ 3) := by
   classical
@@ -126,12 +131,45 @@ theorem connect_with_unused_padding_and_fixed_covers (B P : Finset Triple) {s h 
         have same : t = connectorVar A port k := Subtype.ext eq
         rw [same]
         exact connector_out_of_cover A port occurs coverD k
-  refine ⟨D, ⟨⟨⟨included, S, outside, by omega, by omega, ?_, extension⟩, E⟩⟩,
+  have restrictB (flags : ↥D → Bool) (valid : Satisfies flags (perfectCNF D)) :
+      Satisfies (flags ∘ boardEmbedding included) (perfectCNF B) :=
+    restrict_union_cover sep (E.restrict_satisfies valid)
+  have restrictP (flags : ↥D → Bool) (valid : Satisfies flags (perfectCNF D)) :
+      Satisfies (flags ∘ padIn) (perfectCNF P) :=
+    cover_from_offsetBoard (fresh B) (restrict_union_right_cover sep (E.restrict_satisfies valid))
+  let V := U.map padIn
+  have inSpare (t : ↥D) (member : t ∈ V) : t.val ∈ S := by
+    obtain ⟨u, hu, rfl⟩ := Finset.mem_map.mp member
+    have off := avoids padding coverP u hu
+    exact Finset.mem_union.mpr (Or.inl (Finset.mem_map.mpr
+      ⟨u, Finset.mem_filter.mpr ⟨Finset.mem_univ _, off⟩, rfl⟩))
+  have off (flags : ↥D → Bool) (valid : Satisfies flags (perfectCNF D)) :
+      ∀ t ∈ V, flags t = false := by
+    intro t member
+    obtain ⟨u, hu, rfl⟩ := Finset.mem_map.mp member
+    exact avoids _ (restrictP flags valid) u hu
+  exact ⟨D, ⟨⟨included, S, outside, by omega, by omega, restrictB, extension⟩, E,
+    V, by simp [V], inSpare, off⟩,
     by omega, by omega, ⟨B.card+s+c+1, by omega⟩,
     extendBoard_connected A port all, extendBoard_noShort A port occurs separated girthA,
     extendBoard_degree A port occurs distinct slack degreeA⟩
-  intro flags valid
-  exact restrict_union_cover sep (E.restrict_satisfies valid)
+
+/-- The connected padding board retains the exact cover relation of the separated union. -/
+theorem connect_with_unused_padding_and_fixed_covers (B P : Finset Triple) {s h : ℕ}
+    (sizeP : P.card = 2*s + B.card + 1) (shoreP : (P.image (fun t => t 0)).card = s)
+    {padding : ↥P → Bool} (coverP : Satisfies padding (perfectCNF P))
+    (spareB : HasSpareComponents B) (spareP : HasSpareComponents P)
+    (longB : NoShort h B) (longP : NoShort h P)
+    (degreeB : ∀ i j, (degreeFiber B i j).card ≤ 3)
+    (degreeP : ∀ i j, (degreeFiber P i j).card ≤ 3) :
+    ∃ D : Finset Triple,
+      Nonempty (UnusedPadding B D × FixedCoverExtension (B ∪ offsetBoard (fresh B) P) D) ∧
+      0 < D.card ∧ D.card ≤ 3*(B.card+P.card)+1 ∧ Even D.card ∧
+      BoardConnected D ∧ NoShort h D ∧ (∀ i j, (degreeFiber D i j).card ≤ 3) := by
+  obtain ⟨D, ⟨pad, ext, _, _, _, _⟩, positive, rows, even, connected, long, degree⟩ :=
+    connect_with_unused_padding_preserving_spares B P sizeP shoreP coverP spareB spareP longB longP
+      degreeB degreeP ∅ (by simp)
+  exact ⟨D, ⟨⟨pad, ext⟩⟩, positive, rows, even, connected, long, degree⟩
 
 /-- The same connection and unused half, with the original cover guarantees. -/
 theorem connect_with_unused_padding (B P : Finset Triple) {s h : ℕ}

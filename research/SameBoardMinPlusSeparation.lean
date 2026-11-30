@@ -1,6 +1,4 @@
-import NearBalancedMinPlusLowerBound
-import IntegralMatchingCoverWeights
-import MatchingSwitchObjective
+import MatchingBoardUnusedProbes
 
 namespace PEqualNP.ResolutionCover.RationalSimulation
 
@@ -9,10 +7,8 @@ open PEqualNP.MonotoneMatching (Edge)
 open PEqualNP.Outside.L_meta_61145 (NoShort)
 open PEqualNP.ProofComplexity (Satisfiable)
 open ConnectedGap
-open MatchingStarCNF (formula PerfectFlag exists_matching_occurrence_gap_wires matchingOccurrenceAffine
-  matchingOccurrenceAffine_image matchingOccurrenceAffine_lifts matching_trimmed_affine_integral
-  matching_occurrence_raw_count_le)
-open PerfectCover (Triple occurrenceBoard perfectCNF)
+open MatchingStarCNF (PerfectFlag)
+open PerfectCover (Triple perfectCNF)
 open Polytope (point weightedScore)
 open scoped BigOperators
 
@@ -72,53 +68,14 @@ theorem exists_same_board_min_plus_separation (r L : ℕ) (large : 100 ≤ r)
   have wide : Fintype.card (Edge (m+1))+1 ≤ 4*r^6+1 := calc
     _ ≤ (2*r^3)^2+1 := by rw [vertices]; exact Nat.succ_le_succ (edge_count_le_square _)
     _ = _ := by ring
-  obtain ⟨rows, hs, K, σ, _, aSize, aGirth, aSpare, aDeg, aSat, aMass, aYes, aNo⟩ :=
-    exists_matching_occurrence_gap_wires m even (2*r) (by omega)
-  let A := occurrenceBoard hs K (formula m)
-  have aCap : A.card ≤ 12^r := calc
-    _ ≤ 3234*4^r*(m+1)^2 := by
-      simpa only [pow_mul (2 : ℕ) 2 r, show (2 : ℕ)^2 = 4 by decide] using aSize
-    _ = (3234*(m+1)^2)*4^r := by ring
-    _ ≤ 3^r*4^r := Nat.mul_le_mul_right _ fits
-    _ = _ := by rw [← mul_pow]; norm_num
-  obtain ⟨B, τ, E, bSize, bGirth, bSpare, bDeg, bMass, bScore⟩ :=
-    exists_anchored_cost_wires (12^r) σ aGirth aSpare aDeg
-  change B.card = A.card+12^r+1 at bSize
-  obtain ⟨R⟩ := exists_protected_switch_reservoir (B.card+1) r (by omega)
-  obtain ⟨padding, optimal, _⟩ := minimum_cover_of_modes R.row R.cover_modes (fun _ => 0)
-  have pFit := R.extension.extend_satisfies optimal.1
-  obtain ⟨D, ⟨pad, C⟩, dPos, dSize, dEven, connected, dLong, dDeg⟩ :=
-    connect_with_unused_padding_and_fixed_covers B R.board (s := 3*R.copies*R.s)
-      (by rw [R.card_board]; ring) (R.shores 0) pFit bSpare R.spare bGirth R.girth bDeg R.degree
-  have subsetSize := Finset.card_le_card pad.included
-  have paddingSize := R.card_board_le
-  have twelvePos : 0 < (12 : ℕ)^r := by positivity
-  have upper : D.card ≤ 720*12^r := by omega
-  have rLarge : 24 ≤ r := by omega
-  have expCap : 720*12^r ≤ 16^r := calc
-    _ = (720*12^24)*12^(r-24) := by rw [mul_assoc, ← pow_add, Nat.add_sub_of_le rLarge]
-    _ ≤ 16^24*16^(r-24) := Nat.mul_le_mul (by decide) (Nat.pow_le_pow_left (by decide) _)
-    _ = _ := by rw [← pow_add, Nat.add_sub_of_le rLarge]
-  have girth : NoShort (D.card.log2/2) D :=
-    noShort_of_card_le_pow (ne_of_gt dPos) (by decide : 0 < 2) (by
-      have power := upper.trans expCap
-      convert power using 1
-      rw [show 2*(2*r) = 4*r by omega, pow_mul]
-      norm_num) dLong
-  obtain ⟨wire, possible, band, positive, yes, no⟩ :=
-    extend_anchored_matching_gap_probe σ τ E pad aSat aMass aYes aNo bMass bScore
-  obtain ⟨bias, coef, biasBound, rawBound, entries⟩ := matching_trimmed_affine_integral m hs K
-  have coefBound (t : ↥A) (e : Edge (m+1)) : (coef t e).natAbs ≤ 66*(m+1)^2+1 :=
-    (rawBound t e).trans (Nat.succ_le_succ (matching_occurrence_raw_count_le m))
-  have objective := connected_matching_switch_objective R E C (matchingOccurrenceAffine m hs K)
-    (matchingOccurrenceAffine_image m even hs K) (matchingOccurrenceAffine_lifts m hs K)
-    bias coef biasBound coefBound entries
-  refine ⟨D, by omega, upper, connected, girth, dEven, dDeg, possible, objective, ?_, ?_⟩
+  obtain ⟨Q⟩ := exists_matching_board_unused_probes m r even (by omega) fits
+  refine ⟨Q.board, Q.rowLower, Q.rowUpper, Q.connected, Q.girth, Q.even, Q.degree, Q.possible,
+    ⟨Q.objective⟩, ?_, ?_⟩
   · intro h small
-    obtain ⟨s,T,cap,_,correct⟩ := exists_min_plus_of_boolean_thresholds D dEven possible h small
+    obtain ⟨s,T,cap,_,correct⟩ := exists_min_plus_of_boolean_thresholds Q.board Q.even Q.possible h small
     exact ⟨s,T,cap,correct⟩
   · intro s T factor factorLe correct
-    exact min_plus_matching_gap_lower_of_probe wire band positive yes no hard T factorLe
+    exact min_plus_matching_gap_lower_of_probe Q.wires Q.band Q.positive Q.yes Q.no hard T factorLe
       (fun allow inside minPos => correct allow (upperBinaryCostBand_mono wide inside) minPos)
 
 end PEqualNP.ResolutionCover.RationalSimulation
