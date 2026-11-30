@@ -30,13 +30,12 @@ theorem graphAtWidth_correct (decode : List Bool → Option CNF)
 
 /-- Assemble the fixed quota circuit with a multi-output encoder at each
 source length. The output graph has 3(n+2) vertices; no quota mux is needed. -/
-theorem ksat3_in_PPoly_of_graph_circuits {a p : Polynomial ℕ}
-    (opt : OneTwoOptimizers p)
+theorem ksat3_in_PPoly_of_clique_slices {a b : Polynomial ℕ}
+    (fixed : ∀ n (k : Fin (n+1)), Cb (Edge n) (b.eval n) (cliqueDecision k))
     (encode : (n : ℕ) → (Fin n → Bool) → Edge ((n+2)*3) → Bool)
     (encoder : ∀ n, Cmp (Fin n) (Edge ((n+2)*3)) (a.eval n) (encode n))
     (correct : ∀ n x, cliqueDecision (quota (n+2)) (encode n x) = true ↔ List.ofFn x ∈ KSAT 3) :
     KSAT 3 ∈ PPoly := by
-  obtain ⟨b, fixed⟩ := clique_fixed_size_of_oneTwo_optimizers opt
   let v : Polynomial ℕ := (Polynomial.X+2)*3
   refine ⟨a+b.comp v+1, (L019 _ (KSAT 3)).mpr ?_⟩
   intro n
@@ -44,5 +43,14 @@ theorem ksat3_in_PPoly_of_graph_circuits {a p : Polynomial ℕ}
   have decision := Cb.comp (encoder n) (fixed _ (quota (n+2)))
   simpa [v, Polynomial.eval_comp, Polynomial.eval_mul] using
     hasCircuitSize_of_bit_taps (m:=n) id decision
+
+theorem ksat3_in_PPoly_of_graph_circuits {a p : Polynomial ℕ}
+    (opt : OneTwoOptimizers p)
+    (encode : (n : ℕ) → (Fin n → Bool) → Edge ((n+2)*3) → Bool)
+    (encoder : ∀ n, Cmp (Fin n) (Edge ((n+2)*3)) (a.eval n) (encode n))
+    (correct : ∀ n x, cliqueDecision (quota (n+2)) (encode n x) = true ↔ List.ofFn x ∈ KSAT 3) :
+    KSAT 3 ∈ PPoly := by
+  obtain ⟨b, fixed⟩ := clique_fixed_size_of_oneTwo_optimizers opt
+  exact ksat3_in_PPoly_of_clique_slices fixed encode encoder correct
 
 end PEqualNP.PaddedClique
