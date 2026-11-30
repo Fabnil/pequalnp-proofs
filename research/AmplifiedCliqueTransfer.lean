@@ -10,6 +10,48 @@ open PerfectCover (Triple perfectCNF matchingCopies card_matchingCopies noShort_
   degree_matchingCopies)
 open ExplicitReal BinaryWeights
 
+/-- Compile the gap on disjoint copies into a Boolean decision circuit.
+The upper bound on the number of copied rows can be any polynomial. -/
+theorem cb_of_copied_oneTwo_threshold {U : Type} {r q n s : ℕ}
+    (B : Finset Triple) (wires : ↥B → Bool ⊕ U) (qPos : 0<q)
+    (bank : (B.image (fun t => t 0)).card = q)
+    {predicate : (U → Bool) → Bool}
+    (correct : ∀ x, FullyEnabled B (enabled wires x) ↔ predicate x = true)
+    {p T : Polynomial ℕ} (dCap : (matchingCopies r B).card ≤ T.eval n)
+    (C : ExplicitReal.Circuit ↥(matchingCopies r B) s)
+    (size : DescriptionBound C (p.eval (matchingCopies r B).card))
+    (ε : ℝ) (gap : 2*ε < (r:ℝ))
+    (approx : ApproximatesOneTwo (matchingCopies r B) (fun w => eval C w C.output) ε) :
+    Cb U ((optimizerGatePolynomial p T).eval n) predicate := by
+  let D := matchingCopies r B
+  have qLe : q ≤ B.card := bank.symm ▸ Finset.card_image_le
+  let num : ℤ := (r:ℤ)*(4*(q:ℤ)-1)
+  have numNonneg : 0≤num := mul_nonneg (Int.natCast_nonneg r) (by omega)
+  have numCap : num.natAbs≤4*D.card := by
+    have bnd : num ≤ 4*(D.card:ℤ) := calc
+      num ≤ (r:ℤ)*(4*(B.card:ℤ)) := mul_le_mul_of_nonneg_left (by omega) (Int.natCast_nonneg _)
+      _ = 4*(D.card:ℤ) := by rw [card_matchingCopies]; push_cast; ring
+    rw [← Int.natAbs_of_nonneg numNonneg] at bnd
+    exact_mod_cast bnd
+  let t := (4*D.card).log2+1
+  have pWidth : num.natAbs≤2^t := numCap.trans (Nat.le_of_lt Nat.lt_log2_self)
+  have tPos : 1≤t := by dsimp [t]; omega
+  have qWidth : 2≤2^t := Nat.pow_le_pow_right (by decide : 0<2) tPos
+  obtain ⟨test, compiled, agrees⟩ :=
+    cb_oneTwo_fraction (copyWires r B wires) C (p.eval D.card) t size num 2 (by decide) pWidth qWidth
+  have exactDecision := Cb.congr compiled (φ':=predicate) (by
+    intro x
+    have threshold : (num:ℝ)/((2:ℕ):ℝ) = 2*(r:ℝ)*(q:ℝ)-(r:ℝ)/2 := by
+      dsimp [num]
+      push_cast
+      ring
+    rw [Bool.eq_iff_iff, agrees, threshold]
+    exact (copied_one_two_score_threshold r B q bank wires
+      (fun w => eval C w C.output) ε gap approx x).trans (correct x))
+  have tCap : t ≤ 4*D.card+1 := Nat.add_le_add_right (Nat.log2_le_self _) 1
+  refine cb_mono_optimizerGatePolynomial dCap size tCap ?_
+  simpa only [Fintype.card_coe] using exactDecision
+
 /-- Allow absolute error as large as the square root of the number of triples. -/
 def OneTwoRootErrorOptimizers (p : Polynomial ℕ) : Prop :=
   ∀ (B : Finset Triple), NoShort (B.card.log2 / 7) B →
@@ -74,32 +116,10 @@ theorem clique_fixed_size_of_oneTwo_root_error_optimizers {p : Polynomial ℕ}
   obtain ⟨s, C, ε, size, err, approx⟩ :=
     opt D dGirth (degree_matchingCopies r B degree) (copies_satisfiable r B possible)
   have gap : 2*ε<(r:ℝ) := copies_square_root_gap B err
-  let num : ℤ := (r:ℤ)*(4*(q:ℤ)-1)
-  have numNonneg : 0≤num := mul_nonneg (Int.natCast_nonneg r) (by omega)
-  have numCap : num.natAbs≤4*D.card := by
-    have bnd : num ≤ 4*(D.card:ℤ) := calc
-      num ≤ (r:ℤ)*(4*(B.card:ℤ)) := mul_le_mul_of_nonneg_left (by omega) (Int.natCast_nonneg _)
-      _ = 4*(D.card:ℤ) := by rw [dCard]; push_cast; ring
-    rw [← Int.natAbs_of_nonneg numNonneg] at bnd
-    exact_mod_cast bnd
-  let t := (4*D.card).log2+1
-  have pWidth : num.natAbs≤2^t := numCap.trans (Nat.le_of_lt Nat.lt_log2_self)
-  have tPos : 1≤t := by dsimp [t]; omega
-  have qWidth : 2≤2^t := Nat.pow_le_pow_right (by decide : 0<2) tPos
-  obtain ⟨test, compiled, agrees⟩ :=
-    cb_oneTwo_fraction (copyWires r B wires) C (p.eval D.card) t size num 2 (by decide) pWidth qWidth
-  have exactDecision := Cb.congr compiled (φ':=cliqueDecision k) (by
-    intro x
-    have threshold : (num:ℝ)/((2:ℕ):ℝ) = 2*(r:ℝ)*(q:ℝ)-(r:ℝ)/2 := by
-      dsimp [num]
-      push_cast
-      ring
-    rw [Bool.eq_iff_iff, agrees, threshold, cliqueDecision_true]
-    exact (copied_one_two_score_threshold r B q (balanced 0) wires
-      (fun w => eval C w C.output) ε gap approx x).trans (reads x))
-  have tCap : t ≤ 4*D.card+1 := Nat.add_le_add_right (Nat.log2_le_self _) 1
-  refine cb_mono_optimizerGatePolynomial dCap size tCap ?_
-  simpa only [Fintype.card_coe] using exactDecision
+  refine cb_of_copied_oneTwo_threshold B wires qPos (balanced 0) ?_ dCap C size ε gap approx
+  intro x
+  rw [cliqueDecision_true]
+  exact reads x
 
 theorem paddedClique_in_PPoly_of_oneTwo_root_error_optimizers {p : Polynomial ℕ}
     (opt : OneTwoRootErrorOptimizers p) : PaddedClique ∈ PEqualNP.CircuitLowerBounds.PPoly := by

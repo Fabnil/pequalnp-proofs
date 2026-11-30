@@ -1,0 +1,7 @@
+import PowerErrorOptimizers
+
+#print axioms PEqualNP.ResolutionCover.RationalSimulation.cb_of_copied_oneTwo_threshold
+#print axioms PEqualNP.ResolutionCover.RationalSimulation.clique_fixed_size_of_oneTwo_root_error_optimizers
+#print axioms PEqualNP.ResolutionCover.RationalSimulation.clique_fixed_size_of_oneTwo_power_error_optimizers
+#print axioms PEqualNP.ResolutionCover.RationalSimulation.np_subset_pPoly_iff_power_error_optimizers
+#print axioms PEqualNP.ResolutionCover.RationalSimulation.p_ne_np_of_no_power_error_optimizers
