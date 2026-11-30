@@ -1,0 +1,10 @@
+'PEqualNP.ResolutionCover.InternalNot.eval_pin_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.InternalNot.exists_nearly_constant_complement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.InternalNot.exists_pinned_noisy_box' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.SparsePartite.Collision.noisy_scaled_positive_separator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
