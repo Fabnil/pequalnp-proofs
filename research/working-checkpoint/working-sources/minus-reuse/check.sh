@@ -1,0 +1,13 @@
+set -eu
+scratch=../../.pnp-local/tmp
+stage="$scratch/minus-reuse"
+for dep in minus-reuse signed-unit-half intercept-cover-face binary-cover-face branching-shared balanced-dag-separation affine-branching-bound balanced-read-bound affine-layer-bound balanced-slice single-negation branching-gap flexible-gap connected-gap constant-gap power-error clique-completeness rational-simulation bounded-description continuous-noise continuous-complements mixed-radix-complements layered-grid-tables noisy-layered-complement noisy-complement bounded-complement-precision countable-complement diagonal-weight-scales scaled-positive-negation quantized-negation not-depth-transfer internal-not-transfer budgeted-input-complements input-negation-gap min-color-gap powered-color-gap relative-color-gap partite-color-robust clique-saturation saturation-cover saturation-compiler sparse-disjoint-assignment disjoint-compression robust-cuts magnitude-circuits deficit-circuits rounding-circuits level-circuits \
+  affine-monotone sparse-partite max-compression signed-binary binary-flow approx-flow \
+  affine-flow ternary-cover newton-cover polytope-cover joint-cover sos-cover
+do
+  LEAN_PATH="$LEAN_PATH:$scratch/$dep"
+done
+export LEAN_PATH
+for mod do
+  lean -j1 -M8800 --root="$stage" -o "$stage/$mod.olean" "$stage/$mod.lean"
+done
