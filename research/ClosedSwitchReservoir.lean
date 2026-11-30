@@ -62,6 +62,17 @@ private theorem degree_two_of_opposite {B : Finset Triple} (flags : ↥B → Boo
       ((labelBitEquiv i flags cover opposite).injective codes))
   simpa only [Fintype.card_coe, Fintype.card_bool] using Fintype.card_le_of_injective read injective
 
+/-- Complementary covers partition each label fiber into its two selected rows. -/
+theorem degree_and_shores_of_opposite_covers {B : Finset Triple} (flags : ↥B → Bool)
+    (cover : Satisfies flags (perfectCNF B))
+    (opposite : Satisfies (fun t => !flags t) (perfectCNF B)) :
+    (∀ i j, (degreeFiber B i j).card ≤ 2) ∧
+      ∀ i : Fin 3, B.card = 2*(B.image (fun t => t i)).card := by
+  refine ⟨degree_two_of_opposite flags cover opposite, fun i => ?_⟩
+  have partition := Fintype.card_congr (labelBitEquiv i flags cover opposite)
+  simp only [Fintype.card_prod, Fintype.card_coe, Fintype.card_bool] at partition
+  omega
+
 /-- Disjoint copies of one closed switch give a degree-two board whose common
 shore size is above the target by at most one base switch. -/
 theorem exists_closed_switch_reservoir (target h : ℕ) (hTwo : 2 ≤ h) :
@@ -107,11 +118,11 @@ theorem exists_closed_switch_reservoir (target h : ℕ) (hTwo : 2 ≤ h) :
   have other : Satisfies (fun t => !pick t) (perfectCNF B) :=
     (satisfies_matchingCopies_iff k A _).mpr
       fun j => by simpa only [pick,Equiv.symm_apply_apply] using modeTrue
+  obtain ⟨degree, partition⟩ := degree_and_shores_of_opposite_covers pick valid other
   have banks (i : Fin 3) : (B.image (fun t => t i)).card = s := by
-    have partition := Fintype.card_congr (labelBitEquiv i pick valid other)
-    simp only [Fintype.card_prod,Fintype.card_coe,Fintype.card_bool] at partition
+    have size := partition i
     omega
   exact ⟨s,B,pick,before,upper,card,banks,valid,noShort_matchingCopies k long,
-    degree_two_of_opposite pick valid other⟩
+    degree⟩
 
 end PEqualNP.ResolutionCover.ConnectedGap

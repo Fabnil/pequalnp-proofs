@@ -77,11 +77,18 @@ theorem matching_wire_score_eq_missing {B : Finset Triple} {m : ℕ} (tap : Edge
   rw [← Finset.sum_filter]
   simp
 
+theorem matching_occurrence_raw_count_le (m : ℕ) : count ∅ (formula m) ≤ 66 * (m+1)^2 := calc
+  _ ≤ 6 * slots (Fintype.card (Var m)) (lengths m) := PEqualNP.SparseTriples.board_card ∅ (formula m)
+  _ ≤ 6 * (11 * (m+1)^2) := Nat.mul_le_mul_left 6 (slot_count_le m)
+  _ = _ := by ring
+
 /-- A fixed degree-three board realizes perfect matching by allowing one
 distinguished row per input edge. On any cover, its cost counts the
 disallowed selected edges of the decoded perfect matching. -/
-theorem exists_matching_gap_cost_core (m : ℕ) (even : Even (m + 1)) (h : ℕ) (hTwo : 2 ≤ h) :
-    ∃ (A : Finset Triple) (σ : ↥A → Bool ⊕ Fin (Fintype.card (Edge (m + 1)))),
+theorem exists_matching_occurrence_gap_wires (m : ℕ) (even : Even (m + 1)) (h : ℕ) (hTwo : 2 ≤ h) :
+    ∃ (s : ℕ) (hs : 0 < s) (K : PEqualNP.Outside.L_meta_61145.Switch h s)
+      (σ : ↥(occurrenceBoard hs K (formula m)) → Bool ⊕ Fin (Fintype.card (Edge (m + 1)))),
+      let A := occurrenceBoard hs K (formula m)
       0 < A.card ∧ A.card ≤ 3234 * 2 ^ h * (m + 1) ^ 2 ∧ NoShort h A ∧ HasSpareComponents A ∧
       (∀ i j, (degreeFiber A i j).card ≤ 3) ∧ Satisfiable (perfectCNF A) ∧
       (∀ X, (∑ t : ↥A, zeroCosts (enabled σ X) t) ≤ (Fintype.card (Edge (m + 1)) : ℝ)) ∧
@@ -100,10 +107,7 @@ theorem exists_matching_gap_cost_core (m : ℕ) (even : Even (m + 1)) (h : ℕ) 
     Finset.card_pos.mpr ⟨_, (PerfectCover.tap hs K F ⟨0, variablePos⟩).property⟩
   have sat := source_satisfiable_even m even
   obtain ⟨girth, degree, geometryCap⟩ := occurrence_board_geometry hs K F
-  have rawCap : count ∅ F ≤ 66 * (m + 1) ^ 2 := calc
-    _ ≤ 6 * slots (Fintype.card (Var m)) (lengths m) := PEqualNP.SparseTriples.board_card ∅ F
-    _ ≤ 6 * (11 * (m + 1) ^ 2) := Nat.mul_le_mul_left 6 (slot_count_le m)
-    _ = _ := by ring
+  have rawCap : count ∅ F ≤ 66 * (m + 1) ^ 2 := matching_occurrence_raw_count_le m
   have blockCap : 6 * s + 1 ≤ 49 * 2 ^ h := by
     have powPos : 0 < (2 : ℕ) ^ h := by positivity
     omega
@@ -111,7 +115,7 @@ theorem exists_matching_gap_cost_core (m : ℕ) (even : Even (m + 1)) (h : ℕ) 
     _ ≤ (6*s+1) * count ∅ F := geometryCap
     _ ≤ (49 * 2 ^ h) * (66 * (m + 1) ^ 2) := Nat.mul_le_mul blockCap rawCap
     _ = _ := by ring
-  refine ⟨A, matchingWires tap, nonempty, rows, girth, occurrence_has_spare_components hs K F,
+  refine ⟨s, hs, K, matchingWires tap, nonempty, rows, girth, occurrence_has_spare_components hs K F,
     degree, occurrence_board_satisfiable hs K F sat, sum_matching_wire_costs_le tap, ?_, ?_⟩
   · rintro X ⟨chosen, perfect, permits⟩
     obtain ⟨flags, valid, readBits⟩ := source_lifts_perfect hs K F (fillEncoded m chosen)
@@ -136,5 +140,18 @@ theorem exists_matching_gap_cost_core (m : ℕ) (even : Even (m + 1)) (h : ℕ) 
     have same : (fun e => flags (tap e)) = read m α := rfl
     rw [same]
     exact_mod_cast bound
+
+/-- The occurrence wire construction phrased using only its resulting board. -/
+theorem exists_matching_gap_cost_core (m : ℕ) (even : Even (m + 1)) (h : ℕ) (hTwo : 2 ≤ h) :
+    ∃ (A : Finset Triple) (σ : ↥A → Bool ⊕ Fin (Fintype.card (Edge (m + 1)))),
+      0 < A.card ∧ A.card ≤ 3234 * 2 ^ h * (m + 1) ^ 2 ∧ NoShort h A ∧ HasSpareComponents A ∧
+      (∀ i j, (degreeFiber A i j).card ≤ 3) ∧ Satisfiable (perfectCNF A) ∧
+      (∀ X, (∑ t : ↥A, zeroCosts (enabled σ X) t) ≤ (Fintype.card (Edge (m + 1)) : ℝ)) ∧
+      (∀ X, MatchingDecision m X → ∃ flags, Satisfies flags (perfectCNF A) ∧
+        weightedScore (zeroCosts (enabled σ X)) (point flags) = 0) ∧
+      ∀ d X, MatchingMissingEdgesAtLeast m d X → ∀ flags, Satisfies flags (perfectCNF A) →
+        (d : ℝ) ≤ weightedScore (zeroCosts (enabled σ X)) (point flags) := by
+  obtain ⟨s, hs, K, σ, core⟩ := exists_matching_occurrence_gap_wires m even h hTwo
+  exact ⟨occurrenceBoard hs K (formula m), σ, core⟩
 
 end PEqualNP.ResolutionCover.MatchingStarCNF

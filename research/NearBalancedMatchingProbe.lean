@@ -22,6 +22,71 @@ def UpperBinaryCostBand (B : Finset Triple) (width : ℕ) (allow : ↥B → Bool
   ((B.card/2 : ℕ) : ℝ) ≤ (∑ t, zeroCosts allow t) ∧
     (∑ t, zeroCosts allow t) ≤ ((B.card/2+width : ℕ) : ℝ)
 
+/-- Extend the anchored matching probes using fixed costs on the unused half. -/
+theorem extend_anchored_matching_gap_probe {m : ℕ} {A B D : Finset Triple}
+    (σ : ↥A → Bool ⊕ Fin (Fintype.card (Edge (m+1))))
+    (τ : ↥B → Bool ⊕ Fin (Fintype.card (Edge (m+1))))
+    (E : ConnectedGap.FixedCoverExtension A B) (pad : ConnectedGap.UnusedPadding B D)
+    (aSat : Satisfiable (perfectCNF A))
+    (aMass : ∀ X, (∑ t, zeroCosts (enabled σ X) t) ≤ (Fintype.card (Edge (m+1)) : ℝ))
+    (aYes : ∀ X, MatchingDecision m X → ∃ flags, Satisfies flags (perfectCNF A) ∧
+      weightedScore (zeroCosts (enabled σ X)) (point flags) = 0)
+    (aNo : ∀ d X, MatchingMissingEdgesAtLeast m d X → ∀ flags, Satisfies flags (perfectCNF A) →
+      (d : ℝ) ≤ weightedScore (zeroCosts (enabled σ X)) (point flags))
+    (bMass : ∀ X, (∑ t, zeroCosts (enabled τ X) t) = (∑ t, zeroCosts (enabled σ X) t)+1)
+    (bScore : ∀ X flags, Satisfies flags (perfectCNF B) →
+      weightedScore (zeroCosts (enabled τ X)) (point flags) =
+        weightedScore (zeroCosts (enabled σ X)) (point (E.restrict flags))+1) :
+    ∃ wires : ↥D → Bool ⊕ Fin (Fintype.card (Edge (m+1))),
+      Satisfiable (perfectCNF D) ∧
+      (∀ X, UpperBinaryCostBand D (Fintype.card (Edge (m+1))+1) (enabled wires X)) ∧
+      (∀ X flags, Satisfies flags (perfectCNF D) →
+        1 ≤ weightedScore (zeroCosts (enabled wires X)) (point flags)) ∧
+      (∀ X, MatchingDecision m X → ∃ flags, Satisfies flags (perfectCNF D) ∧
+        weightedScore (zeroCosts (enabled wires X)) (point flags) = 1) ∧
+      ∀ d X, MatchingMissingEdgesAtLeast m d X → ∀ flags, Satisfies flags (perfectCNF D) →
+        (d : ℝ)+1 ≤ weightedScore (zeroCosts (enabled wires X)) (point flags) := by
+  let wires : ↥D → Bool ⊕ Fin (Fintype.card (Edge (m+1))) := extendCostWires τ pad.spare
+  have reads := extendCostWires_reads pad.included τ pad.spare
+  have defaults := extendCostWires_default (B := D) τ pad.spare
+  have possible : Satisfiable (perfectCNF D) := by
+    obtain ⟨flags, valid⟩ := E.satisfiable aSat
+    obtain ⟨lift, fit, _, _⟩ := pad.extendCover flags valid
+    exact ⟨lift, fit⟩
+  refine ⟨wires, possible, ?_, ?_, ?_, ?_⟩
+  · intro X
+    unfold UpperBinaryCostBand
+    rw [show enabled wires X = enabled (extendCostWires τ pad.spare) X from rfl,
+      extendCostWires_sum pad.included τ pad.spare pad.outside, bMass, pad.half]
+    have clean : 0 ≤ ∑ t, zeroCosts (enabled σ X) t := Finset.sum_nonneg (fun t _ => by
+      cases bit : enabled σ X t <;> simp [zeroCosts, bit])
+    constructor
+    · linarith only [clean]
+    · push_cast
+      linarith only [aMass X]
+  · intro X flags valid
+    have lift := padded_literal_cover_lower pad (enabled τ X) (enabled wires X) (reads X) flags
+    rw [bScore X _ (pad.restrictCover flags valid)] at lift
+    apply le_trans _ lift
+    apply le_add_of_nonneg_left
+    apply Finset.sum_nonneg
+    intro t _
+    cases x : enabled σ X t <;> cases y : E.restrict (flags ∘ boardEmbedding pad.included) t <;>
+      simp [zeroCosts, point, x, y]
+  · intro X yes
+    obtain ⟨flags, valid, value⟩ := aYes X yes
+    have fit := E.extend_satisfies valid
+    obtain ⟨lift, liftFit, same⟩ := exists_padded_literal_cover_same_cost pad (enabled τ X)
+      (enabled wires X) (reads X) (defaults X) fit
+    refine ⟨lift, liftFit, ?_⟩
+    rw [same, bScore X _ fit, E.restrict_extend, value, zero_add]
+  · intro d X rejected flags valid
+    have fit := pad.restrictCover flags valid
+    have paid := padded_literal_cover_lower pad (enabled τ X) (enabled wires X) (reads X) flags
+    rw [bScore X _ fit] at paid
+    have lower := aNo d X rejected _ (E.restrict_satisfies fit)
+    linarith only [lower, paid]
+
 /-- A single board supports the perfect-matching promise with minimum one on
 YES and at least `d+1` when each perfect matching needs `d` forbidden edges.
 All probes use fixed constants and individual allowed-edge bits. -/
@@ -65,45 +130,9 @@ theorem exists_near_balanced_matching_gap_probe (m r : ℕ) (evenVertices : Even
       convert power using 1
       rw [show 2*(2*r) = 4*r by omega, pow_mul]
       norm_num) dLong
-  let wires : ↥D → Bool ⊕ Fin (Fintype.card (Edge (m+1))) := extendCostWires τ pad.spare
-  have reads := extendCostWires_reads pad.included τ pad.spare
-  have defaults := extendCostWires_default (B := D) τ pad.spare
-  have possible : Satisfiable (perfectCNF D) := by
-    obtain ⟨flags, valid⟩ := E.satisfiable aSat
-    obtain ⟨lift, fit, _, _⟩ := pad.extendCover flags valid
-    exact ⟨lift, fit⟩
-  refine ⟨D, wires, by omega, upper, connected, girth, dEven, dDeg, possible, ?_, ?_, ?_, ?_⟩
-  · intro X
-    unfold UpperBinaryCostBand
-    rw [show enabled wires X = enabled (extendCostWires τ pad.spare) X from rfl,
-      extendCostWires_sum pad.included τ pad.spare pad.outside, bMass, pad.half]
-    have clean : 0 ≤ ∑ t, zeroCosts (enabled σ X) t := Finset.sum_nonneg (fun t _ => by
-      cases bit : enabled σ X t <;> simp [zeroCosts, bit])
-    constructor
-    · linarith only [clean]
-    · push_cast
-      linarith only [aMass X]
-  · intro X flags valid
-    have lift := padded_literal_cover_lower pad (enabled τ X) (enabled wires X) (reads X) flags
-    rw [bScore X _ (pad.restrictCover flags valid)] at lift
-    apply le_trans _ lift
-    apply le_add_of_nonneg_left
-    apply Finset.sum_nonneg
-    intro t _
-    cases x : enabled σ X t <;> cases y : E.restrict (flags ∘ boardEmbedding pad.included) t <;>
-      simp [zeroCosts, point, x, y]
-  · intro X yes
-    obtain ⟨flags, valid, value⟩ := aYes X yes
-    have fit := E.extend_satisfies valid
-    obtain ⟨lift, liftFit, same⟩ := exists_padded_literal_cover_same_cost pad (enabled τ X)
-      (enabled wires X) (reads X) (defaults X) fit
-    refine ⟨lift, liftFit, ?_⟩
-    rw [same, bScore X _ fit, E.restrict_extend, value, zero_add]
-  · intro d X rejected flags valid
-    have fit := pad.restrictCover flags valid
-    have paid := padded_literal_cover_lower pad (enabled τ X) (enabled wires X) (reads X) flags
-    rw [bScore X _ fit] at paid
-    have lower := aNo d X rejected _ (E.restrict_satisfies fit)
-    linarith only [lower, paid]
+  obtain ⟨wires, possible, band, positive, yes, no⟩ :=
+    extend_anchored_matching_gap_probe σ τ E pad aSat aMass aYes aNo bMass bScore
+  exact ⟨D, wires, by omega, upper, connected, girth, dEven, dDeg, possible,
+    band, positive, yes, no⟩
 
 end PEqualNP.ResolutionCover.RationalSimulation
