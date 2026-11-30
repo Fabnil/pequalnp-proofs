@@ -128,14 +128,15 @@ private theorem code_quarter_gap {n c h s : ℕ} (hs : 0<s) (K : Switch h s)
     push_cast
     linarith only [real]
 
-/-- The fixed-board construction preserves properties of the underlying
-trimmed switch board and bounds the row count by 42 times the bonus. -/
-theorem code_clique_gap_encodings_with (boardProperty : Finset Triple → Prop)
+/-- The fixed-board construction bounds the row count and has constant total probe weight. -/
+theorem code_clique_gap_encodings_with_total (boardProperty : Finset Triple → Prop)
     (holds : ∀ {v m h s : ℕ} {len : Fin m → ℕ} (hs : 0<s) (K : Switch h s)
       (F : PEqualNP.SparseTriples.Formula v m len), boardProperty (occurrenceBoard hs K F))
     (n : ℕ) (k : Fin (n+1)) (h : ℕ) (hTwo : 2≤h) :
     ∃ encoding : CliqueGapEncoding k h (2^h*encodingRows.eval n) (encodingGates.eval n),
-      boardProperty encoding.board ∧ encoding.board.card ≤ 42*encoding.bonus := by
+      boardProperty encoding.board ∧ encoding.board.card ≤ 42*encoding.bonus ∧
+      4 ≤ encoding.bonus ∧ ∀ x, (∑ t, oneTwoProbe encoding.wires (encoding.prepare x) t) =
+        ((encoding.board.card + encoding.bonus : ℕ) : ℝ) := by
   obtain ⟨A, calculator, distanceProof⟩ := exists_uniform_encoder_on (Edge n)
   let c := codeLength (Fintype.card (Edge n))
   have cEight : 8≤c := by dsimp [c, codeLength]; omega
@@ -150,6 +151,14 @@ theorem code_clique_gap_encodings_with (boardProperty : Finset Triple → Prop)
   let F := formula k A
   let B := occurrenceBoard hs K F
   let M := Fintype.card (Marked k A)
+  have markedLarge : 16 ≤ M := by
+    have copiesOne : 1 ≤ copies k A := copies_pos k A
+    change 16 ≤ Fintype.card (Marked k A)
+    simpa only [Marked, Fintype.card_prod, Fintype.card_fin, Fintype.card_bool] using
+      Nat.mul_le_mul cEight (Nat.mul_le_mul_right 2 copiesOne)
+  have bonusLarge : 4 ≤ s*M := calc
+    _ ≤ 1*16 := by decide
+    _ ≤ _ := Nat.mul_le_mul hs markedLarge
   have geometry := occurrence_board_geometry hs K F
   have gap := code_quarter_gap hs K k A cPos apart
   have markCap : M≤7290*(n+1)^6 := calc
@@ -179,7 +188,7 @@ theorem code_clique_gap_encodings_with (boardProperty : Finset Triple → Prop)
       _ ≤ 40*e^2+16*e^2 := by gcongr
       _ ≤ 40*((n+1)^2)^2+16*((n+1)^2)^2 := by gcongr
       _ = _ := by simp [encodingGates, Polynomial.eval_mul, Polynomial.eval_pow]; ring
-  exact ⟨{
+  refine ⟨{
     Ports := Marked k A × Bool
     board := B
     wires := occurrenceWires hs K F (mark k A)
@@ -191,7 +200,21 @@ theorem code_clique_gap_encodings_with (boardProperty : Finset Triple → Prop)
     degree := geometry.2.1
     possible := occurrence_board_satisfiable hs K F (source_satisfiable k A)
     preprocessing := computation.mono cost
-    gap := gap }, holds hs K F, code_occurrence_board_cap hTwo hs K k A cEight⟩
+    gap := gap }, holds hs K F, code_occurrence_board_cap hTwo hs K k A cEight, bonusLarge, ?_⟩
+  intro x
+  simpa only [B, M, Nat.cast_add, Nat.cast_mul] using
+    occurrence_probe_total hs K F (mark k A) (fun i : Marked k A => encodeOn A x i.1)
+
+/-- Preserve a property of the underlying board and bound its row count by 42 times the bonus. -/
+theorem code_clique_gap_encodings_with (boardProperty : Finset Triple → Prop)
+    (holds : ∀ {v m h s : ℕ} {len : Fin m → ℕ} (hs : 0<s) (K : Switch h s)
+      (F : PEqualNP.SparseTriples.Formula v m len), boardProperty (occurrenceBoard hs K F))
+    (n : ℕ) (k : Fin (n+1)) (h : ℕ) (hTwo : 2≤h) :
+    ∃ encoding : CliqueGapEncoding k h (2^h*encodingRows.eval n) (encodingGates.eval n),
+      boardProperty encoding.board ∧ encoding.board.card ≤ 42*encoding.bonus := by
+  obtain ⟨encoding, property, cap, _, _⟩ :=
+    code_clique_gap_encodings_with_total boardProperty holds n k h hTwo
+  exact ⟨encoding, property, cap⟩
 
 /-- A fixed logarithmic-girth board decides any clique slice with a constant
 relative score gap after Boolean preprocessing. -/
