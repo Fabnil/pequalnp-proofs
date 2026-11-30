@@ -1,0 +1,24 @@
+import DegreeTwoComponents
+import SharedMaxAdd
+import BranchingScoreExpr
+import GroupedWeightSums
+import SharedBranchingOptimizer
+import BranchingLabelPartition
+import UnitCircuitSum
+import SharedBranchingComponents
+
+#print axioms PEqualNP.ResolutionCover.ConnectedGap.flagsOfDegreeTwoMode_reconstruct
+#print axioms PEqualNP.ResolutionCover.ConnectedGap.degreeThreeLabelRows_select_unique
+#print axioms PEqualNP.ResolutionCover.ConnectedGap.exists_degreeThree_boundary
+#print axioms PEqualNP.ResolutionCover.SharedMaxAdd.description_of_unit
+#print axioms PEqualNP.ResolutionCover.SharedMaxAdd.exists_graft_expr
+#print axioms PEqualNP.ResolutionCover.SharedMaxAdd.exists_branching_score_expr
+#print axioms PEqualNP.ResolutionCover.SharedMaxAdd.exists_grouped_weight_circuit
+#print axioms PEqualNP.ResolutionCover.SharedMaxAdd.weightedScore_eq_grouped
+#print axioms PEqualNP.ResolutionCover.RationalSimulation.exact_shared_optimizer_of_degreeThree_count
+#print axioms PEqualNP.ResolutionCover.RationalSimulation.exact_shared_optimizer_of_logarithmic_degreeThree
+#print axioms PEqualNP.ResolutionCover.ConnectedGap.sum_component_degreeThreeLabels_card
+#print axioms PEqualNP.ResolutionCover.ExplicitReal.unit_renameInputs
+#print axioms PEqualNP.ResolutionCover.ExplicitReal.exists_unit_circuit_sum
+#print axioms PEqualNP.ResolutionCover.RationalSimulation.exact_shared_optimizer_component_budget
+#print axioms PEqualNP.ResolutionCover.RationalSimulation.exact_shared_optimizer_for_any_board

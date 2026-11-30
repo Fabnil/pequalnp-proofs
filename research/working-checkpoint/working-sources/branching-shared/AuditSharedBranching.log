@@ -1,0 +1,39 @@
+'PEqualNP.ResolutionCover.ConnectedGap.flagsOfDegreeTwoMode_reconstruct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.ConnectedGap.degreeThreeLabelRows_select_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.ConnectedGap.exists_degreeThree_boundary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SharedMaxAdd.description_of_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.SharedMaxAdd.exists_graft_expr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.SharedMaxAdd.exists_branching_score_expr' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SharedMaxAdd.exists_grouped_weight_circuit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SharedMaxAdd.weightedScore_eq_grouped' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.exact_shared_optimizer_of_degreeThree_count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.exact_shared_optimizer_of_logarithmic_degreeThree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.ConnectedGap.sum_component_degreeThreeLabels_card' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.ExplicitReal.unit_renameInputs' depends on axioms: [propext, Quot.sound]
+'PEqualNP.ResolutionCover.ExplicitReal.exists_unit_circuit_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.exact_shared_optimizer_component_budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.exact_shared_optimizer_for_any_board' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
