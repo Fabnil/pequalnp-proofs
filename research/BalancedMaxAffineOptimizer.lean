@@ -99,7 +99,7 @@ private theorem IntegralUnitParameters.add {V : Type} {s t A : ℕ}
 
 /-- Add a finite family while preserving binary affine fan-in. The evaluation
 and description cost of the splice are from ExplicitRealSum. -/
-private theorem exists_binary_circuit_sum {V : Type} (n S A : ℕ) (room : 1≤A)
+theorem exists_binary_circuit_sum {V : Type} (n S A : ℕ) (room : 1≤A)
     (f : Fin n → (V → ℝ) → ℝ) (domain : (V → ℝ) → Prop)
     (parts : ∀ i, ∃ (s : ℕ) (C : Circuit V s), BinaryMaxAffine C ∧ IntegralUnitParameters C A ∧
       DescriptionBound C S ∧ ∀ w, domain w → eval C w C.output = f i w) :
@@ -148,9 +148,9 @@ end PEqualNP.ResolutionCover.ExplicitReal
 
 namespace PEqualNP.ResolutionCover.RationalSimulation
 
-open PEqualNP.CircuitLowerBounds (PPoly L006)
+open PEqualNP.CircuitLowerBounds (PPoly L006 SIZE)
 open PEqualNP.Library (P NP L032)
-open PEqualNP.MetaComplexity (L019)
+open PEqualNP.MetaComplexity (HasCircuitSize L019)
 open PEqualNP.Outside.L_meta_61145 (NoShort)
 open PEqualNP.ProofComplexity (Satisfiable)
 open PEqualNP.Search (KSAT)
@@ -171,6 +171,45 @@ def OneTwoBalancedMaxAffineOptimizers (p : Polynomial ℕ) : Prop :=
       DescriptionBound C (p.eval B.card) ∧ 1024*ε ≤ B.card ∧
       ApproximatesBalanced B (fun w => eval C w C.output) ε
 
+noncomputable def board_threshold_length_bound : Polynomial ℕ :=
+  (25*X^2+15*X+1)*(12*X+38)
+
+/-- Select a Boolean threshold test for the board, and wire its word positions
+to constants or raw weight bits. -/
+theorem exists_board_boolean_threshold_test (B : Finset Triple)
+    (degree : ∀ i j, (degreeFiber B i j).card ≤ 3)
+    {q : Polynomial ℕ} (decides : KSAT 3 ∈ SIZE q.eval) (k : Pulse (Fintype.card ↥B)) :
+    ∃ (length : ℕ) (taps : Fin length → Bool ⊕ ↥B) (f : (Fin length → Bool) → Bool),
+      HasCircuitSize length f (q.eval length) ∧ length ≤ board_threshold_length_bound.eval B.card ∧
+      ∀ x : ↥B → Bool, bitValue (f (tappedBits taps x)) = thresholdValue B x k := by
+  classical
+  let length := (wordLayout (boardBase B)).length
+  obtain ⟨f, membership, gate⟩ := (L019 q.eval (KSAT 3)).mp decides length
+  have wordLen : (boardProjection B k).length = length := boardProjection_length B k
+  let taps (i : Fin length) : Bool ⊕ ↥B :=
+    (boardProjection B k)[i.val]'(by simp [wordLen])
+  have inputList : List.ofFn taps = boardProjection B k := by
+    have byLength (a : List (Bool ⊕ ↥B)) (m : ℕ) (same : a.length=m) :
+        List.ofFn (fun i : Fin m => a[i.val]'(by simp [same])) = a := by
+      subst m
+      exact List.ofFn_getElem
+    exact byLength _ length wordLen
+  have encode (x : ↥B → Bool) :
+      List.ofFn (tappedBits taps x) = boardThresholdWord B x k := by
+    change List.ofFn (Sum.elim id x ∘ taps) = _
+    rw [← List.map_ofFn, inputList, boardProjection_word]
+  have univLength := boardProjection_length_le B degree k
+  rw [wordLen] at univLength
+  have lenCap : length ≤ board_threshold_length_bound.eval B.card := by
+    simpa [board_threshold_length_bound, wordLengthCap, Polynomial.eval_mul, Polynomial.eval_pow]
+      using univLength
+  refine ⟨length,taps,f,gate,lenCap,?_⟩
+  intro x
+  have accepts := membership (tappedBits taps x)
+  rw [encode] at accepts
+  have query := accepts.trans (board_ksat_iff_threshold B degree x k)
+  rw [bitValue, thresholdValue, if_congr query rfl rfl]
+
 /-- The Boolean circuit for each weight threshold can be lifted on the
 balanced layer, then the threshold indicators sum to the exact optimum. -/
 theorem exact_balanced_integral_unit_optimizers_of_ksat3_in_PPoly (small : KSAT 3 ∈ PPoly) :
@@ -181,15 +220,12 @@ theorem exact_balanced_integral_unit_optimizers_of_ksat3_in_PPoly (small : KSAT 
         ApproximatesBalanced B (fun w => eval C w C.output) 0 := by
   classical
   obtain ⟨q, decides⟩ := small
-  let R : Polynomial ℕ := (25*X^2+15*X+1)*(12*X+38)
-  let S : Polynomial ℕ := 11*X+3+8*q.comp R
+  let S : Polynomial ℕ := 11*X+3+8*q.comp board_threshold_length_bound
   let P := (X+X)*(S+3)+1
   refine ⟨P, ?_⟩
   intro B degree possible
   let n := Fintype.card ↥B
   let total := B.card+B.card/2
-  let length := (wordLayout (boardBase B)).length
-  obtain ⟨f, membership, gate⟩ := (L019 q.eval (KSAT 3)).mp decides length
   have tCap : total ≤ 2*Fintype.card ↥B := by
     simp only [Fintype.card_coe, total]
     omega
@@ -197,35 +233,17 @@ theorem exact_balanced_integral_unit_optimizers_of_ksat3_in_PPoly (small : KSAT 
       ∃ (s : ℕ) (D : Circuit ↥B s), BinaryMaxAffine D ∧ IntegralUnitParameters D (total+2) ∧
         DescriptionBound D (S.eval B.card) ∧
         ∀ w, BalancedInput B w → eval D w D.output = thresholdValue B (decodeWeights w) k := by
-    have wordLen : (boardProjection B k).length = length := boardProjection_length B k
-    let taps (i : Fin length) : Bool ⊕ ↥B :=
-      (boardProjection B k)[i.val]'(by simp [wordLen])
-    have inputList : List.ofFn taps = boardProjection B k := by
-      have byLength (a : List (Bool ⊕ ↥B)) (m : ℕ) (same : a.length=m) :
-          List.ofFn (fun i : Fin m => a[i.val]'(by simp [same])) = a := by
-        subst m
-        exact List.ofFn_getElem
-      exact byLength _ length wordLen
-    have encode (x : ↥B → Bool) :
-        List.ofFn (tappedBits taps x) = boardThresholdWord B x k := by
-      change List.ofFn (Sum.elim id x ∘ taps) = _
-      rw [← List.map_ofFn, inputList, boardProjection_word]
+    obtain ⟨length,taps,_,gate,lenCap,threshold⟩ :=
+      exists_board_boolean_threshold_test B degree decides k
     obtain ⟨s, D, binary, integral, desc, reads⟩ :=
       exists_fixed_sum_boolean_lift_integral taps gate total tCap
-    have univLength := boardProjection_length_le B degree k
-    rw [wordLen] at univLength
-    have lenCap : length ≤ R.eval B.card := by
-      simpa [R, wordLengthCap, Polynomial.eval_mul, Polynomial.eval_pow] using univLength
     have qCap := polynomial_eval_mono q lenCap
     have budget : MaxAffineInputRails.budget (Fintype.card ↥B)+8*q.eval length ≤ S.eval B.card := by
       simpa [S, MaxAffineInputRails.budget, Polynomial.eval_mul, Polynomial.eval_comp] using
         Nat.add_le_add_left (Nat.mul_le_mul_left 8 qCap) (11*B.card+3)
     refine ⟨s, D, binary, integral, descriptionBound_le desc budget, ?_⟩
     intro w allowed
-    have accepts := membership (tappedBits taps (decodeWeights w))
-    rw [encode] at accepts
-    have query := accepts.trans (board_ksat_iff_threshold B degree (decodeWeights w) k)
-    rw [reads w allowed.1 allowed.2, bitValue, thresholdValue, if_congr query rfl rfl]
+    exact (reads w allowed.1 allowed.2).trans (threshold _)
   obtain ⟨s, C, binary, integral, desc, reads⟩ :=
     exists_binary_circuit_sum (n+n) (S.eval B.card) (total+2) (by omega)
     (fun k w => thresholdValue B (decodeWeights w) k) (BalancedInput B) separate
