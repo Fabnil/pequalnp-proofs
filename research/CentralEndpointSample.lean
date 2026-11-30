@@ -13,13 +13,13 @@ open PEqualNP.Outside.L_meta_61135 (Admissible)
 open PEqualNP.Outside.L_meta_61135.Compiler (input)
 open scoped BigOperators
 
-variable {m p M : ℕ} {V W : PairVerifier m} {I : Type*} [Fintype I]
+variable {m p M K : ℕ} {V W : PairVerifier m} {I : Type*} [Fintype I]
 
 private theorem fixed_middle_gap_constant
     (positive : 0 < m) (shape : 6*m+p+1 = 2*M)
     (F : I → PivotInput m p → Bool) (R : I → PivotInput m p → ℕ)
     (mass : I → ℝ)
-    (saturated : ∀ T : BadMiddleTrack m p, (T.pairs (V:=V) (W:=W) positive shape).Saturation F R 1 mass)
+    (saturated : ∀ T : BadMiddleTrack m p, (T.pairs (V:=V) (W:=W) positive shape).Saturation F R K mass)
     {sample : I} (live : 0 < mass sample) (i : Fin m) (b : Bool)
     {a c : Fin (M-1)} (adjacent : c.val = a.val+1)
     {k : ℕ} (lowLevel : rightLevel m a.val = k) (highLevel : leftLevel m c.val = k+1)
@@ -43,24 +43,26 @@ private theorem fixed_middle_gap_constant
 
 
 /-- Two fixed words on a common track identify a class of total mass
-(1/M). Every live member of this class gives an exact pivot separator. -/
-theorem checkpoint_central_sample_from_track (large : 3 ≤ m) (shape : 6*m+p+1 = 2*M)
+(K/M). Every live member of this class gives an exact pivot separator. -/
+theorem checkpoint_capacity_sample_from_track (K : ℕ) (large : 3 ≤ m) (shape : 6*m+p+1 = 2*M)
     (T : BadMiddleTrack m p) (i₀ i₁ : Fin m)
     (zero : ∀ w, w ≤ 6*m+p-2 → FixedDataPair i₀ false (T.word w))
     (one : ∀ w, 2 ≤ w → FixedDataPair i₁ true (T.word w))
     (F : I → PivotInput m p → Bool) (R : I → PivotInput m p → ℕ)
     (mono : ∀ j, Monotone (R j))
     (drops : ∀ j ⦃X Y⦄, X ≤ Y → F j X = true → F j Y = false → R j X < R j Y)
-    (bounded : ∀ j X, R j X ≤ 1)
+    (bounded : ∀ j X, R j X ≤ K)
     (mass : I → ℝ) (nonneg : ∀ j, 0 ≤ mass j) (total : ∑ j, mass j = 1)
+    (ε : ℝ) (bias : 1-2*ε = (K : ℝ)/(M : ℝ))
     (error : ∀ X, CheckpointPromise p V W X →
-      checkpointPointError V W F mass X ≤ endpointRoundBoundaryError M)
+      checkpointPointError V W F mass X ≤ ε)
     (improved : checkpointPointError V W F mass (fun _ => false) ≤
-      endpointRoundBoundaryError M-1/(M : ℝ)) :
+      ε-(K : ℝ)/(M : ℝ)) :
     let q := (3*m+1)/2
-    (∑ j, if R j (T.word (2*q-1)) < R j (T.word (2*q)) then mass j else 0) = 1/(M : ℝ) ∧
+    (∑ j, if R j (T.word (2*q-1)) < R j (T.word (2*q)) then mass j else 0) = (K : ℝ)/(M : ℝ) ∧
+    (∀ j, 0 < mass j → R j (fun _ => true) = K) ∧
     ∀ j, 0 < mass j → R j (T.word (2*q-1)) < R j (T.word (2*q)) →
-      SeparatesConflictFree V W (fun z => decide (1 ≤ R j (pivotWord p z))) := by
+      SeparatesConflictFree V W (fun z => decide (R j (T.word (2*q-1)) < R j (pivotWord p z))) := by
   classical
   let q := (3*m+1)/2
   have qRange : m+2 ≤ q ∧ q < 2*m := by dsimp [q]; omega
@@ -93,9 +95,9 @@ theorem checkpoint_central_sample_from_track (large : 3 ≤ m) (shape : 6*m+p+1 
     simp only [C,BadMiddleTrack.pairs_left,centerL]
   have rightWord : C.right i = T.word (2*q) := by
     simp only [C,BadMiddleTrack.pairs_right,centerR]
-  have calibrate (U : BadMiddleTrack m p) := checkpoint_pair_mass_at_optimal_endpoint
+  have calibrate (U : BadMiddleTrack m p) := checkpoint_capacity_pair_mass K
     (U.pairs (V:=V) (W:=W) positive shape) (by omega) F R mono (fun j => drops j) bounded
-    mass nonneg total error improved
+    mass nonneg total ε bias error improved
   have saturated U := (calibrate U).1
   obtain ⟨sat,intact⟩ := calibrate T
   have around (j : I) (live : 0 < mass j) (z : Fin m → Bool) :
@@ -123,9 +125,9 @@ theorem checkpoint_central_sample_from_track (large : 3 ≤ m) (shape : 6*m+p+1 
     exact ⟨sameLo.symm.trans_le (mono j (pivotBelow_le_pivot p z i₀)),
       (mono j (pivot_le_pivotAbove p z i₁)).trans_eq sameHi⟩
   obtain ⟨positiveMean,negativeMean⟩ :=
-    checkpoint_endpoint_mean_bounds positive shape F R mono (fun j => drops j) bounded
-      mass nonneg total error improved
-  change (∑ j, if R j (T.word (2*q-1)) < R j (T.word (2*q)) then mass j else 0) = 1/(M : ℝ) ∧ _
+    checkpoint_capacity_mean_bounds K positive shape F R mono (fun j => drops j) bounded
+      mass nonneg total ε bias error improved
+  change (∑ j, if R j (T.word (2*q-1)) < R j (T.word (2*q)) then mass j else 0) = (K : ℝ)/(M : ℝ) ∧ _
   rw [← leftWord,← rightWord]
   constructor
   · calc
@@ -148,9 +150,85 @@ theorem checkpoint_central_sample_from_track (large : 3 ≤ m) (shape : 6*m+p+1 
             rw [ite_eq_right flat,ite_eq_right good]
         · simp [(not_lt.mp live).antisymm (nonneg j)]
       _ = _ := by rw [intact i,ite_eq_right nonfirst.ne',add_zero]
-  · intro j live crosses
-    exact checkpoint_separator_of_calibrated_sample C i (by dsimp [i]; omega) F R mass sat intact
-      nonfirst around bounded positiveMean negativeMean live crosses
+  · refine ⟨fun j live => (sat.sample live).endpoint_ranks (by omega) |>.2,?_⟩
+    intro j live crosses
+    exact checkpoint_capacity_separator C i (by dsimp [i]; omega) F R mass sat intact
+      nonfirst around positiveMean negativeMean live crosses
+
+theorem checkpoint_central_sample_from_track (large : 3 ≤ m) (shape : 6*m+p+1 = 2*M)
+    (T : BadMiddleTrack m p) (i₀ i₁ : Fin m)
+    (zero : ∀ w, w ≤ 6*m+p-2 → FixedDataPair i₀ false (T.word w))
+    (one : ∀ w, 2 ≤ w → FixedDataPair i₁ true (T.word w))
+    (F : I → PivotInput m p → Bool) (R : I → PivotInput m p → ℕ)
+    (mono : ∀ j, Monotone (R j))
+    (drops : ∀ j ⦃X Y⦄, X ≤ Y → F j X = true → F j Y = false → R j X < R j Y)
+    (bounded : ∀ j X, R j X ≤ 1)
+    (mass : I → ℝ) (nonneg : ∀ j, 0 ≤ mass j) (total : ∑ j, mass j = 1)
+    (error : ∀ X, CheckpointPromise p V W X →
+      checkpointPointError V W F mass X ≤ endpointRoundBoundaryError M)
+    (improved : checkpointPointError V W F mass (fun _ => false) ≤
+      endpointRoundBoundaryError M-1/(M : ℝ)) :
+    let q := (3*m+1)/2
+    (∑ j, if R j (T.word (2*q-1)) < R j (T.word (2*q)) then mass j else 0) = 1/(M : ℝ) ∧
+    ∀ j, 0 < mass j → R j (T.word (2*q-1)) < R j (T.word (2*q)) →
+      SeparatesConflictFree V W (fun z => decide (1 ≤ R j (pivotWord p z))) := by
+  obtain ⟨frequency,_,correct⟩ := checkpoint_capacity_sample_from_track 1 large shape T i₀ i₁
+    zero one F R mono (fun j => drops j) bounded mass nonneg total (endpointRoundBoundaryError M)
+    (by simpa only [Nat.cast_one] using endpoint_boundary_bias (M:=M) (by omega)) error
+    (by simpa only [Nat.cast_one] using improved)
+  refine ⟨by simpa only [Nat.cast_one] using frequency,?_⟩
+  intro j live cross
+  have atZero : R j (T.word (2*((3*m+1)/2)-1)) = 0 := by
+    have := bounded j (T.word (2*((3*m+1)/2)))
+    omega
+  simpa only [atZero,Nat.lt_iff_add_one_le,Nat.zero_add] using correct j live cross
+
+/-- Under full endpoint improvement, the rise between two reference
+words has mass K/M, where K is the available NOT input rank. Each passing
+sample's rank threshold at the first word is an exact separator. -/
+theorem checkpoint_capacity_circuit_samples (large : 3 ≤ m) (shape : 6*m+p+1 = 2*M)
+    (T : BadMiddleTrack m p) (i₀ i₁ : Fin m)
+    (zero : ∀ w, w ≤ 6*m+p-2 → FixedDataPair i₀ false (T.word w))
+    (one : ∀ w, 2 ≤ w → FixedDataPair i₁ true (T.word w))
+    {s t : ℕ} (D : I → Circuit) (fit : ∀ j, Admissible (6*m+p) s (D j))
+    (limit : ∀ j, notCount (D j) ≤ t)
+    (mass : I → ℝ) (nonneg : ∀ j, 0 ≤ mass j) (total : ∑ j, mass j = 1)
+    (ε : ℝ) (bias : 1-2*ε = ((2^t-1 : ℕ) : ℝ)/(M : ℝ))
+    (error : ∀ X, CheckpointPromise p V W X →
+      checkpointPointError V W (fun j X => (D j).eval (input X)) mass X ≤ ε)
+    (improved : checkpointPointError (p:=p) V W (fun j X => (D j).eval (input X)) mass (fun _ => false) ≤
+      ε-((2^t-1 : ℕ) : ℝ)/(M : ℝ)) :
+    let q := (3*m+1)/2
+    let R j := notTranscriptRank (6*m+p) (D j)
+    (∑ j, if R j (T.word (2*q-1)) < R j (T.word (2*q)) then mass j else 0) =
+        ((2^t-1 : ℕ) : ℝ)/(M : ℝ) ∧
+    (∀ j, 0 < mass j → notCount (D j) = t) ∧
+    ∀ j, 0 < mass j → R j (T.word (2*q-1)) < R j (T.word (2*q)) →
+      let d z := decide (R j (T.word (2*q-1)) < R j (pivotWord p z))
+      SeparatesConflictFree V W d ∧ Cb (Fin m) (fixedPivotSeparatorBudget m t s) d := by
+  let q := (3*m+1)/2
+  let R j := notTranscriptRank (6*m+p) (D j)
+  have cap (j : I) (X : PivotInput m p) : R j X ≤ 2^t-1 := by
+    have bound := (notTranscriptRank_lt (D j) X).trans_le (Nat.pow_le_pow_right (by decide) (limit j))
+    change R j X < 2^t at bound
+    omega
+  obtain ⟨selection,top,separator⟩ := checkpoint_capacity_sample_from_track (2^t-1)
+    large shape T i₀ i₁ zero one (fun j X => (D j).eval (input X)) R
+    (fun j => (notTranscriptRank_order (D j) (fit j)).1)
+    (fun j => (notTranscriptRank_order (D j) (fit j)).2) cap mass nonneg total ε bias error improved
+  refine ⟨selection,?_,fun j live selected => ⟨separator j live selected,?_⟩⟩
+  · intro j live
+    apply le_antisymm (limit j)
+    by_contra! short
+    have small : 2^notCount (D j) < (2 : ℕ)^t := Nat.pow_lt_pow_right (by decide) short
+    have cap' : R j (fun _ => true) < 2^notCount (D j) := notTranscriptRank_lt (D j) _
+    rw [top j live] at cap'
+    omega
+  · let index := R j (T.word (2*q-1))
+    have circuit := cb_pivotWord_comp (((rank_tests (D j) (fit j) index).1.mono
+      (Nat.add_le_add_left (limit j) s)).toCb)
+    simpa only [fixedPivotSeparatorBudget,rankThreshold,Nat.add_assoc,Nat.lt_iff_add_one_le,index,R,q]
+      using circuit
 
 /-- Testing the actual NOT input on the two fixed words succeeds with
 probability exactly (1/M). The accepted sample's NOT input gives an
@@ -173,25 +251,21 @@ theorem checkpoint_central_circuit_samples (large : 3 ≤ m) (shape : 6*m+p+1 = 
       let d z := decide (1 ≤ R j (pivotWord p z))
       notCount (D j) = 1 ∧ SeparatesConflictFree V W d ∧ Cb (Fin m) (fixedPivotSeparatorBudget m 1 s) d := by
   let R j := notTranscriptRank (6*m+p) (D j)
-  have cap (j : I) (X : PivotInput m p) : R j X ≤ 1 := by
-    have bound := (notTranscriptRank_lt (D j) X).trans_le (Nat.pow_le_pow_right (by decide) (limit j))
-    exact (Nat.lt_succ_iff.mp bound)
-  obtain ⟨selection,separator⟩ := checkpoint_central_sample_from_track large shape T i₀ i₁ zero one
-    (fun j X => (D j).eval (input X)) R (fun j => (notTranscriptRank_order (D j) (fit j)).1)
-    (fun j => (notTranscriptRank_order (D j) (fit j)).2) cap mass nonneg total error improved
-  refine ⟨selection,fun j live selected => ⟨?_,separator j live selected,?_⟩⟩
-  · have below : 0 < R j (T.word (2*((3*m+1)/2))) := by exact Nat.zero_le _ |>.trans_lt selected
-    apply le_antisymm (limit j)
-    by_contra! short
-    have count : notCount (D j) = 0 := by omega
-    have impossible := notTranscriptRank_lt (D j) (T.word (2*((3*m+1)/2)))
-    rw [count,pow_zero] at impossible
-    change 0 < notTranscriptRank (6*m+p) (D j) (T.word (2*((3*m+1)/2))) at below
-    omega
-  · have circuit := cb_pivotWord_comp (((rank_tests (D j) (fit j) 0).1.mono
-      (Nat.add_le_add_left (limit j) s)).toCb)
-    simpa only [fixedPivotSeparatorBudget,rankThreshold,Nat.lt_iff_add_one_le,Nat.zero_add,Nat.add_assoc]
-      using circuit
+  obtain ⟨frequency,counts,correct⟩ := checkpoint_capacity_circuit_samples large shape T i₀ i₁
+    zero one D fit limit mass nonneg total (endpointRoundBoundaryError M)
+    (by simpa using endpoint_boundary_bias (M:=M) (by omega)) error (by simpa using improved)
+  refine ⟨by simpa using frequency,?_⟩
+  intro j live cross
+  change R j (T.word (2*((3*m+1)/2)-1)) < R j (T.word (2*((3*m+1)/2))) at cross
+  have bound : R j (T.word (2*((3*m+1)/2))) < 2 := by
+    have cap := notTranscriptRank_lt (D j) (T.word (2*((3*m+1)/2)))
+    rw [counts j live] at cap
+    exact cap
+  have atZero : R j (T.word (2*((3*m+1)/2)-1)) = 0 := by omega
+  have same := correct j live cross
+  let sep z := decide (R j (T.word (2*((3*m+1)/2)-1)) < R j (pivotWord p z))
+  change SeparatesConflictFree V W sep ∧ Cb (Fin m) (fixedPivotSeparatorBudget m 1 s) sep at same
+  exact ⟨counts j live,by simpa only [sep,atZero,Nat.lt_iff_add_one_le,Nat.zero_add] using same⟩
 
 /-- The endpoint approximation implies a linear-size pivot separator,
 without a power-of-two assumption on the padding parameter. -/
