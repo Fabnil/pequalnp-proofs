@@ -1,0 +1,22 @@
+import StableSetCalibratedBound
+import CorrelationL1Separation
+import SwitchReplicaBoards
+
+#print axioms PEqualNP.ResolutionCover.Polytope.l1Distance_triangle
+#print axioms PEqualNP.ResolutionCover.Polytope.projection_formulation_of_l1_proximity
+#print axioms PEqualNP.ResolutionCover.Polytope.correlation_formulation_of_l1_proximity
+#print axioms PEqualNP.ResolutionCover.ScaledMaxPlus.calibrated_approx_projection_formulation
+#print axioms PEqualNP.ResolutionCover.ScaledMaxPlus.calibrated_approx_correlation_formulation
+#print axioms PEqualNP.ResolutionCover.Polytope.switch_replica_cnf_read_board
+#print axioms PEqualNP.ResolutionCover.Polytope.switch_replica_cnf_half_board
+#print axioms PEqualNP.ResolutionCover.Polytope.switch_replica_half_board
+#print axioms PEqualNP.ResolutionCover.Polytope.stableSetCNF_lengths_two
+#print axioms PEqualNP.ResolutionCover.Polytope.stableSetCNF_occurrences_le
+#print axioms PEqualNP.ResolutionCover.Polytope.stableSet_switch_replica_board
+#print axioms PEqualNP.ResolutionCover.ScaledMaxPlus.matching_calibrated_stableSet_switch_copy_budget
+#print axioms PEqualNP.ResolutionCover.Polytope.correlation_triangle
+#print axioms PEqualNP.ResolutionCover.Polytope.threeBlockPoint_binary
+#print axioms PEqualNP.ResolutionCover.Polytope.threeBlockPoint_symmetric
+#print axioms PEqualNP.ResolutionCover.Polytope.threeBlockPoint_slack
+#print axioms PEqualNP.ResolutionCover.Polytope.threeBlockPoint_l1_separation
+#print axioms PEqualNP.ResolutionCover.Polytope.coordinate_sum_le_of_l1Expansion
