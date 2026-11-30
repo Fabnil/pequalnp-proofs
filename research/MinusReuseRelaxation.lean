@@ -5,7 +5,7 @@ namespace PEqualNP.ResolutionCover.ScaledMaxPlus
 
 open PEqualNP.ProofComplexity (Satisfies)
 open PerfectCover (Triple perfectCNF)
-open BalancedSlice (rankProbe rank_own_cover_proximity)
+open BalancedSlice (RankInput rankProbe rank_own_cover_proximity_of_peak)
 open Polytope (LinearFormulation l1Distance l1Expansion matchingPolytope
   satPoints point selectedCoordinates weightedScore)
 open scoped BigOperators
@@ -51,12 +51,14 @@ private theorem l1Distance_combination_le {I V : Type} [Fintype I] [Fintype V]
 
 /-- Average negative multiplicity and the input mass constraint control all
 projected slopes, including slopes of fractional feasible flows. -/
-theorem boundedMinusSlopes_near_matching (C : Circuit ↥B s) (shape : SharedMinusUnit C)
+theorem boundedMinusSlopes_near_matching_of_upper (C : Circuit ↥B s) (shape : SharedMinusUnit C)
     {q K E : ℕ} {ε : ℝ} (half : B.card=2*q) (qLarge : 3≤q)
     (room : 2*E≤q)
     (banks : ∀ i : Fin 3, (B.image (fun t => t i)).card=q)
     (degree : ∀ i j, (degreeFiber B i j).card≤3)
-    (error : ε≤(E:ℝ)) (approx : ApproximatesRankOptimizer B q (fun w => eval C w C.output) ε) :
+    (error : ε≤(E:ℝ))
+    (upper : ∀ w, RankInput B q w →
+      ∃ b, Satisfies b (perfectCNF B) ∧ eval C w C.output ≤ weightedScore w (point b)+ε) :
     boundedMinusSlopes C K (q-2*E) ⊆ l1Expansion (matchingPolytope B) (31*(K:ℝ)+71*(E:ℝ)) := by
   classical
   rintro _ ⟨x,⟨⟨member,load⟩,mass⟩,rfl⟩
@@ -78,7 +80,7 @@ theorem boundedMinusSlopes_near_matching (C : Circuit ↥B s) (shape : SharedMin
       l1Distance (slope i) (point b)≤((11*(k i+E)+20*(q-m i):ℕ):ℝ) := by
     have bias : -(k i:ℝ)≤(p i (.inr true):ℝ)-(k i:ℝ) := by
       linarith only [Nat.cast_nonneg (α:=ℝ) (p i (.inr true))]
-    exact rank_affine_proximity half qLarge banks degree approx error (fun j => p i (.inl j))
+    exact rank_affine_proximity_of_upper half qLarge banks degree upper error (fun j => p i (.inl j))
       bias (fun u _ => tagged_monomial_affine_le C shape (legal i) u)
   choose b valid near using fun i => (each i).2
   have local_distance (i : I) : l1Distance (slope i) (point (b i))≤
@@ -119,11 +121,12 @@ theorem boundedMinusSlopes_near_matching (C : Circuit ↥B s) (shape : SharedMin
   · rw [← slope_center]
     exact (l1Distance_combination_le w nonneg slope (fun i => point (b i))).trans avg_distance
 
-theorem matching_near_boundedMinusSlopes (C : Circuit ↥B s) (shape : SharedMinusUnit C)
+theorem matching_near_boundedMinusSlopes_of_certificate (C : Circuit ↥B s) (shape : SharedMinusUnit C)
     {q K E : ℕ} {ε : ℝ} (half : B.card=2*q) (room : 3*(2*E+1)≤q)
     (banks : ∀ i : Fin 3, (B.image (fun t => t i)).card=q)
     (degree : ∀ i j, (degreeFiber B i j).card≤3)
-    (error : ε≤(E:ℝ)) (approx : ApproximatesRankOptimizer B q (fun w => eval C w C.output) ε)
+    (error : ε≤(E:ℝ))
+    (cert : RankCoverPeakCertificate B q (fun w => eval C w C.output) ε)
     (witnesses : MinusProbeWitnesses C K) :
     matchingPolytope B ⊆ l1Expansion (boundedMinusSlopes C K (q-2*E)) ((K:ℝ)+7*(E:ℝ)) := by
   let S := boundedMinusSlopes C K (q-2*E)
@@ -138,7 +141,7 @@ theorem matching_near_boundedMinusSlopes (C : Circuit ↥B s) (shape : SharedMin
   let X := NewtonFlow.Circuit.exponent p
   have bias : -(p minusCoordinate:ℝ)≤(p (.inr true):ℝ)-(p minusCoordinate:ℝ) := by
     linarith only [Nat.cast_nonneg (α:=ℝ) (p (.inr true))]
-  obtain ⟨mass,near⟩ := rank_own_cover_proximity half banks degree room error approx b valid
+  obtain ⟨mass,near⟩ := rank_own_cover_proximity_of_peak half banks degree room error cert.1 b valid (cert.2 b valid)
     (fun j => p (.inl j)) bias (fun u _ => tagged_monomial_affine_le C shape legal u) hitsP
   refine ⟨taggedInputSlope X,⟨X,⟨⟨taggedExponent_mem legal,loadP⟩,?_⟩,rfl⟩,?_⟩
   · change ((q-2*E:ℕ):ℝ)≤taggedSlopeMass X
@@ -149,5 +152,25 @@ theorem matching_near_boundedMinusSlopes (C : Circuit ↥B s) (shape : SharedMin
     have close : l1Distance (taggedInputSlope X) (point b)≤((p minusCoordinate+7*E:ℕ):ℝ) := near
     push_cast at close
     linarith only [close,loadP]
+
+theorem boundedMinusSlopes_near_matching (C : Circuit ↥B s) (shape : SharedMinusUnit C)
+    {q K E : ℕ} {ε : ℝ} (half : B.card=2*q) (qLarge : 3≤q)
+    (room : 2*E≤q)
+    (banks : ∀ i : Fin 3, (B.image (fun t => t i)).card=q)
+    (degree : ∀ i j, (degreeFiber B i j).card≤3)
+    (error : ε≤(E:ℝ)) (approx : ApproximatesRankOptimizer B q (fun w => eval C w C.output) ε) :
+    boundedMinusSlopes C K (q-2*E) ⊆ l1Expansion (matchingPolytope B) (31*(K:ℝ)+71*(E:ℝ))  :=
+  boundedMinusSlopes_near_matching_of_upper C shape half qLarge room banks degree error
+    (fun w allowed => (approx w allowed).2)
+
+theorem matching_near_boundedMinusSlopes (C : Circuit ↥B s) (shape : SharedMinusUnit C)
+    {q K E : ℕ} {ε : ℝ} (half : B.card=2*q) (room : 3*(2*E+1)≤q)
+    (banks : ∀ i : Fin 3, (B.image (fun t => t i)).card=q)
+    (degree : ∀ i j, (degreeFiber B i j).card≤3)
+    (error : ε≤(E:ℝ)) (approx : ApproximatesRankOptimizer B q (fun w => eval C w C.output) ε)
+    (witnesses : MinusProbeWitnesses C K) :
+    matchingPolytope B ⊆ l1Expansion (boundedMinusSlopes C K (q-2*E)) ((K:ℝ)+7*(E:ℝ))  :=
+  matching_near_boundedMinusSlopes_of_certificate C shape half room banks degree error
+    (approx.coverPeakCertificate banks) witnesses
 
 end PEqualNP.ResolutionCover.ScaledMaxPlus

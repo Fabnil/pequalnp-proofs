@@ -15,12 +15,12 @@ open Polytope (LinearFormulation correlationPolytope matchingPolytope readCoordi
 
 /-- Project the slope relaxation before expanding it. An ℓ₁ Lipschitz factor
 shrinks the shift while the count depends only on the target dimension. -/
-theorem minus_reuse_correlation_formulation_of_lipschitz {B : Finset Triple} {n q s K E : ℕ}
+theorem minus_reuse_correlation_formulation_of_certificate {B : Finset Triple} {n q s K E : ℕ}
     {ε α : ℝ}
     (C : Circuit ↥B s) (shape : SharedMinusUnit C) (half : B.card=2*q) (qLarge : 3≤q)
     (room : 3*(2*E+1)≤q) (banks : ∀ i : Fin 3, (B.image (fun t => t i)).card=q)
     (degree : ∀ i j, (degreeFiber B i j).card≤3) (error : ε≤(E:ℝ))
-    (approx : ApproximatesRankOptimizer B q (fun w => eval C w C.output) ε)
+    (cert : RankCoverPeakCertificate B q (fun w => eval C w C.output) ε)
     (witnesses : MinusProbeWitnesses C K) (projection : (↥B → ℝ) →ₗ[ℝ] (Pair n → ℝ))
     (projects : projection '' matchingPolytope B = correlationPolytope n) (nonneg : 0≤α)
     (lipschitz : ∀ x y, l1Distance (projection x) (projection y) ≤ α*l1Distance x y) :
@@ -42,9 +42,10 @@ theorem minus_reuse_correlation_formulation_of_lipschitz {B : Finset Triple} {n 
   have expanded : LinearFormulation P (2*C.maximumGates.card+2*(n*n)+3) :=
     count ▸ form.l1Expansion (α*radius)
   have nearSlopes : matchingPolytope B ⊆ l1Expansion raw radius :=
-    matching_near_boundedMinusSlopes C shape half room banks degree error approx witnesses
+    matching_near_boundedMinusSlopes_of_certificate C shape half room banks degree error cert witnesses
   have nearMatching : raw ⊆ l1Expansion (matchingPolytope B) (31*(K:ℝ)+71*(E:ℝ)) :=
-    boundedMinusSlopes_near_matching (K := K) C shape half qLarge (by omega) banks degree error approx
+    boundedMinusSlopes_near_matching_of_upper (K := K) C shape half qLarge (by omega)
+      banks degree error cert.1
   refine ⟨P,⟨expanded⟩,?_,?_⟩
   · rw [← projects]
     rintro _ ⟨x, hx, rfl⟩
@@ -63,6 +64,22 @@ theorem minus_reuse_correlation_formulation_of_lipschitz {B : Finset Triple} {n 
     have scale : α*(32*(K:ℝ)+78*(E:ℝ)) =
         α*((K:ℝ)+7*(E:ℝ))+α*(31*(K:ℝ)+71*(E:ℝ)) := by ring
     linarith only [first,next,scale,slack_nonnegative a (projection u) corPoint]
+
+theorem minus_reuse_correlation_formulation_of_lipschitz {B : Finset Triple} {n q s K E : ℕ}
+    {ε α : ℝ}
+    (C : Circuit ↥B s) (shape : SharedMinusUnit C) (half : B.card=2*q) (qLarge : 3≤q)
+    (room : 3*(2*E+1)≤q) (banks : ∀ i : Fin 3, (B.image (fun t => t i)).card=q)
+    (degree : ∀ i j, (degreeFiber B i j).card≤3) (error : ε≤(E:ℝ))
+    (approx : ApproximatesRankOptimizer B q (fun w => eval C w C.output) ε)
+    (witnesses : MinusProbeWitnesses C K) (projection : (↥B → ℝ) →ₗ[ℝ] (Pair n → ℝ))
+    (projects : projection '' matchingPolytope B = correlationPolytope n) (nonneg : 0≤α)
+    (lipschitz : ∀ x y, l1Distance (projection x) (projection y) ≤ α*l1Distance x y) :
+    ∃ P : Set (Pair n → ℝ),
+      Nonempty (LinearFormulation P (2*C.maximumGates.card+2*(n*n)+3)) ∧
+      correlationPolytope n ⊆ P ∧
+      ∀ a x, x ∈ P → -(α*(32*(K:ℝ)+78*(E:ℝ))) ≤ slack a x  :=
+  minus_reuse_correlation_formulation_of_certificate C shape half qLarge room banks degree error
+    (approx.coverPeakCertificate banks) witnesses projection projects nonneg lipschitz
 
 /-- Ordinary coordinate projections have Lipschitz factor one. -/
 theorem minus_reuse_correlation_formulation {B : Finset Triple} {n q s K E : ℕ} {ε : ℝ}

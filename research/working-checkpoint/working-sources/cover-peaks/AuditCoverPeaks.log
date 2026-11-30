@@ -1,0 +1,48 @@
+'PEqualNP.ResolutionCover.ScaledMaxPlus.ApproximatesRankOptimizer.coverPeakCertificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.ScaledMaxPlus.rank_affine_proximity_of_upper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.BalancedSlice.rank_own_cover_proximity_of_peak' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.ScaledMaxPlus.boundedMinusSlopes_near_matching_of_upper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.ScaledMaxPlus.matching_near_boundedMinusSlopes_of_certificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.ScaledMaxPlus.minus_reuse_correlation_formulation_of_certificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.ScaledMaxPlus.matching_switch_copy_bound_of_certificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.BalancedSlice.rank_peak_hits_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.BalancedSlice.rank_peak_cover_probe' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.CoverPeaks.exists_cover_peak_circuit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.CoverPeaks.peakValue_eq_of_rank_hits' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.CoverPeaks.peakValue_le_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.ScaledMaxPlus.rank_probe_minus_use_of_swap_drop' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.CoverPeaks.rank_cover_swap_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.CoverPeaks.exists_linear_rank_cover_peak_certificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.ScaledMaxPlus.calibrated_cover_peak_formulation_of_uniform' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.ScaledMaxPlus.calibrated_cover_peak_formulation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.ScaledMaxPlus.matching_calibrated_cover_peaks_log_girth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

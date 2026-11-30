@@ -43,14 +43,16 @@ private theorem own_probe_distance_le {B : Finset Triple} (b : ↥B → Bool) (p
 
 /-- A slope attaining the value on a cover's own rank probe contains almost all
 of its chosen rows. The negative intercept bounds the remaining coefficient excess. -/
-theorem rank_own_cover_proximity {B : Finset Triple} {q E k : ℕ}
+theorem rank_own_cover_proximity_of_peak {B : Finset Triple} {q E k : ℕ}
     {F : (↥B → ℝ) → ℝ} {ε β : ℝ}
     (half : B.card = 2*q)
     (banks : ∀ i : Fin 3, (B.image (fun t => t i)).card = q)
     (degree : ∀ i j, (degreeFiber B i j).card ≤ 3)
     (room : 3*(2*E+1) ≤ q) (error : ε ≤ (E:ℝ))
-    (approx : ApproximatesRankOptimizer B q F ε)
+    (upperRank : ∀ w, RankInput B q w →
+      ∃ c, Satisfies c (perfectCNF B) ∧ F w ≤ weightedScore w (point c) + ε)
     (b : ↥B → Bool) (fit : Satisfies b (perfectCNF B))
+    (peak : 2 * (q : ℝ) - ε ≤ F (rankProbe (selectedCoordinates b)))
     (p : ↥B → ℕ) (bias : -(k:ℝ) ≤ β)
     (below : ∀ w, RankInput B q w → β+weightedScore w (fun t => (p t:ℝ)) ≤ F w)
     (attains : β+weightedScore (rankProbe (selectedCoordinates b)) (fun t => (p t:ℝ)) =
@@ -65,7 +67,7 @@ theorem rank_own_cover_proximity {B : Finset Triple} {q E k : ℕ}
   have ownLegal : RankInput B q w := rankInput_rankProbe C Ccard
   have ownScore : weightedScore w (point b) = 2*(q:ℝ) := (rank_cover_probe_value banks b fit).2
   change β+weightedScore w (fun t => (p t:ℝ)) = F w at attains
-  have ownLower := (approx w ownLegal).1 b fit
+  have ownLower : 2 * (q : ℝ) - ε ≤ F w := peak
   have counted : zeros.card ≤ 2*E := by
     by_contra! tooMany
     obtain ⟨R,smallR,Rcard⟩ := Finset.exists_subset_card_eq (show 2*E+1 ≤ zeros.card by omega)
@@ -97,7 +99,7 @@ theorem rank_own_cover_proximity {B : Finset Triple} {q E k : ℕ}
     have keptSmall : (C \ R).card ≤ q := (Finset.card_le_card Finset.sdiff_subset).trans_eq Ccard
     obtain ⟨S,included,allowed,Ssize⟩ := Finset.exists_subsuperset_card_eq keptAllowed keptSmall enough
     have legal := rankInput_rankProbe S Ssize
-    obtain ⟨d,valid,upper⟩ := (approx (rankProbe S) legal).2
+    obtain ⟨d,valid,upper⟩ := upperRank (rankProbe S) legal
     have avoids (t : ↥B) (ht : t ∈ S) : t.val 0 ∉ J := (Finset.mem_filter.mp (allowed ht)).2
     have trueUpper := rank_probe_score_le_of_avoids_labels banks S d valid 0 J present avoids
     have zeroSum : (∑ t ∈ R, (p t:ℝ)) = 0 := by
@@ -113,7 +115,7 @@ theorem rank_own_cover_proximity {B : Finset Triple} {q E k : ℕ}
     have gap : (J.card:ℝ) = 2*(E:ℝ)+1 := by
       exact_mod_cast Jcard.trans Rcard
     have lower := below (rankProbe S) legal
-    linarith only [ownScore,ownLower,attains,compare,lower,upper,trueUpper,gap,error]
+    linarith only [ownLower,attains,compare,lower,upper,trueUpper,gap,error]
   have mass : q-2*E ≤ ∑ t, p t := by
     let nonzeros := C.filter (fun t => p t ≠ 0)
     have sizes : zeros.card + nonzeros.card = q :=
@@ -126,7 +128,7 @@ theorem rank_own_cover_proximity {B : Finset Triple} {q E k : ℕ}
       _ ≤ _ := Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _) (fun _ _ _ => Nat.zero_le _)
     omega
   refine ⟨mass,?_⟩
-  obtain ⟨d,valid,upper⟩ := (approx w ownLegal).2
+  obtain ⟨d,valid,upper⟩ := upperRank w ownLegal
   have trueUpper := rank_cover_score_le_top banks ownLegal d valid
   have dist := own_probe_distance_le b p
   change l1Distance (fun t => (p t:ℝ)) (point b) ≤
@@ -134,5 +136,24 @@ theorem rank_own_cover_proximity {B : Finset Triple} {q E k : ℕ}
   have zeroCap : (zeros.card:ℝ) ≤ 2*(E:ℝ) := by exact_mod_cast counted
   push_cast
   linarith only [dist,ownScore,attains,bias,error,upper,trueUpper,zeroCap]
+
+/-- A slope attaining the value on a cover's own rank probe contains almost all
+of its chosen rows. The negative intercept bounds the remaining coefficient excess. -/
+theorem rank_own_cover_proximity {B : Finset Triple} {q E k : ℕ}
+    {F : (↥B → ℝ) → ℝ} {ε β : ℝ}
+    (half : B.card = 2*q)
+    (banks : ∀ i : Fin 3, (B.image (fun t => t i)).card = q)
+    (degree : ∀ i j, (degreeFiber B i j).card ≤ 3)
+    (room : 3*(2*E+1) ≤ q) (error : ε ≤ (E:ℝ))
+    (approx : ApproximatesRankOptimizer B q F ε)
+    (b : ↥B → Bool) (fit : Satisfies b (perfectCNF B))
+    (p : ↥B → ℕ) (bias : -(k:ℝ) ≤ β)
+    (below : ∀ w, RankInput B q w → β+weightedScore w (fun t => (p t:ℝ)) ≤ F w)
+    (attains : β+weightedScore (rankProbe (selectedCoordinates b)) (fun t => (p t:ℝ)) =
+      F (rankProbe (selectedCoordinates b))) :
+    q-2*E ≤ (∑ t, p t) ∧ l1Distance (fun t => (p t:ℝ)) (point b) ≤ ((k+7*E:ℕ):ℝ) :=
+  let cert := approx.coverPeakCertificate banks
+  rank_own_cover_proximity_of_peak half banks degree room error cert.1 b fit (cert.2 b fit)
+    p bias below attains
 
 end PEqualNP.ResolutionCover.BalancedSlice
