@@ -1,0 +1,52 @@
+'PEqualNP.ResolutionCover.ScaledMaxPlus.taggedSlopeMass_exponent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.ScaledMaxPlus.weight_le_twice_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.ScaledMaxPlus.rank_can_double_slope' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.ScaledMaxPlus.certificate_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.ScaledMaxPlus.l1Distance_combination_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.Polytope.correlation_formulation_of_l1_proximity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.ScaledMaxPlus.minus_reuse_correlation_formulation_of_certificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.ScaledMaxPlus.approxCalibratedSlopes_formulation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.ScaledMaxPlus.matching_near_approxCalibratedSlopes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.ScaledMaxPlus.approxCalibratedSlopes_near_matching' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.ScaledMaxPlus.switch_copy_log_parameters' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.ScaledMaxPlus.switch_copy_log_budget_within' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.ScaledMaxPlus.calibrated_approx_correlation_formulation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.ScaledMaxPlus.calibrated_approx_bound_of_replicas' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.ScaledMaxPlus.matching_calibrated_switch_copy_log_budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.ScaledMaxPlus.matching_calibrated_switch_copy_log_square_budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.Polytope.slack_block_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.Polytope.slack_lower_of_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.Polytope.correlation_block_formulation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.ScaledMaxPlus.correlation_bound_at_log_square_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

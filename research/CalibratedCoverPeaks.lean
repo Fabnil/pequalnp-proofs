@@ -21,7 +21,7 @@ theorem taggedUniformValue_apply {V : Type} [Fintype V] (u : ℝ) (x : V ⊕ Boo
   simp only [taggedUniformValue, LinearMap.add_apply, LinearMap.sub_apply,
     LinearMap.smul_apply, smul_eq_mul, LinearMap.proj_apply]
 
-private theorem taggedSlopeMass_exponent {V : Type} [Fintype V] (p : (V ⊕ Bool) →₀ ℕ) :
+theorem taggedSlopeMass_exponent {V : Type} [Fintype V] (p : (V ⊕ Bool) →₀ ℕ) :
     taggedSlopeMass (NewtonFlow.Circuit.exponent p) = ((∑ t : V, p (.inl t) : ℕ) : ℝ) := by
   rw [taggedSlopeMass_apply, Nat.cast_sum]
   rfl
@@ -33,7 +33,7 @@ theorem taggedUniformValue_le {V : Type} [Fintype V] {s : ℕ} (C : Circuit V s)
   rw [taggedUniformValue_apply, taggedSlopeMass_apply, Finset.mul_sum]
   exact bound
 
-private theorem weight_le_twice_mass {B : Finset Triple} (S : Finset ↥B) (p : ↥B → ℕ) :
+theorem weight_le_twice_mass {B : Finset Triple} (S : Finset ↥B) (p : ↥B → ℕ) :
     weightedScore (rankProbe S) (fun t => (p t : ℝ)) ≤ 2 * ((∑ t, p t : ℕ) : ℝ) := by
   rw [Nat.cast_sum, Finset.mul_sum]
   apply Finset.sum_le_sum
@@ -42,7 +42,7 @@ private theorem weight_le_twice_mass {B : Finset Triple} (S : Finset ↥B) (p : 
     by_cases h : t ∈ S <;> norm_num [rankProbe, h]
   exact mul_le_mul_of_nonneg_right cap (Nat.cast_nonneg _)
 
-private theorem rank_can_double_slope {B : Finset Triple} {q : ℕ} (p : ↥B → ℕ)
+theorem rank_can_double_slope {B : Finset Triple} {q : ℕ} (p : ↥B → ℕ)
     (mass : (∑ t, p t) ≤ q) (room : q ≤ B.card) :
     ∃ S : Finset ↥B, S.card = q ∧
       weightedScore (rankProbe S) (fun t => (p t : ℝ)) = 2 * ((∑ t, p t : ℕ) : ℝ) := by
@@ -67,7 +67,7 @@ private theorem rank_can_double_slope {B : Finset Triple} {q : ℕ} (p : ↥B �
   rw [weightedScore_rankProbe, Nat.cast_sum, ← full]
   ring
 
-private theorem certificate_cap {B : Finset Triple} {q : ℕ} {F : (↥B → ℝ) → ℝ}
+theorem certificate_cap {B : Finset Triple} {q : ℕ} {F : (↥B → ℝ) → ℝ}
     {ε : ℝ} (cert : RankCoverPeakCertificate B q F ε)
     (banks : ∀ i : Fin 3, (B.image (fun t => t i)).card = q)
     (w : ↥B → ℝ) (legal : RankInput B q w) : F w ≤ 2*(q:ℝ)+ε := by

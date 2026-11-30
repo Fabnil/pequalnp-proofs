@@ -1,5 +1,6 @@
 import MinusReuseRelaxation
 import HalfCircuitLowerBound
+import CorrelationL1Transfer
 
 namespace PEqualNP.ResolutionCover.ScaledMaxPlus
 
@@ -10,8 +11,8 @@ open ConnectedGap (BoardConnected)
 open CorrelationTrace (Pair)
 open PerfectCover (Triple perfectCNF)
 open Polytope (LinearFormulation correlationPolytope matchingPolytope readCoordinates
-  l1Distance l1Expansion l1Distance_readCoordinates_le selectedCoordinates slack slack_nonnegative
-  slack_l1_lipschitz)
+  l1Distance l1Distance_readCoordinates_le selectedCoordinates slack
+  correlation_formulation_of_l1_proximity)
 
 /-- Project the slope relaxation before expanding it. An ℓ₁ Lipschitz factor
 shrinks the shift while the count depends only on the target dimension. -/
@@ -28,42 +29,16 @@ theorem minus_reuse_correlation_formulation_of_certificate {B : Finset Triple} {
       Nonempty (LinearFormulation P (2*C.maximumGates.card+2*(n*n)+3)) ∧
       correlationPolytope n ⊆ P ∧
       ∀ a x, x ∈ P → -(α*(32*(K:ℝ)+78*(E:ℝ))) ≤ slack a x := by
-  let raw := boundedMinusSlopes C K (q-2*E)
-  let projected := projection '' raw
-  let radius : ℝ := (K:ℝ)+7*(E:ℝ)
-  let P := l1Expansion projected (α*radius)
   obtain ⟨base⟩ := boundedMinusSlopes_formulation C K (q-2*E)
-  let form : LinearFormulation projected (2*C.maximumGates.card+2) :=
-    base.project projection.toAffineMap rfl
-  have count : (2*C.maximumGates.card+2)+2*Fintype.card (Pair n)+1 =
-      2*C.maximumGates.card+2*(n*n)+3 := by
-    simp only [Fintype.card_prod, Fintype.card_fin]
-    omega
-  have expanded : LinearFormulation P (2*C.maximumGates.card+2*(n*n)+3) :=
-    count ▸ form.l1Expansion (α*radius)
-  have nearSlopes : matchingPolytope B ⊆ l1Expansion raw radius :=
-    matching_near_boundedMinusSlopes_of_certificate C shape half room banks degree error cert witnesses
-  have nearMatching : raw ⊆ l1Expansion (matchingPolytope B) (31*(K:ℝ)+71*(E:ℝ)) :=
-    boundedMinusSlopes_near_matching_of_upper (K := K) C shape half qLarge (by omega)
-      banks degree error cert.1
-  refine ⟨P,⟨expanded⟩,?_,?_⟩
-  · rw [← projects]
-    rintro _ ⟨x, hx, rfl⟩
-    obtain ⟨z, hz, near⟩ := nearSlopes hx
-    exact ⟨projection z, ⟨z,hz,rfl⟩, (lipschitz x z).trans (mul_le_mul_of_nonneg_left near nonneg)⟩
-  · intro a x hx
-    obtain ⟨y, ⟨z,hz,rfl⟩, close⟩ := hx
-    obtain ⟨u, hu, distance⟩ := nearMatching hz
-    have corPoint : projection u ∈ correlationPolytope n := by
-      rw [← projects]
-      exact ⟨u,hu,rfl⟩
-    have first := (abs_le.mp ((slack_l1_lipschitz a x (projection z)).trans close)).1
-    have next := (abs_le.mp ((slack_l1_lipschitz a (projection z) (projection u)).trans
-      ((lipschitz z u).trans (mul_le_mul_of_nonneg_left distance nonneg)))).1
-    dsimp only [radius] at first
-    have scale : α*(32*(K:ℝ)+78*(E:ℝ)) =
-        α*((K:ℝ)+7*(E:ℝ))+α*(31*(K:ℝ)+71*(E:ℝ)) := by ring
-    linarith only [first,next,scale,slack_nonnegative a (projection u) corPoint]
+  have nearSlopes := matching_near_boundedMinusSlopes_of_certificate C shape half room banks
+    degree error cert witnesses
+  have nearMatching := boundedMinusSlopes_near_matching_of_upper (K := K) C shape half qLarge
+    (by omega) banks degree error cert.1
+  have count : (2*C.maximumGates.card+2)+2*(n*n)+1 =
+      2*C.maximumGates.card+2*(n*n)+3 := by omega
+  have radius : ((K:ℝ)+7*(E:ℝ))+(31*(K:ℝ)+71*(E:ℝ)) = 32*(K:ℝ)+78*(E:ℝ) := by ring
+  simpa only [count, radius] using correlation_formulation_of_l1_proximity base _ _ α nonneg
+    nearSlopes nearMatching projection lipschitz projects
 
 theorem minus_reuse_correlation_formulation_of_lipschitz {B : Finset Triple} {n q s K E : ℕ}
     {ε α : ℝ}
