@@ -221,4 +221,110 @@ theorem exists_clique_positive_cost_core (n : ℕ) (k : Fin (n+1)) (h : ℕ) (hT
     have cost := Finset.sum_le_sum (s := (Finset.univ : Finset (Fin m))) (fun j _ => bad j)
     simpa using add_le_add cost (show (1:ℝ) ≤ 1 from le_rfl)
 
+/-- Take independent copies of a binary cost encoding and add one mandatory
+unit-cost row. The negative cost lower bound scales by the number of copies. -/
+theorem exists_replicated_unit_cost_core {V : Type} {A : Finset Triple} {h m g : ℕ}
+    (_mPos : 0 < m) (spare : HasSpareComponents A) (girth : NoShort h A)
+    (degree : ∀ i j, (degreeFiber A i j).card ≤ 3)
+    (possible : Satisfiable (perfectCNF A))
+    (allow : (V → Bool) → ↥A → Bool) (compiled : Cmp V ↥A g allow)
+    {delta : ℝ} (test : (V → Bool) → Bool)
+    (yes : ∀ X, test X = true → ∃ flags, Satisfies flags (perfectCNF A) ∧
+      weightedScore (zeroCosts (allow X)) (point flags) = 0)
+    (no : ∀ X, test X = false → ∀ flags, Satisfies flags (perfectCNF A) →
+      delta ≤ weightedScore (zeroCosts (allow X)) (point flags)) :
+    ∃ (B : Finset Triple) (prepare : (V → Bool) → ↥B → Bool),
+      B.card = m*A.card+1 ∧ NoShort h B ∧ HasSpareComponents B ∧
+      (∀ i j, (degreeFiber B i j).card ≤ 3) ∧ Satisfiable (perfectCNF B) ∧
+      Cmp V ↥B (g+B.card) prepare ∧
+      (∀ X flags, Satisfies flags (perfectCNF B) →
+        1 ≤ weightedScore (zeroCosts (prepare X)) (point flags)) ∧
+      (∀ X, test X = true → ∃ flags, Satisfies flags (perfectCNF B) ∧
+        weightedScore (zeroCosts (prepare X)) (point flags) = 1) ∧
+      (∀ X, test X = false → ∀ flags, Satisfies flags (perfectCNF B) →
+        (m:ℝ)*delta+1 ≤ weightedScore (zeroCosts (prepare X)) (point flags)) := by
+  classical
+  let C := matchingCopies m A
+  let B := padBoard C 1
+  let E : FixedCoverExtension C B :=
+    FixedCoverExtension.isolated (old_subset_padBoard C 1) (padBoard_added_isolated C 1)
+  let row : ↥B := ⟨forcedRow C 0, paddingRow_mem C 1 0⟩
+  have outside : row.val ∉ C := forcedRow_not_mem C 0
+  let wires (t : ↥B) : Bool ⊕ ↥A :=
+    if old : t.val ∈ C then copyWires m A Sum.inr ⟨t.val,old⟩ else .inl false
+  let read (Y : ↥A → Bool) (t : ↥B) : Bool := (wires t).elim id Y
+  let prepare (X : V → Bool) : ↥B → Bool := read (allow X)
+  have card : B.card = m*A.card+1 := by
+    change (padBoard (matchingCopies m A) 1).card = _
+    rw [padBoard_card, card_matchingCopies]
+  have readCompiled : Cmp ↥A ↥B B.card read := by
+    have bits (t : ↥B) : Cb ↥A 1 (fun Y => read Y t) := by
+      cases signal : wires t with
+      | inl b => simpa only [read,signal,Sum.elim_inl,id_eq] using Cb.const (ι := ↥A) b
+      | inr a => simpa only [read,signal,Sum.elim_inr] using (Cb.var a).mono (by decide : 0 ≤ 1)
+    simpa only [Fintype.card_coe,mul_one] using Cmp.ofBits bits
+  have gates : Cmp V ↥B (g+B.card) prepare := Cmp.comp compiled readCompiled
+  have selectedAdded : E.selectedAddedRows = {row} := by
+    ext t
+    constructor
+    · intro added
+      have away : t.val ∉ C := (Finset.mem_filter.mp added).2.1
+      rcases (mem_padBoard C 1).mp t.property with previous | ⟨j,same⟩
+      · exact (away previous).elim
+      · have zero : j.val = 0 := by have := j.isLt; omega
+        exact Finset.mem_singleton.mpr (Subtype.ext (by simpa only [zero] using same))
+    · intro hit
+      obtain rfl := Finset.mem_singleton.mp hit
+      exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,outside,rfl⟩
+  have score (X : V → Bool) (flags : ↥B → Bool) (fit : Satisfies flags (perfectCNF B)) :
+      weightedScore (zeroCosts (prepare X)) (point flags) =
+        (∑ j : Fin m, weightedScore (zeroCosts (allow X))
+          (point (fun t => E.restrict flags (copyRows m A (j,t))))) + 1 := by
+    have old : zeroCosts (prepare X) ∘ boardEmbedding E.included =
+        zeroCosts (fun t => (copyWires m A (Sum.inr : ↥A → Bool ⊕ ↥A) t).elim id (allow X)) := by
+      funext t
+      have permitted : prepare X (boardEmbedding E.included t) =
+          (copyWires m A (Sum.inr : ↥A → Bool ⊕ ↥A) t).elim id (allow X) := by
+        change ((if previous : t.val ∈ C then copyWires m A (Sum.inr : ↥A → Bool ⊕ ↥A)
+          ⟨t.val,previous⟩ else .inl false).elim id (allow X)) = _
+        rw [dite_eq_left t.property]
+      simp only [Function.comp_apply, zeroCosts, permitted]
+    have new : zeroCosts (prepare X) row = 1 := by
+      simp [zeroCosts,prepare,read,wires,outside]
+    rw [E.score_eq_old_add_selectedAddedRows _ flags fit, selectedAdded, Finset.sum_singleton,
+      old, new, copied_cost_sum]
+    simp only [Sum.elim_inr]
+  refine ⟨B,prepare,card,padBoard_noShort C 1 (noShort_matchingCopies m girth),
+    spare_padBoard 1 (spare_matchingCopies m spare),
+    padBoard_degree C 1 (degree_matchingCopies m A degree),E.satisfiable (copies_satisfiable m A possible),
+    gates, ?_, ?_, ?_⟩
+  · intro X flags valid
+    rw [score X flags valid]
+    exact le_add_of_nonneg_left (Finset.sum_nonneg fun j _ => zeroCost_score_nonneg _ _)
+  · intro X accepted
+    obtain ⟨flags,valid,value⟩ := yes X accepted
+    let choices (t : ↥C) := flags ((copyRows m A).symm t).2
+    have atCopy (j : Fin m) : (fun t => choices (copyRows m A (j,t))) = flags := by
+      funext t
+      simp only [choices,Equiv.symm_apply_apply]
+    have copyValid : Satisfies choices (perfectCNF C) :=
+      (satisfies_matchingCopies_iff m A choices).mpr (fun j => by simpa only [atCopy j] using valid)
+    let final := E.extend choices
+    have fit := E.extend_satisfies copyValid
+    refine ⟨final,fit,?_⟩
+    rw [score X final fit, E.restrict_extend]
+    have sumZero : (∑ j : Fin m, weightedScore (zeroCosts (allow X))
+        (point (fun t => choices (copyRows m A (j,t))))) = 0 := by
+      apply Finset.sum_eq_zero
+      intro j _
+      rw [atCopy j]
+      exact value
+    rw [sumZero, zero_add]
+  · intro X rejected flags fit
+    rw [score X flags fit]
+    have valid := (satisfies_matchingCopies_iff m A (E.restrict flags)).mp (E.restrict_satisfies fit)
+    have cost := Finset.sum_le_sum (s := (Finset.univ : Finset (Fin m)))
+      (fun j _ => no X rejected _ (valid j))
+    simpa [nsmul_eq_mul] using add_le_add cost (show (1:ℝ) ≤ 1 from le_rfl)
+
 end PEqualNP.ResolutionCover.RationalSimulation

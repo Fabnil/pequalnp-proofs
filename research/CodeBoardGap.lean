@@ -3,6 +3,8 @@ import RepeatedCodeAgreement
 import CodeCliqueCNF
 import OccurrenceModes
 import TightCodeBoardCap
+import OccurrenceSparePorts
+import MinPlusZeroTest
 
 namespace PEqualNP.ResolutionCover.RationalSimulation
 
@@ -561,5 +563,164 @@ theorem strong_code_clique_gap_encodings_with_total (boardProperty : Finset Trip
       occurrence_probe_total hs K F (mark k A) (fun i : Marked k A => encodeOn A x i.1)
   · dsimp only [E]
     exact strong_code_gap_no hs K k A apart
+
+end PEqualNP.ResolutionCover.RationalSimulation
+
+namespace PEqualNP.ResolutionCover.RationalSimulation
+
+open PEqualNP.Outside.L_lib_823
+open PEqualNP.Outside.L_meta_61145 (NoShort Switch)
+open PEqualNP.ProofComplexity (Satisfies Satisfiable)
+open PEqualNP.MonotoneMatching (Edge)
+open PEqualNP.SparseTriples (Formula Slot)
+open PEqualNP.PaddedClique.CodeCliqueCNF
+open PEqualNP.PaddedClique.DistanceCode (encodeOn)
+open ConnectedGap (HasSpareComponents occurrence_has_spare_components)
+open PerfectCover BinaryWeights Polytope
+open scoped BigOperators
+
+private def chargedMask {U V : Type} (wires : V → Bool ⊕ U) (input : U → Bool) (t : V) : Bool :=
+  (wires t).elim (fun _ => true) input
+
+private theorem cmp_chargedMask {U V : Type} [Fintype V] (wires : V → Bool ⊕ U) :
+    Cmp U V (Fintype.card V) (chargedMask wires) := by
+  have localBit (t : V) : Cb U 1 (fun x => chargedMask wires x t) := by
+    cases assigned : wires t with
+    | inl b => simpa [chargedMask, assigned] using Cb.const (ι := U) true
+    | inr u =>
+      simpa [chargedMask, assigned] using (Cb.var u).mono (by decide : 0 ≤ 1)
+  simpa only [Nat.mul_one] using Cmp.ofBits localBit
+
+private theorem codeAgreement_complement {c R : ℕ} (y : Fin c → Bool) (z : CodeMark c R → Bool) :
+    codeAgreement y z + codeAgreement y (fun i => !(z i)) = Fintype.card (CodeMark c R) := by
+  classical
+  let coords : Finset (CodeMark c R) := Finset.univ
+  have opposite : coords.filter (fun i => ¬ y i.1 = z i) =
+      coords.filter (fun i => y i.1 = !(z i)) := by
+    ext i
+    cases a : y i.1 <;> cases b : z i <;> simp [a, b]
+  have partition := Finset.card_filter_add_card_filter_not (s := coords) (fun i => y i.1 = z i)
+  rw [opposite] at partition
+  simpa only [codeAgreement, coords, Finset.card_univ] using partition
+
+private theorem occurrence_wires_ne_true {v m h s : ℕ} {len : Fin m → ℕ} {I : Type} [Fintype I]
+    (hs : 0 < s) (K : Switch h s) (F : Formula v m len) (locations : I ↪ Slot v len)
+    (t : ↥(occurrenceBoard hs K F)) : occurrenceWires hs K F locations t ≠ .inl true := by
+  classical
+  unfold occurrenceWires
+  split <;> simp
+
+private theorem occurrence_baseline {v m h s : ℕ} {len : Fin m → ℕ}
+    (hs : 0 < s) (K : Switch h s) (F : Formula v m len) (possible : Satisfiable (sourceCNF F))
+    (flags : ↥(occurrenceBoard hs K F) → Bool) (valid : Satisfies flags (perfectCNF (occurrenceBoard hs K F))) :
+    weightedScore (fun _ => 1) (point flags) = (occurrenceCoverSize s F : ℝ) := by
+  let empty : Empty ↪ Slot v len := ⟨Empty.elim, fun a => a.elim⟩
+  let z : Empty → Bool := Empty.elim
+  have unmarked (t : ↥(occurrenceBoard hs K F)) : occurrenceWires hs K F empty t = .inl false := by
+    unfold occurrenceWires
+    split
+    · rename_i has
+      obtain ⟨⟨i, _⟩, _⟩ := has
+      exact i.elim
+    · rfl
+  have weights : oneTwoProbe (occurrenceWires hs K F empty) (fun p : Empty × Bool => z p.1 == p.2) =
+      fun _ => 1 := by
+    funext t
+    simp [oneTwoProbe, enabled, unmarked, point]
+  have score := occurrence_agreement_score hs K F possible empty z flags valid
+  rw [weights] at score
+  simpa using score
+
+private theorem code_charged_score {n c h s : ℕ} (hs : 0 < s) (K : Switch h s)
+    (k : Fin (n+1)) (A : Fin c → Edge n → Bool) (z : Marked k A → Bool)
+    (flags : ↥(occurrenceBoard hs K (formula k A)) → Bool)
+    (valid : Satisfies flags (perfectCNF (occurrenceBoard hs K (formula k A)))) :
+    let wires := occurrenceWires hs K (formula k A) (mark k A)
+    weightedScore (MinPlus.zeroCosts (chargedMask wires (fun p => z p.1 == p.2))) (point flags) =
+      (occurrenceCoverSize s (formula k A) : ℝ) + (s * Fintype.card (Marked k A) : ℕ) -
+        weightedScore (codedProbe wires z) (point flags) := by
+  let F := formula k A
+  let wires := occurrenceWires hs K F (mark k A)
+  change weightedScore (MinPlus.zeroCosts (chargedMask wires (fun p => z p.1 == p.2))) (point flags) = _
+  have costs : MinPlus.zeroCosts (chargedMask wires (fun p => z p.1 == p.2)) =
+      fun t => codedProbe wires (fun i => !(z i)) t - 1 := by
+    funext t
+    cases form : wires t with
+    | inl b =>
+      cases b
+      · simp [MinPlus.zeroCosts, chargedMask, codedProbe, oneTwoProbe, enabled, form, point]
+      · exact (occurrence_wires_ne_true hs K F (mark k A) t form).elim
+    | inr p =>
+      rcases p with ⟨i, b⟩
+      cases hb : z i <;> cases b <;>
+        norm_num [MinPlus.zeroCosts, chargedMask, codedProbe, oneTwoProbe, enabled, form, point, hb]
+  have scoreDiff : weightedScore (MinPlus.zeroCosts (chargedMask wires (fun p => z p.1 == p.2))) (point flags) =
+      weightedScore (codedProbe wires (fun i => !(z i))) (point flags) - weightedScore (fun _ => 1) (point flags) := by
+    rw [costs]
+    simp only [weightedScore, sub_mul, Finset.sum_sub_distrib, one_mul]
+    rfl
+  rw [scoreDiff, occurrence_baseline hs K F (source_satisfiable k A) flags valid]
+  change weightedScore (codedProbe (occurrenceWires hs K F (mark k A)) (fun i => !(z i))) (point flags) -
+      (occurrenceCoverSize s F : ℝ) =
+    (occurrenceCoverSize s F : ℝ) + (s * Fintype.card (Marked k A) : ℕ) -
+      weightedScore (codedProbe (occurrenceWires hs K F (mark k A)) z) (point flags)
+  rw [code_score hs K k A (fun i => !(z i)) flags valid, code_score hs K k A z flags valid]
+  let y := encodeOn A (raw (fun j => flags (tap hs K F j)))
+  have counts : (codeAgreement y z : ℝ) + (codeAgreement y (fun i => !(z i)) : ℝ) =
+      (Fintype.card (Marked k A) : ℝ) := by
+    exact_mod_cast codeAgreement_complement y z
+  have scaled := congrArg (fun t : ℝ => (s : ℝ) * t) counts
+  rw [mul_add] at scaled
+  push_cast
+  dsimp [y] at scaled
+  linarith only [scaled]
+
+/-- Charge only marked switch rows. A positive graph has a zero-cost cover,
+and a negative graph pays for a constant fraction of the source board. -/
+theorem exists_clique_charged_code_core (n : ℕ) (k : Fin (n+1)) (h : ℕ) (hTwo : 2 ≤ h) :
+    ∃ (B : Finset Triple) (allow : (Edge n → Bool) → ↥B → Bool),
+      0 < B.card ∧ B.card ≤ 2^h * encodingRows.eval n ∧ NoShort h B ∧ HasSpareComponents B ∧
+      (∀ i j, (degreeFiber B i j).card ≤ 3) ∧ Satisfiable (perfectCNF B) ∧
+      Cmp (Edge n) ↥B (encodingGates.eval n + B.card) allow ∧
+      (∀ X, cliqueDecision k X = true → ∃ flags, Satisfies flags (perfectCNF B) ∧
+        weightedScore (MinPlus.zeroCosts (allow X)) (point flags) = 0) ∧
+      ∀ X, cliqueDecision k X = false → ∀ flags, Satisfies flags (perfectCNF B) →
+        (B.card : ℝ) / 168 ≤ weightedScore (MinPlus.zeroCosts (allow X)) (point flags) := by
+  obtain ⟨D⟩ := code_board_data n k h hTwo
+  let F := formula k D.A
+  let B := occurrenceBoard D.hs D.K F
+  let wires := occurrenceWires D.hs D.K F (mark k D.A)
+  let prepare (X : Edge n → Bool) (p : Marked k D.A × Bool) := encodeOn D.A X p.1.1 == p.2
+  let allow (X : Edge n → Bool) := chargedMask wires (prepare X)
+  have geometry := occurrence_board_geometry D.hs D.K F
+  have compiled : Cmp (Edge n) ↥B (encodingGates.eval n + B.card) allow := by
+    simpa only [Fintype.card_coe] using Cmp.comp D.preprocessing (cmp_chargedMask wires)
+  have score (X : Edge n → Bool) (flags : ↥B → Bool) (valid : Satisfies flags (perfectCNF B)) :
+      weightedScore (MinPlus.zeroCosts (allow X)) (point flags) =
+        (occurrenceCoverSize D.s F : ℝ) + (D.s * Fintype.card (Marked k D.A) : ℕ) -
+          weightedScore (oneTwoProbe wires (prepare X)) (point flags) :=
+    code_charged_score D.hs D.K k D.A (fun i => encodeOn D.A X i.1) flags valid
+  refine ⟨B, allow, D.gap.nonzero.trans_le D.gap.bonus_le, D.rows, geometry.1,
+    occurrence_has_spare_components D.hs D.K F, geometry.2.1,
+    occurrence_board_satisfiable D.hs D.K F (source_satisfiable k D.A), compiled, ?_, ?_⟩
+  · intro X yes
+    obtain ⟨flags, valid, lower⟩ := D.gap.yes X yes
+    refine ⟨flags, valid, le_antisymm ?_ ?_⟩
+    · rw [score X flags valid]
+      exact sub_nonpos.mpr lower
+    · unfold weightedScore
+      apply Finset.sum_nonneg
+      intro t _
+      apply mul_nonneg
+      · cases bit : allow X t <;> simp [MinPlus.zeroCosts, bit]
+      · cases bit : flags t <;> simp [point, bit]
+  · intro X no flags valid
+    have upper := D.gap.no X no flags valid
+    change weightedScore (oneTwoProbe wires (prepare X)) (point flags) ≤
+      (occurrenceCoverSize D.s F : ℝ) + 3 * ((D.s * Fintype.card (Marked k D.A) : ℕ) : ℝ) / 4 at upper
+    have rowCap : (B.card : ℝ) ≤ 42 * ((D.s * Fintype.card (Marked k D.A) : ℕ) : ℝ) := by
+      exact_mod_cast D.row_bonus
+    rw [score X flags valid]
+    linarith only [upper, rowCap]
 
 end PEqualNP.ResolutionCover.RationalSimulation
