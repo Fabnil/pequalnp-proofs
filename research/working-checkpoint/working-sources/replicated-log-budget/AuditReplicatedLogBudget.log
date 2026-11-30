@@ -1,0 +1,3 @@
+'PEqualNP.ResolutionCover.ScaledMaxPlus.matching_averaged_minus_log_budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
