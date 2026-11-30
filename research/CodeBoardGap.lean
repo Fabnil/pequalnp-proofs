@@ -2,6 +2,7 @@ import ConstantErrorTransfer
 import RepeatedCodeAgreement
 import CodeCliqueCNF
 import OccurrenceModes
+import TightCodeBoardCap
 
 namespace PEqualNP.ResolutionCover.RationalSimulation
 
@@ -36,10 +37,10 @@ private theorem edge_card_succ_le (n : ℕ) : Fintype.card (Edge n)+1 ≤ (n+1)^
     _ ≤ n^2+1 := Nat.add_le_add_right card 1
     _ ≤ (n+1)^2 := by rw [show (n+1)^2 = n^2+2*n+1 by ring]; omega
 
-private noncomputable def encodingRows : Polynomial ℕ :=
+noncomputable def encodingRows : Polynomial ℕ :=
   Polynomial.C (672*7290)*(Polynomial.X+1)^6
 
-private noncomputable def encodingGates : Polynomial ℕ := 56*(Polynomial.X+1)^4
+noncomputable def encodingGates : Polynomial ℕ := 56*(Polynomial.X+1)^4
 
 private theorem encoding_code_cap (n : ℕ) :
     codeLength (Fintype.card (Edge n))+1 ≤9*(n+1)^2 := by
@@ -127,12 +128,17 @@ private theorem code_quarter_gap {n c h s : ℕ} (hs : 0<s) (K : Switch h s)
     push_cast
     linarith only [real]
 
-/-- A fixed logarithmic-girth board decides any clique slice with a constant
-relative score gap after Boolean preprocessing. -/
-theorem code_clique_gap_encodings (n : ℕ) (k : Fin (n+1)) (h : ℕ) (hTwo : 2≤h) :
-    Nonempty (CliqueGapEncoding k h (2^h*encodingRows.eval n) (encodingGates.eval n)) := by
+/-- The fixed-board construction preserves properties of the underlying
+trimmed switch board and bounds the row count by 42 times the bonus. -/
+theorem code_clique_gap_encodings_with (boardProperty : Finset Triple → Prop)
+    (holds : ∀ {v m h s : ℕ} {len : Fin m → ℕ} (hs : 0<s) (K : Switch h s)
+      (F : PEqualNP.SparseTriples.Formula v m len), boardProperty (occurrenceBoard hs K F))
+    (n : ℕ) (k : Fin (n+1)) (h : ℕ) (hTwo : 2≤h) :
+    ∃ encoding : CliqueGapEncoding k h (2^h*encodingRows.eval n) (encodingGates.eval n),
+      boardProperty encoding.board ∧ encoding.board.card ≤ 42*encoding.bonus := by
   obtain ⟨A, calculator, distanceProof⟩ := exists_uniform_encoder_on (Edge n)
   let c := codeLength (Fintype.card (Edge n))
+  have cEight : 8≤c := by dsimp [c, codeLength]; omega
   have cPos : 0<c := by dsimp [c, codeLength]; positivity
   have apart (x y : Edge n → Bool) (ne : x≠y) :
       c≤4*distance (encodeOn A x) (encodeOn A y) := by
@@ -185,7 +191,15 @@ theorem code_clique_gap_encodings (n : ℕ) (k : Fin (n+1)) (h : ℕ) (hTwo : 2�
     degree := geometry.2.1
     possible := occurrence_board_satisfiable hs K F (source_satisfiable k A)
     preprocessing := computation.mono cost
-    gap := gap }⟩
+    gap := gap }, holds hs K F, code_occurrence_board_cap hTwo hs K k A cEight⟩
+
+/-- A fixed logarithmic-girth board decides any clique slice with a constant
+relative score gap after Boolean preprocessing. -/
+theorem code_clique_gap_encodings (n : ℕ) (k : Fin (n+1)) (h : ℕ) (hTwo : 2≤h) :
+    Nonempty (CliqueGapEncoding k h (2^h*encodingRows.eval n) (encodingGates.eval n)) := by
+  obtain ⟨encoding, _⟩ :=
+    code_clique_gap_encodings_with (fun _ => True) (fun _ _ _ => trivial) n k h hTwo
+  exact ⟨encoding⟩
 
 /-- Constant-fraction additive approximation on the prescribed boards is
 equivalent to polynomial-size Boolean circuits for all languages in NP. -/

@@ -50,33 +50,31 @@ structure OneTwoQuarterGap {ι κ : Type} (B : Finset Triple) (wires : ↥B → 
 
 /-- Compile an optimizer whose absolute error is small enough to decide the
 quarter-gap predicate on all of the prepared inputs. -/
-theorem cb_of_oneTwo_quarter_gap {ι κ : Type} {s n g q bonus : ℕ}
+theorem cb_of_oneTwo_quarter_gap_explicit {ι κ : Type} {s n g q bonus : ℕ}
     {B : Finset Triple} {wires : ↥B → Bool ⊕ κ}
     {prepare : (ι → Bool) → κ → Bool} {test : (ι → Bool) → Bool}
     {p R : Polynomial ℕ} {C : ExplicitReal.Circuit ↥B s}
-    (separation : OneTwoQuarterGap B wires prepare test q bonus)
+    (positive : 0<bonus) (base_le : q≤B.card) (bonus_le : bonus≤B.card)
+    (yes : ∀ x, test x = true → ∃ flags, Satisfies flags (perfectCNF B) ∧
+      (q:ℝ)+bonus ≤ weightedScore (oneTwoProbe wires (prepare x)) (point flags))
+    (no : ∀ x, test x = false → ∀ flags, Satisfies flags (perfectCNF B) →
+      weightedScore (oneTwoProbe wires (prepare x)) (point flags) ≤ (q:ℝ)+3*bonus/4)
     (prep : Cmp ι κ g prepare) (arity : B.card≤R.eval n)
-    (size : DescriptionBound C (p.eval B.card)) {ε : ℝ} (err : 1024*ε ≤ B.card)
+    (size : DescriptionBound C (p.eval B.card)) {ε : ℝ} (error_lt : ε<(bonus:ℝ)/8)
     (approx : ApproximatesOneTwo B (fun w => eval C w C.output) ε) :
     Cb ι (g+(optimizerGatePolynomial p R).eval n) test := by
   let t := 4*B.card+1
   let numerator := 8*q+7*bonus
-  have rows : 1≤B.card := separation.nonzero.trans_le separation.bonus_le
+  have rows : 1≤B.card := positive.trans_le bonus_le
   have large : 16*B.card≤2^t := calc
     _ ≤ 16*2^B.card := Nat.mul_le_mul_left _ (Nat.le_of_lt Nat.lt_two_pow_self)
     _ = 2^(4+B.card) := by rw [pow_add]; norm_num
     _ ≤ 2^t := Nat.pow_le_pow_right (by decide) (by dsimp [t]; omega)
   have numerator_le : numerator≤2^t := by
-    have qBound := separation.base_le
-    have bonusBound := separation.bonus_le
     exact (show numerator≤16*B.card by dsimp [numerator]; omega).trans large
   have denominator_le : 8≤2^t := by
     have three : 3≤t := by dsimp [t]; omega
     exact Nat.pow_le_pow_right (by decide : 0<2) three
-  have error_lt : ε<(bonus:ℝ)/8 := by
-    have positive : (0:ℝ)<bonus := by exact_mod_cast separation.nonzero
-    have small : (B.card:ℝ)≤84*(bonus:ℝ) := by exact_mod_cast separation.input_le
-    linarith
   obtain ⟨decision, compiled, decides⟩ := cb_oneTwo_fraction wires C (p.eval B.card) t
     size (numerator:ℤ) 8 (by decide) (by simpa using numerator_le) denominator_le
   have compiled' : Cb κ ((optimizerGatePolynomial p R).eval n) decision := by
@@ -96,14 +94,30 @@ theorem cb_of_oneTwo_quarter_gap {ι κ : Type} {s n g q bonus : ℕ}
   · intro accepts
     cases polarity : test x with
     | false =>
-      have small := separation.no x polarity flags valid
+      have small := no x polarity flags valid
       exfalso
       linarith
     | true => rfl
   · intro accepts
-    obtain ⟨witness, legal, high⟩ := separation.yes x accepts
+    obtain ⟨witness, legal, high⟩ := yes x accepts
     have score := below witness legal
     linarith
+
+theorem cb_of_oneTwo_quarter_gap {ι κ : Type} {s n g q bonus : ℕ}
+    {B : Finset Triple} {wires : ↥B → Bool ⊕ κ}
+    {prepare : (ι → Bool) → κ → Bool} {test : (ι → Bool) → Bool}
+    {p R : Polynomial ℕ} {C : ExplicitReal.Circuit ↥B s}
+    (separation : OneTwoQuarterGap B wires prepare test q bonus)
+    (prep : Cmp ι κ g prepare) (arity : B.card≤R.eval n)
+    (size : DescriptionBound C (p.eval B.card)) {ε : ℝ} (err : 1024*ε ≤ B.card)
+    (approx : ApproximatesOneTwo B (fun w => eval C w C.output) ε) :
+    Cb ι (g+(optimizerGatePolynomial p R).eval n) test := by
+  have error_lt : ε<(bonus:ℝ)/8 := by
+    have positive : (0:ℝ)<bonus := by exact_mod_cast separation.nonzero
+    have small : (B.card:ℝ)≤84*(bonus:ℝ) := by exact_mod_cast separation.input_le
+    linarith
+  exact cb_of_oneTwo_quarter_gap_explicit separation.nonzero separation.base_le
+    separation.bonus_le separation.yes separation.no prep arity size error_lt approx
 
 /-- A fixed board and its preprocessing circuit for one clique slice. -/
 structure CliqueGapEncoding {n : ℕ} (k : Fin (n+1)) (h rowCap gateCap : ℕ) where
