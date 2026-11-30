@@ -1,0 +1,6 @@
+import MinusReuseDepth
+
+#print axioms PEqualNP.ResolutionCover.ScaledMaxPlus.minimumMinusUse_spec
+#print axioms PEqualNP.ResolutionCover.ScaledMaxPlus.minusProbeWitnesses_iff_minimumMinusUse
+#print axioms PEqualNP.ResolutionCover.ScaledMaxPlus.minimumMinusUse_le_two_pow_additionDepth
+#print axioms PEqualNP.ResolutionCover.ScaledMaxPlus.minus_reuse_bound_of_addition_depth

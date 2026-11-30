@@ -1,0 +1,10 @@
+'PEqualNP.ResolutionCover.ScaledMaxPlus.minimumMinusUse_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.ScaledMaxPlus.minusProbeWitnesses_iff_minimumMinusUse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.ScaledMaxPlus.minimumMinusUse_le_two_pow_additionDepth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.ScaledMaxPlus.minus_reuse_bound_of_addition_depth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
