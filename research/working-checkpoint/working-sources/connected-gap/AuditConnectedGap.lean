@@ -1,0 +1,22 @@
+import ConnectedCodeBoard
+import IncidenceGraph
+
+open PEqualNP.ResolutionCover.ConnectedGap
+open PEqualNP.ResolutionCover.RationalSimulation
+
+#print axioms incidence_connected_iff
+#print axioms component_ports_exists
+#print axioms occurrence_has_spare_components
+#print axioms extendBoard_card
+#print axioms extendBoard_degree
+#print axioms extendFlags_satisfies_iff
+#print axioms extendFlags_restrictFlags
+#print axioms score_extend_probe
+#print axioms extendBoard_connected
+#print axioms extendBoard_noShort
+#print axioms cb_of_oneTwo_quarter_gap_explicit
+#print axioms code_occurrence_board_cap
+#print axioms code_clique_gap_encodings_with
+#print axioms clique_fixed_size_of_oneTwo_connected_error_optimizers
+#print axioms np_subset_pPoly_iff_connected_error_optimizers
+#print axioms p_ne_np_of_no_connected_error_optimizers
