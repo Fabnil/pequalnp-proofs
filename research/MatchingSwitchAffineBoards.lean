@@ -44,6 +44,27 @@ private theorem matchingOldAffine_tracks (m : ℕ) (x : PerfectFlags m) :
   funext r
   exact canonicalFlag_eq_decide_toIndex (formula m) r (sourceModel x).rawFit
 
+/-- The affine flags before padding or connecting the occurrence board. -/
+noncomputable def matchingOccurrenceAffine (m : ℕ) {h s : ℕ} (hs : 0 < s) (S : Switch h s) :
+    (Edge (m+1) → ℝ) →ᵃ[ℝ] (↥(occurrenceBoard hs S (formula m)) → ℝ) :=
+  (trimmedFlagAffine hs S (formula m)).comp (matchingOldLinear m).toAffineMap
+
+theorem matchingOccurrenceAffine_image (m : ℕ) (even : Even (m+1)) {h s : ℕ}
+    (hs : 0 < s) (S : Switch h s) : matchingOccurrenceAffine m hs S '' PerfectMatchingPolytope m =
+      matchingPolytope (occurrenceBoard hs S (formula m)) :=
+  trimmed_matchingPolytope_affine_image hs S (formula m) (source_satisfiable_even m even)
+    (fun x : PerfectFlags m => point x.val) sourceModel (sourceModel_surjective m)
+    (matchingOldLinear m).toAffineMap (matchingOldAffine_tracks m)
+
+theorem matchingOccurrenceAffine_lifts (m : ℕ) {h s : ℕ} (hs : 0 < s) (S : Switch h s)
+    (x : Edge (m+1) → Bool) (perfect : PerfectFlag x) :
+    ∃ b, Satisfies b (perfectCNF (occurrenceBoard hs S (formula m))) ∧
+      matchingOccurrenceAffine m hs S (point x) = point b := by
+  let a := sourceModel (m := m) ⟨x,perfect⟩
+  refine ⟨canonicalTrimmedFlags hs S (formula m) a, canonicalTrimmedFlags_satisfies hs S (formula m) a, ?_⟩
+  change trimmedFlagAffine hs S (formula m) ((matchingOldLinear m).toAffineMap (point x)) = _
+  rw [matchingOldAffine_tracks m (⟨x,perfect⟩ : PerfectFlags m), trimmedFlagAffine_apply_canonical]
+
 /-- An arbitrary switch gives a connected, balanced degree-three matching
 board with a distinct copy of each edge at every switch position. -/
 theorem matching_affine_switch_half_board_with_replicas (m : ℕ) (even : Even (m+1))
@@ -76,13 +97,10 @@ theorem matching_affine_switch_half_board_with_replicas (m : ℕ) (even : Even (
     _ ≤ 2772*((m+1)^2*s)+(m+1)^2*s :=
       Nat.add_le_add_left (Nat.succ_le_of_lt (by positivity)) _
     _ = _ := by ring
-  let rawMap := (matchingOldLinear m).toAffineMap
-  let trimmedMap := (trimmedFlagAffine hs S (formula m)).comp rawMap
+  let trimmedMap := matchingOccurrenceAffine m hs S
   have trimmedImage :
       trimmedMap '' PerfectMatchingPolytope m = matchingPolytope (occurrenceBoard hs S (formula m)) :=
-    trimmed_matchingPolytope_affine_image hs S (formula m) sat
-      (fun x : PerfectFlags m => point x.val) sourceModel (sourceModel_surjective m)
-      rawMap (matchingOldAffine_tracks m)
+    matchingOccurrenceAffine_image m even hs S
   let fixedMap : (↥(occurrenceBoard hs S (formula m)) → ℝ) →ᵃ[ℝ] (↥B → ℝ) :=
     extension.flagAffine
   let A := fixedMap.comp trimmedMap
@@ -94,20 +112,11 @@ theorem matching_affine_switch_half_board_with_replicas (m : ℕ) (even : Even (
     _ = _ := extension.flagAffine_image_matchingPolytope
   have vertexLifts (x : Edge (m+1) → Bool) (perfect : PerfectFlag x) :
       ∃ b, Satisfies b (perfectCNF B) ∧ A (point x) = point b := by
-    let a := sourceModel ⟨x,perfect⟩
-    let b := canonicalTrimmedFlags hs S (formula m) a
-    have valid : Satisfies b (perfectCNF (occurrenceBoard hs S (formula m))) :=
-      canonicalTrimmedFlags_satisfies hs S (formula m) a
-    have rawPoint : rawMap (point x) = canonicalOldPoint (formula m) a :=
-      matchingOldAffine_tracks m ⟨x,perfect⟩
+    obtain ⟨b, valid, maps⟩ := matchingOccurrenceAffine_lifts m hs S x perfect
     refine ⟨extension.extend b,extension.extend_satisfies valid,?_⟩
-    calc
-      A (point x) = fixedMap (trimmedFlagAffine hs S (formula m) (canonicalOldPoint (formula m) a)) := by
-        change fixedMap (trimmedFlagAffine hs S (formula m) (rawMap (point x))) = _
-        rw [rawPoint]
-      _ = fixedMap (point b) :=
-        congrArg fixedMap (trimmedFlagAffine_apply_canonical hs S (formula m) a)
-      _ = _ := extension.flagAffine_apply_point b
+    change fixedMap (trimmedMap (point x)) = _
+    rw [show trimmedMap (point x) = point b from maps]
+    exact extension.flagAffine_apply_point b
   let select (p : Edge (m+1) × Fin s) : Fin (Fintype.card (Var m)) × Fin s :=
     (edgeIndex m p.1,p.2)
   have selectInjective : Function.Injective select := by

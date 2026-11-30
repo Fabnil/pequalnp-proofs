@@ -64,8 +64,8 @@ private noncomputable def paddingBall (D : Finset Triple) (r : ℕ) (p : Label) 
 private theorem choose_padding_label {B D : Finset Triple} {m r : ℕ}
     (layout : SparseLabelAugmentation B D) (degree : ∀ i j, (degreeFiber B i j).card ≤ 2)
     (added : (D \ B).card = m) (previous : Finset Label) (few : previous.card ≤ 2)
-    (i : Fin 3) (room : 6 * m + 6 * 12 ^ r < (B.image (fun t => t i)).card) :
-    ∃ j, j ∈ B.image (fun t => t i) ∧
+    (i : Fin 3) (pool : Finset ℕ) (room : 6 * m + 6 * 12 ^ r < pool.card) :
+    ∃ j, j ∈ pool ∧
       (∀ t ∈ B, t i = j → ∀ k, ¬ AugmentedLabel B D (k, t k)) ∧
       ∀ p ∈ previous, (i, j) ∉ paddingBall D r p := by
   classical
@@ -79,9 +79,9 @@ private theorem choose_padding_label {B D : Finset Triple} {m r : ℕ}
       (fun p _ => Finset.card_image_le.trans (augmentationLabelBall_even_card_le layout p r))
     _ ≤ 2 * (3 * 12 ^ r) := Nat.mul_le_mul_right _ few
     _ = _ := by omega
-  have possible : ∃ j ∈ B.image (fun t => t i), j ∉ touched ∪ near := by
+  have possible : ∃ j ∈ pool, j ∉ touched ∪ near := by
     by_contra missing
-    have sub : B.image (fun t => t i) ⊆ touched ∪ near := by
+    have sub : pool ⊆ touched ∪ near := by
       intro j present
       by_contra outside
       exact missing ⟨j, present, outside⟩
@@ -156,22 +156,25 @@ private theorem insert_layout {B D : Finset Triple} {t : Triple} (layout : Spars
 
 private theorem exists_augmentation_row {B D : Finset Triple} {m r : ℕ} (positive : 0 < r)
     (layout : SparseLabelAugmentation B D) (degree : ∀ i j, (degreeFiber B i j).card ≤ 2)
-    (added : (D \ B).card = m) (room : ∀ i : Fin 3, 6 * m + 6 * 12 ^ r < (B.image (fun t => t i)).card) :
+    (added : (D \ B).card = m) (pool : Fin 3 → Finset ℕ)
+    (sub : ∀ i, pool i ⊆ B.image (fun t => t i))
+    (room : ∀ i, 6 * m + 6 * 12 ^ r < (pool i).card) :
     ∃ t, t ∉ D ∧ FarLabels D (2 * r) t ∧ (∀ i, incident D (i, t i)) ∧
-      SparseLabelAugmentation B (insert t D) := by
+      SparseLabelAugmentation B (insert t D) ∧ (∀ i, t i ∈ pool i) := by
   classical
   obtain ⟨a, first, firstClean, _⟩ := choose_padding_label layout degree added ∅
-    (by simp) 0 (room 0)
+    (by simp) 0 (pool 0) (room 0)
   obtain ⟨b, second, secondClean, secondFar⟩ := choose_padding_label layout degree added {(0, a)}
-    (by simp) 1 (room 1)
+    (by simp) 1 (pool 1) (room 1)
   obtain ⟨c, third, thirdClean, thirdFar⟩ := choose_padding_label layout degree added {(0, a), (1, b)}
-    Finset.card_le_two 2 (room 2)
+    Finset.card_le_two 2 (pool 2) (room 2)
   let row : Triple := ![a, b, c]
-  have carries (i : Fin 3) : row i ∈ B.image (fun t => t i) := by
+  have inPool (i : Fin 3) : row i ∈ pool i := by
     fin_cases i
     · simpa [row] using first
     · simpa [row] using second
     · simpa [row] using third
+  have carries (i : Fin 3) : row i ∈ B.image (fun t => t i) := sub i (inPool i)
   have clean (i : Fin 3) (u : Triple) (old : u ∈ B) (shared : u i = row i) :
       ∀ j, ¬ AugmentedLabel B D (j, u j) := by
     fin_cases i
@@ -199,7 +202,7 @@ private theorem exists_augmentation_row {B D : Finset Triple} {m r : ℕ} (posit
     rw [onI, onJ] at path
     exact far i j different 1 (by omega) path
   have fresh : row ∉ D := fun mem => (by decide : (0 : Fin 3) ≠ 1) (atMostOne row mem 0 1 rfl rfl)
-  refine ⟨row, fresh, far, ?_, insert_layout layout fresh clear clean ?_⟩
+  refine ⟨row, fresh, far, ?_, insert_layout layout fresh clear clean ?_, inPool⟩
   · intro i
     obtain ⟨u, old, hit⟩ := Finset.mem_image.mp (carries i)
     exact ⟨u, layout.subset old, hit⟩
@@ -228,6 +231,57 @@ private theorem augmentation_hasSpareComponents {B D : Finset Triple} (layout : 
     exact fun other => (by decide : (0 : Fin 3) ≠ 1) (layout.oldAugmented t old 0 1 aug other)
   · exact ⟨0, layout.unaugmentedDegree 0 (t 0) aug⟩
 
+/-- Add `m` rows using the prescribed labels on each shore while preserving
+the original labels, a specified cover, and the cycle bound. -/
+theorem exists_sparse_padding_augmentation_on {B : Finset Triple} {m r : ℕ} (positive : 0 < r)
+    (degree : ∀ i j, (degreeFiber B i j).card ≤ 2) (girth : NoShort (2 * r) B)
+    (pool : Fin 3 → Finset ℕ) (sub : ∀ i, pool i ⊆ B.image (fun t => t i))
+    (room : ∀ i, 6 * m + 6 * 12 ^ r < (pool i).card)
+    {flags : ↥B → Bool} (cover : Satisfies flags (perfectCNF B)) :
+    ∃ (D : Finset Triple) (lift : ↥D → Bool), ∃ _ext : SparseLabelAugmentation B D,
+      D.card = B.card + m ∧ NoShort (2 * r) D ∧
+      (∀ i : Fin 3, D.image (fun t => t i) = B.image (fun t => t i)) ∧
+      Satisfies lift (perfectCNF D) ∧
+      (∀ t : ↥D, lift t = if h : t.val ∈ B then flags ⟨t.val, h⟩ else false) ∧
+      HasSpareComponents D ∧ (∀ t ∈ D \ B, ∀ i, t i ∈ pool i) := by
+  classical
+  induction m with
+  | zero =>
+    have layout := initial_layout B degree
+    refine ⟨B, flags, layout, by simp, girth, fun _ => rfl, cover, ?_,
+      augmentation_hasSpareComponents layout (fun _ => rfl), ?_⟩
+    · intro t
+      rw [dite_eq_left t.property]
+    · simp
+  | succ m ih =>
+    have smaller (i : Fin 3) : 6 * m + 6 * 12 ^ r < (pool i).card := by
+      have larger := room i
+      omega
+    obtain ⟨D, lift, layout, size, long, same, valid, lifted, _, previousPool⟩ := ih smaller
+    have count : (D \ B).card = m := by
+      rw [Finset.card_sdiff_of_subset layout.subset, size]
+      omega
+    obtain ⟨t, new, far, present, next, inPool⟩ :=
+      exists_augmentation_row positive layout degree count pool sub smaller
+    obtain ⟨g, validG, agrees, off⟩ := exists_insert_cover new present valid
+    have shores (i : Fin 3) : (insert t D).image (fun u => u i) = B.image (fun u => u i) :=
+      (image_insert_eq_of_present present i).trans (same i)
+    refine ⟨insert t D, g, next, ?_, noShort_insert_of_farLabels long new far, shores,
+      validG, ?_, augmentation_hasSpareComponents next shores, ?_⟩
+    · rw [Finset.card_insert_of_notMem new, size, Nat.add_assoc]
+    · intro u
+      by_cases prior : u.val ∈ D
+      · exact (agrees ⟨u.val, prior⟩).trans (lifted ⟨u.val, prior⟩)
+      · have equal : u = ⟨t, Finset.mem_insert_self _ _⟩ :=
+          Subtype.ext ((Finset.mem_insert.mp u.property).resolve_right prior)
+        rw [dite_eq_right (fun old => prior (layout.subset old)), equal]
+        exact off
+    · intro u mem i
+      obtain ⟨inside, outside⟩ := Finset.mem_sdiff.mp mem
+      rcases Finset.mem_insert.mp inside with rfl | old
+      · exact inPool i
+      · exact previousPool u (Finset.mem_sdiff.mpr ⟨old, outside⟩) i
+
 /-- Add `m` rows while preserving one specified cover, all shore labels, and
 the cycle bound. The old degree-two board supplies the unused labels. -/
 theorem exists_sparse_padding_augmentation {B : Finset Triple} {m r : ℕ} (positive : 0 < r)
@@ -239,36 +293,9 @@ theorem exists_sparse_padding_augmentation {B : Finset Triple} {m r : ℕ} (posi
       (∀ i : Fin 3, D.image (fun t => t i) = B.image (fun t => t i)) ∧
       Satisfies lift (perfectCNF D) ∧
       (∀ t : ↥D, lift t = if h : t.val ∈ B then flags ⟨t.val, h⟩ else false) ∧ HasSpareComponents D := by
-  classical
-  induction m with
-  | zero =>
-    have layout := initial_layout B degree
-    refine ⟨B, flags, layout, by simp, girth, fun _ => rfl, cover, ?_,
-      augmentation_hasSpareComponents layout (fun _ => rfl)⟩
-    intro t
-    rw [dite_eq_left t.property]
-  | succ m ih =>
-    have smaller (i : Fin 3) : 6 * m + 6 * 12 ^ r < (B.image (fun t => t i)).card := by
-      have larger := room i
-      omega
-    obtain ⟨D, lift, layout, size, long, same, valid, lifted, _⟩ := ih smaller
-    have count : (D \ B).card = m := by
-      rw [Finset.card_sdiff_of_subset layout.subset, size]
-      omega
-    obtain ⟨t, new, far, present, next⟩ :=
-      exists_augmentation_row positive layout degree count smaller
-    obtain ⟨g, validG, agrees, off⟩ := exists_insert_cover new present valid
-    have shores (i : Fin 3) : (insert t D).image (fun u => u i) = B.image (fun u => u i) :=
-      (image_insert_eq_of_present present i).trans (same i)
-    refine ⟨insert t D, g, next, ?_, noShort_insert_of_farLabels long new far, shores,
-      validG, ?_, augmentation_hasSpareComponents next shores⟩
-    · rw [Finset.card_insert_of_notMem new, size, Nat.add_assoc]
-    · intro u
-      by_cases prior : u.val ∈ D
-      · exact (agrees ⟨u.val, prior⟩).trans (lifted ⟨u.val, prior⟩)
-      · have equal : u = ⟨t, Finset.mem_insert_self _ _⟩ :=
-          Subtype.ext ((Finset.mem_insert.mp u.property).resolve_right prior)
-        rw [dite_eq_right (fun old => prior (layout.subset old)), equal]
-        exact off
+  obtain ⟨D, lift, layout, size, long, shores, valid, lifted, spare, _⟩ :=
+    exists_sparse_padding_augmentation_on positive degree girth (fun i => B.image (fun t => t i))
+      (fun _ _ present => present) room cover
+  exact ⟨D, lift, layout, size, long, shores, valid, lifted, spare⟩
 
 end PEqualNP.ResolutionCover.ConnectedGap
