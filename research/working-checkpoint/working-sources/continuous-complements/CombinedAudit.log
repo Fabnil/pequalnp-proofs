@@ -1,0 +1,18 @@
+'PEqualNP.ResolutionCover.InternalNot.finite_monotone_extension_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.InternalNot.continuous_on_finite_sample' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.InternalNot.exists_pinned_of_countable_not_ranges' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.InternalNot.interval_budget_of_continuous_countable_images' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.BoundedComplement.perfect3dm_two_weight_continuous_boolean_complements' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.SparsePartite.Collision.scaled_two_weight_continuous_separation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
