@@ -1,0 +1,15 @@
+'PEqualNP.SparsePartite.Collision.noisy_scaled_positive_separator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.SparsePartite.Collision.scaled_positive_separator_of_noisy_box' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.InternalNot.exists_pinned_layered_noisy_box' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.InternalNot.roundingError_le_notDepth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.SparsePartite.Collision.noisy_layered_scaled_positive_separator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
