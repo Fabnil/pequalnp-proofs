@@ -1,0 +1,12 @@
+'PEqualNP.ResolutionCover.InternalNot.exists_center_of_preconnected_finite_bands' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.InternalNot.exists_pinned_of_close_finite_not_images' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.InternalNot.exists_pinned_near_binary_nonexpansive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.SparsePartite.Collision.continuous_noisy_two_weight_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
