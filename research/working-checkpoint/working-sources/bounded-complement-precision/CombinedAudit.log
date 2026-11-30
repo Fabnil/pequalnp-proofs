@@ -1,0 +1,21 @@
+'PEqualNP.ResolutionCover.BoundedComplement.finite_grid_tables' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.BoundedComplement.negative_sum_grid_complement_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.BoundedComplement.perfect3dm_quantized_complement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.BoundedComplement.perfect3dm_bounded_complement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.BoundedComplement.perfect3dm_two_weight_complement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.BoundedComplement.perfect3dm_dyadic_complement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.SparsePartite.Collision.scaled_two_weight_complement_separation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
