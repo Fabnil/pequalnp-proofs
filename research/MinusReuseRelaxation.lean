@@ -34,7 +34,7 @@ theorem boundedMinusSlopes_formulation {V : Type} [Fintype V] (C : Circuit V s) 
     (x∈minusTaggedPolytope C ∧ x minusCoordinate≤(K:ℝ)) ∧ (lower:ℝ)≤taggedSlopeMass x
   simp only [sub_nonpos]
 
-private theorem l1Distance_combination_le {I V : Type} [Fintype I] [Fintype V]
+theorem l1Distance_combination_le {I V : Type} [Fintype I] [Fintype V]
     (w : I → ℝ) (weight : ∀ i, 0≤w i) (p b : I → V → ℝ) :
     l1Distance (∑ i,w i • p i) (∑ i,w i • b i) ≤ ∑ i,w i*l1Distance (p i) (b i) := by
   unfold l1Distance
