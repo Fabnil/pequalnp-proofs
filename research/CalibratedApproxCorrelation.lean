@@ -10,7 +10,31 @@ open ConnectedGap (BoardConnected)
 open CorrelationTrace (Pair)
 open PerfectCover (Triple perfectCNF)
 open Polytope (LinearFormulation averageRead correlationPolytope l1Distance
-  l1Distance_averageRead_le matchingPolytope slack correlation_formulation_of_l1_proximity)
+  l1Distance_averageRead_le l1Expansion matchingPolytope slack slack_l1_lipschitz slack_nonnegative
+  projection_formulation_of_l1_proximity)
+
+/-- Retain the full ℓ₁ proximity after projecting the clipped slope polytope. -/
+theorem calibrated_approx_projection_formulation {B : Finset Triple} {W : Type} [Fintype W]
+    {target : Set (W → ℝ)} {q s E : ℕ} {ε α : ℝ}
+    (C : Circuit ↥B s) (shape : SharedMinusUnit C) (half : B.card=2*q)
+    (room : 3*(2*E+1) ≤ q) (banks : ∀ i : Fin 3, (B.image (fun t => t i)).card=q)
+    (degree : ∀ i j, (degreeFiber B i j).card≤3) (error : ε≤(E:ℝ))
+    (cert : RankCoverPeakCertificate B q (fun w => eval C w C.output) ε)
+    (calibration : eval C (fun _ => 3) C.output ≤ 3*(q:ℝ)+(E:ℝ))
+    (projection : (↥B → ℝ) →ₗ[ℝ] (W → ℝ))
+    (projects : projection '' matchingPolytope B = target) (nonneg : 0≤α)
+    (lipschitz : ∀ x y, l1Distance (projection x) (projection y) ≤ α*l1Distance x y) :
+    ∃ P : Set (W → ℝ),
+      Nonempty (LinearFormulation P (2*C.maximumGates.card+2*Fintype.card W+3)) ∧
+      target ⊆ P ∧ P ⊆ l1Expansion target (α*(345*(E:ℝ))) := by
+  obtain ⟨base⟩ := approxCalibratedSlopes_formulation C q E
+  have near := matching_near_approxCalibratedSlopes C shape half banks degree room error cert calibration
+  have far := approxCalibratedSlopes_near_matching C shape half (by omega) banks degree error cert calibration
+  have count : 2*C.maximumGates.card+2+2*Fintype.card W+1 =
+      2*C.maximumGates.card+2*Fintype.card W+3 := by omega
+  have radii : 12*(E:ℝ)+333*(E:ℝ) = 345*(E:ℝ) := by ring
+  simpa only [count,radii] using projection_formulation_of_l1_proximity base _ _ α nonneg near far
+    projection lipschitz projects
 
 /-- A single approximate uniform upper evaluation suffices for a small shifted
 correlation formulation, with arbitrary multiplicity at the negative gate. -/
@@ -28,14 +52,14 @@ theorem calibrated_approx_correlation_formulation {B : Finset Triple} {n q s E :
       Nonempty (LinearFormulation P (2*C.maximumGates.card+2*(n*n)+3)) ∧
       correlationPolytope n ⊆ P ∧
       ∀ a x, x ∈ P → -(α*(345*(E:ℝ))) ≤ slack a x := by
-  obtain ⟨base⟩ := approxCalibratedSlopes_formulation C q E
-  have near := matching_near_approxCalibratedSlopes C shape half banks degree room error cert calibration
-  have far := approxCalibratedSlopes_near_matching C shape half (by omega) banks degree error cert calibration
-  have count : 2*C.maximumGates.card+2+2*(n*n)+1 =
-      2*C.maximumGates.card+2*(n*n)+3 := by omega
-  have radii : 12*(E:ℝ)+333*(E:ℝ) = 345*(E:ℝ) := by ring
-  simpa only [count,radii] using correlation_formulation_of_l1_proximity base _ _ α nonneg near far
-    projection lipschitz projects
+  obtain ⟨P,⟨form⟩,inside,outside⟩ := calibrated_approx_projection_formulation C shape half
+    room banks degree error cert calibration projection projects nonneg lipschitz
+  refine ⟨P,⟨?_⟩,inside,?_⟩
+  · simpa only [Fintype.card_prod,Fintype.card_fin] using form
+  · intro a x hx
+    obtain ⟨y,hy,close⟩ := outside hx
+    have lower := (abs_le.mp ((slack_l1_lipschitz a x y).trans close)).1
+    linarith only [lower,slack_nonnegative a y hy]
 
 /-- Averaging disjoint copies turns the error budget into a constant
 shift in the correlation inequalities. -/
