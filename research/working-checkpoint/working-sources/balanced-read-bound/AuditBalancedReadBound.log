@@ -1,0 +1,28 @@
+'PEqualNP.ResolutionCover.BalancedSlice.exists_balanced_code_board' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.BalancedSlice.exists_balanced_affine_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.BalancedSlice.exists_repaired_binary_weights' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.SingletonCodeBoard.score_halfProbe' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.ExplicitReal.inputCoordinates_card_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.ExplicitReal.eval_eq_of_inputs_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.BalancedSlice.weightedScore_le_add_raisedWeights' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.BalancedSlice.card_read_certificate_ge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.BalancedSlice.exists_balanced_read_certificate_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.BalancedSlice.exists_balanced_circuit_read_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

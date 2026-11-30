@@ -1,0 +1,16 @@
+import BalancedCircuitReadLowerBound
+
+open PEqualNP.ResolutionCover.BalancedSlice
+open PEqualNP.ResolutionCover.ExplicitReal
+open PEqualNP.ResolutionCover.RationalSimulation
+
+#print axioms exists_balanced_code_board
+#print axioms exists_balanced_affine_lower_bound
+#print axioms exists_repaired_binary_weights
+#print axioms SingletonCodeBoard.score_halfProbe
+#print axioms inputCoordinates_card_le
+#print axioms eval_eq_of_inputs_eq
+#print axioms weightedScore_le_add_raisedWeights
+#print axioms card_read_certificate_ge
+#print axioms exists_balanced_read_certificate_lower_bound
+#print axioms exists_balanced_circuit_read_lower_bound

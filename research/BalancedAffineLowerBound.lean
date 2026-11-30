@@ -44,19 +44,18 @@ private theorem sum_rotatedProbes {n h : ℕ} (E : SingletonCodeBoard n h)
 
 noncomputable def affineBoardSizeBound : Polynomial ℕ := 32*(encodingRows+1)*encodingRows
 
-/-- The balanced-weight layer already requires exponentially many terms in an
-explicit maximum of affine forms, even with arbitrary real coefficients. -/
-theorem exists_balanced_affine_lower_bound (n : ℕ) (large : 65536≤n) :
-    ∃ D : Finset Triple, D.card≤affineBoardSizeBound.eval n ∧ Even D.card ∧ BoardConnected D ∧
-      NoShort (D.card.log2/2) D ∧ (∀ i j, (degreeFiber D i j).card≤3) ∧ Satisfiable (perfectCNF D) ∧
-      ∀ (F : (↥D → ℝ) → ℝ) (ε : ℝ) (terms : ℕ), 1024*ε≤D.card →
-        ApproximatesBalanced D F ε → AffineMaximumOn (BalancedInput D) F terms →
-          2^(n.choose 2) ≤ 255*terms := by
+/-- The shared code board for lower bounds on the balanced layer. -/
+theorem exists_balanced_code_board (n : ℕ) (nPositive : 0<n) :
+    ∃ (E : SingletonCodeBoard n (3+(encodingRows.eval n+1).log2)) (D : Finset Triple)
+      (_ : PEqualNP.ResolutionCover.ConnectedGap.FixedCoverExtension E.board D) (H : Finset Triple),
+      n≤D.card ∧ D.card≤affineBoardSizeBound.eval n ∧ D.card≤127*E.bonus ∧
+      E.bonus≤D.card/2 ∧ Even D.card ∧ BoardConnected D ∧ NoShort (D.card.log2/2) D ∧
+      (∀ i j, (degreeFiber D i j).card≤3) ∧ H ⊆ D \ E.board ∧ H.card=D.card/2-E.bonus := by
   classical
   let L := (encodingRows.eval n+1).log2
   let h := 3+L
   obtain ⟨E,spare⟩ := singleton_code_board_with HasSpareComponents occurrence_has_spare_components
-    n h (by omega) (by dsimp [h]; omega)
+    n h nPositive (by dsimp [h]; omega)
   have positive : 0<E.board.card := by have := E.bonus_ge; have := E.bonus_le; omega
   obtain ⟨D,extension,H,lower,upper,even,connected,long,degree,subset,heavy⟩ :=
     exists_balanced_affine_extension E.board positive spare E.degree E.girth E.bonus E.bonus_le
@@ -86,17 +85,41 @@ theorem exists_balanced_affine_lower_bound (n : ℕ) (large : 65536≤n) :
     _ ≤ 32*(encodingRows.eval n+1)*encodingRows.eval n := by
       exact Nat.mul_le_mul_right _ (Nat.mul_le_mul_left 32 (Nat.log2_self_le (by omega)))
     _ = affineBoardSizeBound.eval n := by simp [affineBoardSizeBound, Polynomial.eval_mul]
-  refine ⟨D,cap,even,connected,girth,degree,extension.satisfiable E.possible,?_⟩
-  intro F ε terms radius approx representation
-  let query (z : CodeMark E.c E.R → Bool) := extension.extendInputWeights H (codedProbe E.wires z)
   have enough : E.bonus ≤ D.card/2 := by have := E.bonus_le; omega
-  have onLayer (z : CodeMark E.c E.R → Bool) : BalancedInput D (query z) :=
-    extension.balanced_extendInputWeights H subset heavy enough (codedProbe E.wires z)
-      (oneTwoProbe_range E.wires (fun p => z p.1 == p.2)) (E.probe_total z)
   have close : D.card≤127*E.bonus := by
     have size := E.row_bonus
     have bonus := E.bonus_ge
     omega
+  have count : E.R≤Fintype.card (CodeMark E.c E.R) := by
+    have size : E.R≤E.c*(E.R*2) := calc
+      _ ≤ E.R*2 := by omega
+      _ ≤ _ := by
+        simpa only [one_mul] using Nat.mul_le_mul_right (E.R*2) (show 1≤E.c by have := E.c_ge; omega)
+    simpa [CodeMark, Fintype.card_prod, Fintype.card_bool] using size
+  have mark_le : Fintype.card (CodeMark E.c E.R) ≤ E.bonus := by
+    rw [E.bonus_eq]
+    simpa only [one_mul] using Nat.mul_le_mul_right _ (show 1≤E.s from E.switch_pos)
+  have grow : n≤D.card := E.copies_ge.trans (count.trans (mark_le.trans (E.bonus_le.trans
+    (Finset.card_le_card extension.included))))
+  exact ⟨E,D,extension,H,grow,cap,close,enough,even,connected,girth,degree,subset,heavy⟩
+
+/-- The balanced-weight layer already requires exponentially many terms in an
+explicit maximum of affine forms, even with arbitrary real coefficients. -/
+theorem exists_balanced_affine_lower_bound (n : ℕ) (large : 65536≤n) :
+    ∃ D : Finset Triple, D.card≤affineBoardSizeBound.eval n ∧ Even D.card ∧ BoardConnected D ∧
+      NoShort (D.card.log2/2) D ∧ (∀ i j, (degreeFiber D i j).card≤3) ∧ Satisfiable (perfectCNF D) ∧
+      ∀ (F : (↥D → ℝ) → ℝ) (ε : ℝ) (terms : ℕ), 1024*ε≤D.card →
+        ApproximatesBalanced D F ε → AffineMaximumOn (BalancedInput D) F terms →
+          2^(n.choose 2) ≤ 255*terms := by
+  classical
+  obtain ⟨E,D,extension,H,_,cap,close,enough,even,connected,girth,degree,subset,heavy⟩ :=
+    exists_balanced_code_board n (by omega)
+  refine ⟨D,cap,even,connected,girth,degree,extension.satisfiable E.possible,?_⟩
+  intro F ε terms radius approx representation
+  let query (z : CodeMark E.c E.R → Bool) := extension.extendInputWeights H (codedProbe E.wires z)
+  have onLayer (z : CodeMark E.c E.R → Bool) : BalancedInput D (query z) :=
+    extension.balanced_extendInputWeights H subset heavy enough (codedProbe E.wires z)
+      (oneTwoProbe_range E.wires (fun p => z p.1 == p.2)) (E.probe_total z)
   have capReal : (D.card:ℝ)≤127*(E.bonus:ℝ) := by exact_mod_cast close
   have loss : 2*ε≤127*(E.bonus:ℝ)/512 := by linarith only [radius,capReal]
   let baseline : ℝ := (E.q:ℝ) + (extension.addedScore H:ℝ)
