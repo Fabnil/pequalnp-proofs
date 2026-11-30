@@ -1,0 +1,23 @@
+'PEqualNP.ResolutionCover.ExplicitReal.eval_integerize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.ExplicitReal.eval_abs_le_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.integerized_comparison_natAbs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.compileStock_correct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.compiledWordCost_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.compile_fraction_threshold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.BinaryWeights.clique_one_two_integer_threshold_board' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.clique_one_two_boolean_transfer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.DescriptionBound.wordWidth_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

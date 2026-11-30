@@ -1,0 +1,11 @@
+import BooleanCliqueProbe
+
+#print axioms PEqualNP.ResolutionCover.ExplicitReal.eval_integerize
+#print axioms PEqualNP.ResolutionCover.ExplicitReal.eval_abs_le_pow
+#print axioms PEqualNP.ResolutionCover.RationalSimulation.integerized_comparison_natAbs
+#print axioms PEqualNP.ResolutionCover.RationalSimulation.compileStock_correct
+#print axioms PEqualNP.ResolutionCover.RationalSimulation.compiledWordCost_eq
+#print axioms PEqualNP.ResolutionCover.RationalSimulation.compile_fraction_threshold
+#print axioms PEqualNP.ResolutionCover.BinaryWeights.clique_one_two_integer_threshold_board
+#print axioms PEqualNP.ResolutionCover.RationalSimulation.clique_one_two_boolean_transfer
+#print axioms PEqualNP.ResolutionCover.RationalSimulation.DescriptionBound.wordWidth_le
