@@ -10,7 +10,7 @@ open scoped BigOperators
 
 variable {V : Type} {s : ℕ}
 
-private def append (C : Circuit V s) (g : Gate V s) : Circuit V (s+1) where
+def append (C : Circuit V s) (g : Gate V s) : Circuit V (s+1) where
   gates := Fin.lastCases (motive := fun i => Gate V i.val) g C.gates
   output := Fin.last s
 
@@ -20,7 +20,7 @@ private theorem append_previous (C : Circuit V s) (g : Gate V s) (i : Fin s) :
 private theorem append_last (C : Circuit V s) (g : Gate V s) :
     (append C g).gates (Fin.last s) = g := by simp [append]
 
-private theorem eval_append_previous (C : Circuit V s) (g : Gate V s) (w : V → ℝ) (i : Fin s) :
+theorem eval_append_previous (C : Circuit V s) (g : Gate V s) (w : V → ℝ) (i : Fin s) :
     eval (append C g) w i.castSucc = eval C w i := by
   have prior (a : Fin i.val) :
       eval (append C g) w (child i.castSucc a) = eval C w (child i a) :=
@@ -31,7 +31,7 @@ private theorem eval_append_previous (C : Circuit V s) (g : Gate V s) (w : V →
 termination_by i.val
 decreasing_by exact child_lt _ _
 
-private theorem eval_append (C : Circuit V s) (g : Gate V s) (w : V → ℝ) :
+theorem eval_append (C : Circuit V s) (g : Gate V s) (w : V → ℝ) :
     eval (append C g) w (append C g).output =
       match g with
       | .input v => w v
@@ -70,12 +70,12 @@ private theorem append_shared (C : Circuit V s) (shape : SharedMinusUnit C) (g :
       exact (fresh hi b hj).elim
     · rfl
 
-private theorem append_without_minus (C : Circuit V s) (shape : SharedMinusUnit C)
+theorem append_without_minus (C : Circuit V s) (shape : SharedMinusUnit C)
     (g : Gate V s) (basis : g.IsUnitConstantBasis) (other : g ≠ .constant (-1)) :
     SharedMinusUnit (append C g) :=
   append_shared C shape g basis (fun h => (other h).elim)
 
-private theorem ensure_minus (C : Circuit V s) (shape : SharedMinusUnit C) :
+theorem ensure_minus (C : Circuit V s) (shape : SharedMinusUnit C) :
     ∃ (t : ℕ) (D : Circuit V t) (grow : s ≤ t) (neg : Fin t), t ≤ s+1 ∧
       SharedMinusUnit D ∧ (∀ w i, eval D w (Fin.castLE grow i) = eval C w i) ∧
       ∀ w, eval D w neg = -1 := by
@@ -171,7 +171,7 @@ private theorem le_inputFold (w : V → ℝ) (xs : List V) {a : V} (member : a�
     · exact le_max_left ..
     · exact (ih old).trans (le_max_right ..)
 
-private theorem eval_mono_inputs (C : Circuit V s) (w u : V → ℝ)
+theorem eval_mono_inputs (C : Circuit V s) (w u : V → ℝ)
     (below : ∀ v, w v ≤ u v) (i : Fin s) : eval C w i ≤ eval C u i := by
   have prior (a : Fin i.val) := eval_mono_inputs C w u below (child i a)
   conv_lhs => rw [eval]
