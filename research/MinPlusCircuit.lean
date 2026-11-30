@@ -69,7 +69,8 @@ private theorem capped_sum_le {q a b : ℝ} (hq : 0 ≤ q) (ha : 0 ≤ a) (hb : 
   · rw [min_eq_left (le_of_not_ge aSmall)]
     exact (min_le_left _ _).trans (le_add_of_nonneg_right (le_min hq hb))
 
-private theorem capConstants_eval_bounds (C : Circuit V s) (q : ℕ)
+/-- The replacement preserves outputs below the cap and keeps larger outputs above it. -/
+theorem capConstants_eval_bounds (C : Circuit V s) (q : ℕ)
     (x : V → ℝ) (nonneg : ∀ v, 0 ≤ x v) (g : Fin s) :
     min (q : ℝ) (C.eval x g) ≤ (C.capConstants q).eval x g ∧
     (C.capConstants q).eval x g ≤ C.eval x g := by
@@ -97,24 +98,27 @@ private theorem capConstants_eval_bounds (C : Circuit V s) (q : ℕ)
 termination_by g.val
 decreasing_by all_goals exact child_lt _ _
 
+theorem Circuit.capConstants_bounded (C : Circuit V s) (q : ℕ) :
+    (C.capConstants q).BoundedConstants q := by
+  intro g n isConstant
+  cases gate : C.gates g with
+  | input v => simp [Circuit.capConstants, gate] at isConstant
+  | constant k =>
+    have value : min q k = n := Gate.constant.inj (by simpa only
+      [Circuit.capConstants, gate] using isConstant)
+    exact value ▸ min_le_left q k
+  | minimum l r => simp [Circuit.capConstants, gate] at isConstant
+  | add l r => simp [Circuit.capConstants, gate] at isConstant
+
 /-- A bounded replacement circuit agrees on every nonnegative input at which
 the original output is at most the chosen bound. -/
 theorem exists_bounded_of_range (C : Circuit V s) (q : ℕ) :
     ∃ D : Circuit V s, D.output = C.output ∧ D.BoundedConstants q ∧
       ∀ x : V → ℝ, (∀ v, 0 ≤ x v) → C.eval x C.output ≤ (q : ℝ) →
         D.eval x D.output = C.eval x C.output := by
-  refine ⟨C.capConstants q, rfl, ?_, ?_⟩
-  · intro g n isConstant
-    cases gate : C.gates g with
-    | input v => simp [Circuit.capConstants, gate] at isConstant
-    | constant k =>
-      have value : min q k = n := Gate.constant.inj (by simpa only
-        [Circuit.capConstants, gate] using isConstant)
-      exact value ▸ min_le_left q k
-    | minimum l r => simp [Circuit.capConstants, gate] at isConstant
-    | add l r => simp [Circuit.capConstants, gate] at isConstant
-  · intro x nonneg inRange
-    have bounds := capConstants_eval_bounds C q x nonneg C.output
-    exact bounds.2.antisymm (by simpa only [min_eq_right inRange] using bounds.1)
+  refine ⟨C.capConstants q, rfl, C.capConstants_bounded q, ?_⟩
+  intro x nonneg inRange
+  have bounds := capConstants_eval_bounds C q x nonneg C.output
+  exact bounds.2.antisymm (by simpa only [min_eq_right inRange] using bounds.1)
 
 end PEqualNP.ResolutionCover.MinPlus

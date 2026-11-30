@@ -1,0 +1,78 @@
+'PEqualNP.ResolutionCover.MinPlus.capConstants_eval_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.MinPlus.Circuit.capConstants_bounded' depends on axioms: [propext]
+'PEqualNP.ResolutionCover.RationalSimulation.weightedScore_le_half_row_count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.capConstants_preserves_approxBalancedCost' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.exists_shared_minus_of_approxBalancedCost' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.RelativeBalancedCost.approximates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.np_subset_pPoly_iff_balanced_min_plus_error_1024' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.PaddedClique.DistanceCode.exists_strong_distance_code' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.PaddedClique.DistanceCode.exists_strong_uniform_encoder_on' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.code_occurrence_board_cap_forty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.strong_code_clique_gap_encodings_with_total' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.exists_strong_balanced_clique_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.clique_fixed_size_of_balanced_min_plus_error_width' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.np_subset_pPoly_iff_balanced_min_plus_error_width_250' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.np_subset_pPoly_iff_balanced_min_plus_error_500' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.np_subset_pPoly_iff_balanced_min_plus_relative_125' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.p_ne_np_of_no_balanced_min_plus_error_width_250' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.ConnectedGap.FixedCoverExtension.balancedCostProbeOfSubset_balanced' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.ConnectedGap.FixedCoverExtension.balancedCostProbeOfSubset_minimum_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.ConnectedGap.FixedCoverExtension.balancedCostProbe_score' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.ConnectedGap.FixedCoverExtension.balancedCostProbe_achievable_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.ConnectedGap.noShort_insert_of_farLabels' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.ConnectedGap.image_insert_eq_of_present' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.ConnectedGap.exists_insert_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.ConnectedGap.degree_insert_le_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.ConnectedGap.labelPath_mem_augmentationLabelBall' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.ConnectedGap.labelEntryStep_two_card_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.ConnectedGap.augmentationLabelBall_even_card_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
