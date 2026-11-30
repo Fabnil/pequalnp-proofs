@@ -1,0 +1,11 @@
+import SwitchCopyLogBudget
+
+#print axioms PEqualNP.GirthDistance.moore_bound
+#print axioms PEqualNP.Outside.L_meta_61145.switch_exists_with_moore
+#print axioms PEqualNP.ResolutionCover.PerfectCover.switchReplicaTap_injective
+#print axioms PEqualNP.ResolutionCover.PerfectCover.switchReplicaTap_eq
+#print axioms PEqualNP.ResolutionCover.Polytope.switch_replica_half_board
+#print axioms PEqualNP.ResolutionCover.ScaledMaxPlus.matching_switch_copy_bound
+#print axioms PEqualNP.ResolutionCover.ScaledMaxPlus.switch_copy_girth_size
+#print axioms PEqualNP.ResolutionCover.ScaledMaxPlus.matching_switch_copy_power_budget
+#print axioms PEqualNP.ResolutionCover.ScaledMaxPlus.matching_switch_copy_log_budget

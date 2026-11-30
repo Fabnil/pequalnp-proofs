@@ -1,0 +1,17 @@
+'PEqualNP.GirthDistance.moore_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Outside.L_meta_61145.switch_exists_with_moore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.PerfectCover.switchReplicaTap_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.PerfectCover.switchReplicaTap_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.Polytope.switch_replica_half_board' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.ScaledMaxPlus.matching_switch_copy_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.ScaledMaxPlus.switch_copy_girth_size' depends on axioms: [propext, Quot.sound]
+'PEqualNP.ResolutionCover.ScaledMaxPlus.matching_switch_copy_power_budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.ScaledMaxPlus.matching_switch_copy_log_budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
