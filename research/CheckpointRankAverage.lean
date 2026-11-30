@@ -5,7 +5,7 @@ namespace PEqualNP.ResolutionCover.SliceComparator
 
 open scoped BigOperators
 
-private theorem intact_drops_le_rank_gap {α : Type*} [Preorder α] {k : ℕ}
+theorem intact_drops_le_rank_gap {α : Type*} [Preorder α] {k : ℕ}
     (A B : α) (endpoints : A ≤ B) (left right : Fin k → α)
     (initial : ∀ i, A ≤ left i) (up : ∀ i, left i ≤ right i)
     (final : ∀ i, right i ≤ B) (ordered : ∀ ⦃i j⦄, i < j → right i ≤ left j)
@@ -172,7 +172,7 @@ private theorem center_even (positive : 0 < m) (center : 3*m+1 = 2^r) :
   | zero => simp at center; omega
   | succ r => rw [pow_succ]; omega
 
-private theorem prefixParity_promised {z : Fin m → Bool} (free : ConflictFree V W z)
+theorem prefixParity_promised {z : Fin m → Bool} (free : ConflictFree V W z)
     {X : Fin (6*m+p) → Bool} (order : X ≤ pivotWord p z)
     (parity : OnParity (pairParity p V W) X) : CheckpointPromise p V W X := by
   have width := hammingWeight_mono order
@@ -184,7 +184,7 @@ private theorem prefixParity_promised {z : Fin m → Bool} (free : ConflictFree 
     rwa [same]
   · exact Or.inl ⟨atLower, by omega⟩
 
-private theorem suffixParity_promised {z : Fin m → Bool} (free : ConflictFree V W z)
+theorem suffixParity_promised {z : Fin m → Bool} (free : ConflictFree V W z)
     {X : Fin (6*m+p) → Bool} (order : pivotWord p z ≤ X)
     (parity : OnParity (pairParity p V W) X) : CheckpointPromise p V W X := by
   have width := hammingWeight_mono order
