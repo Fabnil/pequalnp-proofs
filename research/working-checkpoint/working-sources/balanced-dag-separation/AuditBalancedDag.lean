@@ -1,0 +1,23 @@
+import SwitchPortCollapse
+import SwitchClosedGirth
+import SwitchClosedModes
+import TwoModeSwitchCopies
+import FixedRowsScore
+import BalancedModeScores
+import PairedBlockAffineLowerBound
+import BlockMaxAffineCircuit
+import BalancedDagSeparation
+
+#print axioms PEqualNP.SwitchSize.closeTriple_injOn
+#print axioms PEqualNP.SwitchSize.noShort_closed
+#print axioms PEqualNP.SwitchSize.closed_mode_valid
+#print axioms PEqualNP.SwitchSize.closed_mode_disjoint
+#print axioms PEqualNP.ResolutionCover.BalancedDag.exists_two_mode_switch_copies
+#print axioms PEqualNP.ResolutionCover.ConnectedGap.FixedCoverExtension.card_old_add_selectedAddedRows_le
+#print axioms PEqualNP.ResolutionCover.ConnectedGap.FixedCoverExtension.score_eq_old_add_selectedAddedRows
+#print axioms PEqualNP.ResolutionCover.BalancedDag.weightedScore_of_mode
+#print axioms PEqualNP.ResolutionCover.BalancedDag.modeMaximum_optimal
+#print axioms PEqualNP.ResolutionCover.BalancedSlice.sum_block_weights
+#print axioms PEqualNP.ResolutionCover.BalancedSlice.paired_block_affine_lower_bound
+#print axioms PEqualNP.ResolutionCover.ExplicitReal.exists_block_max_affine_circuit
+#print axioms PEqualNP.ResolutionCover.BalancedSlice.exists_balanced_dag_separation

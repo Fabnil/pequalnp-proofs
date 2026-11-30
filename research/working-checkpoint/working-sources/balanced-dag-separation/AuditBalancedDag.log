@@ -1,0 +1,25 @@
+'PEqualNP.SwitchSize.closeTriple_injOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.SwitchSize.noShort_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.SwitchSize.closed_mode_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.SwitchSize.closed_mode_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.BalancedDag.exists_two_mode_switch_copies' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.ConnectedGap.FixedCoverExtension.card_old_add_selectedAddedRows_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.ConnectedGap.FixedCoverExtension.score_eq_old_add_selectedAddedRows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.BalancedDag.weightedScore_of_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.BalancedDag.modeMaximum_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.BalancedSlice.sum_block_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.BalancedSlice.paired_block_affine_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.ExplicitReal.exists_block_max_affine_circuit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.BalancedSlice.exists_balanced_dag_separation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
