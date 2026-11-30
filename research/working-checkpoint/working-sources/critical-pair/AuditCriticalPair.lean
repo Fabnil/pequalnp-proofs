@@ -1,0 +1,40 @@
+import CriticalPairTagged
+import CriticalPairEnvelope
+
+#print axioms PEqualNP.ResolutionCover.SliceComparator.ParityReach.le
+#print axioms PEqualNP.ResolutionCover.SliceComparator.ParityReach.exists_at_weight
+#print axioms PEqualNP.ResolutionCover.SliceComparator.parityReach_of_interval
+#print axioms PEqualNP.ResolutionCover.SliceComparator.eq_of_le_of_hammingWeight_eq
+#print axioms PEqualNP.ResolutionCover.SliceComparator.onParity_twoCheckpoint_iff
+#print axioms PEqualNP.ResolutionCover.SliceComparator.twoCheckpointParity_endpoints
+#print axioms PEqualNP.ResolutionCover.SliceComparator.twoCheckpointParity_prefix
+#print axioms PEqualNP.ResolutionCover.SliceComparator.twoCheckpointParity_suffix
+#print axioms PEqualNP.ResolutionCover.SliceComparator.cb_twoCheckpointParity
+#print axioms PEqualNP.ResolutionCover.SliceComparator.CriticalPair.checkVerifier_true_iff
+#print axioms PEqualNP.ResolutionCover.SliceComparator.CriticalPair.lowerWord_weight
+#print axioms PEqualNP.ResolutionCover.SliceComparator.CriticalPair.pivotWord_weight
+#print axioms PEqualNP.ResolutionCover.SliceComparator.CriticalPair.upperWord_weight
+#print axioms PEqualNP.ResolutionCover.SliceComparator.CriticalPair.decodeData_eq_of_le
+#print axioms PEqualNP.ResolutionCover.SliceComparator.CriticalPair.checkVerifier_lowerWord
+#print axioms PEqualNP.ResolutionCover.SliceComparator.CriticalPair.checkVerifier_upperWord
+#print axioms PEqualNP.ResolutionCover.SliceComparator.CriticalPair.cb_checkVerifier
+#print axioms PEqualNP.ResolutionCover.SliceComparator.CriticalPair.oneHotData_of_between
+#print axioms PEqualNP.ResolutionCover.SliceComparator.CriticalPair.cb_pivotWord_comp
+#print axioms PEqualNP.ResolutionCover.SliceComparator.CriticalPair.cb_dataOneHot
+#print axioms PEqualNP.ResolutionCover.SliceComparator.CriticalPair.separatorCut_pivot
+#print axioms PEqualNP.ResolutionCover.SliceComparator.CriticalPair.separatorCut_criticalCut
+#print axioms PEqualNP.ResolutionCover.SliceComparator.CriticalPair.cb_separatorCut
+#print axioms PEqualNP.ResolutionCover.SliceComparator.CriticalPair.pairParity_oneHot
+#print axioms PEqualNP.ResolutionCover.SliceComparator.CriticalPair.cb_pairParity
+#print axioms PEqualNP.ResolutionCover.SliceComparator.CriticalPair.pairParity_prefix_iff
+#print axioms PEqualNP.ResolutionCover.SliceComparator.CriticalPair.pairParity_suffix_iff
+#print axioms PEqualNP.ResolutionCover.SliceComparator.CriticalPair.pairParity_full_path_iff
+#print axioms PEqualNP.ResolutionCover.SliceComparator.CriticalPair.exists_critical_padding
+#print axioms PEqualNP.ResolutionCover.SliceComparator.CriticalPair.exists_pairParity_negation_iff
+#print axioms PEqualNP.ResolutionCover.SliceComparator.CriticalPair.separates_of_pairParity_cut
+#print axioms PEqualNP.ResolutionCover.SliceComparator.CriticalPair.pairParity_cut_of_separator
+#print axioms PEqualNP.ResolutionCover.SliceComparator.CriticalPair.separator_of_pairParity_negationComputes
+#print axioms PEqualNP.ResolutionCover.SliceComparator.CriticalPair.pairParity_negation_compiles_of_separator
+#print axioms PEqualNP.ResolutionCover.SliceComparator.CriticalPair.taggedPairParity_prefix_iff
+#print axioms PEqualNP.ResolutionCover.SliceComparator.CriticalPair.taggedPairParity_negation_compiles
+#print axioms PEqualNP.ResolutionCover.SliceComparator.CriticalPair.pairParityNegationBudget_le_polynomial
