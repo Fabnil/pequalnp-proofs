@@ -1,0 +1,6 @@
+'PEqualNP.SparsePartite.Collision.arbitrary_factor_minimum_separator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.SparsePartite.Collision.arbitrary_factor_minimum_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
