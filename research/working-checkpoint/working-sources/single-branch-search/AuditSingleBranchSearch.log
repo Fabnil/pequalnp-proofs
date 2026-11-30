@@ -1,0 +1,68 @@
+'PEqualNP.ResolutionCover.SliceComparator.CriticalPair.rankThreshold_separatesConflictFree_of_checkpoint_completion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.CriticalPair.fixedPivot_of_checkpoint_completion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.CriticalPair.checkpoint_completion_feasible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.CriticalPair.checkpoint_completion_compiles_of_separator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.CriticalPair.branchPrefix_succ' depends on axioms: [propext]
+'PEqualNP.ResolutionCover.SliceComparator.CriticalPair.cmp_branchSelector' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.CriticalPair.prefixBranch_exists_iff' depends on axioms: [propext, Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.CriticalPair.selector_of_prefixBranch_separators' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.CriticalPair.selector_of_prefixBranch_completions' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.CriticalPair.cb_hasWitness_of_prefixBranch_completions' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.CriticalPair.verifierCircuit_prefixBranch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.CriticalPair.cb_prefixPairParity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.CriticalPair.exists_verifier_ksat_query' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.CriticalPair.cb_exists_witness_of_ksat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.CriticalPair.polynomialPrefixCompletions_of_checkpoint_completions' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.CriticalPair.in_PPoly_of_prefix_completions' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.CriticalPair.in_PPoly_of_checkpoint_completions' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.CriticalPair.polynomialCheckpointCompletions_of_ksat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.CriticalPair.polynomialCheckpointCompletions_of_np_subset_ppoly' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.CriticalPair.p_ne_np_of_no_polynomial_checkpoint_completions' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.CriticalPair.exists_polynomial_witness_verifiers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.CriticalPair.np_subset_ppoly_iff_polynomialCheckpointCompletions' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.CriticalPair.ksat3_in_ppoly_iff_polynomialCheckpointCompletions' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.CriticalPair.exists_ksat3_checkpoint_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
