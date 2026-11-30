@@ -1,0 +1,55 @@
+'PEqualNP.ResolutionCover.ScaledMaxPlus.rank_probe_score_swap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.ScaledMaxPlus.rank_probe_uniform_growth_of_swap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.ScaledMaxPlus.balanced_complement_uniform_growth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.ScaledMaxPlus.balanced_complement_uniform_growth_of_rank_room' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.ScaledMaxPlus.exact_rank_optimizer_uniform_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.ScaledMaxPlus.calibrated_cover_affine_term_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.ExplicitReal.MaxAffineLift.exists_boolean_lift_from_rails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.ThresholdCNF.boardCoverScore_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.ThresholdCNF.approximatesOneTwo_zero_of_bounded_threshold_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.exists_board_boolean_threshold_test' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.exact_balanced_integral_unit_optimizers_of_ksat3_in_PPoly' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.ExplicitReal.TopCappedRails.Rails.eval_neg_top' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.ExplicitReal.MaxAffineLift.exists_top_capped_boolean_lift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.exact_top_capped_integral_optimizers_of_ksat3_in_PPoly' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.exact_top_capped_shared_minus_optimizers_of_ksat3_in_PPoly' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.np_subset_pPoly_iff_top_capped_balanced_optimizers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.top_capped_uniform_two_value_of_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.p_ne_np_of_no_top_capped_balanced_optimizers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.ExplicitReal.TopCappedRails.build' depends on axioms: [propext, Classical.choice, Quot.sound]

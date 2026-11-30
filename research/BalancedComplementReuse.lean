@@ -7,7 +7,7 @@ open BalancedSlice (RankInput rankProbe rankInput_rankProbe weightedScore_rankPr
 open Polytope (weightedScore)
 open scoped BigOperators
 
-private theorem score_swap {B : Finset Triple} (S : Finset ↥B) (p : ↥B → ℝ)
+theorem rank_probe_score_swap {B : Finset Triple} (S : Finset ↥B) (p : ↥B → ℝ)
     {i j : ↥B} (light : i ∉ S) (heavy : j ∈ S) :
     weightedScore (rankProbe (insert i (S.erase j))) p =
       weightedScore (rankProbe S) p + p i - p j := by
@@ -66,7 +66,7 @@ theorem balanced_complement_minus_use {B : Finset Triple} {q s : ℕ}
     change flowPoint C z none + weightedScore (rankProbe T) p ≤ (2:ℝ)-2 at swap
     have scoreChanged : weightedScore (rankProbe T) p = weightedScore w p + p i - p j := by
       rw [isProbe]
-      exact score_swap S p iOff marked
+      exact rank_probe_score_swap S p iOff marked
     linarith only [original, swap, scoreChanged, nonnegative i]
   have scoreLower : 2*(q:ℝ) ≤ weightedScore w p := calc
     _ = ∑ _ ∈ S, (2:ℝ) := by simp [size, nsmul_eq_mul, mul_comm]
@@ -140,7 +140,7 @@ theorem rank_probe_minus_use_of_swap_drop {B : Finset Triple} {q s : ℕ}
     have swapped := (flow_sound C C.output z feasible (rankProbe (insert i (S.erase j)))).trans
       (drop i light j heavy)
     change flowPoint C z none + weightedScore (rankProbe (insert i (S.erase j))) p ≤ D at swapped
-    rw [score_swap S p light heavy] at swapped
+    rw [rank_probe_score_swap S p light heavy] at swapped
     linarith only [original,swapped,nonnegative i]
   have scoreLower : 2*(q:ℝ)*(A-D) ≤ weightedScore (rankProbe S) p := calc
     _ = ∑ _ ∈ S, (2*(A-D):ℝ) := by

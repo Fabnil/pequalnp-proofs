@@ -365,6 +365,68 @@ private theorem graft_integral_unit (P : Circuit V s) (taps : Fin n → Fin s) (
       rw [same] at coefficients
       exact coefficients
 
+/-- Graft a Boolean circuit onto a prefix providing a positive and negative
+wire for each Boolean input and a zero wire. The output is Boolean whenever
+all input wires are Boolean, even if the wire pairs disagree as literals. -/
+theorem exists_boolean_lift_from_rails (P : Circuit V s) (pos neg : Fin n → Fin s)
+    (zero : Fin s) {A S g : ℕ} {f : (Fin n → Bool) → Bool} (small : HasCircuitSize n f g)
+    (shape : BinaryMaxAffine P) (parameters : IntegralUnitParameters P A) (one : 1 ≤ A)
+    (description : DescriptionBound P S) (zero_eval : ∀ w, eval P w zero = 0) :
+    ∃ (t : ℕ) (C : Circuit V t), BinaryMaxAffine C ∧ IntegralUnitParameters C A ∧
+      DescriptionBound C (S+8*g) ∧
+      (∀ (w : V → ℝ) (b : Fin n → Bool),
+        (∀ i, eval P w (pos i) = bitValue (b i) ∧ eval P w (neg i) = bitValue (!(b i))) →
+        eval C w C.output = bitValue (f b)) ∧
+      ∀ w : V → ℝ,
+        (∀ i, (eval P w (pos i) = 0 ∨ eval P w (pos i) = 1) ∧
+          (eval P w (neg i) = 0 ∨ eval P w (neg i) = 1)) →
+        eval C w C.output = 0 ∨ eval C w C.output = 1 := by
+  let pins : Fin (n+n) → Fin s := Fin.addCases pos neg
+  obtain ⟨code, out, len, correct⟩ := exists_minMax_suffix_of_hasLitSize (dualRail n g f small)
+  let C := graft P pins zero code out
+  have bound := graft_description P pins zero code out description
+  have cost : S+4*code.length ≤ S+8*g := by omega
+  refine ⟨_, C, graft_shape P pins zero code out shape,
+    graft_integral_unit P pins zero code out one parameters,
+    ⟨bound.gates.trans cost, bound.references.trans cost, bound.denominatorBits.trans cost,
+      fun a ha => (bound.numeratorAbs a ha).trans (Nat.pow_le_pow_right (by decide) cost)⟩, ?_, ?_⟩
+  · intro w b rails
+    have starts : start P pins w = (List.ofFn b ++ List.ofFn fun i => !b i).map bitValue := by
+      unfold start
+      rw [List.ofFn_add]
+      simp only [List.map_append, List.map_ofFn]
+      apply congrArg₂ List.append
+      · apply congrArg List.ofFn
+        funext i
+        change eval P w (Fin.addCases pos neg (i.castAdd n)) = bitValue (b i)
+        rw [Fin.addCases_left]
+        exact (rails i).1
+      · apply congrArg List.ofFn
+        funext i
+        change eval P w (Fin.addCases pos neg (Fin.natAdd n i)) = bitValue (!(b i))
+        rw [Fin.addCases_right]
+        exact (rails i).2
+    have initial : ∀ x ∈ start P pins w, Lit x := by
+      rw [starts]
+      intro _ member
+      obtain ⟨bit, _, rfl⟩ := List.mem_map.mp member
+      cases bit <;> simp [bitValue, Lit]
+    change eval (graft P pins zero code out) w (graft P pins zero code out).output = _
+    rw [eval_output P pins zero code out w (zero_eval w) initial, starts]
+    exact correct b
+  · intro w bits
+    have initial : ∀ x ∈ start P pins w, Lit x := by
+      intro x member
+      obtain ⟨i, rfl⟩ := List.mem_ofFn.mp member
+      refine Fin.addCases (motive := fun i => Lit (eval P w (pins i))) ?_ ?_ i
+      · intro j
+        simpa only [pins, Fin.addCases_left] using (bits j).1
+      · intro j
+        simpa only [pins, Fin.addCases_right] using (bits j).2
+    change Lit (eval (graft P pins zero code out) w (graft P pins zero code out).output)
+    rw [eval_output P pins zero code out w (zero_eval w) initial]
+    exact getD_lit _ (run_lit _ _ initial) out
+
 /-- The fixed-rank Boolean evaluator has unit coefficients and integral
 parameters bounded in magnitude by the fixed input total plus two. -/
 theorem exists_fixed_sum_boolean_lift_integral {V : Type} [Fintype V] (taps : Fin n → Bool ⊕ V)
@@ -378,51 +440,21 @@ theorem exists_fixed_sum_boolean_lift_integral {V : Type} [Fintype V] (taps : Fi
   let P := MaxAffineInputRails.build V k kCap
   let pos (i : Fin n) := (taps i).elim (fun b => if b then P.one else P.zero) P.pos
   let neg (i : Fin n) := (taps i).elim (fun b => if b then P.zero else P.one) P.neg
-  let pins : Fin (n+n) → Fin P.s := Fin.addCases pos neg
-  obtain ⟨code, out, len, correct⟩ := exists_minMax_suffix_of_hasLitSize (dualRail n g f small)
-  let C := graft P.C pins P.zero code out
-  have bound := graft_description P.C pins P.zero code out P.description
-  have cost : MaxAffineInputRails.budget (Fintype.card V)+4*code.length ≤
-      MaxAffineInputRails.budget (Fintype.card V)+8*g := by omega
-  refine ⟨_, C, graft_shape P.C pins P.zero code out P.shape,
-    graft_integral_unit P.C pins P.zero code out (A:=k+2) (by omega)
-      ⟨P.parameters_small,P.unit_coefficients⟩,
-    ⟨bound.gates.trans cost, bound.references.trans cost, bound.denominatorBits.trans cost,
-      fun a ha => (bound.numeratorAbs a ha).trans (Nat.pow_le_pow_right (by decide) cost)⟩, ?_⟩
+  obtain ⟨s,C,shape,parameters,description,evaluates,_⟩ :=
+    exists_boolean_lift_from_rails P.C pos neg P.zero (A:=k+2) small P.shape
+      ⟨P.parameters_small,P.unit_coefficients⟩ (by omega) P.description P.eval_zero
+  refine ⟨s,C,shape,parameters,description,?_⟩
   intro w binary total
   let b := tappedBits taps (decodeWeights w)
-  have rails (i : Fin n) : eval P.C w (pos i) = bitValue (b i) ∧
-      eval P.C w (neg i) = bitValue (!(b i)) := by
-    cases h : taps i with
-    | inl c => cases c <;> simp [pos, neg, b, tappedBits, h, bitValue, P.eval_one, P.eval_zero]
-    | inr v =>
-      have values : (w v-1 = bitValue (decodeWeights w v)) ∧
-          (2-w v = bitValue (!(decodeWeights w v))) := by
-        rcases binary v with one | two <;> norm_num [decodeWeights, bitValue, *]
-      simpa [pos, neg, b, tappedBits, h, P.eval_pos, P.eval_neg w total] using values
-  have starts : start P.C pins w = (List.ofFn b ++ List.ofFn fun i => !b i).map bitValue := by
-    unfold start
-    rw [List.ofFn_add]
-    simp only [List.map_append, List.map_ofFn]
-    apply congrArg₂ List.append
-    · apply congrArg List.ofFn
-      funext i
-      change eval P.C w (Fin.addCases pos neg (i.castAdd n)) = bitValue (b i)
-      rw [Fin.addCases_left]
-      exact (rails i).1
-    · apply congrArg List.ofFn
-      funext i
-      change eval P.C w (Fin.addCases pos neg (Fin.natAdd n i)) = bitValue (!(b i))
-      rw [Fin.addCases_right]
-      exact (rails i).2
-  have bits : ∀ x ∈ start P.C pins w, Lit x := by
-    rw [starts]
-    intro _ member
-    obtain ⟨bit, _, rfl⟩ := List.mem_map.mp member
-    cases bit <;> simp [bitValue, Lit]
-  change eval (graft P.C pins P.zero code out) w (graft P.C pins P.zero code out).output = _
-  rw [eval_output P.C pins P.zero code out w (P.eval_zero w) bits, starts]
-  exact correct b
+  apply evaluates w b
+  intro i
+  cases h : taps i with
+  | inl c => cases c <;> simp [pos, neg, b, tappedBits, h, bitValue, P.eval_one, P.eval_zero]
+  | inr v =>
+    have values : (w v-1 = bitValue (decodeWeights w v)) ∧
+        (2-w v = bitValue (!(decodeWeights w v))) := by
+      rcases binary v with one | two <;> norm_num [decodeWeights, bitValue, *]
+    simpa [pos, neg, b, tappedBits, h, P.eval_pos, P.eval_neg w total] using values
 
 /-- On Boolean weights of fixed total, the Boolean evaluator needs only binary
 maximum and nonnegative affine rows with at most two arguments. -/
