@@ -1,0 +1,44 @@
+'PEqualNP.ResolutionCover.BalancedSlice.exists_half_padding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.ConnectedGap.FixedCoverExtension.extend_satisfies' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.ConnectedGap.FixedCoverExtension.restrict_satisfies' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.ConnectedGap.FixedCoverExtension.trans' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.ConnectedGap.padBoard_added_isolated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.ConnectedGap.paddedConnected_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.ConnectedGap.paddedConnected_geometry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.ConnectedGap.FixedCoverExtension.addedScore_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.ConnectedGap.FixedCoverExtension.probe_score_extend' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.ConnectedGap.FixedCoverExtension.probe_sum_extend' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.BalancedSlice.exists_balanced_connected_extension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.cb_of_oneTwo_quarter_gap_on_probes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.code_clique_gap_encodings_with_total' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.clique_fixed_size_of_balanced_optimizers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.np_subset_pPoly_iff_balanced_monotone_optimizers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.p_ne_np_of_no_balanced_monotone_optimizers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,22 @@
+import BalancedOptimizerTransfer
+
+open PEqualNP.ResolutionCover.BalancedSlice
+open PEqualNP.ResolutionCover.ConnectedGap
+open PEqualNP.ResolutionCover.RationalSimulation
+
+#print axioms exists_half_padding
+#print axioms FixedCoverExtension.extend_satisfies
+#print axioms FixedCoverExtension.restrict_satisfies
+#print axioms FixedCoverExtension.trans
+#print axioms padBoard_added_isolated
+#print axioms paddedConnected_card
+#print axioms paddedConnected_geometry
+#print axioms FixedCoverExtension.addedScore_le
+#print axioms FixedCoverExtension.probe_score_extend
+#print axioms FixedCoverExtension.probe_sum_extend
+#print axioms exists_balanced_connected_extension
+#print axioms cb_of_oneTwo_quarter_gap_on_probes
+#print axioms code_clique_gap_encodings_with_total
+#print axioms clique_fixed_size_of_balanced_optimizers
+#print axioms np_subset_pPoly_iff_balanced_monotone_optimizers
+#print axioms p_ne_np_of_no_balanced_monotone_optimizers

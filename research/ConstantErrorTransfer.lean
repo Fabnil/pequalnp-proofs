@@ -48,30 +48,34 @@ structure OneTwoQuarterGap {ι κ : Type} (B : Finset Triple) (wires : ↥B → 
   no : ∀ x, test x = false → ∀ flags, Satisfies flags (perfectCNF B) →
     weightedScore (oneTwoProbe wires (prepare x)) (point flags) ≤ (q:ℝ)+3*bonus/4
 
-/-- Compile an optimizer whose absolute error is small enough to decide the
-quarter-gap predicate on all of the prepared inputs. -/
-theorem cb_of_oneTwo_quarter_gap_explicit {ι κ : Type} {s n g q bonus : ℕ}
+/-- Compile a quarter-gap decision using an optimizer certified on the prepared weights. -/
+theorem cb_of_oneTwo_quarter_gap_on_probes {ι κ : Type} {s n g q bonus : ℕ}
     {B : Finset Triple} {wires : ↥B → Bool ⊕ κ}
     {prepare : (ι → Bool) → κ → Bool} {test : (ι → Bool) → Bool}
     {p R : Polynomial ℕ} {C : ExplicitReal.Circuit ↥B s}
-    (positive : 0<bonus) (base_le : q≤B.card) (bonus_le : bonus≤B.card)
+    (positive : 0<bonus) (base_le : q≤2*B.card) (bonus_le : bonus≤B.card)
     (yes : ∀ x, test x = true → ∃ flags, Satisfies flags (perfectCNF B) ∧
       (q:ℝ)+bonus ≤ weightedScore (oneTwoProbe wires (prepare x)) (point flags))
     (no : ∀ x, test x = false → ∀ flags, Satisfies flags (perfectCNF B) →
       weightedScore (oneTwoProbe wires (prepare x)) (point flags) ≤ (q:ℝ)+3*bonus/4)
     (prep : Cmp ι κ g prepare) (arity : B.card≤R.eval n)
     (size : DescriptionBound C (p.eval B.card)) {ε : ℝ} (error_lt : ε<(bonus:ℝ)/8)
-    (approx : ApproximatesOneTwo B (fun w => eval C w C.output) ε) :
+    (approx : ∀ x, let w := oneTwoProbe wires (prepare x)
+      (∀ flags, Satisfies flags (perfectCNF B) → weightedScore w (point flags) ≤ eval C w C.output + ε) ∧
+      ∃ flags, Satisfies flags (perfectCNF B) ∧ eval C w C.output ≤ weightedScore w (point flags) + ε) :
     Cb ι (g+(optimizerGatePolynomial p R).eval n) test := by
   let t := 4*B.card+1
   let numerator := 8*q+7*bonus
   have rows : 1≤B.card := positive.trans_le bonus_le
-  have large : 16*B.card≤2^t := calc
-    _ ≤ 16*2^B.card := Nat.mul_le_mul_left _ (Nat.le_of_lt Nat.lt_two_pow_self)
-    _ = 2^(4+B.card) := by rw [pow_add]; norm_num
-    _ ≤ 2^t := Nat.pow_le_pow_right (by decide) (by dsimp [t]; omega)
+  have large : 32*B.card≤2^t := by
+    by_cases one : B.card = 1
+    · norm_num [t, one]
+    · calc
+        _ ≤ 32*2^B.card := Nat.mul_le_mul_left _ (Nat.le_of_lt Nat.lt_two_pow_self)
+        _ = 2^(5+B.card) := by rw [pow_add]; norm_num
+        _ ≤ 2^t := Nat.pow_le_pow_right (by decide) (by dsimp [t]; omega)
   have numerator_le : numerator≤2^t := by
-    exact (show numerator≤16*B.card by dsimp [numerator]; omega).trans large
+    exact (show numerator≤32*B.card by dsimp [numerator]; omega).trans large
   have denominator_le : 8≤2^t := by
     have three : 3≤t := by dsimp [t]; omega
     exact Nat.pow_le_pow_right (by decide : 0<2) three
@@ -88,8 +92,7 @@ theorem cb_of_oneTwo_quarter_gap_explicit {ι κ : Type} {s n g q bonus : ℕ}
     push_cast
     ring
   rw [threshold]
-  obtain ⟨below, flags, valid, above⟩ :=
-    approx (oneTwoProbe wires (prepare x)) (oneTwoProbe_range wires (prepare x))
+  obtain ⟨below, flags, valid, above⟩ := approx x
   constructor
   · intro accepts
     cases polarity : test x with
@@ -102,6 +105,23 @@ theorem cb_of_oneTwo_quarter_gap_explicit {ι κ : Type} {s n g q bonus : ℕ}
     obtain ⟨witness, legal, high⟩ := yes x accepts
     have score := below witness legal
     linarith
+
+/-- An optimizer certified on all two-weight inputs also works on the prepared weights. -/
+theorem cb_of_oneTwo_quarter_gap_explicit {ι κ : Type} {s n g q bonus : ℕ}
+    {B : Finset Triple} {wires : ↥B → Bool ⊕ κ}
+    {prepare : (ι → Bool) → κ → Bool} {test : (ι → Bool) → Bool}
+    {p R : Polynomial ℕ} {C : ExplicitReal.Circuit ↥B s}
+    (positive : 0<bonus) (base_le : q≤B.card) (bonus_le : bonus≤B.card)
+    (yes : ∀ x, test x = true → ∃ flags, Satisfies flags (perfectCNF B) ∧
+      (q:ℝ)+bonus ≤ weightedScore (oneTwoProbe wires (prepare x)) (point flags))
+    (no : ∀ x, test x = false → ∀ flags, Satisfies flags (perfectCNF B) →
+      weightedScore (oneTwoProbe wires (prepare x)) (point flags) ≤ (q:ℝ)+3*bonus/4)
+    (prep : Cmp ι κ g prepare) (arity : B.card≤R.eval n)
+    (size : DescriptionBound C (p.eval B.card)) {ε : ℝ} (error_lt : ε<(bonus:ℝ)/8)
+    (approx : ApproximatesOneTwo B (fun w => eval C w C.output) ε) :
+    Cb ι (g+(optimizerGatePolynomial p R).eval n) test :=
+  cb_of_oneTwo_quarter_gap_on_probes positive (by omega) bonus_le yes no prep arity size error_lt
+    (fun x => approx (oneTwoProbe wires (prepare x)) (oneTwoProbe_range wires (prepare x)))
 
 theorem cb_of_oneTwo_quarter_gap {ι κ : Type} {s n g q bonus : ℕ}
     {B : Finset Triple} {wires : ↥B → Bool ⊕ κ}
