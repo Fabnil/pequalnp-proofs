@@ -1,0 +1,45 @@
+'PEqualNP.ResolutionCover.RationalSimulation.spare_padBoard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.literal_score_split' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.MinPlus.monotone_decides_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.MinPlus.monotone_separates_threshold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.MatchingStarCNF.sum_matching_wire_costs_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.MatchingStarCNF.matching_wire_score_eq_missing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.MatchingStarCNF.exists_matching_gap_cost_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.MatchingStarCNF.perfectFlag_selected_card' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.MatchingStarCNF.matchingMissingEdgesAtLeast_of_allowed_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.MatchingStarCNF.matchingMissingEdgesAtLeast_of_vertexCover' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.extendCostWires_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.exists_anchored_cost_wires' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.matching_cubic_source_fits' depends on axioms: [propext, Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.exists_near_balanced_matching_gap_probe' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.exists_near_balanced_positive_min_plus_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.exists_polylog_band_positive_min_plus_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.projected_cover_score_gap_le_width' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

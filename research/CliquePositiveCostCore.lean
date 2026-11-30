@@ -72,7 +72,8 @@ private theorem spare_matchingCopies {A : Finset Triple} (m : ℕ) (spare : HasS
     exact copied_rowReach j reach
   · exact (copied_degree_card_le A j i (y i)).trans small
 
-private theorem spare_padBoard {A : Finset Triple} (m : ℕ) (spare : HasSpareComponents A) :
+/-- Isolated rows supply their own spare labels, and preserve the original ones. -/
+theorem spare_padBoard {A : Finset Triple} (m : ℕ) (spare : HasSpareComponents A) :
     HasSpareComponents (padBoard A m) := by
   intro t mem
   rcases (mem_padBoard A m).mp mem with previous | ⟨j,rfl⟩

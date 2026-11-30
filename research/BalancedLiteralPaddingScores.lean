@@ -10,7 +10,7 @@ open PerfectCover (Triple boardEmbedding perfectCNF)
 open Polytope (point weightedScore)
 open scoped BigOperators
 
-private theorem literal_score_split {B D : Finset Triple} (included : B ⊆ D)
+theorem literal_score_split {B D : Finset Triple} (included : B ⊆ D)
     (X : ↥B → Bool) (Y : ↥D → Bool) (reads : ∀ t : ↥B, Y (boardEmbedding included t) = X t)
     (lift : ↥D → Bool) :
     weightedScore (zeroCosts Y) (point lift) =
