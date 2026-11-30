@@ -1,0 +1,11 @@
+import FixedSumOptimizers
+import OccurrenceModes
+
+open PEqualNP.ResolutionCover.ExplicitReal
+open PEqualNP.ResolutionCover.RationalSimulation
+open PEqualNP.ResolutionCover.PerfectCover
+
+#print axioms exists_freeze_sum_negation
+#print axioms fixed_sum_optimizers_of_np_subset_pPoly
+#print axioms p_ne_np_of_no_fixed_sum_monotone_optimizers
+#print axioms occurrence_probe_total

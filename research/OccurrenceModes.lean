@@ -580,6 +580,41 @@ theorem occurrence_agreement_score (hs : 0 < s) (K : Switch h s) (F : Formula v 
       simpa only [Nat.cast_mul, a] using
         congrArg₂ (fun x y : ℕ => (x : ℝ) + (y : ℝ)) covered bonus
 
+/-- The probe weights for all query words have the same total. Each marked
+switch contributes exactly s rows of weight two. -/
+theorem occurrence_probe_total (hs : 0 < s) (K : Switch h s) (F : Formula v m len)
+    (locations : I ↪ Slot v len) (z : I → Bool) :
+    (∑ t, oneTwoProbe (occurrenceWires hs K F locations) (fun p : I × Bool => z p.1 == p.2) t) =
+      ((occurrenceBoard hs K F).card : ℝ) + (s : ℝ) * Fintype.card I := by
+  classical
+  let B := occurrenceBoard hs K F
+  let H := preferredRows hs K F locations z
+  have subset : H ⊆ B := by
+    intro t ht
+    obtain ⟨p,_,rfl⟩ := Finset.mem_map.mp ht
+    exact occurrence_piece_kept hs K F (locations p.1) p.2
+  have count : H.card = s*Fintype.card I := by
+    change (preferredRows hs K F locations z).card = _
+    unfold preferredRows
+    rw [Finset.card_map, Finset.card_filter, Fintype.sum_prod_type]
+    calc
+      _ = ∑ i : I, s := by
+        apply Finset.sum_congr rfl
+        intro i _
+        rw [← Finset.card_filter, phase_count K F locations i (z i)]
+      _ = _ := by simp [Nat.mul_comm]
+  let w : ↥B → ℝ := fun t => if t.val ∈ H then 2 else 1
+  have identity := score_of_flags_mask B B H (fun _ hit => hit)
+  rw [Finset.inter_eq_left.mpr subset, count] at identity
+  calc
+    _ = weightedScore w (point (fun t : ↥B => decide (t.val ∈ B))) := by
+      unfold weightedScore
+      apply Finset.sum_congr rfl
+      intro t _
+      rw [probe_eq_weights hs K F locations z t]
+      simp [w, H, point, t.property]
+    _ = _ := by simpa only [Nat.cast_mul] using identity
+
 end marked
 
 end PEqualNP.ResolutionCover.PerfectCover

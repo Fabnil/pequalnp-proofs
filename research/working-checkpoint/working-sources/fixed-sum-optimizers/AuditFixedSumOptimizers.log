@@ -1,0 +1,19 @@
+../../.pnp-local/tmp/single-negation/OccurrenceModes.lean:615:25: warning: This simp argument is unused:
+  t.property
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [w, H, point]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'PEqualNP.ResolutionCover.ExplicitReal.exists_freeze_sum_negation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.fixed_sum_optimizers_of_np_subset_pPoly' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.p_ne_np_of_no_fixed_sum_monotone_optimizers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.PerfectCover.occurrence_probe_total' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
