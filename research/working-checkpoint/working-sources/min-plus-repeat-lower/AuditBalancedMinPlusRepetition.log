@@ -1,0 +1,63 @@
+'PEqualNP.ResolutionCover.MinPlus.monotone_decides_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.MinPlus.AffineForm.repeatProbe_sound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.MinPlus.AffineForm.repeatProbe_complete' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.monotone_decides_of_balanced_repeat_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.exists_balanced_matching_board_repeated_rows_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.weightedScore_zeroCosts_eq_card_sdiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.exists_cover_near_balanced_branch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.exists_cover_near_balanced_degree_branch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.MatchingStarCNF.affine_matching_threshold_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.MatchingStarCNF.weightedScore_eq_integer_pullback' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.MatchingStarCNF.boardMatchingWeights_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.MatchingStarCNF.boardMatchingOffset_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.MatchingStarCNF.integer_board_matching_threshold_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.MatchingStarCNF.row_deletion_iff_perfect_matching' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.MatchingStarCNF.boardThresholdBit_iff_perfect_matching' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.MatchingStarCNF.matching_extended_affine_objective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.BalancedCostSound.of_exact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.balanced_min_plus_degree_surplus_lower_of_probe' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.exists_balanced_matching_board_degree_surplus_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.replicated_matching_surplus_budget' depends on axioms: [propext,
+ Quot.sound]
+'PEqualNP.ResolutionCover.MatchingStarCNF.replicated_matching_cover_probe' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.exists_min_plus_of_boolean_thresholds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
