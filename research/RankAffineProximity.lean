@@ -4,7 +4,8 @@ import ApproximateScaledMaxPlusMatching
 namespace PEqualNP.ResolutionCover.ScaledMaxPlus
 
 open PEqualNP.ProofComplexity (Satisfies)
-open BalancedSlice (RankInput rankProbe weightedScore_rankProbe rankInput_rankProbe)
+open BalancedSlice (RankInput rankProbe weightedScore_rankProbe rankInput_rankProbe
+  rank_cover_probe_value)
 open PerfectCover (Triple perfectCNF perfect_iff_unique matchingFiber mem_matchingFiber)
 open Polytope (l1Distance point selectedCoordinates weightedScore)
 open scoped BigOperators
@@ -176,13 +177,35 @@ private theorem outside_support_card {V : Type} [DecidableEq V] {S P C : Finset 
     have bound := (Finset.card_le_card fits).trans (Finset.card_union_le _ _)
     omega
 
+/-- An upper comparison on all legal probes and a lower estimate on each
+perfect cover's own probe. -/
+def RankCoverPeakCertificate (B : Finset Triple) (q : ℕ) (F : (↥B → ℝ) → ℝ)
+    (ε : ℝ) : Prop :=
+  (∀ w, RankInput B q w →
+    ∃ b, Satisfies b (perfectCNF B) ∧ F w ≤ weightedScore w (point b) + ε) ∧
+  ∀ b, Satisfies b (perfectCNF B) →
+    2 * (q : ℝ) - ε ≤ F (rankProbe (selectedCoordinates b))
+
+theorem ApproximatesRankOptimizer.coverPeakCertificate
+    {B : Finset Triple} {q : ℕ} {F : (↥B → ℝ) → ℝ} {ε : ℝ}
+    (approx : ApproximatesRankOptimizer B q F ε)
+    (banks : ∀ i : Fin 3, (B.image (fun t => t i)).card = q) :
+    RankCoverPeakCertificate B q F ε := by
+  refine ⟨fun w legal => (approx w legal).2, ?_⟩
+  intro b valid
+  obtain ⟨legal, score⟩ := rank_cover_probe_value banks b valid
+  have lower := (approx _ legal).1 b valid
+  linarith only [lower, score]
+
 /-- A dominated integral affine term has bounded mass and is close in `l1`
 to a perfect cover, with loss controlled by its intercept and mass deficit. -/
-theorem rank_affine_proximity {B : Finset Triple} {q E k : ℕ} {F : (↥B → ℝ) → ℝ} {ε β : ℝ}
+theorem rank_affine_proximity_of_upper {B : Finset Triple} {q E k : ℕ} {F : (↥B → ℝ) → ℝ} {ε β : ℝ}
     (half : B.card=2*q) (qLarge : 3≤q)
     (banks : ∀ i : Fin 3, (B.image (fun t => t i)).card=q)
     (degree : ∀ i j, (degreeFiber B i j).card≤3)
-    (approx : ApproximatesRankOptimizer B q F ε) (error : ε≤(E:ℝ)) (p : ↥B → ℕ)
+    (upper : ∀ w, RankInput B q w →
+      ∃ b, Satisfies b (perfectCNF B) ∧ F w ≤ weightedScore w (point b) + ε)
+    (error : ε≤(E:ℝ)) (p : ↥B → ℕ)
     (bias : -(k:ℝ)≤β)
     (below : ∀ w, RankInput B q w → β+weightedScore w (fun t => (p t:ℝ))≤F w) :
     (∑ t,p t)≤q+k+E ∧ ∃ b, Satisfies b (perfectCNF B) ∧
@@ -195,7 +218,7 @@ theorem rank_affine_proximity {B : Finset Triple} {q E k : ℕ} {F : (↥B → �
       ∃ b, Satisfies b (perfectCNF B) ∧
         m+(∑ t ∈ S,p t)+((selectedCoordinates b) \ S).card ≤ 2*q+K := by
     have legal := rankInput_rankProbe S size
-    obtain ⟨b,valid,near⟩ := (approx _ legal).2
+    obtain ⟨b,valid,near⟩ := upper _ legal
     have affine := below _ legal
     rw [weightedScore_rankProbe] at affine
     have bound : ((m:ℕ):ℝ)+((∑ t ∈ S,p t : ℕ):ℝ)+(((selectedCoordinates b) \ S).card:ℝ) ≤
@@ -244,7 +267,7 @@ theorem rank_affine_proximity {B : Finset Triple} {q E k : ℕ} {F : (↥B → �
           refine Finset.mem_filter.mpr ⟨Finset.mem_univ _, fun inJ => ?_⟩
           exact (Finset.mem_sdiff.mp (included inJ)).2 (Finset.mem_image_of_mem _ ht)
         obtain ⟨R, inside, cardR, enough, _⟩ := pick_rank_subset p q available availableLarge keeps
-        obtain ⟨c,sat,upper⟩ := probe_bound R cardR
+        obtain ⟨c,sat,boundR⟩ := probe_bound R cardR
         have omits : J.card ≤ ((selectedCoordinates c) \ R).card :=
           card_omissions_ge_of_avoids_labels R c sat 0 J
             (fun _ hj => (Finset.mem_sdiff.mp (included hj)).1)
@@ -273,5 +296,19 @@ theorem rank_affine_proximity {B : Finset Triple} {q E k : ℕ} {F : (↥B → �
   change (m:ℝ) - (q:ℝ) + 2*(((selectedCoordinates b) \ positiveRows p).card:ℝ) ≤
     ((11*K+20*(q-m) : ℕ):ℝ)
   linarith only [cast]
+
+/-- A dominated integral affine term has bounded mass and is close in `l1`
+to a perfect cover, with loss controlled by its intercept and mass deficit. -/
+theorem rank_affine_proximity {B : Finset Triple} {q E k : ℕ} {F : (↥B → ℝ) → ℝ} {ε β : ℝ}
+    (half : B.card=2*q) (qLarge : 3≤q)
+    (banks : ∀ i : Fin 3, (B.image (fun t => t i)).card=q)
+    (degree : ∀ i j, (degreeFiber B i j).card≤3)
+    (approx : ApproximatesRankOptimizer B q F ε) (error : ε≤(E:ℝ)) (p : ↥B → ℕ)
+    (bias : -(k:ℝ)≤β)
+    (below : ∀ w, RankInput B q w → β+weightedScore w (fun t => (p t:ℝ))≤F w) :
+    (∑ t,p t)≤q+k+E ∧ ∃ b, Satisfies b (perfectCNF B) ∧
+      l1Distance (fun t => (p t:ℝ)) (point b) ≤ ((11*(k+E)+20*(q-(∑ t,p t)) : ℕ):ℝ) :=
+  rank_affine_proximity_of_upper half qLarge banks degree (fun w legal => (approx w legal).2)
+    error p bias below
 
 end PEqualNP.ResolutionCover.ScaledMaxPlus

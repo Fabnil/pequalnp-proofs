@@ -119,4 +119,45 @@ theorem balanced_complement_minus_use_of_error_lt_one {B : Finset Triple} {q s :
     rw [hv,target,same]
   exact balanced_complement_minus_use C shape i computes w legal light z feasible attains
 
+/-- A uniform drop across single swaps at a half-layer probe forces a large
+negative intercept, even for a fractional attaining flow. -/
+theorem rank_probe_minus_use_of_swap_drop {B : Finset Triple} {q s : ℕ}
+    (C : Circuit ↥B s) (shape : SharedMinusUnit C) (S : Finset ↥B)
+    (size : S.card = q) (room : q < B.card) {A D : ℝ}
+    (peak : eval C (rankProbe S) C.output = A)
+    (drop : ∀ i, i ∉ S → ∀ j, j ∈ S → eval C (rankProbe (insert i (S.erase j))) C.output ≤ D)
+    (z : Flow s) (feasible : Feasible C C.output z)
+    (attains : affineEval (rankProbe S) (flowPoint C z) = eval C (rankProbe S) C.output) :
+    2*(q:ℝ)*(A-D)-A ≤ NewtonFlow.flowPoint (taggedMinusCircuit C) z minusCoordinate := by
+  classical
+  have short : S.card < (Finset.univ : Finset ↥B).card := by
+    simpa only [size,Finset.card_univ,Fintype.card_coe] using room
+  obtain ⟨i,_,light⟩ := Finset.exists_mem_notMem_of_card_lt_card short
+  let p : ↥B → ℝ := fun j => flowPoint C z (some j)
+  have nonnegative (j) : 0 ≤ p j := flow_slopes_nonneg C C.output z feasible j
+  have original : flowPoint C z none + weightedScore (rankProbe S) p = A := attains.trans peak
+  have heavySlope (j : ↥B) (heavy : j ∈ S) : A-D ≤ p j := by
+    have swapped := (flow_sound C C.output z feasible (rankProbe (insert i (S.erase j)))).trans
+      (drop i light j heavy)
+    change flowPoint C z none + weightedScore (rankProbe (insert i (S.erase j))) p ≤ D at swapped
+    rw [score_swap S p light heavy] at swapped
+    linarith only [original,swapped,nonnegative i]
+  have scoreLower : 2*(q:ℝ)*(A-D) ≤ weightedScore (rankProbe S) p := calc
+    _ = ∑ _ ∈ S, (2*(A-D):ℝ) := by
+      simp only [Finset.sum_const,size,nsmul_eq_mul]
+      ring
+    _ ≤ ∑ j ∈ S, rankProbe S j * p j := by
+      refine Finset.sum_le_sum fun j hj => ?_
+      rw [rankProbe,ite_eq_left hj]
+      linarith only [heavySlope j hj]
+    _ ≤ _ := by
+      unfold weightedScore
+      exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _)
+        (fun j _ _ => mul_nonneg (by by_cases hj : j ∈ S <;> norm_num [rankProbe,hj])
+          (nonnegative j))
+  have sign := tagged_bias C shape z
+  have plus := plus_tag_nonnegative C z feasible
+  change 2*(q:ℝ)*(A-D)-A ≤ NewtonFlow.flowPoint (taggedMinusCircuit C) z (.inr false)
+  linarith only [original,scoreLower,sign,plus]
+
 end PEqualNP.ResolutionCover.ScaledMaxPlus
