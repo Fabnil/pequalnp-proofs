@@ -80,6 +80,27 @@ private theorem prefixBranch_steps {V : (Fin a → Bool) → (Fin b → Bool) �
       exact Bool.noConfusion (chosen.symm.trans (safe.2 z w free ok))
     · exact different (bit.trans chosen.symm)
 
+/-- The selected bits keep a prefix viable all the way to a witness. -/
+theorem branchSelector_succeeds_of_prefixBranch_separators
+    {V : (Fin a → Bool) → (Fin b → Bool) → Bool} (d : Fin b → (Fin (a+b) → Bool) → Bool)
+    (safe : ∀ i, SeparatesConflictFree (prefixBranch V i true) (prefixBranch V i false) (d i))
+    (x : Fin a → Bool) (h : ∃ u, V x u = true) :
+    V x (branchSelector (fun i z q => d i (Fin.addCases z q)) x) = true := by
+  let D (i : Fin b) (z : Fin a → Bool) (q : Fin b → Bool) := d i (Fin.addCases z q)
+  change V x (branchSelector D x) = true
+  have viable (j : ℕ) (within : j ≤ b) : PrefixViable V x j (branchPrefix D x j) := by
+    induction j with
+    | zero =>
+      obtain ⟨u, accept⟩ := h
+      exact ⟨u, accept, fun j before => (Nat.not_lt_zero j.val before).elim⟩
+    | succ j ih =>
+      let i : Fin b := ⟨j, by omega⟩
+      rw [show j+1 = i.val+1 from rfl, branchPrefix_succ]
+      exact prefixBranch_steps i x _ (d i) (safe i) (ih (by omega))
+  obtain ⟨u, accept, agrees⟩ := viable b le_rfl
+  have final : u = branchSelector D x := funext (fun j => agrees j j.isLt)
+  simpa only [final] using accept
+
 /-- For each fixed prefix length, the promise leaves both-viable branches
 free. One circuit per position chooses a viable branch at every prefix. -/
 theorem selector_of_prefixBranch_separators {V : (Fin a → Bool) → (Fin b → Bool) → Bool}
@@ -100,19 +121,8 @@ theorem selector_of_prefixBranch_separators {V : (Fin a → Bool) → (Fin b →
     exact Fin.addCases (motive := fun j => z (select j) =
       Fin.addCases (z ∘ Sum.inl) (z ∘ Sum.inr) j) (fun _ => by simp [select])
       (fun _ => by simp [select]) j
-  refine ⟨branchSelector D, cmp_branchSelector D used, fun x h => ?_⟩
-  have viable (j : ℕ) (within : j ≤ b) : PrefixViable V x j (branchPrefix D x j) := by
-    induction j with
-    | zero =>
-      obtain ⟨u, accept⟩ := h
-      exact ⟨u, accept, fun j before => (Nat.not_lt_zero j.val before).elim⟩
-    | succ j ih =>
-      let i : Fin b := ⟨j, by omega⟩
-      rw [show j+1 = i.val+1 from rfl, branchPrefix_succ]
-      exact prefixBranch_steps i x _ (d i) (safe i) (ih (by omega))
-  obtain ⟨u, accept, agrees⟩ := viable b le_rfl
-  have final : u = branchSelector D x := funext (fun j => agrees j j.isLt)
-  simpa only [final] using accept
+  exact ⟨branchSelector D, cmp_branchSelector D used,
+    branchSelector_succeeds_of_prefixBranch_separators d safe⟩
 
 /-- A bounded-NOT completion for each position gives an ordinary selector
 even when a solvable input has multiple witnesses. -/
