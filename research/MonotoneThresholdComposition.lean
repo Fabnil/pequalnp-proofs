@@ -276,3 +276,73 @@ theorem monotone_decides_count_ge {N a : ℕ} (f : Fin N → (Fin n → Bool) �
   omega
 
 end PEqualNP.ResolutionCover.MinPlus
+
+namespace PEqualNP.ResolutionCover.MinPlus
+
+open PEqualNP.Outside.L_meta_61135.Compiler (input)
+open PEqualNP.Outside.L_lib_1196
+open PEqualNP.Outside.L_lib_1196.DervishBuild1196 (Build)
+open PEqualNP.Outside.L_lib_1196.DervishBuild1196.Build (Read Ext)
+open PEqualNP.MetaComplexity (Monotone2)
+open scoped BigOperators
+
+variable {n : ℕ}
+
+theorem shared_read_variable (s : Build (n+2)) (i : Fin n) :
+    Read input s i.val (fun X => X i) := read_variable s i
+
+theorem shared_read_constant (s : Build (n+2)) (b : Bool) :
+    Read (input (v:=n)) s (n+b.toNat) (fun _ => b) := read_constant s b
+
+/-- Append a monotone circuit to live wires of a shared circuit. Any
+negations in the initial circuit are kept and no new ones are used. -/
+theorem attach_monotone {m : ℕ} (s : Build (n+2)) (ports : Fin m → ℕ)
+    (valid : ∀ j, ports j < s.size) (C : PEqualNP.CircuitLowerBounds.Circuit)
+    (mono : Monotone2 C) :
+    ∃ (t : Build (n+2)) (out : ℕ), Ext s t ∧ t.cost ≤ s.cost+C.size ∧ t.nots = s.nots ∧
+      Read (input (v:=n)) t out (fun X =>
+        C.eval (List.ofFn fun j => (s.circ.wires (input X)).getD (ports j) false)) :=
+  attach s ports valid C mono
+
+/-- Build shared indexed wires for a finite family of monotone predicates. -/
+theorem build_monotone_bits {N : ℕ} (f : Fin N → (Fin n → Bool) → Bool) (cost : Fin N → ℕ)
+    (fits : ∀ i, MonotoneDecides (cost i) (fun X => f i X = true)) :
+    ∃ (s : Build (n+2)) (tap : Fin N → ℕ), s.cost ≤ (∑ i, cost i) ∧ s.nots = 0 ∧
+      ∀ i, Read input s (tap i) (f i) := by
+  obtain ⟨s,budget,none,wires⟩ := build_family f cost fits
+  obtain ⟨tap,values⟩ := family_reads wires
+  exact ⟨s,tap,budget,none,values⟩
+
+/-- One monotone sorting network exposes all thresholds of the input weight. -/
+theorem build_hamming_thresholds (n : ℕ) :
+    ∃ (s : Build (n+2)) (tap : ℕ → ℕ), s.cost ≤ n*(n-1) ∧ s.nots = 0 ∧
+      ∀ j, j < n → Read (input (v:=n)) s (tap j)
+        (fun X => decide (j+1 ≤ (Finset.univ.filter fun i => X i = true).card)) := by
+  let s := Build.empty (n+2)
+  let fs := List.ofFn (fun (i : Fin n) (X : Fin n → Bool) => X i)
+  have length : fs.length = n := List.length_ofFn
+  have taps : Sort1196.Taps (sortKit n) s fs := by
+    apply DervishWire1196.taps_of_indexed
+    intro j hj
+    have live : j < n := length ▸ hj
+    refine ⟨j,?_⟩
+    change Read input s j (fs.getD j (fun _ => false))
+    rw [List.getD_eq_getElem _ _ hj]
+    have same : fs[j] = fun (X : Fin n → Bool) => X ⟨j,live⟩ := by
+      simp [fs]
+    rw [same]
+    exact read_variable s ⟨j,live⟩
+  obtain ⟨t,_,sorted,size,none,_⟩ := Sort1196.build_sort (sortKit n) s fs taps
+  obtain ⟨tap,read⟩ := Sort1196.threshold_taps (sortKit n) n sorted
+  change t.cost ≤ s.cost+fs.length*(fs.length-1) at size
+  change t.nots = s.nots at none
+  rw [length] at size
+  refine ⟨t,tap,by simpa [s,Build.cost,Build.empty] using size,none.trans rfl,?_⟩
+  intro j within
+  have value := read j (length.symm ▸ within)
+  change Read input t (tap j) _ at value
+  convert value using 1
+  funext X
+  simp only [fs,Sort1196.weight,List.map_ofFn,Function.comp_def,List.count_ofFn, Nat.succ_le_iff]
+
+end PEqualNP.ResolutionCover.MinPlus
