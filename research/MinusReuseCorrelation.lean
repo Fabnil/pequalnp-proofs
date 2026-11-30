@@ -13,8 +13,58 @@ open Polytope (LinearFormulation correlationPolytope matchingPolytope readCoordi
   l1Distance l1Expansion l1Distance_readCoordinates_le selectedCoordinates slack slack_nonnegative
   slack_l1_lipschitz)
 
-/-- Project the slope relaxation before expanding it to cover COR. This charges
-two inequalities per correlation coordinate, independent of the board size. -/
+/-- Project the slope relaxation before expanding it. An ℓ₁ Lipschitz factor
+shrinks the shift while the count depends only on the target dimension. -/
+theorem minus_reuse_correlation_formulation_of_lipschitz {B : Finset Triple} {n q s K E : ℕ}
+    {ε α : ℝ}
+    (C : Circuit ↥B s) (shape : SharedMinusUnit C) (half : B.card=2*q) (qLarge : 3≤q)
+    (room : 3*(2*E+1)≤q) (banks : ∀ i : Fin 3, (B.image (fun t => t i)).card=q)
+    (degree : ∀ i j, (degreeFiber B i j).card≤3) (error : ε≤(E:ℝ))
+    (approx : ApproximatesRankOptimizer B q (fun w => eval C w C.output) ε)
+    (witnesses : MinusProbeWitnesses C K) (projection : (↥B → ℝ) →ₗ[ℝ] (Pair n → ℝ))
+    (projects : projection '' matchingPolytope B = correlationPolytope n) (nonneg : 0≤α)
+    (lipschitz : ∀ x y, l1Distance (projection x) (projection y) ≤ α*l1Distance x y) :
+    ∃ P : Set (Pair n → ℝ),
+      Nonempty (LinearFormulation P (2*C.maximumGates.card+2*(n*n)+3)) ∧
+      correlationPolytope n ⊆ P ∧
+      ∀ a x, x ∈ P → -(α*(32*(K:ℝ)+78*(E:ℝ))) ≤ slack a x := by
+  let raw := boundedMinusSlopes C K (q-2*E)
+  let projected := projection '' raw
+  let radius : ℝ := (K:ℝ)+7*(E:ℝ)
+  let P := l1Expansion projected (α*radius)
+  obtain ⟨base⟩ := boundedMinusSlopes_formulation C K (q-2*E)
+  let form : LinearFormulation projected (2*C.maximumGates.card+2) :=
+    base.project projection.toAffineMap rfl
+  have count : (2*C.maximumGates.card+2)+2*Fintype.card (Pair n)+1 =
+      2*C.maximumGates.card+2*(n*n)+3 := by
+    simp only [Fintype.card_prod, Fintype.card_fin]
+    omega
+  have expanded : LinearFormulation P (2*C.maximumGates.card+2*(n*n)+3) :=
+    count ▸ form.l1Expansion (α*radius)
+  have nearSlopes : matchingPolytope B ⊆ l1Expansion raw radius :=
+    matching_near_boundedMinusSlopes C shape half room banks degree error approx witnesses
+  have nearMatching : raw ⊆ l1Expansion (matchingPolytope B) (31*(K:ℝ)+71*(E:ℝ)) :=
+    boundedMinusSlopes_near_matching (K := K) C shape half qLarge (by omega) banks degree error approx
+  refine ⟨P,⟨expanded⟩,?_,?_⟩
+  · rw [← projects]
+    rintro _ ⟨x, hx, rfl⟩
+    obtain ⟨z, hz, near⟩ := nearSlopes hx
+    exact ⟨projection z, ⟨z,hz,rfl⟩, (lipschitz x z).trans (mul_le_mul_of_nonneg_left near nonneg)⟩
+  · intro a x hx
+    obtain ⟨y, ⟨z,hz,rfl⟩, close⟩ := hx
+    obtain ⟨u, hu, distance⟩ := nearMatching hz
+    have corPoint : projection u ∈ correlationPolytope n := by
+      rw [← projects]
+      exact ⟨u,hu,rfl⟩
+    have first := (abs_le.mp ((slack_l1_lipschitz a x (projection z)).trans close)).1
+    have next := (abs_le.mp ((slack_l1_lipschitz a (projection z) (projection u)).trans
+      ((lipschitz z u).trans (mul_le_mul_of_nonneg_left distance nonneg)))).1
+    dsimp only [radius] at first
+    have scale : α*(32*(K:ℝ)+78*(E:ℝ)) =
+        α*((K:ℝ)+7*(E:ℝ))+α*(31*(K:ℝ)+71*(E:ℝ)) := by ring
+    linarith only [first,next,scale,slack_nonnegative a (projection u) corPoint]
+
+/-- Ordinary coordinate projections have Lipschitz factor one. -/
 theorem minus_reuse_correlation_formulation {B : Finset Triple} {n q s K E : ℕ} {ε : ℝ}
     (C : Circuit ↥B s) (shape : SharedMinusUnit C) (half : B.card=2*q) (qLarge : 3≤q)
     (room : 3*(2*E+1)≤q) (banks : ∀ i : Fin 3, (B.image (fun t => t i)).card=q)
@@ -26,40 +76,11 @@ theorem minus_reuse_correlation_formulation {B : Finset Triple} {n q s K E : ℕ
       Nonempty (LinearFormulation P (2*C.maximumGates.card+2*(n*n)+3)) ∧
       correlationPolytope n ⊆ P ∧
       ∀ a x, x ∈ P → -(32*(K:ℝ)+78*(E:ℝ)) ≤ slack a x := by
-  let raw := boundedMinusSlopes C K (q-2*E)
-  let projection := readCoordinates tap
-  let projected := projection '' raw
-  let radius : ℝ := (K:ℝ)+7*(E:ℝ)
-  let P := l1Expansion projected radius
-  obtain ⟨base⟩ := boundedMinusSlopes_formulation C K (q-2*E)
-  let form : LinearFormulation projected (2*C.maximumGates.card+2) :=
-    base.project projection.toAffineMap rfl
-  have count : (2*C.maximumGates.card+2)+2*Fintype.card (Pair n)+1 =
-      2*C.maximumGates.card+2*(n*n)+3 := by
-    simp only [Fintype.card_prod, Fintype.card_fin]
-    omega
-  have expanded : LinearFormulation P (2*C.maximumGates.card+2*(n*n)+3) :=
-    count ▸ form.l1Expansion radius
-  have nearSlopes : matchingPolytope B ⊆ l1Expansion raw radius :=
-    matching_near_boundedMinusSlopes C shape half room banks degree error approx witnesses
-  have nearMatching : raw ⊆ l1Expansion (matchingPolytope B) (31*(K:ℝ)+71*(E:ℝ)) :=
-    boundedMinusSlopes_near_matching (K := K) C shape half qLarge (by omega) banks degree error approx
-  refine ⟨P,⟨expanded⟩,?_,?_⟩
-  · rw [← projects]
-    rintro _ ⟨x, hx, rfl⟩
-    obtain ⟨z, hz, near⟩ := nearSlopes hx
-    exact ⟨projection z, ⟨z,hz,rfl⟩, (l1Distance_readCoordinates_le tap x z).trans near⟩
-  · intro a x hx
-    obtain ⟨y, ⟨z,hz,rfl⟩, close⟩ := hx
-    obtain ⟨u, hu, distance⟩ := nearMatching hz
-    have corPoint : projection u ∈ correlationPolytope n := by
-      rw [← projects]
-      exact ⟨u,hu,rfl⟩
-    have first := (abs_le.mp ((slack_l1_lipschitz a x (projection z)).trans close)).1
-    have next := (abs_le.mp ((slack_l1_lipschitz a (projection z) (projection u)).trans
-      ((l1Distance_readCoordinates_le tap z u).trans distance))).1
-    dsimp only [radius] at first
-    linarith only [first,next,slack_nonnegative a (projection u) corPoint]
+  have distance (x y : ↥B → ℝ) :
+      l1Distance (readCoordinates tap x) (readCoordinates tap y) ≤ (1:ℝ)*l1Distance x y := by
+    simpa only [one_mul] using l1Distance_readCoordinates_le tap x y
+  simpa only [one_mul] using minus_reuse_correlation_formulation_of_lipschitz C shape half qLarge
+    room banks degree error approx witnesses (readCoordinates tap) projects (by norm_num) distance
 
 theorem minus_reuse_maximum_bound_of_projection {B : Finset Triple} {n q s K E : ℕ} {ε L : ℝ}
     (C : Circuit ↥B s) (shape : SharedMinusUnit C) (half : B.card=2*q) (qLarge : 3≤q)

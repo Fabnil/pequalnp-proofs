@@ -1,0 +1,23 @@
+import MinusReusePowerBudget
+import BalancedComplementReuse
+
+#print axioms PEqualNP.ResolutionCover.ReplicatedCorrelation.outputIndex_injective
+#print axioms PEqualNP.ResolutionCover.ReplicatedCorrelation.clauses_card
+#print axioms PEqualNP.ResolutionCover.ReplicatedCorrelation.formula_wide
+#print axioms PEqualNP.ResolutionCover.ReplicatedCorrelation.formula_short
+#print axioms PEqualNP.ResolutionCover.ReplicatedCorrelation.formula_budget
+#print axioms PEqualNP.ResolutionCover.ReplicatedCorrelation.satisfies_formula_iff
+#print axioms PEqualNP.ResolutionCover.ReplicatedCorrelation.formula_output_projection
+#print axioms PEqualNP.ResolutionCover.Polytope.replicated_half_log_girth
+#print axioms PEqualNP.ResolutionCover.Polytope.l1Distance_averageRead_le
+#print axioms PEqualNP.ResolutionCover.Polytope.averageRead_image_eq_convexHull
+#print axioms PEqualNP.ResolutionCover.ScaledMaxPlus.minus_reuse_correlation_formulation_of_lipschitz
+#print axioms PEqualNP.ResolutionCover.ScaledMaxPlus.minus_reuse_correlation_formulation
+#print axioms PEqualNP.ResolutionCover.ScaledMaxPlus.matching_minus_reuse_half_log_girth
+#print axioms PEqualNP.ResolutionCover.ScaledMaxPlus.averaged_minus_reuse_formulation
+#print axioms PEqualNP.ResolutionCover.ScaledMaxPlus.matching_averaged_minus_reuse_log_girth
+#print axioms PEqualNP.ResolutionCover.ScaledMaxPlus.CorrelationRelaxationBound.mono_shift
+#print axioms PEqualNP.ResolutionCover.ScaledMaxPlus.reuse_room_and_shift_of_sum_le_replicas
+#print axioms PEqualNP.ResolutionCover.ScaledMaxPlus.matching_averaged_minus_power_budget
+#print axioms PEqualNP.ResolutionCover.ScaledMaxPlus.balanced_complement_minus_use
+#print axioms PEqualNP.ResolutionCover.ScaledMaxPlus.balanced_complement_minus_use_of_error_lt_one
