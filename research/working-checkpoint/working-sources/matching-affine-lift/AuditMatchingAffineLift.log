@@ -1,0 +1,70 @@
+'PEqualNP.ResolutionCover.MatchingStarCNF.perfectFlag_exists_even' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.MatchingStarCNF.source_satisfies_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.MatchingStarCNF.source_satisfiable_even' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.MatchingStarCNF.clause_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.MatchingStarCNF.clause_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.MatchingStarCNF.slot_count_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.SparseDegree.canonicalFlag_eq_decide_toIndex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.SparseDegree.canonicalFlag_locality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.MatchingStarCNF.starFlagLinear_at_matching' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.MatchingStarCNF.matchingRawFlag_local' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.MatchingStarCNF.matchingOldLinear_at_matching' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.HighGirth.phase_bit_eq_tail_of_old' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.HighGirth.phase_point_eq_suffixFlagSum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.HighGirth.liftedFlagAffine_apply_cover' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.PerfectCover.canonicalOldRows_old' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.PerfectCover.canonicalTrimmedFlags_satisfies' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.PerfectCover.trimmed_matchingPolytope_affine_image' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.ConnectedGap.FixedCoverExtension.flagAffine_apply_point' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.ConnectedGap.FixedCoverExtension.flagAffine_image_matchingPolytope' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.Polytope.switch_replica_cnf_read_board_with_extension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.Polytope.switch_replica_cnf_read_board' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.MatchingStarCNF.matching_affine_switch_half_board_with_switch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.MatchingStarCNF.matching_affine_switch_half_board' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.Polytope.weightedScore_affine_pullback' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.Polytope.weightedScore_le_on_convexHull' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.MatchingStarCNF.ordinary_matching_optimizer_lifts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.MatchingStarCNF.matching_affine_family_midpoint_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.ScaledMaxPlus.midpoint_exact_matching_formulation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

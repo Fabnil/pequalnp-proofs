@@ -18,10 +18,12 @@ open scoped BigOperators
 
 /-- The switches replicate each variable of any satisfiable CNF with clauses
 of length at least two. Connected half-layer padding preserves all of the reads. -/
-theorem switch_replica_cnf_read_board {v m h s : ℕ} {len : Fin m → ℕ} (F : Formula v m len)
+theorem switch_replica_cnf_read_board_with_extension {v m h s : ℕ} {len : Fin m → ℕ} (F : Formula v m len)
     (vPos : 0 < v) (wide : ∀ j, 2 ≤ len j) (sPos : 0 < s) (S : Switch h s)
     (sat : Satisfiable (sourceCNF F)) :
-    ∃ (B : Finset Triple) (q : ℕ) (read : Fin v × Fin s → ↥B),
+    ∃ (B : Finset Triple) (q : ℕ)
+      (_ : FixedCoverExtension (trimBoard (coverBoard sPos S F) (coverDemand s F)) B)
+      (read : Fin v × Fin s → ↥B),
       v*s ≤ B.card ∧ B.card ≤ 252*(v+occurrences len)*s+1 ∧ BoardConnected B ∧ NoShort h B ∧
       3 ≤ q ∧ B.card = 2*q ∧ (∀ i : Fin 3, (B.image (fun t => t i)).card = q) ∧
       (∀ i j, (degreeFiber B i j).card ≤ 3) ∧ Satisfiable (perfectCNF B) ∧
@@ -102,7 +104,7 @@ theorem switch_replica_cnf_read_board {v m h s : ℕ} {len : Fin m → ℕ} (F :
   have lower : v*s ≤ D.card := by
     simpa only [Fintype.card_prod,Fintype.card_fin,Fintype.card_coe] using
       Fintype.card_le_of_injective (lift ∘ original) inj
-  refine ⟨D,q',lift ∘ original,lower,cap,connected,girth,qThree,half,banksD,degreeD,
+  refine ⟨D,q',extension,lift ∘ original,lower,cap,connected,girth,qThree,half,banksD,degreeD,
     extension.satisfiable matching,inj,?_⟩
   have compose : readCoordinates (lift ∘ original) '' matchingPolytope D =
       readCoordinates original '' (readCoordinates lift '' matchingPolytope D) := by
@@ -110,6 +112,22 @@ theorem switch_replica_cnf_read_board {v m h s : ℕ} {len : Fin m → ℕ} (F :
     rfl
   rw [compose, fixedCoverExtension_read_projection extension]
   exact projects
+
+/-- The switches replicate each variable of any satisfiable CNF with clauses
+of length at least two. Connected half-layer padding preserves all reads. -/
+theorem switch_replica_cnf_read_board {v m h s : ℕ} {len : Fin m → ℕ} (F : Formula v m len)
+    (vPos : 0 < v) (wide : ∀ j, 2 ≤ len j) (sPos : 0 < s) (S : Switch h s)
+    (sat : Satisfiable (sourceCNF F)) :
+    ∃ (B : Finset Triple) (q : ℕ) (read : Fin v × Fin s → ↥B),
+      v*s ≤ B.card ∧ B.card ≤ 252*(v+occurrences len)*s+1 ∧ BoardConnected B ∧ NoShort h B ∧
+      3 ≤ q ∧ B.card = 2*q ∧ (∀ i : Fin 3, (B.image (fun t => t i)).card = q) ∧
+      (∀ i j, (degreeFiber B i j).card ≤ 3) ∧ Satisfiable (perfectCNF B) ∧
+      Function.Injective read ∧
+      readCoordinates read '' matchingPolytope B =
+        convexHull ℝ (Set.range (fun a : {a : Fin v → Bool // Satisfies a (sourceCNF F)} =>
+          fun p : Fin v × Fin s => point a.1 p.1)) := by
+  obtain ⟨B,q,_,read,properties⟩ := switch_replica_cnf_read_board_with_extension F vPos wide sPos S sat
+  exact ⟨B,q,read,properties⟩
 
 /-- Average the compatible reads to recover exactly the satisfying-assignment
 polytope, with an ℓ₁ contraction from the distinct replicas. -/

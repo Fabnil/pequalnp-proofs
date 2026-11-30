@@ -1,0 +1,30 @@
+import MatchingFractionalOptimizerGap
+
+#print axioms PEqualNP.ResolutionCover.MatchingStarCNF.perfectFlag_exists_even
+#print axioms PEqualNP.ResolutionCover.MatchingStarCNF.source_satisfies_iff
+#print axioms PEqualNP.ResolutionCover.MatchingStarCNF.source_satisfiable_even
+#print axioms PEqualNP.ResolutionCover.MatchingStarCNF.clause_width
+#print axioms PEqualNP.ResolutionCover.MatchingStarCNF.clause_local
+#print axioms PEqualNP.ResolutionCover.MatchingStarCNF.slot_count_le
+#print axioms PEqualNP.SparseDegree.canonicalFlag_eq_decide_toIndex
+#print axioms PEqualNP.SparseDegree.canonicalFlag_locality
+#print axioms PEqualNP.ResolutionCover.MatchingStarCNF.starFlagLinear_at_matching
+#print axioms PEqualNP.ResolutionCover.MatchingStarCNF.matchingRawFlag_local
+#print axioms PEqualNP.ResolutionCover.MatchingStarCNF.matchingOldLinear_at_matching
+#print axioms PEqualNP.ResolutionCover.HighGirth.phase_bit_eq_tail_of_old
+#print axioms PEqualNP.ResolutionCover.HighGirth.phase_point_eq_suffixFlagSum
+#print axioms PEqualNP.ResolutionCover.HighGirth.liftedFlagAffine_apply_cover
+#print axioms PEqualNP.ResolutionCover.PerfectCover.canonicalOldRows_old
+#print axioms PEqualNP.ResolutionCover.PerfectCover.canonicalTrimmedFlags_satisfies
+#print axioms PEqualNP.ResolutionCover.PerfectCover.trimmed_matchingPolytope_affine_image
+#print axioms PEqualNP.ResolutionCover.ConnectedGap.FixedCoverExtension.flagAffine_apply_point
+#print axioms PEqualNP.ResolutionCover.ConnectedGap.FixedCoverExtension.flagAffine_image_matchingPolytope
+#print axioms PEqualNP.ResolutionCover.Polytope.switch_replica_cnf_read_board_with_extension
+#print axioms PEqualNP.ResolutionCover.Polytope.switch_replica_cnf_read_board
+#print axioms PEqualNP.ResolutionCover.MatchingStarCNF.matching_affine_switch_half_board_with_switch
+#print axioms PEqualNP.ResolutionCover.MatchingStarCNF.matching_affine_switch_half_board
+#print axioms PEqualNP.ResolutionCover.Polytope.weightedScore_affine_pullback
+#print axioms PEqualNP.ResolutionCover.Polytope.weightedScore_le_on_convexHull
+#print axioms PEqualNP.ResolutionCover.MatchingStarCNF.ordinary_matching_optimizer_lifts
+#print axioms PEqualNP.ResolutionCover.MatchingStarCNF.matching_affine_family_midpoint_gap
+#print axioms PEqualNP.ResolutionCover.ScaledMaxPlus.midpoint_exact_matching_formulation
