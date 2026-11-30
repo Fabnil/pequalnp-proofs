@@ -1,0 +1,12 @@
+import SparseRealInverter
+import DualRailSemantics
+import CliqueGap
+import ExplicitRealCompiler
+
+#print axioms PEqualNP.ResolutionCover.ExplicitReal.exists_sparse_two_choice_inverter
+#print axioms PEqualNP.ResolutionCover.ExplicitReal.DualRail.exists_minMax_suffix_of_hasLitSize
+#print axioms PEqualNP.ResolutionCover.BinaryWeights.copied_one_two_score_threshold
+#print axioms PEqualNP.ResolutionCover.BinaryWeights.clique_one_two_threshold_board
+
+#print axioms PEqualNP.ResolutionCover.ExplicitReal.DualRail.eval_graft_output
+#print axioms PEqualNP.ResolutionCover.ExplicitReal.DualRail.exists_explicit_two_choice_circuit
