@@ -9,10 +9,10 @@ variable {m p M : ℕ} {V W : PairVerifier m}
 
 private abbrev Word (m p : ℕ) := Fin (6*m+p) → Bool
 
-private def glueTrack {α : Type*} (cut : ℕ) (L R : ℕ → α) (w : ℕ) : α :=
+def glueTrack {α : Type*} (cut : ℕ) (L R : ℕ → α) (w : ℕ) : α :=
   if w ≤ cut then L w else R w
 
-private theorem glueTrack_mono {α : Type*} [Preorder α]
+theorem glueTrack_mono {α : Type*} [Preorder α]
     {cut : ℕ} {L R : ℕ → α} (low : Monotone L) (high : Monotone R) (meet : L cut = R cut) :
     Monotone (glueTrack cut L R) := by
   intro i j ordered
@@ -32,7 +32,7 @@ private theorem weight_track {n : ℕ} {A B : Fin n → Bool} (ordered : A ≤ B
   obtain ⟨Q,grows,start,finish,levels⟩ := path.exists_weightTrack rfl
   exact ⟨Q,grows,start,finish,fun w lo hi => (levels w lo hi).1⟩
 
-private theorem full_track_through {n : ℕ} {A B : Fin n → Bool}
+theorem full_track_through {n : ℕ} {A B : Fin n → Bool}
     (ordered : A ≤ B) (strict : hammingWeight A < hammingWeight B) :
     ∃ Q : ℕ → Fin n → Bool, Monotone Q ∧ Q 0 = (fun _ => false) ∧
       Q (hammingWeight A) = A ∧ Q (hammingWeight B) = B ∧ Q n = (fun _ => true) ∧
@@ -145,17 +145,21 @@ private theorem witness_bank_track (positive : 0 < m) :
     · simp [pairParity,twoCheckpointParity,level,low,high,middle,notOneHot,odd]
   · simp [pairParity,twoCheckpointParity,level,low,high,middle]
 
-private def leftLevel (m j : ℕ) : ℕ :=
+def leftLevel (m j : ℕ) : ℕ :=
   if j < m then 2*j else if j < 2*m then 2*j+1 else 2*j+2
 
-private def rightLevel (m j : ℕ) : ℕ :=
+def rightLevel (m j : ℕ) : ℕ :=
   if j+1 = 2*m then 4*m+1 else leftLevel m j+1
 
-/-- This chain avoids both checkpoint layers for every verifier pair.
-The middle drops use the opposite-parity region with unset data rails. -/
-theorem checkpoint_unconditional_pairs (positive : 0 < m) (shape : 6*m+p+1 = 2*M) :
-    Nonempty (CheckpointWitnessPairs p V W M) := by
-  obtain ⟨Q,grows,atZero,atTop,labels⟩ := witness_bank_track (V:=V) (W:=W) (p:=p) positive
+/-- Read the fixed pairs of levels from a full track whose middle is
+opposite parity and whose used levels are promised. -/
+def checkpoint_pairs_of_track (positive : 0 < m) (shape : 6*m+p+1 = 2*M)
+    (Q : ℕ → Word m p) (grows : Monotone Q) (atZero : Q 0 = (fun _ => false))
+    (atTop : Q (6*m+p) = (fun _ => true))
+    (labels : ∀ w, w ≤ 6*m+p → w ≠ 2*m → w ≠ 4*m →
+      CheckpointPromise p V W (Q w) ∧ pairParity p V W (Q w) =
+        (if 2*m < w ∧ w < 4*m then decide (w%2=1) else decide (w%2=0))) :
+    CheckpointWitnessPairs p V W M := by
   let L (i : Fin (M-1)) := leftLevel m i.val
   let R (i : Fin (M-1)) := rightLevel m i.val
   have budget (i : Fin (M-1)) : R i ≤ 6*m+p := by
@@ -174,8 +178,8 @@ theorem checkpoint_unconditional_pairs (positive : 0 < m) (shape : 6*m+p+1 = 2*M
   have leftProp (i : Fin (M-1)) := labels (L i) ((across i).trans (budget i))
     (leftSkip i).1 (leftSkip i).2
   have rightProp (i : Fin (M-1)) := labels (R i) (budget i) (rightSkip i).1 (rightSkip i).2
-  refine ⟨⟨Q ∘ L,Q ∘ R,fun i => grows (across i),?_,?_,?_,
-    fun i => (leftProp i).1,fun i => (rightProp i).1,?_,?_⟩⟩
+  refine ⟨Q ∘ L,Q ∘ R,fun i => grows (across i),?_,?_,?_,
+    fun i => (leftProp i).1,fun i => (rightProp i).1,?_,?_⟩
   · intro i j order
     change i.val < j.val at order
     apply grows
@@ -200,6 +204,13 @@ theorem checkpoint_unconditional_pairs (positive : 0 < m) (shape : 6*m+p+1 = 2*M
         ite_eq_right (show ¬ i.val < m by omega),ite_eq_right (not_lt_of_ge high)]
       omega
     simpa only [Function.comp_apply,finish] using atTop
+
+/-- This chain avoids both checkpoint layers for every verifier pair.
+The middle drops use the opposite-parity region with unset data rails. -/
+theorem checkpoint_unconditional_pairs (positive : 0 < m) (shape : 6*m+p+1 = 2*M) :
+    Nonempty (CheckpointWitnessPairs p V W M) := by
+  obtain ⟨Q,grows,atZero,atTop,labels⟩ := witness_bank_track (V:=V) (W:=W) (p:=p) positive
+  exact ⟨checkpoint_pairs_of_track positive shape Q grows atZero atTop labels⟩
 
 section Error
 

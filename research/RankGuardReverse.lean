@@ -42,7 +42,7 @@ theorem notTranscriptRank_lt (C : Circuit) (X : Fin n → Bool) :
   simpa only [notTranscriptRank,actualTranscript_length,gateCount_eq_notCount] using
     transcriptRank_lt (actualTranscript C.gates (input X))
 
-private theorem rank_tests (C : Circuit) (fit : Admissible n s C) (i : ℕ) :
+theorem rank_tests (C : Circuit) (fit : Admissible n s C) (i : ℕ) :
     MonotoneComputes (s+notCount C) (rankThreshold (notTranscriptRank n C) i) ∧
     MonotoneComputes (s+notCount C) (rankGuard (notTranscriptRank n C) (fun X => C.eval (input X)) i) := by
   let k := notCount C
