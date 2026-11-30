@@ -1,0 +1,52 @@
+../../.pnp-local/tmp/flexible-gap/BridgeRows.lean:541:20: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+../../.pnp-local/tmp/flexible-gap/BridgeRows.lean:541:20: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'PEqualNP.ResolutionCover.PerfectCover.perfect_iff_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.ConnectedGap.satisfies_extendBoard_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.FlexibleGap.restrictFlexible_satisfies' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.FlexibleGap.liftFlexible_satisfies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.FlexibleGap.restrictFlexible_liftFlexible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.FlexibleGap.liftFlexible_restrictFlexible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.FlexibleGap.flexibleRows_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.FlexibleGap.degree_ge_two_of_flexible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.FlexibleGap.weightedScore_flexible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.ConnectedGap.component_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.ConnectedGap.sum_component_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.ConnectedGap.satisfies_components_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.ConnectedGap.satisfies_combine_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.ConnectedGap.weightedScore_components' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.ExplicitReal.descriptionBound_renameInputs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.ExplicitReal.exists_polynomial_circuit_sum_on' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.ExplicitReal.exists_circuit_add_input_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.optimizer_from_flexible_components' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.np_subset_pPoly_iff_flexible_error_optimizers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RationalSimulation.p_ne_np_of_no_flexible_error_optimizers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

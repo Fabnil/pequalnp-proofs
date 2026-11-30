@@ -1,0 +1,29 @@
+import FlexibleGapTransfer
+import BridgeRows
+
+open PEqualNP.ResolutionCover.PerfectCover
+open PEqualNP.ResolutionCover.ConnectedGap
+open PEqualNP.ResolutionCover.FlexibleGap
+open PEqualNP.ResolutionCover.ExplicitReal
+open PEqualNP.ResolutionCover.RationalSimulation
+
+#print axioms perfect_iff_unique
+#print axioms satisfies_extendBoard_iff
+#print axioms restrictFlexible_satisfies
+#print axioms liftFlexible_satisfies
+#print axioms restrictFlexible_liftFlexible
+#print axioms liftFlexible_restrictFlexible
+#print axioms flexibleRows_all
+#print axioms degree_ge_two_of_flexible
+#print axioms weightedScore_flexible
+#print axioms component_connected
+#print axioms sum_component_card
+#print axioms satisfies_components_iff
+#print axioms satisfies_combine_iff
+#print axioms weightedScore_components
+#print axioms descriptionBound_renameInputs
+#print axioms exists_polynomial_circuit_sum_on
+#print axioms exists_circuit_add_input_sum
+#print axioms optimizer_from_flexible_components
+#print axioms np_subset_pPoly_iff_flexible_error_optimizers
+#print axioms p_ne_np_of_no_flexible_error_optimizers
