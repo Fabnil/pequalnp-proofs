@@ -1,0 +1,10 @@
+import NPOneTwoEquivalence
+
+#print axioms PEqualNP.ResolutionCover.ExplicitReal.BooleanLift.exists_rational_lift_of_hasCircuitSize
+#print axioms PEqualNP.ResolutionCover.ExplicitReal.exists_circuit_sum
+#print axioms PEqualNP.ResolutionCover.RationalSimulation.ThresholdCNF.approximatesOneTwo_zero_of_threshold_sum
+#print axioms PEqualNP.ResolutionCover.RationalSimulation.exact_optimizers_of_ksat3_in_PPoly
+#print axioms PEqualNP.ResolutionCover.RationalSimulation.root_error_optimizers_of_ksat3_in_PPoly
+#print axioms PEqualNP.ResolutionCover.RationalSimulation.ksat3_in_PPoly_iff_root_error_optimizers
+#print axioms PEqualNP.ResolutionCover.RationalSimulation.np_subset_pPoly_iff_root_error_optimizers
+#print axioms PEqualNP.ResolutionCover.RationalSimulation.p_ne_np_of_no_root_error_optimizers
