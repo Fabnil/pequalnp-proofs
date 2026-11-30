@@ -1,0 +1,23 @@
+import AdaptiveBinaryQueries
+import BlackBoxMidpointQueries
+import MidpointThresholdOvershoot
+
+#print axioms PEqualNP.ResolutionCover.ScaledMaxPlus.eval_append_previous
+#print axioms PEqualNP.ResolutionCover.ScaledMaxPlus.eval_append
+#print axioms PEqualNP.ResolutionCover.ScaledMaxPlus.append_without_minus
+#print axioms PEqualNP.ResolutionCover.ScaledMaxPlus.ensure_minus
+#print axioms PEqualNP.ResolutionCover.ScaledMaxPlus.eval_mono_inputs
+#print axioms PEqualNP.ResolutionCover.ScaledMaxPlus.query_top_ge_of_midpoint_separation
+#print axioms PEqualNP.ResolutionCover.ScaledMaxPlus.query_eq_at_binary_midpoints_of_top_lt_three
+#print axioms PEqualNP.ResolutionCover.ScaledMaxPlus.query_no_approximate_binary_separation
+#print axioms PEqualNP.ResolutionCover.AdaptiveBinaryQueries.Program.eval_mono
+#print axioms PEqualNP.ResolutionCover.AdaptiveBinaryQueries.Program.top_ge_three_of_argument_ne
+#print axioms PEqualNP.ResolutionCover.AdaptiveBinaryQueries.Program.collapse_of_top_lt_three
+#print axioms PEqualNP.ResolutionCover.AdaptiveBinaryQueries.Program.collapse
+#print axioms PEqualNP.ResolutionCover.ScaledMaxPlus.exists_outside_cube_amplification
+#print axioms PEqualNP.ResolutionCover.ScaledMaxPlus.outside_cube_value_unbounded
+#print axioms PEqualNP.ResolutionCover.ScaledMaxPlus.robust_cap_forces_equal_binary_midpoint_queries
+#print axioms PEqualNP.ResolutionCover.ScaledMaxPlus.threshold_swap_average
+#print axioms PEqualNP.ResolutionCover.ScaledMaxPlus.midpoint_cover_threshold_upper_corner_lower
+#print axioms PEqualNP.ResolutionCover.ScaledMaxPlus.midpoint_cover_threshold_sum_upper_corner_lower
+#print axioms PEqualNP.ResolutionCover.ScaledMaxPlus.two_isolated_thresholds_upper_corner_lower
