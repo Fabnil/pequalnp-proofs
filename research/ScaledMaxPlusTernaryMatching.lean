@@ -869,6 +869,17 @@ def NatMaxPlus (C : Circuit V s) : Prop := ∀ g,
   | .scale c _ _ => ∃ n : ℕ, c = (n : ℝ)
   | _ => True
 
+/-- All scales are natural. Constants may be arbitrary real numbers. -/
+def NaturalScales (C : Circuit V s) : Prop :=
+  ∀ (g : Fin s) (c : ℝ) (positive : 0<c) (a : Fin g.val),
+    C.gates g = .scale c positive a → ∃ n : ℕ, c = (n : ℝ)
+
+theorem NatMaxPlus.naturalScales {C : Circuit V s} (shape : NatMaxPlus C) : NaturalScales C := by
+  intro g c positive a gate
+  have natural := shape g
+  rw [gate] at natural
+  exact natural
+
 private def HasNatValue (x : ℝ) : Prop := ∃ n : ℕ, x = (n : ℝ)
 
 private theorem nat_value_zero : HasNatValue 0 := ⟨0,by simp⟩
@@ -896,7 +907,7 @@ private theorem nat_value_sum {I : Type} (S : Finset I) (f : I → ℝ)
     exact nat_value_add (h i (Finset.mem_insert_self _ _))
       (ih (fun j hj => h j (Finset.mem_insert_of_mem hj)))
 
-private theorem ratios_nat (C : Circuit V s) (shape : NatMaxPlus C) (w : V → ℝ) (g : Fin s) :
+private theorem ratios_nat (C : Circuit V s) (scales : NaturalScales C) (w : V → ℝ) (g : Fin s) :
     HasNatValue (ratios C w g).1 ∧ HasNatValue (ratios C w g).2 := by
   cases gate : C.gates g with
   | input _ | constant _ =>
@@ -909,12 +920,10 @@ private theorem ratios_nat (C : Circuit V s) (shape : NatMaxPlus C) (w : V → �
   | add _ _ =>
     simpa only [ratios,gate] using And.intro nat_value_one nat_value_one
   | scale c positive ref =>
-    have natural := shape g
-    rw [gate] at natural
     simpa only [ratios,gate] using (show HasNatValue c ∧ HasNatValue 0 from
-      ⟨natural,nat_value_zero⟩)
+      ⟨scales g c positive ref gate,nat_value_zero⟩)
 
-private theorem demand_nat (C : Circuit V s) (shape : NatMaxPlus C)
+private theorem demand_nat (C : Circuit V s) (scales : NaturalScales C)
     (root : Fin s) (w : V → ℝ) (g : Fin s) : HasNatValue (demand C root w g) := by
   rw [demand]
   apply nat_value_add
@@ -925,8 +934,8 @@ private theorem demand_nat (C : Circuit V s) (shape : NatMaxPlus C)
   · apply nat_value_sum
     intro p _
     by_cases earlier : g.val < p.val
-    · have hp := demand_nat C shape root w p
-      obtain ⟨left,right⟩ := ratios_nat C shape w p
+    · have hp := demand_nat C scales root w p
+      obtain ⟨left,right⟩ := ratios_nat C scales w p
       simp only [dite_eq_left earlier]
       apply nat_value_add
       · split
@@ -958,13 +967,13 @@ theorem flowPoint_none_of_natMaxPlus (C : Circuit V s) (shape : NatMaxPlus C) (z
     | input _ | maximum _ _ | add _ _ | scale _ _ _ => simp [Circuit.leafVector,gate]
   rw [leaf,mul_zero]
 
-private theorem optimal_slopes_nat (C : Circuit V s) (shape : NatMaxPlus C)
+private theorem optimal_slopes_nat (C : Circuit V s) (scales : NaturalScales C)
     (root : Fin s) (w : V → ℝ) (v : V) : HasNatValue (flowPoint C (optimalFlow C root w) (some v)) := by
   classical
   simp only [flowPoint,Finset.sum_apply,Pi.smul_apply,smul_eq_mul,optimal_use]
   apply nat_value_sum
   intro g _
-  apply nat_value_mul (demand_nat C shape root w g)
+  apply nat_value_mul (demand_nat C scales root w g)
   cases gate : C.gates g with
   | input i =>
     by_cases equal : v=i
@@ -973,8 +982,9 @@ private theorem optimal_slopes_nat (C : Circuit V s) (shape : NatMaxPlus C)
   | constant _ | maximum _ _ | add _ _ | scale _ _ _ =>
     simpa [Circuit.leafVector,gate] using nat_value_zero
 
-/-- At any real input, an attaining flow can be chosen with natural slopes. -/
-theorem flow_attains_integral [Fintype V] (C : Circuit V s) (shape : NatMaxPlus C)
+/-- At any real input there is an attaining flow with natural slopes,
+including when the constants are real. -/
+theorem flow_attains_natural_slopes [Fintype V] (C : Circuit V s) (scales : NaturalScales C)
     (root : Fin s) (w : V → ℝ) :
     ∃ (z : Flow s) (p : V → ℕ), Feasible C root z ∧
       affineEval w (flowPoint C z) = eval C w root ∧
@@ -986,9 +996,72 @@ theorem flow_attains_integral [Fintype V] (C : Circuit V s) (shape : NatMaxPlus 
     have u := demand_nonneg C root w g
     have rates := ratios_nonneg C w g
     exact ⟨by simpa [z] using mul_nonneg u rates.1, by simpa [z] using mul_nonneg u rates.2⟩
-  choose p coeff using fun v => optimal_slopes_nat C shape root w v
+  choose p coeff using fun v => optimal_slopes_nat C scales root w v
   refine ⟨z,p,feasible,?_,coeff⟩
   apply flow_attains_of_maxima C root z feasible w
   exact fun g l r h => optimum_max_value C root g w l r h
+
+/-- At any real input, an attaining flow can be chosen with natural slopes. -/
+theorem flow_attains_integral [Fintype V] (C : Circuit V s) (shape : NatMaxPlus C)
+    (root : Fin s) (w : V → ℝ) :
+    ∃ (z : Flow s) (p : V → ℕ), Feasible C root z ∧
+      affineEval w (flowPoint C z) = eval C w root ∧
+      ∀ v, flowPoint C z (some v) = (p v : ℝ) :=
+  flow_attains_natural_slopes C shape.naturalScales root w
+
+/-- Feasible flows use each leaf with nonnegative multiplicity. -/
+theorem all_flow_intercepts_nonneg_of_constants (C : Circuit V s)
+    (constants : ∀ (g : Fin s) (c : ℝ), C.gates g = .constant c → 0≤c)
+    (root : Fin s) (z : Flow s) (valid : Feasible C root z) :
+    0≤flowPoint C z none := by
+  classical
+  simp only [flowPoint,Finset.sum_apply,Pi.smul_apply,smul_eq_mul]
+  refine Finset.sum_nonneg fun g _ => mul_nonneg (flow_nonneg C root z valid g).1 ?_
+  cases gate : C.gates g with
+  | constant c => simpa [Circuit.leafVector,gate] using constants g c gate
+  | input _ | maximum _ _ | add _ _ | scale _ _ _ => simp [Circuit.leafVector,gate]
+
+/-- The value at zero weights bounds each feasible intercept from above. -/
+theorem flow_intercept_le_eval_zero [Fintype V] (C : Circuit V s)
+    (root : Fin s) (z : Flow s) (valid : Feasible C root z) :
+    flowPoint C z none ≤ eval C (fun _ => 0) root := by
+  simpa [affineEval,Polytope.weightedScore] using flow_sound C root z valid (fun _ => 0)
+
+/-- With integer constants, integer weights give an integer circuit value. -/
+theorem eval_integral_of_natural_scales (C : Circuit V s) (scales : NaturalScales C)
+    (constants : ∀ (g : Fin s) (c : ℝ), C.gates g = .constant c → ∃ k : ℤ, c=(k:ℝ))
+    (root : Fin s) (w : V → ℝ) (weights : ∀ v, ∃ k : ℤ, w v=(k:ℝ)) :
+    ∃ k : ℤ, eval C w root = (k:ℝ) := by
+  cases gate : C.gates root with
+  | input v =>
+    rw [eval,gate]
+    exact weights v
+  | constant c =>
+    rw [eval,gate]
+    exact constants root c gate
+  | maximum l r =>
+    rw [eval,gate]
+    change ∃ k : ℤ, max (eval C w (child root l)) (eval C w (child root r)) = (k:ℝ)
+    rcases le_total (eval C w (child root l)) (eval C w (child root r)) with le|ge
+    · rw [max_eq_right le]
+      exact eval_integral_of_natural_scales C scales constants (child root r) w weights
+    · rw [max_eq_left ge]
+      exact eval_integral_of_natural_scales C scales constants (child root l) w weights
+  | add l r =>
+    obtain ⟨a,ha⟩ := eval_integral_of_natural_scales C scales constants (child root l) w weights
+    obtain ⟨b,hb⟩ := eval_integral_of_natural_scales C scales constants (child root r) w weights
+    refine ⟨a+b,?_⟩
+    rw [eval,gate]
+    change eval C w (child root l) + eval C w (child root r) = _
+    rw [ha,hb,Int.cast_add]
+  | scale c positive z =>
+    obtain ⟨n,hn⟩ := scales root c positive z gate
+    obtain ⟨a,ha⟩ := eval_integral_of_natural_scales C scales constants (child root z) w weights
+    refine ⟨(n:ℤ)*a,?_⟩
+    rw [eval,gate]
+    change c * eval C w (child root z) = _
+    rw [hn,ha,Int.cast_mul,Int.cast_natCast]
+termination_by root.val
+decreasing_by all_goals exact child_lt _ _
 
 end PEqualNP.ResolutionCover.ScaledMaxPlus
