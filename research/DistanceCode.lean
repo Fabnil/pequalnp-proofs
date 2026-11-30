@@ -284,3 +284,181 @@ theorem exists_uniform_encoder_on (I : Type) [Fintype I] :
     exact good _ _ pullDifferent
 
 end PEqualNP.PaddedClique.DistanceCode
+
+namespace PEqualNP.PaddedClique.DistanceCode
+
+open PEqualNP.Outside.L_lib_823
+open scoped BigOperators
+
+/-- A linear code length for relative distance strictly above `31/64`. -/
+def strongCodeLength (n : ℕ) : ℕ := 2048 * (n + 1)
+
+private def strongRowMoment {n : ℕ} (a x : Bits n) : ℕ :=
+  2 * rowMoment a x + 29
+
+private theorem strongRowMoment_sum {n : ℕ} (x : Bits n) (nonzero : x ≠ fun _ => false) :
+    (∑ a : Bits n, strongRowMoment a x) = 32 * Fintype.card (Bits n) := by
+  simp only [strongRowMoment, Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_const,
+    Finset.card_univ, nsmul_eq_mul, Nat.cast_id, rowMoment_sum x nonzero]
+  omega
+
+private def strongMoment {n m : ℕ} (A : Matrix n m) (x : Bits n) : ℕ :=
+  ∏ i, strongRowMoment (A i) x
+
+private theorem strongMoment_sum {n m : ℕ} (x : Bits n) (nonzero : x ≠ fun _ => false) :
+    (∑ A : Matrix n m, strongMoment A x) = 32 ^ m * Fintype.card (Matrix n m) := by
+  have product : (∑ A : Matrix n m, strongMoment A x) = (∑ a : Bits n, strongRowMoment a x) ^ m :=
+    (Fintype.sum_pow (fun a : Bits n => strongRowMoment a x) m).symm
+  rw [product, strongRowMoment_sum x nonzero, mul_pow]
+  simp only [Matrix, Fintype.card_fun, Fintype.card_fin]
+
+private theorem strongMoment_eq {n m : ℕ} (A : Matrix n m) (x : Bits n) :
+    strongMoment A x = 33 ^ (m - weight (encode A x)) * 31 ^ weight (encode A x) := by
+  have row (i : Fin m) : strongRowMoment (A i) x = if encode A x i = true then 31 else 33 := by
+    change 2 * (if encode A x i = true then 1 else 2) + 29 = _
+    split <;> rfl
+  unfold strongMoment
+  simp only [row, Finset.prod_ite, Finset.prod_const]
+  have parts := Finset.card_filter_add_card_filter_not (s := (Finset.univ : Finset (Fin m)))
+    (fun i => encode A x i = true)
+  simp only [Finset.card_univ, Fintype.card_fin] at parts
+  have count : (Finset.univ.filter (fun i => ¬ encode A x i = true)).card =
+      m - weight (encode A x) := by
+    unfold weight
+    omega
+  rw [count]
+  exact Nat.mul_comm _ _
+
+private def momentBlock : ℕ := 33^33 * 31^31
+
+private theorem momentBlock_growth : 2 * (32^64)^32 < momentBlock^32 := by
+  have oneBlock : 33 * 32^64 < 32 * momentBlock := by norm_num [momentBlock]
+  have raised := Nat.pow_lt_pow_left oneBlock (by decide : 32 ≠ 0)
+  simp only [mul_pow] at raised
+  have growth : 2 * 32^32 < 33^32 := by norm_num
+  apply Nat.lt_of_mul_lt_mul_left (a := 32^32)
+  calc
+    _ = (2 * 32^32) * (32^64)^32 :=
+      (Nat.mul_left_comm _ _ _).trans (Nat.mul_assoc _ _ _).symm
+    _ < 33^32 * (32^64)^32 := Nat.mul_lt_mul_of_pos_right growth (by positivity)
+    _ < _ := raised
+
+private theorem strongMoment_of_low_weight {n m k : ℕ} (A : Matrix n m) (x : Bits n)
+    (length : m = 64*k) (small : weight (encode A x) ≤ 31*k) :
+    momentBlock^k ≤ strongMoment A x := by
+  let w := weight (encode A x)
+  let d := 31*k-w
+  have fill : w+d = 31*k := by dsimp [d]; omega
+  have zeros : m-w = 33*k+d := by dsimp [d]; omega
+  apply Nat.le_of_mul_le_mul_right _ (by positivity : 0 < (31 : ℕ)^d)
+  calc
+    momentBlock^k * 31^d = (33^(33*k) * 31^(31*k)) * 31^d := by
+      simp only [momentBlock, mul_pow, ← pow_mul]
+    _ ≤ (33^(33*k) * 31^(31*k)) * 33^d :=
+      Nat.mul_le_mul_left _ (Nat.pow_le_pow_left (by decide) _)
+    _ = 33^(33*k+d) * 31^(31*k) := by rw [pow_add]; ac_rfl
+    _ = strongMoment A x * 31^d := by
+      rw [strongMoment_eq]
+      change _ = (33^(m-w)*31^w)*31^d
+      rw [Nat.mul_assoc, ← pow_add, fill, zeros]
+
+private theorem exists_strong_weight_code (n : ℕ) :
+    ∃ A : Matrix n (strongCodeLength n), ∀ x : Bits n, x ≠ (fun _ => false) →
+      31 * strongCodeLength n < 64 * weight (encode A x) := by
+  classical
+  let m := strongCodeLength n
+  let k := 32 * (n+1)
+  have length : m = 64*k := by dsimp [m,k,strongCodeLength]; ring
+  let nonzero : Finset (Bits n) := Finset.univ.filter (fun x => x ≠ fun _ => false)
+  let penalty (A : Matrix n m) : ℕ := ∑ x ∈ nonzero, strongMoment A x
+  by_contra noCode
+  have bad (A : Matrix n m) : ∃ x : Bits n, x ≠ (fun _ => false) ∧
+      weight (encode A x) ≤ 31*k := by
+    by_contra noBad
+    apply noCode
+    refine ⟨A, fun x different => ?_⟩
+    change 31*m < 64*weight (encode A x)
+    have high := Nat.lt_of_not_ge (fun small => noBad ⟨x,different,small⟩)
+    omega
+  have lower (A : Matrix n m) : momentBlock^k ≤ penalty A := by
+    obtain ⟨x, different, small⟩ := bad A
+    have member : x ∈ nonzero := Finset.mem_filter.mpr ⟨Finset.mem_univ _,different⟩
+    exact (strongMoment_of_low_weight A x length small).trans
+      (Finset.single_le_sum (fun _ _ => Nat.zero_le _) member)
+  have lowerSum : Fintype.card (Matrix n m) * momentBlock^k ≤
+      ∑ A : Matrix n m, penalty A := by
+    calc
+      _ = ∑ _ : Matrix n m, momentBlock^k := by simp
+      _ ≤ _ := Finset.sum_le_sum (fun A _ => lower A)
+  have total : (∑ A : Matrix n m, penalty A) =
+      nonzero.card * (32^m * Fintype.card (Matrix n m)) := by
+    simp only [penalty]
+    rw [Finset.sum_comm]
+    apply Finset.sum_const_nat
+    intro x member
+    exact strongMoment_sum x (Finset.mem_filter.mp member).2
+  have cardinalPositive : 0 < Fintype.card (Matrix n m) :=
+    Fintype.card_pos_iff.mpr ⟨fun _ _ => false⟩
+  have cancelled : momentBlock^k ≤ nonzero.card * 32^m := by
+    apply Nat.le_of_mul_le_mul_right _ cardinalPositive
+    rw [Nat.mul_assoc, Nat.mul_comm (momentBlock^k), ← total]
+    exact lowerSum
+  have cardBound : nonzero.card ≤ 2^n := by
+    calc
+      _ ≤ (Finset.univ : Finset (Bits n)).card := Finset.card_filter_le _ _
+      _ = _ := by simp [Bits]
+  have rare : nonzero.card * 32^m < momentBlock^k := calc
+    _ ≤ 2^n * 32^m := Nat.mul_le_mul_right _ cardBound
+    _ < 2^(n+1) * 32^m := Nat.mul_lt_mul_of_pos_right
+      (Nat.pow_lt_pow_right (by decide) (Nat.lt_succ_self _)) (by positivity)
+    _ = (2*(32^64)^32)^(n+1) := by
+      rw [mul_pow, ← pow_mul (32^64) 32 (n+1), ← pow_mul 32 64 (32*(n+1)), length]
+    _ < (momentBlock^32)^(n+1) := Nat.pow_lt_pow_left momentBlock_growth (by omega)
+    _ = _ := by rw [← pow_mul]
+  exact (Nat.not_lt_of_ge cancelled) rare
+
+theorem exists_strong_distance_code (n : ℕ) :
+    ∃ A : Matrix n (strongCodeLength n), ∀ x y : Bits n, x ≠ y →
+      31 * strongCodeLength n < 64 * distance (encode A x) (encode A y) := by
+  obtain ⟨A, good⟩ := exists_strong_weight_code n
+  refine ⟨A, fun x y different => ?_⟩
+  rw [distance_encode]
+  apply good
+  intro allZero
+  apply different
+  funext i
+  have xi := congrFun allZero i
+  change xor (x i) (y i) = false at xi
+  by_contra unequal
+  rw [Bool.xor_iff_ne.mpr unequal] at xi
+  contradiction
+
+/-- A quadratic-size Boolean encoder with relative distance strictly above `31/64`. -/
+theorem exists_strong_uniform_encoder_on (I : Type) [Fintype I] :
+    ∃ A : Fin (strongCodeLength (Fintype.card I)) → I → Bool,
+      Cmp I (Fin (strongCodeLength (Fintype.card I))) (10240 * (Fintype.card I + 1)^2) (encodeOn A) ∧
+      ∀ x y : I → Bool, x ≠ y →
+        31 * strongCodeLength (Fintype.card I) < 64 * distance (encodeOn A x) (encodeOn A y) := by
+  let n := Fintype.card I
+  let idx := Fintype.equivFin I
+  obtain ⟨M, good⟩ := exists_strong_distance_code n
+  let A (i : Fin (strongCodeLength n)) (j : I) : Bool := M i (idx j)
+  refine ⟨A, (cmp_encodeOn A).mono ?_, ?_⟩
+  · calc
+      strongCodeLength n * (5*n+1) ≤ strongCodeLength n * (5*(n+1)) :=
+        Nat.mul_le_mul_left _ (by omega)
+      _ = _ := by unfold strongCodeLength; ring
+  · intro x y different
+    have pullDifferent : (fun j => x (idx.symm j)) ≠ (fun j => y (idx.symm j)) := by
+      intro same
+      apply different
+      funext i
+      simpa only [Equiv.symm_apply_apply] using congrFun same (idx i)
+    have transport (x : I → Bool) : encodeOn A x = encode M (fun j => x (idx.symm j)) := by
+      change encode (fun i j => M i (idx (idx.symm j))) _ = encode M _
+      simp only [Equiv.apply_symm_apply]
+      rfl
+    rw [transport, transport]
+    exact good _ _ pullDifferent
+
+end PEqualNP.PaddedClique.DistanceCode

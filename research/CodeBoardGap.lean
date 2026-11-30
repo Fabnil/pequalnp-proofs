@@ -400,3 +400,166 @@ theorem p_ne_np_of_no_linear_error_optimizers
   exact absent p opt
 
 end PEqualNP.ResolutionCover.RationalSimulation
+
+namespace PEqualNP.ResolutionCover.RationalSimulation
+
+open PEqualNP.Outside.L_lib_823
+open PEqualNP.Outside.L_meta_61145 (Switch switch_exists)
+open PEqualNP.ProofComplexity (Satisfies)
+open PEqualNP.MonotoneMatching (Edge)
+open PEqualNP.PaddedClique.CodeCliqueCNF
+open PEqualNP.PaddedClique.DistanceCode
+open PEqualNP.SparseTriples (slots)
+open PerfectCover BinaryWeights Polytope
+open scoped BigOperators
+
+noncomputable def strongEncodingRows : Polynomial ℕ :=
+  Polynomial.C (320 * 90 * 2049^2) * (Polynomial.X + 1)^6
+
+noncomputable def strongEncodingGates : Polynomial ℕ := 14336 * (Polynomial.X + 1)^4
+
+private theorem strong_repeated_agreement_le {m : ℕ} {J : Type} [Fintype J]
+    (x y : Fin m → Bool) (apart : 31 * m < 64 * distance x y) :
+    64 * (Finset.univ.filter (fun i : Fin m × J => x i.1 = y i.1)).card ≤
+      33 * Fintype.card (Fin m × J) := by
+  classical
+  let agreement := (Finset.univ : Finset (Fin m)).filter (fun i => x i = y i)
+  have partition : agreement.card + distance x y = m := by
+    simpa [agreement, distance] using
+      Finset.card_filter_add_card_filter_not (s := (Finset.univ : Finset (Fin m))) (fun i => x i = y i)
+  have fraction : 64 * agreement.card ≤ 33 * m := by omega
+  have mask : Finset.univ.filter (fun i : Fin m × J => x i.1 = y i.1) =
+      agreement.product Finset.univ := by
+    ext i
+    simp [agreement]
+  have count : (agreement.product (Finset.univ : Finset J)).card =
+      agreement.card * (Finset.univ : Finset J).card := Finset.card_product _ _
+  rw [mask, count, Finset.card_univ, Fintype.card_prod, Fintype.card_fin]
+  simpa only [Nat.mul_assoc] using Nat.mul_le_mul_right (Fintype.card J) fraction
+
+private theorem strong_code_gap_no {n c h s : ℕ} (hs : 0 < s) (K : Switch h s)
+    (k : Fin (n+1)) (A : Fin c → Edge n → Bool)
+    (apart : ∀ x y : Edge n → Bool, x ≠ y → 31 * c < 64 * distance (encodeOn A x) (encodeOn A y))
+    (x : Edge n → Bool) (no : cliqueDecision k x = false)
+    (flags : ↥(occurrenceBoard hs K (formula k A)) → Bool)
+    (valid : Satisfies flags (perfectCNF (occurrenceBoard hs K (formula k A)))) :
+    weightedScore (codedProbe (occurrenceWires hs K (formula k A) (mark k A))
+      (fun i => encodeOn A x i.1)) (point flags) ≤
+      (occurrenceCoverSize s (formula k A) : ℝ) + 33 * ((s * Fintype.card (Marked k A) : ℕ) : ℝ) / 64 := by
+  let Y := fun j => flags (tap hs K (formula k A) j)
+  have model := source_model_of_perfect hs K k A flags valid
+  have different : raw Y ≠ x := by
+    intro equal
+    have accepted : cliqueDecision k x = true := (cliqueDecision_true k x).mpr
+      ⟨selection Y, equal ▸ model_clique k A model⟩
+    rw [no] at accepted
+    contradiction
+  let hits := (Finset.univ.filter (fun i : Marked k A =>
+    encodeOn A (raw Y) i.1 = encodeOn A x i.1)).card
+  have fraction : 64 * hits ≤ 33 * Fintype.card (Marked k A) :=
+    strong_repeated_agreement_le (J := Fin (copies k A) × Bool)
+      (encodeOn A (raw Y)) (encodeOn A x) (apart _ _ different)
+  have bounded : (64 : ℝ) * (hits : ℝ) ≤ 33 * (Fintype.card (Marked k A) : ℝ) := by
+    exact_mod_cast fraction
+  have scaled := mul_le_mul_of_nonneg_left bounded (Nat.cast_nonneg (α := ℝ) s)
+  rw [code_score hs K k A (fun i => encodeOn A x i.1) flags valid]
+  change (occurrenceCoverSize s (formula k A) : ℝ) + (s : ℝ) * (hits : ℝ) ≤ _
+  push_cast
+  linarith only [scaled]
+
+end PEqualNP.ResolutionCover.RationalSimulation
+
+namespace PEqualNP.ResolutionCover.RationalSimulation
+
+open PEqualNP.Outside.L_meta_61145 (Switch switch_exists)
+open PEqualNP.ProofComplexity (Satisfies)
+open PEqualNP.MonotoneMatching (Edge)
+open PEqualNP.PaddedClique.CodeCliqueCNF
+open PEqualNP.PaddedClique.DistanceCode
+open PEqualNP.SparseTriples (slots)
+open PerfectCover BinaryWeights Polytope
+open scoped BigOperators
+
+/-- A longer binary code improves the missed bonus to `31/64` while the
+    original board still has at most forty rows per unit of bonus. -/
+theorem strong_code_clique_gap_encodings_with_total (boardProperty : Finset Triple → Prop)
+    (holds : ∀ {v m h s : ℕ} {len : Fin m → ℕ} (hs : 0<s) (K : Switch h s)
+      (F : PEqualNP.SparseTriples.Formula v m len), boardProperty (occurrenceBoard hs K F))
+    (n : ℕ) (k : Fin (n+1)) (h : ℕ) (hTwo : 2 ≤ h) :
+    ∃ E : CliqueGapEncoding k h (2^h * strongEncodingRows.eval n) (strongEncodingGates.eval n),
+      boardProperty E.board ∧ E.board.card ≤ 40 * E.bonus ∧ 4 ≤ E.bonus ∧
+      (∀ x, (∑ t, oneTwoProbe E.wires (E.prepare x) t) = ((E.board.card + E.bonus : ℕ) : ℝ)) ∧
+      ∀ x, cliqueDecision k x = false → ∀ flags, Satisfies flags (perfectCNF E.board) →
+        weightedScore (oneTwoProbe E.wires (E.prepare x)) (point flags) ≤
+          (E.q : ℝ) + 33 * (E.bonus : ℝ) / 64 := by
+  obtain ⟨A, calculator, apart⟩ := exists_strong_uniform_encoder_on (Edge n)
+  obtain ⟨s, hs, switchCap, ⟨K⟩⟩ := switch_exists h hTwo
+  let e := Fintype.card (Edge n) + 1
+  let c := strongCodeLength (Fintype.card (Edge n))
+  let F := formula k A
+  let B := occurrenceBoard hs K F
+  let M := Fintype.card (Marked k A)
+  have cTwenty : 20 ≤ c := by dsimp [c, strongCodeLength]; omega
+  have cPos : 0 < c := by omega
+  have cCap : c + 1 ≤ 2049 * (n+1)^2 := by
+    have cap := edge_card_succ_le n
+    have pos : 1 ≤ (n+1)^2 := Nat.pow_pos (Nat.succ_pos n)
+    dsimp [c, strongCodeLength]
+    omega
+  have markCap : M ≤ 90 * 2049^2 * (n+1)^6 := calc
+    _ ≤ slots (vars n c) (lengths k A) := mark_card_le_slots k A
+    _ ≤ 90 * (c+1)^2 * (n+1)^2 := slots_polynomial k A
+    _ ≤ 90 * (2049*(n+1)^2)^2 * (n+1)^2 := by gcongr
+    _ = _ := by ring
+  have tight : B.card ≤ 40 * (s*M) := code_occurrence_board_cap_forty hTwo hs K k A cTwenty
+  have rowCap : B.card ≤ 2^h * strongEncodingRows.eval n := calc
+    _ ≤ 40 * (s*M) := tight
+    _ ≤ 40 * ((8*2^h) * (90*2049^2*(n+1)^6)) := by gcongr
+    _ = _ := by
+      simp [strongEncodingRows, Polynomial.eval_mul, Polynomial.eval_pow]
+      ring
+  have positiveCopies : 1 ≤ copies k A := copies_pos k A
+  have markLarge : 20 ≤ M := calc
+    _ ≤ c := cTwenty
+    _ ≤ c * (copies k A * 2) := by
+      simpa only [mul_one] using Nat.mul_le_mul_left c (show 1 ≤ copies k A * 2 by omega)
+    _ = _ := by
+      simp only [M, Fintype.card_prod, Fintype.card_fin, Fintype.card_bool, c]
+  have bonusLarge : 4 ≤ s*M := (by decide : 4 ≤ 1*20).trans (Nat.mul_le_mul hs markLarge)
+  have weaker (x y : Edge n → Bool) (different : x ≠ y) :
+      c ≤ 4 * distance (encodeOn A x) (encodeOn A y) := by
+    have h := apart x y different
+    change 31*c < 64*distance (encodeOn A x) (encodeOn A y) at h
+    omega
+  have eCap : e ≤ (n+1)^2 := edge_card_succ_le n
+  have ePos : 1 ≤ e := by simp [e]
+  have eSq : e ≤ e^2 := by
+    simpa only [pow_two, mul_one] using Nat.mul_le_mul_left e ePos
+  have gateCap : 10240 * e^2 + 2*c ≤ strongEncodingGates.eval n := calc
+    _ = 10240 * e^2 + 4096*e := by dsimp [c, e, strongCodeLength]; ring
+    _ ≤ 10240 * e^2 + 4096*e^2 := by gcongr
+    _ ≤ 10240 * ((n+1)^2)^2 + 4096*((n+1)^2)^2 := by gcongr
+    _ = _ := by
+      simp [strongEncodingGates, Polynomial.eval_mul, Polynomial.eval_pow]
+      ring
+  let E : CliqueGapEncoding k h (2^h*strongEncodingRows.eval n) (strongEncodingGates.eval n) := {
+    Ports := Marked k A × Bool
+    board := B
+    wires := occurrenceWires hs K F (mark k A)
+    prepare := fun x p => encodeOn A x p.1.1 == p.2
+    q := occurrenceCoverSize s F
+    bonus := s*M
+    rows := rowCap
+    girth := (occurrence_board_geometry hs K F).1
+    degree := (occurrence_board_geometry hs K F).2.1
+    possible := occurrence_board_satisfiable hs K F (source_satisfiable k A)
+    preprocessing := (cmp_polarized_code calculator (fun i : Marked k A => i.1)).mono gateCap
+    gap := code_quarter_gap hs K k A cPos weaker }
+  refine ⟨E, holds hs K F, tight, bonusLarge, ?_, ?_⟩
+  · intro x
+    simpa only [E, B, M, Nat.cast_add, Nat.cast_mul] using
+      occurrence_probe_total hs K F (mark k A) (fun i : Marked k A => encodeOn A x i.1)
+  · dsimp only [E]
+    exact strong_code_gap_no hs K k A apart
+
+end PEqualNP.ResolutionCover.RationalSimulation
