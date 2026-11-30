@@ -1374,3 +1374,14 @@ Lean проверил семейство с максимальной степе�
 В одной инверсии допустимо порядка $T/((\log T)^{7/2}(\log\log T)^{11/2})$ уровней. Для булевых инверсий допустимо $\log_2T-O(\log\log T)$ вентилей без ограничения вложения. [De Rezende–Vinyals](https://doi.org/10.4230/LIPIcs.CCC.2025.36)
 
 На срезе Desk от 2026-11-29T23:39:15.762Z точной карточки не было. Формулировка один раз отправлена в обсуждение. [Обсуждение](https://github.com/open-goat/pequalnp-proofs/discussions/21642#discussioncomment-19996203)
+
+
+## Одна доска 3DM для всех масштабов весов
+
+Вес каждого покрытия в очередном интервале равен $aq(1+I-\ell)$, где $q$ — число троек покрытия, $a$ — нижний уровень интервала, $I$ — число пересекающихся пар списков, $\ell$ — число отсутствующих выбранных тестов. В положительном случае $\ell=0$, в отрицательном $\ell\ge c$. При $I\le64c$ разрыв выдерживает относительную погрешность $1/200$. [Вес покрытия](https://github.com/Fabnil/pequalnp-proofs/blob/60c6b00270f6d0f4d3f4fa78d86b03e0ce1cd50a/research/DiagonalScaleMatchingLowerBound.lean#L199) · [Перенос](https://github.com/Fabnil/pequalnp-proofs/blob/60c6b00270f6d0f4d3f4fa78d86b03e0ce1cd50a/research/DiagonalScaleMatchingLowerBound.lean#L232)
+
+На $r$ интервалах нужны двоичные дроби с $r(1+\lfloor\log_2 q\rfloor)$ знаками после точки. Этого достаточно для $b$ булевых NOT при $2^b\le r$ или конечных послойных бюджетов при $\prod_i(p_i+1)\le r$. На всём $(0,1]^T$ допустимо любое конечное число дополнений, если каждое принимает конечное множество значений на входах $(a,\ldots,a)$. Размер доски не зависит от $r$. [Теорема](https://github.com/Fabnil/pequalnp-proofs/blob/60c6b00270f6d0f4d3f4fa78d86b03e0ce1cd50a/research/DiagonalScaleMatchingLowerBound.lean#L320) · [Двоичные дроби](https://github.com/Fabnil/pequalnp-proofs/blob/60c6b00270f6d0f4d3f4fa78d86b03e0ce1cd50a/research/DiagonalScaleMatchingLowerBound.lean#L159)
+
+Для расширяющихся списков из четырёх цветов, $m=\Theta(c\log c)$ и логарифмического обхвата внешняя нижняя граница даёт $2^{\Omega(T^{2/7}/(\log T)^{4/7})}$ учитываемых вентилей. На двоичной сетке при любом фиксированном $K>0$ можно разрешить $\lfloor K\log_2 T\rfloor$ NOT с $O(T^K\log T)$ дробных знаков на вес. Lean проверяет конечный перенос с нижней границей $L$ в качестве гипотезы. [De Rezende–Vinyals](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.CCC.2025.36)
+
+В срезе Desk от 2026-11-30T00:04:28.716Z точной карточки не было. Формулировка один раз предложена в обсуждении. [Обсуждение](https://github.com/open-goat/pequalnp-proofs/discussions/21642#discussioncomment-20012451)

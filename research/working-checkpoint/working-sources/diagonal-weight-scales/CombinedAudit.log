@@ -1,0 +1,13 @@
+'PEqualNP.ResolutionCover.BinaryWeights.DyadicUnitWeights.positiveUnit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.InternalNot.finite_range_of_boolean' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.InternalNot.exists_interval_budget_of_finite_range' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.SparsePartite.Collision.intervalWeights_dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.SparsePartite.Collision.intervalWeight_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.SparsePartite.Collision.diagonal_scale_separator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.SparsePartite.Collision.diagonal_scale_family' depends on axioms: [propext, Classical.choice, Quot.sound]
