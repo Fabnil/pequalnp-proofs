@@ -1,0 +1,28 @@
+import AffineCircuitTransfer
+import AffineComponentCut
+import AffineCosetCut
+import AffineSyndromeCut
+import PinnedBranchCut
+
+#print axioms PEqualNP.ResolutionCover.SliceComparator.AffineParityCut.no_solution_iff
+#print axioms PEqualNP.ResolutionCover.SliceComparator.AffineParityCut.Blocks.fullPath_iff
+#print axioms PEqualNP.ResolutionCover.SliceComparator.AffineParityCut.Blocks.cut_valid
+#print axioms PEqualNP.ResolutionCover.SliceComparator.AffineParityCut.Blocks.inconsistent_iff_safe
+#print axioms PEqualNP.ResolutionCover.SliceComparator.AffineParityCut.Blocks.exists_inconsistent_with_support
+#print axioms PEqualNP.ResolutionCover.SliceComparator.AffineParityCut.Blocks.exists_supported_cut_iff_certificate
+#print axioms PEqualNP.ResolutionCover.SliceComparator.AffineParityCut.cb_affine_test
+#print axioms PEqualNP.ResolutionCover.SliceComparator.AffineParityCut.cb_affine_of_support
+#print axioms PEqualNP.ResolutionCover.SliceComparator.AffineParityCut.Blocks.safe_compiled_cut
+#print axioms PEqualNP.ResolutionCover.SliceComparator.AffineParityCut.Blocks.compiled_cut_replacement
+#print axioms PEqualNP.ResolutionCover.SliceComparator.AffineParityCut.DegreeTwo.single_component_certificate
+#print axioms PEqualNP.ResolutionCover.SliceComparator.AffineParityCut.DegreeTwo.component_cancels_iff_no_terminal
+#print axioms PEqualNP.ResolutionCover.SliceComparator.AffineParityCut.DegreeTwo.matrix_single_component_certificate
+#print axioms PEqualNP.ResolutionCover.SliceComparator.AffineParityCut.Blocks.exists_supported_cut_iff_component
+#print axioms PEqualNP.ResolutionCover.SliceComparator.AffineCosetCut.exists_supported_cut_iff
+#print axioms PEqualNP.ResolutionCover.SliceComparator.AffineCosetCut.parityLabel_separates
+#print axioms PEqualNP.ResolutionCover.SliceComparator.AffineSyndromeCut.safe_iff
+#print axioms PEqualNP.ResolutionCover.SliceComparator.AffineSyndromeCut.exists_supported_separator_iff
+#print axioms PEqualNP.ResolutionCover.SliceComparator.AffineSyndromeCut.support_budget_iff
+#print axioms PEqualNP.ResolutionCover.SliceComparator.AffineSyndromeCut.distance_le_of_compiled
+#print axioms PEqualNP.ResolutionCover.SliceComparator.AffineSyndromeCut.compiled_cut_of_error
+#print axioms PEqualNP.ResolutionCover.SliceComparator.PinnedBranchCut.coherent_of_frozen_branches

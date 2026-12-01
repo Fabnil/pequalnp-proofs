@@ -1,0 +1,66 @@
+'PEqualNP.ResolutionCover.SliceComparator.AffineParityCut.no_solution_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.AffineParityCut.Blocks.fullPath_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.AffineParityCut.Blocks.cut_valid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.AffineParityCut.Blocks.inconsistent_iff_safe' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.AffineParityCut.Blocks.exists_inconsistent_with_support' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.AffineParityCut.Blocks.exists_supported_cut_iff_certificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.AffineParityCut.cb_affine_test' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.AffineParityCut.cb_affine_of_support' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.AffineParityCut.Blocks.safe_compiled_cut' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.AffineParityCut.Blocks.compiled_cut_replacement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.AffineParityCut.DegreeTwo.single_component_certificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.AffineParityCut.DegreeTwo.component_cancels_iff_no_terminal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.AffineParityCut.DegreeTwo.matrix_single_component_certificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.AffineParityCut.Blocks.exists_supported_cut_iff_component' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.AffineCosetCut.exists_supported_cut_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.AffineCosetCut.parityLabel_separates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.AffineSyndromeCut.safe_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.AffineSyndromeCut.exists_supported_separator_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.AffineSyndromeCut.support_budget_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.AffineSyndromeCut.distance_le_of_compiled' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.AffineSyndromeCut.compiled_cut_of_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.PinnedBranchCut.coherent_of_frozen_branches' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
