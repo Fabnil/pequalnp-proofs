@@ -1,0 +1,34 @@
+import ReversibleComputationCut
+import StationaryClock
+import OrderedTransitionMonoid
+import OrderedCutBlock
+
+#print axioms PEqualNP.ReversiblePebble.program_length
+#print axioms PEqualNP.ReversiblePebble.program_command_ne
+#print axioms PEqualNP.ReversiblePebble.run_program_involutive
+#print axioms PEqualNP.ReversiblePebble.run_program_clean
+#print axioms PEqualNP.ReversiblePebble.ternaryValue_digits
+#print axioms PEqualNP.ReversiblePebble.programAt_eq_getElem
+#print axioms PEqualNP.ResolutionCover.SliceComparator.ReversibleLayeredCut.graph_cut_unique
+#print axioms PEqualNP.ResolutionCover.SliceComparator.ReversibleLayeredCut.execute_mirror
+#print axioms PEqualNP.ResolutionCover.SliceComparator.ReversibleLayeredCut.mirroredGraph_start
+#print axioms PEqualNP.ResolutionCover.SliceComparator.ReversibleLayeredCut.mirroredGraph_finish
+#print axioms PEqualNP.ResolutionCover.SliceComparator.ReversibleLayeredCut.mirroredGraph_edge_iff
+#print axioms PEqualNP.ResolutionCover.SliceComparator.ReversibleLayeredCut.mirroredGraph_unique_cut
+#print axioms PEqualNP.ResolutionCover.SliceComparator.ReversibleLayeredCut.mirroredGraph_midpoint_forced
+#print axioms PEqualNP.ResolutionCover.SliceComparator.IndexedCutCircuit.cb_of_forced_checkpoint
+#print axioms PEqualNP.ResolutionCover.SliceComparator.IndexedCutCircuit.cb_of_forced_slice
+#print axioms PEqualNP.ResolutionCover.SliceComparator.ordered_iterate_saturates
+#print axioms PEqualNP.ResolutionCover.SliceComparator.OrderedCutBlock.schedule_steps_nondecreasing
+#print axioms PEqualNP.ResolutionCover.SliceComparator.OrderedCutBlock.run_block
+#print axioms PEqualNP.ResolutionCover.SliceComparator.OrderedCutBlock.schedule_safe
+#print axioms PEqualNP.ResolutionCover.SliceComparator.OrderedCutBlock.probe_forced
+#print axioms PEqualNP.ResolutionCover.SliceComparator.clockedStep_apply_of_schedule
+#print axioms PEqualNP.ResolutionCover.SliceComparator.iterate_clockedStep_apply
+#print axioms PEqualNP.ResolutionCover.SliceComparator.clockedStep_period
+#print axioms PEqualNP.ResolutionCover.SliceComparator.clockedStep_checkpoint
+#print axioms PEqualNP.ResolutionCover.SliceComparator.ReversibleComputationCut.execute_clean_block
+#print axioms PEqualNP.ResolutionCover.SliceComparator.ReversibleComputationCut.wordBlock_length
+#print axioms PEqualNP.ResolutionCover.SliceComparator.ReversibleComputationCut.computationGraph_unique_cut
+#print axioms PEqualNP.ResolutionCover.SliceComparator.ReversibleComputationCut.midpoint_forces_result
+#print axioms PEqualNP.ResolutionCover.SliceComparator.ReversibleComputationCut.cb_result_of_indexed_cut

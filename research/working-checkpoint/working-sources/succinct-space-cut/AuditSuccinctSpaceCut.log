@@ -1,0 +1,67 @@
+'PEqualNP.ReversiblePebble.program_length' depends on axioms: [propext, Quot.sound]
+'PEqualNP.ReversiblePebble.program_command_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ReversiblePebble.run_program_involutive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ReversiblePebble.run_program_clean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ReversiblePebble.ternaryValue_digits' depends on axioms: [propext, Quot.sound]
+'PEqualNP.ReversiblePebble.programAt_eq_getElem' depends on axioms: [propext, Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.ReversibleLayeredCut.graph_cut_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.ReversibleLayeredCut.execute_mirror' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.ReversibleLayeredCut.mirroredGraph_start' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.ReversibleLayeredCut.mirroredGraph_finish' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.ReversibleLayeredCut.mirroredGraph_edge_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.ReversibleLayeredCut.mirroredGraph_unique_cut' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.ReversibleLayeredCut.mirroredGraph_midpoint_forced' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.IndexedCutCircuit.cb_of_forced_checkpoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.IndexedCutCircuit.cb_of_forced_slice' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.ordered_iterate_saturates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.OrderedCutBlock.schedule_steps_nondecreasing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.OrderedCutBlock.run_block' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.OrderedCutBlock.schedule_safe' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.OrderedCutBlock.probe_forced' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.clockedStep_apply_of_schedule' depends on axioms: [propext, Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.iterate_clockedStep_apply' depends on axioms: [propext, Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.clockedStep_period' depends on axioms: [propext, Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.clockedStep_checkpoint' depends on axioms: [propext, Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.ReversibleComputationCut.execute_clean_block' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.ReversibleComputationCut.wordBlock_length' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.ReversibleComputationCut.computationGraph_unique_cut' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.ReversibleComputationCut.midpoint_forces_result' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.ReversibleComputationCut.cb_result_of_indexed_cut' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
