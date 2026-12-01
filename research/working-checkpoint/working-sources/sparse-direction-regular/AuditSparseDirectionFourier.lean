@@ -1,0 +1,9 @@
+import SparseDirectionFourier
+
+#print axioms PEqualNP.CircuitLowerBounds.SparseDirectionFourier.sum_autocorrelation
+#print axioms PEqualNP.CircuitLowerBounds.SparseDirectionFourier.translate_energy
+#print axioms PEqualNP.CircuitLowerBounds.SparseDirectionFourier.quadratic_translate_energy
+#print axioms PEqualNP.CircuitLowerBounds.SparseDirectionFourier.quadratic_derivative
+#print axioms PEqualNP.CircuitLowerBounds.SparseDirectionFourier.innerProduct_translate_energy
+#print axioms PEqualNP.CircuitLowerBounds.SparseDirectionFourier.matchedDirections_injective
+#print axioms PEqualNP.CircuitLowerBounds.SparseDirectionFourier.dot_matchedDirections

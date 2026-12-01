@@ -1,0 +1,21 @@
+'PEqualNP.CircuitLowerBounds.SparseDirectionFourier.sum_autocorrelation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.CircuitLowerBounds.SparseDirectionFourier.translate_energy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.CircuitLowerBounds.SparseDirectionFourier.quadratic_translate_energy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.CircuitLowerBounds.SparseDirectionFourier.quadratic_derivative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.CircuitLowerBounds.SparseDirectionFourier.innerProduct_translate_energy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.CircuitLowerBounds.SparseDirectionFourier.matchedDirections_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.CircuitLowerBounds.SparseDirectionFourier.dot_matchedDirections' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
