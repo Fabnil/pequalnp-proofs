@@ -1,0 +1,60 @@
+# Coherent cuts with a binary horizon
+
+A layered graph has Boolean states of width \(m\), endpoints \(A,B\), and \(L\) transitions. Its description contains \(L\) in binary and fan-in-two circuits for \(A(x),B(x),E(i,x,y)\). It declares all input ports, so \(m\) and the time-code width are bounded by its description length \(D\). The graph is *safe* if no \(L\)-step path goes from \(A\) to \(B\). An *indexed cut* is a single circuit \(C(i,x)\) which contains \(A\) at layer zero, avoids \(B\) at layer \(L\), and propagates true along every edge. The layer input uses \(\lceil\log_2(L+1)\rceil\) bits and the circuit is constrained only on valid layer indices.
+
+The following conditions are equivalent.
+
+1. Some polynomial in \(D\) bounds the indexed cut size of every safe graph.
+2. Such a bound holds for safe graphs with complementary single-bit endpoints and one stationary reversible transition that changes exactly one state bit at each step. The entire horizon acts as the identity on all states. It suffices to bound the circuit size of the unique cut label at the fixed middle layer of these graphs.
+3. \(\mathsf{PSPACE}\subseteq\mathsf{P/poly}\).
+
+The corresponding polynomial-time compilation statements are equivalent to \(\mathsf P=\mathsf{PSPACE}\). A compiler for the restricted midpoint problem takes the graph description and outputs its midpoint label. Compilation is required to succeed on the stated safe inputs. The hardness construction produces these inputs without testing safety.
+
+The fixed checkpoint in condition 2 matters. With just [three state bits](small-state-indexed-cut.md), every separate layer has a constant-size circuit but the indexed problem still has the same \(\mathsf{PSPACE}\) characterization. With [two bits and nondecreasing total transitions](ordered-indexed-cut.md), the indexed characterization is instead \(\mathsf{NP}\subseteq\mathsf{P/poly}\), or \(\mathsf P=\mathsf{NP}\) for uniform compilation.
+
+## Upper bound
+
+Given the graph description, layer \(i\) and state \(x\), decide whether an \(A\)-state reaches \(x\) at layer \(i\). A nondeterministic machine keeps only a binary counter, the current state, its candidate successor, and the space for evaluating the edge circuit. This is polynomial in the input length. By Savitch's theorem, the reachability language belongs to \(\mathsf{PSPACE}\). Declare a layer state true exactly when it is reachable. This contains \(A\), is closed under every edge, and avoids \(B\) by safety. [Savitch](https://www.sciencedirect.com/science/article/pii/S002200007080006X)
+
+If \(\mathsf{PSPACE}\subseteq\mathsf{P/poly}\), take circuits for this one reachability language and fix the description inputs to the given \(D\)-bit description. The query length is \(O(D)\) under a shared encoding. The resulting bound has one exponent for all descriptions, and constant substitution uses at most two shared constant gates. If \(\mathsf P=\mathsf{PSPACE}\), a polynomial-time reachability machine unrolls into circuits constructible in polynomial time. The same substitution yields a compiler.
+
+## Uniqueness on a reversible return trajectory
+
+For a sequence of permutations \(G_0,\ldots,G_{L-1}\), let \(P_i\) be the prefix permutation through layer \(i\). If \(B(x)=\lnot A(P_L^{-1}x)\), every start state \(z\) contributes one full trajectory with endpoints \(A(z)\) and \(B(P_L z)=\lnot A(z)\). If \(A(z)\) is true, forward coherence forces the whole trajectory to be true. Otherwise the end forces the whole trajectory to be false. Each state at each layer lies on exactly one trajectory. Hence the cut is unique and
+\[
+C(i,x)=A(P_i^{-1}x).
+\]
+For a schedule followed by its exact inverse, \(P_L=\mathrm{id}\), so \(B=\lnot A\). The proof includes all states, even those with arbitrary values in work registers. [Finite uniqueness, inverse schedule and forced midpoint](ReversibleLayeredCut.lean)
+
+## A fixed layer reads a polynomial-space computation
+
+Fix a deterministic polynomial-space decider for a language \(Q\). On \(n\)-bit inputs let \(s=\mathrm{poly}(n)\) be the number of bits in a configuration. Use polynomial-size, uniformly constructible circuits for the initial configuration \(I(x)\), one transition \(f\), and the accepting predicate \(\operatorname{out}\). Choose \(k=O(s)\) so \(2^k\) bounds the total number of configurations, and make halting configurations fixed points of \(f\). A halting deterministic computation cannot repeat a nonhalting configuration. Thus \(\operatorname{out}(f^{2^k}(I(x)))=Q(x)\) for every input of length \(n\).
+
+A reversible operation \(U_0(X,Y)\) toggles \(Y\) by \(f(X)\). To define \(U_{j+1}(X,Y)\), take a fresh word register \(Z\) and run \(U_j(X,Z)\), \(U_j(Z,Y)\), \(U_j(X,Z)\) in that order. All three calls reuse the lower-level scratch registers. By induction each \(U_j\) is an involution on arbitrary contents. On initially zero scratch it toggles \(Y\) by \(f^{2^j}(X)\), retaining \(X\) and restoring the scratch. The program uses \(k+2\) word registers and \(3^k\) calls to \(U_0\). The indexed command decoder reads the base-three representation of its index. From a pair \((X,Y)\), digit 1 selects \((Z,Y)\), while 0 or 2 selects \((X,Z)\). This takes \(k\) choices on \(O(k)\)-bit addresses and arithmetic words and never expands the entire schedule. [Exact register semantics and indexed command equality](ReversiblePebble.lean) · [Bennett's reversible simulation](https://epubs.siam.org/doi/10.1137/0218053)
+
+Keep \(x\) outside the work banks. Reversibly load \(I(x)\), run \(U_k\), XOR \(\operatorname{out}(Y)\) into the flag, and reverse the computation and load. Call this block \(C_Q\). As conjugation of the flag-toggle involution by the computation prefix, \(C_Q\) is an involution on all states. On the slice with zero work banks it preserves \(x\) and the work banks and maps \(b\) to \(b\oplus Q(x)\).
+
+Take \(A\) to be flag 1 and \(B\) flag 0. Run \(C_Q\) and then its exact inverse. This graph is safe and the unique cut at its middle, on state \((x,0,0)\), is \(Q(x)\), by the transported-label formula. The finite argument works for arbitrary \(I,f,\operatorname{out},k\). The Lean gate model computes \(Q(x)\) from any indexed cut circuit of budget \(g\) using only input wiring and a total of at most \(g+2\) gates. Known PSPACE hardness of reversible iteration motivates this construction. Here the reduction gives a safe graph depending only on the input length, complementary endpoints, and a forced circuit readout for all inputs on one fixed layer. [Lean readout](ReversibleComputationCut.lean) · [Eppstein, The Complexity of Iterated Reversible Computation](https://theoretics.episciences.org/12313/pdf)
+
+## Stationary update that changes a single bit
+
+Expand each call into a length-polynomial sequence of elementary NOT, CNOT and Toffoli gates. Evaluate an ordinary circuit into fresh bits by those gates, XOR its result into the target bank, and reverse the evaluation. An OR output can be toggled by the three terms \(a\), \(b\) and \(a b\). This implements the above semantics on zero evaluation scratch and is reversible on arbitrary evaluation scratch. Each elementary gate has a single target and is its own inverse. Given a binary schedule position, use a comparison to locate the load, computation, copy, or undo segment, then divide by the fixed routine length to obtain the call index and the within-call gate index. Decode the call by ternary digits and substitute its source and target slots into the fixed polynomial gate list. The arithmetic, table lookup, and substitutions are all polynomial time in \(n\). The inverse schedule is accessed by reflecting the index.
+
+Pad this first block at both ends with identities to a length \(T\) which is a power of two. The whole schedule \(G_0,\ldots,G_{2T-1}\) consists of the padded block and its exact inverse, so \(G_0=G_T=\mathrm{id}\). A stationary update stores \(t\) modulo \(2T\) in reflected binary Gray code, the data \(d\), and a dummy bit \(\delta\). Call a state ready when the parity of \((d,\delta)\) equals the parity of its Gray clock word. The same rule applies at every layer.
+
+- At a ready state apply \(G_t\) to the data. If \(G_t\) fixes the data, flip \(\delta\) instead. The clock stays fixed. Exactly one bit changes, and the new state is nonready.
+- At a nonready state advance the Gray clock by one and keep all other bits. Consecutive Gray words differ in one bit, including at wraparound. The new state is ready.
+
+The update is a permutation. A nonready target has its unique predecessor at the same clock, since \(G_t\) is an involution and whether it fixes a word is unchanged by applying it. A ready target has its unique predecessor at the previous clock, with unchanged data and dummy. After \(4T\) steps there have been \(2T\) ticks and \(2T\) scheduled gates in either phase. The gate product is a cyclic rotation of an identity product, so the data return. The clock returns, and the dummy returns because the data-plus-dummy parity toggled \(2T\) times. This holds for every state and establishes safety and uniqueness with the same flag endpoints. Decoding a Gray word uses successive prefix XORs, and the next Gray word follows by ordinary increment and encoding. Together with the polynomial random access to \(G_t\), this gives a polynomial-size and polynomial-time constructible transition circuit, independent of the layer input.
+
+At time \(2T\), set the clock to \(T\), use the zero-work and zero-flag data slice and fix \(\delta=0\). Any state here started at clock 0. If initially ready, the first \(2T\) steps use gates \(G_0,\ldots,G_{T-1}\). Otherwise they use \(G_1,\ldots,G_T\). Both lists have data product \(C_Q\) because their exchanged endpoints are identity. Thus the initial flag at the query state is \(Q(x)\) in either phase. Substitution of the fixed clock, time and spare bits still needs at most two shared constants. [Finite stationary clock calculation](StationaryClock.lean) · [Input substitution bound](IndexedCutReadout.lean)
+
+A polynomial bound for these labels would therefore put the arbitrary language \(Q\) in \(\mathsf{P/poly}\). The graph for length \(n\) can be built from \(1^n\) in polynomial time, so a polynomial-time compiler for these labels would decide \(Q\) in polynomial time.
+
+## Consequence for a route to \(\mathsf P\ne\mathsf{NP}\)
+
+An unrestricted superpolynomial indexed cut lower bound on a safe succinct family yields \(\mathsf{PSPACE}\nsubseteq\mathsf{P/poly}\). Bounding width, local Hamming changes or endpoint size alone leaves this same complexity on the fixed checkpoint family above. Polynomial-time uniformly verifiable positive certificates of polynomial length for its prefix reachability would already put \(\mathsf{PSPACE}\) in \(\mathsf{NP}\).
+
+For a family whose prefix reachability does have short \(\mathsf{NP}\) certificates, an indexed cut lower bound rules out \(\mathsf P=\mathsf{NP}\). For polynomial horizons, the sequence of states itself is the certificate, using \(O(mL+m)\) bits. The [two-bit ordered family](ordered-indexed-cut.md) gives another route with exponentially many layers. There the finite ordered transition monoid makes prefix reachability a fixed star-free word property, placing it in the polynomial hierarchy on the succinct input. Under \(\mathsf P=\mathsf{NP}\) that also gives polynomial-time reachability and small indexed cuts. The explicit SAT blocks show that this restriction retains full \(\mathsf{NP}\) hardness.
+
+The two uniform collapses can differ relative to an oracle. Ko constructed an oracle with \(\mathsf P=\mathsf{NP}\) and \(\mathsf P\ne\mathsf{PSPACE}\) in the relativized classes. With oracle gates allowed in descriptions and outputs, the uniform arguments above relativize. The reversible simulation can XOR one oracle answer into a single target bit, just as it handles an ordinary gate. [Ko, Relativized Polynomial Time Hierarchies Having Exactly K Levels](https://epubs.siam.org/doi/10.1137/0218027)
