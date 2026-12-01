@@ -8,7 +8,7 @@ For $j=0$, $U_j$ writes 2 to both boundary states and $D_j$ writes 0 to both. Fo
 
 ## Threshold readout
 
-Suppose a candidate's integer value is $c$, represented by $k$ bits, and its eligibility has a succinct existential-universal test. Include a certificate in the row index so the remaining tests for each row are all local universally quantified checks. Let $B$ be the greatest eligible value, Add an always eligible candidate of value zero if the real candidate set can be empty.
+Suppose a candidate's integer value is $c$, represented by $k$ bits, and its eligibility has a succinct existential-universal test. Include a certificate in the row index so the remaining tests for each row are all local universally quantified checks. Add an always eligible candidate of value zero if the real candidate set can be empty. Let $B$ be the greatest eligible value.
 
 For each $t=0,\ldots,2^k-1$ in increasing order, scan all certificate rows, declaring an additional counterexample whenever $c<t$. Apply $U_j$ for each row in the first pass. Apply the bridge $ba$, probing state 3 between $b$ and $a$, then scan all rows again applying $D_j$. The bridge fixes both boundary states as a whole, because it maps $0$ through 1 back to 0 and $2$ through 3 back to 2. The original path starts in 0 and returns to 0 at the end of every threshold block.
 
