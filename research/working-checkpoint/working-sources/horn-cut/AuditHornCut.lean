@@ -1,0 +1,32 @@
+import HornCompiledCut
+import HornSelectorModel
+import MonotoneHornTrace
+
+#print axioms PEqualNP.ResolutionCover.SliceComparator.HornCut.exists_refutation_of_no_model
+#print axioms PEqualNP.ResolutionCover.SliceComparator.HornCut.refutation_iff_no_model
+#print axioms PEqualNP.ResolutionCover.SliceComparator.HornCut.Blocks.split_within
+#print axioms PEqualNP.ResolutionCover.SliceComparator.HornCut.Blocks.forget_fullPath_of_split
+#print axioms PEqualNP.ResolutionCover.SliceComparator.HornCut.Refutation.first_eq_of_subset
+#print axioms PEqualNP.ResolutionCover.SliceComparator.HornCut.Refutation.producer_false
+#print axioms PEqualNP.ResolutionCover.SliceComparator.HornCut.Blocks.priority_valid
+#print axioms PEqualNP.ResolutionCover.SliceComparator.HornCut.Blocks.priority_supported
+#print axioms PEqualNP.ResolutionCover.SliceComparator.HornCut.Blocks.exists_priority_cut_of_supported
+#print axioms PEqualNP.ResolutionCover.SliceComparator.HornCut.DecisionList.cb_evaluate
+#print axioms PEqualNP.ResolutionCover.SliceComparator.HornCut.DecisionList.evaluate_of_first_false
+#print axioms PEqualNP.ResolutionCover.SliceComparator.HornCut.Refutation.evaluate_rankedTests
+#print axioms PEqualNP.ResolutionCover.SliceComparator.HornCut.Refutation.rankedTests_ports_nodup
+#print axioms PEqualNP.ResolutionCover.SliceComparator.HornCut.Blocks.cb_priority
+#print axioms PEqualNP.ResolutionCover.SliceComparator.HornCut.Blocks.safe_compiled_priority_cut
+#print axioms PEqualNP.ResolutionCover.SliceComparator.HornCut.Blocks.compiled_cut_replacement
+#print axioms PEqualNP.ResolutionCover.SliceComparator.HornCut.GuardedClosure.contradiction_iff
+#print axioms PEqualNP.ResolutionCover.SliceComparator.HornCut.GuardedClosure.monotone_decides_no_model
+#print axioms PEqualNP.ResolutionCover.SliceComparator.HornCut.Blocks.selector_has_model_iff
+#print axioms PEqualNP.ResolutionCover.SliceComparator.HornCut.Blocks.monotone_decides_supported_cut
+#print axioms PEqualNP.ResolutionCover.SliceComparator.HornCut.Blocks.exists_compiled_total_support
+#print axioms PEqualNP.ResolutionCover.SliceComparator.MonotoneHornCut.support_budget_iff
+#print axioms PEqualNP.ResolutionCover.SliceComparator.MonotoneHornCut.compiled_cut_iff
+#print axioms PEqualNP.ResolutionCover.SliceComparator.MonotoneHornCut.Tape.edgeRules_iff
+#print axioms PEqualNP.ResolutionCover.SliceComparator.MonotoneHornCut.Tape.edgeRules_width
+#print axioms PEqualNP.ResolutionCover.SliceComparator.MonotoneHornCut.Tape.cut_safe
+#print axioms PEqualNP.ResolutionCover.SliceComparator.MonotoneHornCut.Tape.cut_support_budget
+#print axioms PEqualNP.ResolutionCover.SliceComparator.MonotoneHornCut.Tape.cut_gate_budget
