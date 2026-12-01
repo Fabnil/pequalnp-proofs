@@ -1,0 +1,6 @@
+import OrderedThresholdPacking
+
+#print axioms PEqualNP.ResolutionCover.OrderedThresholdPacking.block_effect
+#print axioms PEqualNP.ResolutionCover.OrderedThresholdPacking.blocks_zero
+#print axioms PEqualNP.ResolutionCover.OrderedThresholdPacking.blocks_two_of_no_clear
+#print axioms PEqualNP.ResolutionCover.OrderedThresholdPacking.packed_probe_paths

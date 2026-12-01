@@ -15,3 +15,11 @@ The finite Lean declarations were checked with Lean 4.36.0. The asymptotic bound
 - [Complementary probes and finite weighted loss audit](https://github.com/Fabnil/pequalnp-proofs/commit/72cb207ed10b633acd6c4ecc42e297bf5e63b47b)
 
 The separate upstream card proposals can be followed in [the existing project discussion](https://github.com/open-goat/pequalnp-proofs/discussions/21642#discussioncomment-20012451).
+
+## Fully adaptive access
+
+- [Threshold packing](ordered-threshold-packing.md) puts a polynomial collection of independent answers into comparisons forced by one word over the tables 0002 and 1233. It attains the order of the round lower bound on that collection. The finite safety and opposite trajectory claims are checked in [OrderedThresholdPacking.lean](OrderedThresholdPacking.lean). [Axiom audit](ordered-threshold-packing-audit.log)
+- [Fully adaptive barrier](ordered-adaptive-barrier.md) rules out a universal one-shared-graph compiler for an exponentially addressed family of independent tables, even if it chooses the two tables using relative NP preprocessing. The proof uses a compact hard block to select the ordinary advice case.
+- [Sparse tables and shared advice](ordered-sparse-advice.md) proves the finite shared-advice bound and records the two exceptional alphabets' positive sparse constructions. It also gives a direct finite completion of the fully adaptive barrier.
+
+To recheck the threshold files, enter `lean/` at this PR's head with its pinned Mathlib environment. Build `OrderedSmallGenerators`, `OrderedUnanchoredReplay`, and `OrderedThresholdPacking` in that order from `../research`, putting their oleans in one directory on `LEAN_PATH`. Then run `lake env lean ../research/OrderedThresholdPackingAudit.lean`. The new oracle and entropy arguments are mathematical proofs in the notes.
