@@ -1,0 +1,23 @@
+'PEqualNP.ResolutionCover.OrderedCounterExit.top_iff_first_signal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.OrderedCounterExit.top_iff_positive_weighted_signals' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.OrderedCounterExit.four_state_suffix_sign' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.OrderedCutEnvelope.project_valid' depends on axioms: [propext]
+'PEqualNP.ResolutionCover.OrderedCutEnvelope.lift_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.OrderedCutEnvelope.probe_value_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.OrderedBinaryReplay.generators_nondecreasing' depends on axioms: [propext]
+'PEqualNP.ResolutionCover.OrderedBinaryReplay.macro_tables' depends on axioms: [propext]
+'PEqualNP.ResolutionCover.OrderedBinaryReplay.forward_probe' depends on axioms: [propext, Quot.sound]
+'PEqualNP.ResolutionCover.OrderedBinaryReplay.reverse_probe' depends on axioms: [propext, Quot.sound]
+'PEqualNP.ResolutionCover.OrderedBinaryReplay.schedule_stable' depends on axioms: [propext, Quot.sound]
+'PEqualNP.ResolutionCover.OrderedBinaryReplay.schedule_letters' depends on axioms: [propext]
+'PEqualNP.ResolutionCover.OrderedBinaryReplay.exists_coherent' depends on axioms: [propext]
+'PEqualNP.ResolutionCover.OrderedBinaryReplay.forced_readout' depends on axioms: [propext, Quot.sound]
+'PEqualNP.ResolutionCover.OrderedUnanchoredReplay.writeHigh_effect' depends on axioms: [propext, Quot.sound]
+'PEqualNP.ResolutionCover.OrderedUnanchoredReplay.writeLow_effect' depends on axioms: [propext, Quot.sound]
+'PEqualNP.ResolutionCover.OrderedUnanchoredReplay.single_block_probe_paths' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,22 @@
+import OrderedCounterExit
+import OrderedCutEnvelope
+import OrderedBinaryReplay
+import OrderedUnanchoredReplay
+
+#print axioms PEqualNP.ResolutionCover.OrderedCounterExit.top_iff_first_signal
+#print axioms PEqualNP.ResolutionCover.OrderedCounterExit.top_iff_positive_weighted_signals
+#print axioms PEqualNP.ResolutionCover.OrderedCounterExit.four_state_suffix_sign
+#print axioms PEqualNP.ResolutionCover.OrderedCutEnvelope.project_valid
+#print axioms PEqualNP.ResolutionCover.OrderedCutEnvelope.lift_valid
+#print axioms PEqualNP.ResolutionCover.OrderedCutEnvelope.probe_value_iff
+#print axioms PEqualNP.ResolutionCover.OrderedBinaryReplay.generators_nondecreasing
+#print axioms PEqualNP.ResolutionCover.OrderedBinaryReplay.macro_tables
+#print axioms PEqualNP.ResolutionCover.OrderedBinaryReplay.forward_probe
+#print axioms PEqualNP.ResolutionCover.OrderedBinaryReplay.reverse_probe
+#print axioms PEqualNP.ResolutionCover.OrderedBinaryReplay.schedule_stable
+#print axioms PEqualNP.ResolutionCover.OrderedBinaryReplay.schedule_letters
+#print axioms PEqualNP.ResolutionCover.OrderedBinaryReplay.exists_coherent
+#print axioms PEqualNP.ResolutionCover.OrderedBinaryReplay.forced_readout
+#print axioms PEqualNP.ResolutionCover.OrderedUnanchoredReplay.writeHigh_effect
+#print axioms PEqualNP.ResolutionCover.OrderedUnanchoredReplay.writeLow_effect
+#print axioms PEqualNP.ResolutionCover.OrderedUnanchoredReplay.single_block_probe_paths
