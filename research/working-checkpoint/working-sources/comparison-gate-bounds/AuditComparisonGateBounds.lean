@@ -1,0 +1,7 @@
+import AdaptiveClauseSelection
+import ComparisonDiscrepancy
+
+#print axioms PEqualNP.ResolutionCover.SliceComparator.AdaptiveClauseSelection.exists_processed_restriction
+#print axioms PEqualNP.CircuitLowerBounds.ComparisonDiscrepancy.abs_comparisonSum_le_of_rectangles
+#print axioms PEqualNP.CircuitLowerBounds.ComparisonDiscrepancy.ip_abs_comparisonSum_le
+#print axioms PEqualNP.CircuitLowerBounds.ComparisonDiscrepancy.ip_abs_average_comparison_intersection_le
