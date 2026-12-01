@@ -1,0 +1,26 @@
+import ForwardClockCompression
+import StateBandParameters
+import StateBandAssembly
+import SharedSignalInversion
+import SharedStateBandCut
+import ShiftClockInversions
+import FirstNotCapacity
+import ForwardOrbitDrops
+import UpwardOrbitCut
+
+#print axioms PEqualNP.ResolutionCover.SliceComparator.ForwardClockCompression.late_mono
+#print axioms PEqualNP.ResolutionCover.SliceComparator.ForwardClockCompression.remaining_of_late
+#print axioms PEqualNP.ResolutionCover.SliceComparator.ForwardClockCompression.backwardCut_eq_compressed_clock
+#print axioms PEqualNP.ResolutionCover.SliceComparator.StateBandParameters.monotone_compiles_state_band
+#print axioms PEqualNP.ResolutionCover.SliceComparator.StateBandParameters.append_state_band_cut_of_rails
+#print axioms PEqualNP.ResolutionCover.SliceComparator.SharedSignalInversion.invert_stock
+#print axioms PEqualNP.ResolutionCover.SliceComparator.StateBandParameters.append_state_band_cut
+#print axioms PEqualNP.ResolutionCover.SliceComparator.ShiftClockInversions.graph_safe
+#print axioms PEqualNP.ResolutionCover.SliceComparator.ShiftClockInversions.chainInput_h_drops
+#print axioms PEqualNP.ResolutionCover.SliceComparator.FirstNotCapacity.used_ports_capacity
+#print axioms PEqualNP.ResolutionCover.SliceComparator.FirstNotCapacity.threshold_agrees_of_small_arity
+#print axioms PEqualNP.ResolutionCover.SliceComparator.ForwardOrbitDrops.Witnesses.safe
+#print axioms PEqualNP.ResolutionCover.SliceComparator.ForwardOrbitDrops.Witnesses.forced_labels
+#print axioms PEqualNP.ResolutionCover.SliceComparator.UpwardOrbitCut.coneCut_valid
+#print axioms PEqualNP.ResolutionCover.SliceComparator.UpwardOrbitCut.deadline_of_safety
+#print axioms PEqualNP.ResolutionCover.SliceComparator.UpwardOrbitCut.deletionOffset_correct

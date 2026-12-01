@@ -1,0 +1,45 @@
+'PEqualNP.ResolutionCover.SliceComparator.ForwardClockCompression.late_mono' depends on axioms: [propext, Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.ForwardClockCompression.remaining_of_late' depends on axioms: [propext,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.ForwardClockCompression.backwardCut_eq_compressed_clock' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.StateBandParameters.monotone_compiles_state_band' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.StateBandParameters.append_state_band_cut_of_rails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.SharedSignalInversion.invert_stock' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.StateBandParameters.append_state_band_cut' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.ShiftClockInversions.graph_safe' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.ShiftClockInversions.chainInput_h_drops' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.FirstNotCapacity.used_ports_capacity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.FirstNotCapacity.threshold_agrees_of_small_arity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.ForwardOrbitDrops.Witnesses.safe' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.ForwardOrbitDrops.Witnesses.forced_labels' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.UpwardOrbitCut.coneCut_valid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.UpwardOrbitCut.deadline_of_safety' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.UpwardOrbitCut.deletionOffset_correct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
