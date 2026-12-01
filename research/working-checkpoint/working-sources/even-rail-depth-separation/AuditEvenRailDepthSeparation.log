@@ -1,0 +1,128 @@
+'PEqualNP.ResolutionCover.SliceComparator.layerRailLegal_state' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.layerRailLegal_prefix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.layerRailLegal_suffix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.layerRailLegal_between' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.layeredGraphCut_of_parityPaths' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.evenCutExtension_valid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.evenCutExtension_odd_predecessor_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.parityReach_of_even_gap_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.cb_evenCutExtension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.layerRailLegal_of_even_interval' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.layerRailCut_step_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.weight_eq_sum_railProfile' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.railProfile_fill_congr' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.parityReach_railFill' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.evenRailShapeBit_even' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.legal_of_evenRailTarget_true' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.evenRailTarget_false_of_odd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.evenRailTarget_bottom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.evenRail_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.evenRail_suffix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.evenRail_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.criticalCut_of_even_layeredGraphCut' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.cb_evenRailCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.evenRailTriple_of_layeredGraphCut' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.layeredGraphCut_of_evenRailTarget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.evenRailTarget_no_path_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.ParityWitnessGraph.exists_witness_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.ParityWitnessGraph.noFullPath' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.ParityWitnessGraph.cut_even_on_data_layer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.ParityWitnessGraph.layerSeparator_correct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.ParityWitnessGraph.edge_iff_holds_edgeCNF' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.ParityWitnessGraph.edgeCNF_width' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.ParityWitnessGraph.edgeCNF_count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.ParityWitnessGraph.explicitCut_valid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.ParityWitnessGraph.cb_explicitCut' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.cb_evenRailTarget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.exists_weightedThresholdTap_correlation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.criticalCutOfRank_sub_one_even_threshold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.ParityWitnessGraph.even_balanced' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.ParityWitnessGraph.probe_label' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.ParityWitnessGraph.cut_even_on_raw_probe' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.ParityWitnessGraph.calibratedTriple_parity_threshold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.ParityWitnessGraph.exists_critical_evenTarget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.tripleTranscriptSum_eq_taps' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.tripleTapWeight_sum_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.ParityWitnessGraph.calibratedTriple_has_correlated_probeTap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
