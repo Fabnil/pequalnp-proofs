@@ -1,0 +1,22 @@
+import OrderedWitnessCut
+import OrderedCutFromWitness
+import OrderedTwoUpdate
+
+#print axioms PEqualNP.ResolutionCover.SliceComparator.CutWitnessSearch.descend_adjacent_drop
+#print axioms PEqualNP.ResolutionCover.SliceComparator.CutWitnessSearch.unique_drop_threshold
+#print axioms PEqualNP.ResolutionCover.SliceComparator.CutWitnessSearch.search_accepts
+#print axioms PEqualNP.ResolutionCover.SliceComparator.CutWitnessSearch.cmp_search
+#print axioms PEqualNP.ResolutionCover.SliceComparator.CutWitnessSearch.cmp_search_probe
+#print axioms PEqualNP.ResolutionCover.SliceComparator.OrderedWitnessCut.clearLayer_start
+#print axioms PEqualNP.ResolutionCover.SliceComparator.OrderedWitnessCut.clearLayer_finish
+#print axioms PEqualNP.ResolutionCover.SliceComparator.OrderedWitnessCut.clearLayer_drop_witness
+#print axioms PEqualNP.ResolutionCover.SliceComparator.OrderedWitnessCut.clearLayer_cutoff_unique
+#print axioms PEqualNP.ResolutionCover.SliceComparator.OrderedWitnessCut.search_accepts_ordered_witness
+#print axioms PEqualNP.ResolutionCover.SliceComparator.OrderedWitnessCut.cmp_witness_of_ordered_cuts
+#print axioms PEqualNP.ResolutionCover.SliceComparator.OrderedCutFromWitness.fromPicks_valid
+#print axioms PEqualNP.ResolutionCover.SliceComparator.OrderedTwoUpdate.generators_nondecreasing
+#print axioms PEqualNP.ResolutionCover.SliceComparator.OrderedTwoUpdate.run_block
+#print axioms PEqualNP.ResolutionCover.SliceComparator.OrderedTwoUpdate.schedule_step_two_updates
+#print axioms PEqualNP.ResolutionCover.SliceComparator.OrderedTwoUpdate.schedule_safe
+#print axioms PEqualNP.ResolutionCover.SliceComparator.OrderedTwoUpdate.probe_forced
+#print axioms PEqualNP.ResolutionCover.SliceComparator.OrderedTwoUpdate.blockExit_forbidden

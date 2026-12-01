@@ -1,0 +1,49 @@
+'PEqualNP.ResolutionCover.SliceComparator.CutWitnessSearch.descend_adjacent_drop' depends on axioms: [propext,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.CutWitnessSearch.unique_drop_threshold' depends on axioms: [propext,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.CutWitnessSearch.search_accepts' depends on axioms: [propext, Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.CutWitnessSearch.cmp_search' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.CutWitnessSearch.cmp_search_probe' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.OrderedWitnessCut.clearLayer_start' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.OrderedWitnessCut.clearLayer_finish' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.OrderedWitnessCut.clearLayer_drop_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.OrderedWitnessCut.clearLayer_cutoff_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.OrderedWitnessCut.search_accepts_ordered_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.OrderedWitnessCut.cmp_witness_of_ordered_cuts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.OrderedCutFromWitness.fromPicks_valid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.OrderedTwoUpdate.generators_nondecreasing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.OrderedTwoUpdate.run_block' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.OrderedTwoUpdate.schedule_step_two_updates' depends on axioms: [propext,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.OrderedTwoUpdate.schedule_safe' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.OrderedTwoUpdate.probe_forced' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.OrderedTwoUpdate.blockExit_forbidden' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
