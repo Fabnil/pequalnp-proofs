@@ -12,7 +12,7 @@ private theorem first_state_lt_last (positive : 0 < m) (depth : 0 < L) :
     m < railStateWeight m L := by
   simpa only [railStateWeight_zero] using railStateWeight_strict positive depth
 
-private theorem railWord_legal (G : LayeredCutGraph m L) (p : ℕ) (positive : 0 < m)
+theorem layerRailLegal_state (G : LayeredCutGraph m L) (p : ℕ) (positive : 0 < m)
     (i : Fin (L+1)) (z : LayeredWord m)
     (starts : i.val = 0 → G.start z = true) (finishes : i.val = L → G.finish z = true) :
     layerRailLegal G (layerRailWord p i z) := by
@@ -35,13 +35,10 @@ private theorem railWord_legal (G : LayeredCutGraph m L) (p : ℕ) (positive : 0
   · intro j edge
     exact False.elim (railEdgeWeight_ne_state positive edge.symm)
 
-/-- Every word from zero to an accepted first state admits the parity bit. -/
-theorem layerRail_prefix (G : LayeredCutGraph m L) (p : ℕ) (positive : 0 < m) (depth : 0 < L)
-    {x : LayeredWord m} (starts : G.start x = true) :
-    ParityReach (layerRailTarget (p:=p) G) (fun _ => false) (layerRailWord (L:=L) p 0 x) := by
-  apply parityReach_of_interval (fun j => Bool.false_le _)
-  intro X _ order
-  apply (onParity_layerRailTarget_iff G X).mpr
+/-- The entire prefix interval ending at an allowed first state is legal. -/
+theorem layerRailLegal_prefix (G : LayeredCutGraph m L) (p : ℕ) (positive : 0 < m) (depth : 0 < L)
+    {x : LayeredWord m} (starts : G.start x = true) {X : LayerRailWord m L p}
+    (order : X ≤ layerRailWord p 0 x) : layerRailLegal G X := by
   have base : hammingWeight (layerRailWord (L:=L) p 0 x) = m := by
     rw [layerRailWord_at_stateWeight]
     exact railStateWeight_zero m
@@ -49,7 +46,7 @@ theorem layerRail_prefix (G : LayeredCutGraph m L) (p : ℕ) (positive : 0 < m) 
   by_cases first : hammingWeight X = m
   · have equal := eq_of_le_of_hammingWeight_eq order (first.trans base.symm)
     rw [equal]
-    exact railWord_legal G p positive 0 x (fun _ => starts) (fun eq => by change 0 = L at eq; omega)
+    exact layerRailLegal_state G p positive 0 x (fun _ => starts) (fun eq => by change 0 = L at eq; omega)
   · have below : hammingWeight X < m := by omega
     refine ⟨by omega,?_,fun _ lower => by omega,?_⟩
     · have more := first_state_lt_last positive depth
@@ -60,28 +57,39 @@ theorem layerRail_prefix (G : LayeredCutGraph m L) (p : ℕ) (positive : 0 < m) 
       rw [railStateWeight_zero] at zero
       omega
 
-/-- Every word from an accepted last state to the top admits the parity bit. -/
-theorem layerRail_suffix (G : LayeredCutGraph m L) (p : ℕ) (positive : 0 < m) (depth : 0 < L)
-    {x : LayeredWord m} (finishes : G.finish x = true) :
-    ParityReach (layerRailTarget (p:=p) G) (layerRailWord p (Fin.last L) x) (fun _ => true) := by
-  apply parityReach_of_interval (fun j => Bool.le_true _)
-  intro X order _
-  apply (onParity_layerRailTarget_iff G X).mpr
+/-- Every word from zero to an accepted first state admits the parity bit. -/
+theorem layerRail_prefix (G : LayeredCutGraph m L) (p : ℕ) (positive : 0 < m) (depth : 0 < L)
+    {x : LayeredWord m} (starts : G.start x = true) :
+    ParityReach (layerRailTarget (p:=p) G) (fun _ => false) (layerRailWord (L:=L) p 0 x) :=
+  parityReach_of_interval (fun _ => Bool.false_le _) (fun X _ order =>
+    (onParity_layerRailTarget_iff G X).mpr (layerRailLegal_prefix G p positive depth starts order))
+
+/-- The entire suffix interval starting at an allowed last state is legal. -/
+theorem layerRailLegal_suffix (G : LayeredCutGraph m L) (p : ℕ) (positive : 0 < m) (depth : 0 < L)
+    {x : LayeredWord m} (finishes : G.finish x = true) {X : LayerRailWord m L p}
+    (order : layerRailWord p (Fin.last L) x ≤ X) : layerRailLegal G X := by
   have last : hammingWeight (layerRailWord p (Fin.last L) x) = railStateWeight m L :=
     layerRailWord_at_stateWeight p (Fin.last L) x
   have floor := last.symm.trans_le (hammingWeight_mono order)
   by_cases equalWeight : hammingWeight X = railStateWeight m L
   · have equal := eq_of_le_of_hammingWeight_eq order (last.trans equalWeight.symm)
     rw [← equal]
-    exact railWord_legal G p positive (Fin.last L) x (fun eq => by change L = 0 at eq; omega) (fun _ => finishes)
+    exact layerRailLegal_state G p positive (Fin.last L) x (fun eq => by change L = 0 at eq; omega) (fun _ => finishes)
   · have more := first_state_lt_last positive depth
     refine ⟨by omega,by omega,fun _ _ upper => by omega,?_⟩
     intro i edge
     have bound := railEdgeWeight_le_last (m:=m) i
     omega
 
+/-- Every word from an accepted last state to the top admits the parity bit. -/
+theorem layerRail_suffix (G : LayeredCutGraph m L) (p : ℕ) (positive : 0 < m) (depth : 0 < L)
+    {x : LayeredWord m} (finishes : G.finish x = true) :
+    ParityReach (layerRailTarget (p:=p) G) (layerRailWord p (Fin.last L) x) (fun _ => true) :=
+  parityReach_of_interval (fun _ => Bool.le_true _) (fun X order _ =>
+    (onParity_layerRailTarget_iff G X).mpr (layerRailLegal_suffix G p positive depth finishes order))
+
 /-- The union of the two comparable intervals through the bridge is legal. -/
-private theorem rail_between_legal (G : LayeredCutGraph m L) (p : ℕ) (positive : 0 < m)
+theorem layerRailLegal_between (G : LayeredCutGraph m L) (p : ℕ) (positive : 0 < m)
     (i : Fin L) {x y : LayeredWord m} (edge : G.edge i x y = true)
     (starts : i.val = 0 → G.start x = true) (finishes : i.val+1 = L → G.finish y = true)
     {X : LayerRailWord m L p}
@@ -164,10 +172,10 @@ theorem layerRail_edge (G : LayeredCutGraph m L) (p : ℕ) (positive : 0 < m) (i
   have right := layerBridgeWord_le_railWord p i x y
   have leftPath := parityReach_of_interval (f:=layerRailTarget G) left (fun X lo hi =>
     (onParity_layerRailTarget_iff G X).mpr
-      (rail_between_legal G p positive i edge starts finishes lo (hi.trans right) (Or.inl hi)))
+      (layerRailLegal_between G p positive i edge starts finishes lo (hi.trans right) (Or.inl hi)))
   have rightPath := parityReach_of_interval (f:=layerRailTarget G) right (fun X lo hi =>
     (onParity_layerRailTarget_iff G X).mpr
-      (rail_between_legal G p positive i edge starts finishes (left.trans lo) hi (Or.inr lo)))
+      (layerRailLegal_between G p positive i edge starts finishes (left.trans lo) hi (Or.inr lo)))
   exact leftPath.trans rightPath
 
 end PEqualNP.ResolutionCover.SliceComparator

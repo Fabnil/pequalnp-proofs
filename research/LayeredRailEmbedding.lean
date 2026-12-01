@@ -13,18 +13,28 @@ def graphCutOfLayerRail (G : LayeredCutGraph m L) (d : LayerRailWord m L p → B
   let bit := d (layerRailWord p i z)
   if i = 0 then G.start z && bit else if i = Fin.last L then !G.finish z || bit else bit
 
-theorem layeredGraphCut_of_criticalCut (positive : 0 < m) (depth : 0 < L)
-    (cut : CriticalCut (layerRailTarget G) d) : LayeredGraphCut G (graphCutOfLayerRail G d) := by
+/-- Read a critical cut at canonical states whenever the allowed graph
+edges and endpoint connections have parity paths. -/
+theorem layeredGraphCut_of_parityPaths (depth : 0 < L)
+    {f : LayerRailWord m L p → Bool} (cut : CriticalCut f d)
+    (initialPath : ∀ ⦃x⦄, G.start x = true →
+      ParityReach f (fun _ => false) (layerRailWord p 0 x))
+    (suffix : ∀ ⦃x⦄, G.finish x = true →
+      ParityReach f (layerRailWord p (Fin.last L) x) (fun _ => true))
+    (edgePath : ∀ (i : Fin L) ⦃x y⦄, G.edge i x y = true →
+      (i.val = 0 → G.start x = true) → (i.val+1 = L → G.finish y = true) →
+      ParityReach f (layerRailWord p i.castSucc x) (layerRailWord p i.succ y)) :
+    LayeredGraphCut G (graphCutOfLayerRail G d) := by
   constructor
   · intro x starts
-    have yes := cut.true_of_parity_prefix (layerRail_prefix G p positive depth starts)
+    have yes := cut.true_of_parity_prefix (initialPath starts)
     simp [graphCutOfLayerRail,starts,yes]
   · intro y finishes
     have endDistinct : (Fin.last L : Fin (L+1)) ≠ 0 := by
       intro same
       have impossible : L = 0 := congrArg Fin.val same
       omega
-    have no := cut.false_of_parity_suffix (layerRail_suffix G p positive depth finishes)
+    have no := cut.false_of_parity_suffix (suffix finishes)
     simp [graphCutOfLayerRail,endDistinct,finishes,no]
   · intro i x y edge
     have notEnd : i.castSucc ≠ Fin.last L := by
@@ -57,13 +67,20 @@ theorem layeredGraphCut_of_criticalCut (positive : 0 < m) (depth : 0 < L)
         apply Bool.eq_true_of_not_eq_false
         intro no
         exact notChecked ⟨Fin.ext last,no⟩
-      have path := layerRail_edge G p positive i edge early late
+      have path := edgePath i edge early late
       have rawTarget := Bool.le_iff_imp.mp (cut.le_of_parityReach path) rawYes
       by_cases atLast : i.succ = Fin.last L
       · unfold graphCutOfLayerRail
         rw [ite_eq_right notStart,ite_eq_left atLast,rawTarget]
         simp
       · simp [graphCutOfLayerRail,notStart,atLast,rawTarget]
+
+theorem layeredGraphCut_of_criticalCut (positive : 0 < m) (depth : 0 < L)
+    (cut : CriticalCut (layerRailTarget G) d) : LayeredGraphCut G (graphCutOfLayerRail G d) :=
+  layeredGraphCut_of_parityPaths depth cut
+    (fun _ starts => layerRail_prefix G p positive depth starts)
+    (fun _ finishes => layerRail_suffix G p positive depth finishes)
+    (fun i _ _ edge starts finishes => layerRail_edge G p positive i edge starts finishes)
 
 /-- The embedding preserves and reflects existence of a full path. -/
 theorem layerRail_no_path_iff (G : LayeredCutGraph m L) (positive : 0 < m) (depth : 0 < L) :
