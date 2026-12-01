@@ -1,0 +1,29 @@
+'PEqualNP.ResolutionCover.SliceComparator.CosetParityDistinguishing.selectedSum_mem_iff_even' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.CosetParityDistinguishing.mean_translate_selectedSum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.CosetParityDistinguishing.mean_translated_correlation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.CosetParityDistinguishing.exists_abs_translation_correlation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.LocalLinearPromise.outputs_eq_iff_existsUnique_traces' depends on axioms: [propext,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.LocalLinearPromise.Flow.pairing_boundary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.LocalLinearPromise.Flow.exists_boundary_of_vanishing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.LocalLinearPromise.Flow.exists_incidence_iff_even' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.LocalLinearPromise.Flow.exists_rawCoefficients_rows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.LocalLinearPromise.Flow.exists_rawCoefficients_of_represents' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
