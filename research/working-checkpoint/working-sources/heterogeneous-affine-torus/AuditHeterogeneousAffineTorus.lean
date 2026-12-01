@@ -1,0 +1,9 @@
+import AffineKraft
+import TorusMomentRank
+
+#print axioms PEqualNP.CircuitLowerBounds.AffineKraft.sum_clipped_mass_le
+#print axioms PEqualNP.CircuitLowerBounds.AffineKraft.abs_sum_le
+#print axioms PEqualNP.CircuitLowerBounds.AffineKraft.deep_mass_le
+#print axioms PEqualNP.CircuitLowerBounds.AffineKraft.shallow_card_le
+#print axioms PEqualNP.TorusApprox.support_of_vanishing_moments
+#print axioms PEqualNP.TorusApprox.integer_mass_of_vanishing_moments
