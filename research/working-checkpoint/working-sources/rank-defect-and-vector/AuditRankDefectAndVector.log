@@ -1,0 +1,19 @@
+'PEqualNP.ResolutionCover.RankDefectFibre.fibre_add_image_card' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.RankDefectFibre.fibre_le_of_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.RankDefectFibre.displacement_add_rank_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.OrderedIdleSlots.idle_slots_preserve_run' depends on axioms: [propext]
+'PEqualNP.ResolutionCover.SliceComparator.WeightedRetractionExchange.basisWeight_exchange' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.WeightedRetractionExchange.rpow_exchange_average_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.TrellisThresholdRounding.exists_sparse_threshold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.TrellisThresholdRounding.first_crossing' depends on axioms: [propext,
+ Quot.sound]

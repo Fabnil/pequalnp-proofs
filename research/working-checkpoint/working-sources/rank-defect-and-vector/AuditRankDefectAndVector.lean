@@ -1,0 +1,13 @@
+import RankDefectFibre
+import OrderedIdleSlots
+import WeightedRetractionExchange
+import TrellisThresholdRounding
+
+#print axioms PEqualNP.ResolutionCover.RankDefectFibre.fibre_add_image_card
+#print axioms PEqualNP.ResolutionCover.RankDefectFibre.fibre_le_of_rank
+#print axioms PEqualNP.ResolutionCover.RankDefectFibre.displacement_add_rank_le
+#print axioms PEqualNP.ResolutionCover.OrderedIdleSlots.idle_slots_preserve_run
+#print axioms PEqualNP.ResolutionCover.SliceComparator.WeightedRetractionExchange.basisWeight_exchange
+#print axioms PEqualNP.ResolutionCover.SliceComparator.WeightedRetractionExchange.rpow_exchange_average_le
+#print axioms PEqualNP.ResolutionCover.SliceComparator.TrellisThresholdRounding.exists_sparse_threshold
+#print axioms PEqualNP.ResolutionCover.SliceComparator.TrellisThresholdRounding.first_crossing
