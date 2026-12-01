@@ -1,0 +1,46 @@
+# Exact recoding of affine-cell gates
+
+An affine-cell gate takes the indicator of an intersection of affine equalities, or the complement of that indicator. In the binary case this includes every AND or OR of affine literals, of any width. Over modulus six it includes conjunctions of singleton congruences and disjunctions of negated singleton congruences. Let these gates form the lowest Boolean layer of a circuit with any upper depth and arbitrary sharing. The entire circuit can be recoded by replacing each underlying system by a different basis for its normal space. This need only preserve the functions of the gates, and can discard the original affine literals.
+
+Work first over \(\mathbb F_p\). For each distinct normal space \(W_i\le\mathbb F_p^N\), choose one basis for every cell with that space, even when the cells have different offsets. If a system is inconsistent it is constant. Otherwise its prescribed readings define a linear functional on \(W_i\), which gives the new right hand sides. The equivalent basis system holds on the same full field inputs, hence also on all Boolean inputs. Each upper gate and every use of a cell gate is unchanged. The number of new affine ports is at most \(\sum_i\dim W_i\), plus the unchanged anchor ports. Each cell uses at most its original number of literal occurrences. Thus the upper AND/OR depth is unchanged and the total gate count is polynomial in the old size and raw dimension, with at most a factor \(N\) on the number of new ports per distinct cell space. The old circuit's sharing of cell and higher gates is preserved.
+
+## A rank-profile criterion
+
+Write \(d_i=\dim W_i\), omitting zero-dimensional spaces, and choose independent uniform ordered bases of the \(W_i\). For a fixed nonzero combination of prospective ports, let \(J\) be the set of new spaces it uses, and let \(a\) be the contribution of any fixed anchor ports it uses. Each \(i\in J\) independently contributes a uniform nonzero vector in \(W_i\), because a uniform change of basis sends any nonzero coefficient vector to a uniform nonzero vector. The probability that the combination sums to zero is at most
+\[
+ 1_{-a\in \sum_{i\in J}W_i}\,p^{-\dim(\sum_{i\in J}W_i)}
+       \prod_{i\in J}(1-p^{-d_i})^{-1}.
+\tag{1}
+\]
+Without the nonzero conditioning, addition of independent uniform vectors has the uniform law on the sum space. Conditioning costs at most the displayed product. A direct-sum family \(J\) has probability zero when its sum is disjoint from the anchor span, including the case with no anchors. Suppose the anchor dictionary by itself has no nonzero combination of weight at most \(K\) that sums to zero. Summing (1) over all nonzero coefficient vectors of total weight at most \(K\) that involve new ports gives a sufficient condition for a joint choice of bases with no such relation. The sum can be organized by \(J\) and local weights, with \(\binom{d_i}{a_i}(p-1)^{a_i}\) choices of a coefficient vector of weight \(a_i\) in block \(i\).
+
+For a target Hamming weight below \(w\), replace the indicator in (1) by \(|(a+\sum_{i\in J}W_i)\cap B_w|\), where \(B_w=\{v:\operatorname{wt}(v)<w\}\). The same calculation bounds the chance of a low-weight sum. As a simpler sufficient condition, condition on all contributions except one new group. If the smallest new rank is \(d\), the probability is at most \(|B_w|/(p^d-1)\). With \(M\) total prospective ports there are at most \((1+(p-1)M)^K\) combinations of weight at most \(K\). For rank sufficiently large this gives exact recoding while leaving any already valid anchor dictionary intact.
+
+## An overlap-code criterion
+
+The required rank need not grow with the number of gates. Let \(U\) be the anchor span and put
+\[
+ R_i=W_i\cap\left(U+\sum_{j\ne i}W_j\right).
+\]
+Suppose a linear code of length \(d_i\), dimension \(\dim R_i\), and minimum weight \(D_i\) is given. Choose a basis isomorphism so that the coordinate representation of \(R_i\) is that code. This can be done by extending any two matched bases of the subspaces to bases of the whole spaces. A relation involving new groups \(J\) contributes a nonzero vector of \(R_i\) from each \(i\in J\), since every other contribution lies in the sum defining \(R_i\). The relation therefore uses at least \(\sum_{i\in J}D_i\) new ports. If \(R_i=0\), no relation can use that group. In particular \(D_i>K\) for every nonzero \(R_i\) suffices, subject to the anchor-only condition. More sharply, it suffices for \(\sum_{i\in J}D_i>K\) for every \(J\) that admits nonzero contributions \(u_i\in W_i\) with \(\sum_i u_i\in U\). A constant-rate overlap subspace can therefore be hidden at weight proportional to the individual gate rank when suitable codes are supplied.
+
+There is a local criterion for attaining physical Hamming distance \(w\), useful for ternary probes. Set \(D_i^{\mathrm{bad}}=W_i\cap(U+\sum_{j\ne i}W_j+B_w)\). Choose the basis of \(W_i\) so that no nonzero coefficient word of weight at most \(K\) represents a member of \(D_i^{\mathrm{bad}}\). It suffices that
+\[
+ \frac{|D_i^{\mathrm{bad}}\setminus\{0\}|}{p^{d_i}-1}
+    \sum_{j=1}^{\min(K,d_i)}\binom{d_i}{j}(p-1)^j<1
+\]
+for each \(i\), by the expected number of bad words in a single uniform basis. These basis choices are separate, since their bad sets use spans and do not depend on the chosen bases elsewhere. If a short global combination had final weight below \(w\), each participating new group's contribution would be in its bad set. This proves the global property provided anchor-only short combinations already satisfy it.
+
+## An explicit low-rank example
+
+Fix \(d\ge2\) and take three rank-\(d\) spaces \(W_i=\langle a_i\rangle\oplus P_i\), where \(a_1,a_2\) are independent and \(a_3=a_1+a_2\). Let the private wings \(P_i\) have dimension \(d-1\) and be in direct sum with one another and with the span of \(a_1,a_2\). The spaces have pairwise intersection zero, and their sum has rank \(3d-1\). Their bases cannot all be drawn from one independent dictionary. With the natural bases that include \(a_i\), there is a relation of length three.
+
+For each \(i\) choose instead the basis \(p_{i,1},\ldots,p_{i,d-1},a_i-\sum_{j=1}^{d-1}p_{i,j}\), where the \(p_{i,j}\) form a basis of \(P_i\). The vector \(a_i\) is the sum of all \(d\) basis vectors. Any relation must use all three groups, and within each its contribution is a nonzero multiple of \(a_i\). The union of the bases has minimum relation length exactly \(3d\). Independent copies retain this minimum and can support any number of cell gates using the same spaces and different right hand sides. Taking \(K=3d-1\), the simple large-rank union bound does not certify these gates. For comparison, a random basis on even one three-space gadget achieves this girth only if each \(a_i\) has a full-support representation, which need not occur.
+
+The construction can keep all raw Boolean input bits as extra ports. Embed the abstract binary normal space linearly into raw coordinates using a binary linear code of distance greater than \(K\). A nonzero sum of new probes then cannot be canceled by at most \(K\) raw bits. A zero sum of new probes still requires at least \(3d\) new ports. Constant-rate, constant-distance codes from the concatenated construction suffice for \(d=o(N)\) on raw dimension \(N\), with the number of gadgets chosen to fit the code dimension. [Concatenated code construction](https://people.csail.mit.edu/madhu/FT04/scribe/lect10.pdf)
+
+## CRT and the circuit scope
+
+For a singleton system over \(\mathbb Z_6\), split its affine equations into systems over \(\mathbb F_2\) and \(\mathbb F_3\), and recode each system by the same method. The output remains exactly the conjunction of the new equations. Their complements form an OR gate with no extra depth. If the ranks differ, use binary and ternary symbols as separate ports, both available as tests modulo six. A character with nonzero ternary part is small when the combined ternary coefficient has high physical Hamming weight, and a character with zero ternary part cancels when its binary combination is nonzero. Thus the coded-moment argument applies to the product of the binary and ternary symbol spaces. If the ranks agree, pair the bases and their right hand sides by CRT to give that many genuinely mixed probes. The three-space example applies over \(\mathbb F_3\) as well. Embedding its ternary normal span in a linear code of large distance gives the physical weight condition for every nonzero sum of ternary normals.
+
+The recoding concerns affine cells and their complements. An arbitrary modular membership clause can have a failure set that is a union of cells, so a basis of its full probe span need not preserve the gate as one conjunction. The quantitative hypotheses are also structural. For example, high-rank cells already have exponentially small ambient mass under uniform raw bits, since a set of independent pivot coordinates allows at most one Boolean pivot assignment per setting of the others. The exact recoding still preserves their outputs on every point and accepts arbitrary upper gate reuse. The criteria in this note concern normal spaces that admit suitable new bases, rather than a uniform elimination of relations in every circuit.
