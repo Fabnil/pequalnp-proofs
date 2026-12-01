@@ -1,0 +1,78 @@
+'PEqualNP.ResolutionCover.SliceComparator.criticalCut_extends_marks_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.cutWithoutSuffix_criticalCut' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.criticalCut_bounds_extreme' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.eq_of_parityReach_of_weight_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.criticalCut_extends_layer_marks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.CutQueryTree.eval_eq_iff_reads' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.CutQueryTree.length_le_depth' depends on axioms: [propext, Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.CutQueryTree.transcript_count_le' depends on axioms: [propext, Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.CutQueryTree.forced_iff_conflict_transcripts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.CutQueryTree.monotone_forced_true_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.CutQueryTree.monotone_forced_false_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.stable_cut_readout_support_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.CriticalPair.neutralProbe_data_oneHot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.CriticalPair.neutralProbe_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.CriticalPair.neutralProbe_ne_pivotWord' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.CriticalPair.neutralProbe_onParity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.CriticalPair.no_parity_at_lower_below_neutralProbe' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.CriticalPair.no_parity_at_upper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.CriticalPair.neutralProbe_no_prefix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.CriticalPair.neutralProbe_no_suffix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.CriticalPair.dataBitProbe_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.CriticalPair.witnessless_pivot_has_middle_cut' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.CriticalPair.all_middle_readouts_true_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.cmp_parametricResolutionTape' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.cmp_weightStock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.cb_parametricParityCut' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.promisedThirdTriple_of_parametricResolutionTape' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.promisedThirdTriple_of_parametricParity_refutation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
