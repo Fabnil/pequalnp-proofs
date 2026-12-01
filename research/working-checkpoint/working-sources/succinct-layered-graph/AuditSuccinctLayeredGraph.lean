@@ -1,0 +1,45 @@
+import LayeredRailTriple
+import ParityLayerGraphCircuits
+import LayeredImageBridge
+
+#print axioms PEqualNP.ResolutionCover.SliceComparator.layeredGraphCut_exists_iff
+#print axioms PEqualNP.ResolutionCover.SliceComparator.layerRailWord_weight
+#print axioms PEqualNP.ResolutionCover.SliceComparator.layerBridgeWord_weight
+#print axioms PEqualNP.ResolutionCover.SliceComparator.layerRailWord_le_bridge
+#print axioms PEqualNP.ResolutionCover.SliceComparator.layerBridgeWord_le_railWord
+#print axioms PEqualNP.ResolutionCover.SliceComparator.layerOneHot_of_between
+#print axioms PEqualNP.ResolutionCover.SliceComparator.layerDecode_eq_of_le
+#print axioms PEqualNP.ResolutionCover.SliceComparator.railBankLive_at_edge
+#print axioms PEqualNP.ResolutionCover.SliceComparator.railEdgeWeight_index_of_between
+#print axioms PEqualNP.ResolutionCover.SliceComparator.railActiveBank_live
+#print axioms PEqualNP.ResolutionCover.SliceComparator.railActiveBank_at_state
+#print axioms PEqualNP.ResolutionCover.SliceComparator.railActiveBank_next
+#print axioms PEqualNP.ResolutionCover.SliceComparator.onParity_layerRailTarget_iff
+#print axioms PEqualNP.ResolutionCover.SliceComparator.layerRailTarget_bottom
+#print axioms PEqualNP.ResolutionCover.SliceComparator.layerRail_prefix
+#print axioms PEqualNP.ResolutionCover.SliceComparator.layerRail_suffix
+#print axioms PEqualNP.ResolutionCover.SliceComparator.layerRail_edge
+#print axioms PEqualNP.ResolutionCover.SliceComparator.criticalCut_of_layeredGraphCut
+#print axioms PEqualNP.ResolutionCover.SliceComparator.layeredGraphCut_of_criticalCut
+#print axioms PEqualNP.ResolutionCover.SliceComparator.layerRail_no_path_iff
+#print axioms PEqualNP.ResolutionCover.SliceComparator.exists_layerRail_critical_padding
+#print axioms PEqualNP.ResolutionCover.SliceComparator.cb_layerOneHot
+#print axioms PEqualNP.ResolutionCover.SliceComparator.cb_layerRailTarget
+#print axioms PEqualNP.ResolutionCover.SliceComparator.cb_layerRailCut
+#print axioms PEqualNP.ResolutionCover.SliceComparator.cmp_layerRailWord
+#print axioms PEqualNP.ResolutionCover.SliceComparator.cb_graphCutOfLayerRail
+#print axioms PEqualNP.ResolutionCover.SliceComparator.layerRailTriple_of_layeredGraphCut
+#print axioms PEqualNP.ResolutionCover.SliceComparator.layeredGraphCut_of_layerRailTriple
+#print axioms PEqualNP.ResolutionCover.SliceComparator.parityLayerGraphCut_of_criticalCut
+#print axioms PEqualNP.ResolutionCover.SliceComparator.criticalCut_of_parityLayerGraphCut
+#print axioms PEqualNP.ResolutionCover.SliceComparator.parityLayerGraph_no_path_iff
+#print axioms PEqualNP.ResolutionCover.SliceComparator.cb_criticalCut_of_parityLayerGraphCut
+#print axioms PEqualNP.ResolutionCover.SliceComparator.parityLayerGraph_edge_true_iff
+#print axioms PEqualNP.ResolutionCover.SliceComparator.cb_parityLayerGraph_start
+#print axioms PEqualNP.ResolutionCover.SliceComparator.cb_parityLayerGraph_finish
+#print axioms PEqualNP.ResolutionCover.SliceComparator.cb_parityLayerGraph_edge
+#print axioms PEqualNP.ResolutionCover.SliceComparator.LayeredImageBridge.noFullPath_of_separated
+#print axioms PEqualNP.ResolutionCover.SliceComparator.LayeredImageBridge.layerSeparator_correct
+#print axioms PEqualNP.ResolutionCover.SliceComparator.LayeredImageBridge.cut_accepts_F
+#print axioms PEqualNP.ResolutionCover.SliceComparator.LayeredImageBridge.cut_rejects_H
+#print axioms PEqualNP.ResolutionCover.SliceComparator.LayeredImageBridge.cut_bridge
