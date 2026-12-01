@@ -1,0 +1,15 @@
+import GuardedPeriodicCut
+import SharedTimeThresholds
+import SerialAcceptingPath
+
+#print axioms PEqualNP.ResolutionCover.SliceComparator.GuardedPeriodicCut.iterate_eq_conjunction
+#print axioms PEqualNP.ResolutionCover.SliceComparator.GuardedPeriodicCut.reverseLabel_mono
+#print axioms PEqualNP.ResolutionCover.SliceComparator.GuardedPeriodicCut.backwardCut_eq_reverseLabel
+#print axioms PEqualNP.ResolutionCover.SliceComparator.GuardedPeriodicCut.cut_le_reverseLabel
+#print axioms PEqualNP.ResolutionCover.SliceComparator.GuardedPeriodicCut.backwardCut_eq_bounded_rows
+#print axioms PEqualNP.ResolutionCover.SliceComparator.GuardedPeriodicCut.card_minimalTrue_le_rows
+#print axioms PEqualNP.ResolutionCover.SliceComparator.SharedTimeThresholds.cmp_compareAll
+#print axioms PEqualNP.GlobalSchaeferTime.SerialTest.acceptsPath_iff
+#print axioms PEqualNP.GlobalSchaeferTime.SerialTest.seedAt_mod_two_pow
+#print axioms PEqualNP.GlobalSchaeferTime.SerialTest.eval_iff_accepting_clock
+#print axioms PEqualNP.GlobalSchaeferTime.SerialTest.eval_iff_clock_seed_tests

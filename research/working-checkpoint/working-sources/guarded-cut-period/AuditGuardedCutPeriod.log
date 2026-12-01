@@ -1,0 +1,27 @@
+'PEqualNP.ResolutionCover.SliceComparator.GuardedPeriodicCut.iterate_eq_conjunction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.GuardedPeriodicCut.reverseLabel_mono' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.GuardedPeriodicCut.backwardCut_eq_reverseLabel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.GuardedPeriodicCut.cut_le_reverseLabel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.GuardedPeriodicCut.backwardCut_eq_bounded_rows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.GuardedPeriodicCut.card_minimalTrue_le_rows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.SharedTimeThresholds.cmp_compareAll' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.GlobalSchaeferTime.SerialTest.acceptsPath_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.GlobalSchaeferTime.SerialTest.seedAt_mod_two_pow' depends on axioms: [propext, Quot.sound]
+'PEqualNP.GlobalSchaeferTime.SerialTest.eval_iff_accepting_clock' depends on axioms: [propext, Quot.sound]
+'PEqualNP.GlobalSchaeferTime.SerialTest.eval_iff_clock_seed_tests' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

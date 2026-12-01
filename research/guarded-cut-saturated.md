@@ -1,0 +1,54 @@
+# Residue constraints for a full-period Horn cut
+
+In the [single-guard model](guarded-cut-period.md), let \(B=7n^2\) be the transient bound and \(P\) be the least common multiple of the relevant component cyclicities. A remaining time of at least \(B+P\) includes every early length and a full period of late lengths. At these layers the exact backward predicate has a polynomial monotone circuit whenever each component cyclicity is one or a prime power. More generally the circuit depends on the treewidth of the prime scopes of explicit modular constraints. Two distinct prime factors per cyclicity already suffice for NP-hardness at a fixed full-period layer.
+
+## Computing the modular constraints
+
+For each dependency vertex \(v\), there is a polynomial-size list \(\mathcal L_v\) of pairs \((d,r)\) with \(d\le n\), \(d\mid P\), and \(0\le r<d\) such that
+\[
+t\ge B\quad\Longrightarrow\quad
+\bigl(v\in R_t(e)\ \Longleftrightarrow\
+  \exists(d,r)\in\mathcal L_v,\ t\equiv r\bmod d\bigr).
+\]
+A modulus can be taken to be one of the component cyclicities. For each cyclic component \(C\) and \(0\le b<d_C\), let \(S_{C,b}\) be the set of endpoints of walks from the root which visit \(C\) and whose lengths are congruent to \(b\) modulo \(d_C\). Compute these sets by reachability in a graph with states consisting of an original vertex, the current residue modulo \(d_C\), and a bit recording whether the walk has visited \(C\). This graph has \(2nd_C\) vertices. Take \(\mathcal L_v\) to consist of the pairs \((d_C,b)\) for which \(v\in S_{C,b}\).
+
+For \(t\ge B\), a length-\(t\) walk visits a cyclic component, so its endpoint is in one of the indicated sets. In the other direction, take a witnessing walk to \(v\) through \(u\in C\). Shorten its prefix to \(u\) and suffix from \(u\) separately while preserving their residues modulo \(d_C\). A shortest path in the residue graph without the visitation bit has length at most \(nd_C-1\) for each part. Their combined length is congruent to \(t\) and is at most \(2nd_C-2\). The remaining length is a multiple of \(d_C\) of size at least \(4n^2\). Insert a closed walk of that length at \(u\), using the closed-walk generation lemma in the [transient proof](guarded-cut-period.md). This constructs a length-\(t\) walk to \(v\). It also gives the representation with threshold \(6n^2\).
+
+One can share all the state tests across the late constraints. The state test for a component and residue is \(\bigwedge_{v\in S_{C,b}} x_v\). There are \(\sum_C d_C\le n\) such tests, so they use \(O(n^2)\) monotone gates in total.
+
+## Compiling the existence of a late deleted edge
+
+Factor \(P\) and write \(q_p=p^{a_p}\) for its maximal power of each prime \(p\). Each \(q_p\le n\) since it occurs in some cyclicity. Factorization here can be done on the individual cyclicities, all at most \(n\). By the Chinese remainder theorem, ranging over any \(P\) consecutive times is equivalent to choosing independently one value \(z_p\in\{0,\ldots,q_p-1\}\) for each prime. For each \((d,r)\in\mathcal L_v\), impose the constraint
+\[
+(t\bmod d\ne r)\ \lor\ x_v.
+\]
+Its clock portion depends only on the primes dividing \(d\), and its state portion is the same input wire \(x_v\) wherever it occurs. If the constant-zero dependency vertex is used, substitute zero for its corresponding state wire. All these constraints hold at a time exactly when every reachable dependency bit is one. Thus some late root-one event exists exactly when the constraints are satisfiable over the \(z_p\). This uses an entire period above \(B\). Take the OR with the first \(B\) explicit length tests to obtain the full-period backward label.
+
+Form the primal graph on the primes by making the prime scope of each constraint a clique. Given a tree decomposition of width \(w\), use a Boolean dynamic program on its bags to build a monotone circuit. Assign each constraint to a bag containing its scope. For each assignment to a bag, its local constraint factor is either the constant one or the wire \(x_v\). Combine these factors with the child tables by AND. When forgetting variables across a separator, group the entries by their values on the separator and take OR within each group. Every assignment entry is used in one such OR for its parent. The gate count for the late predicate is at most a constant times the number of bags plus constraints, multiplied by \(n^{w+1}\). The early tests have polynomial size independently of the treewidth.
+
+When every cyclicity is one or a prime power, every gcd \(d\) is also one or a prime power. The constraints then have at most one prime variable. The late predicate is the conjunction of the empty-scope factors and, for each prime, a disjunction over its at most \(n\) values of the factors on that value. This is polynomial and requires no tree decomposition input. The argument permits a superpolynomial \(P\).
+
+## Two primes suffice for hardness
+
+Fix a vertex count \(a\) and distinct primes \(p_1,\ldots,p_a>3\) of polynomial size. The input bits \(b_{ij}\) give edge absence for an \(a\)-vertex graph. A time \(t\) proposes the colors \((t-1)\bmod p_i\). For each vertex, use a bit track of period \(p_i\) whose designated bit is one exactly when its proposed color lies in \(\{0,1,2\}\). For each pair use a track of period \(p_ip_j\). Its designated bit is zero for invalid colors, one for distinct valid colors, and a copy of \(b_{ij}\) for equal valid colors. All designated bits are zero at \(t=0\). The entire track initialization uses just copies of input bits and constants. Give the tracks a balanced AND pipeline and block an edge just when the old root is one. The graph of the update again has a stationary Horn 3-CNF description with one deleting unit. Each cyclic dependency component is a track, a preserved input wire, or a constant vertex. Its cyclicity has at most two distinct prime factors.
+
+Let \(P=\prod_i p_i\) and choose the horizon so layer one has at least \(B+P\) remaining steps. Take the last layer to forbid every state. At layer zero require correct track initialization, zero pipeline, the retained absence bits, and a proper coloring in designated witness bits. Erase the witness bits in the first update. Because the leaves were all zero at time zero, the pipeline remains zero at layer one. A proper coloring guarantees a later blocked edge by the Chinese remainder theorem, so the instance is safe. The layer-one state template given by rotating all initialized tracks, retaining the absence bits and pinning the other bits to zero is available by wiring alone. For a colorable graph the template is reached from a designated start. Otherwise the template has a full suffix to the forbidden last layer. Every coherent cut computed at this fixed layer on the template therefore decides 3-colorability. The description is uniformly polynomial in \(a\), with a binary horizon. [Garey, Johnson and Stockmeyer, Theorem 2.1](https://www.math.ucdavis.edu/~deloera/MISC/LA-BIBLIO/trunk/JohnsonDavid2.pdf#page=7)
+
+Thus polynomial-size unrestricted cut circuits in this two-prime class would imply \(\mathsf{NP}\subseteq\mathsf{P/poly}\), and a polynomial-time compiler would imply \(\mathsf P=\mathsf{NP}\). The one-prime upper concerns exact labels on layers with at least \(B+P\) remaining steps. For an arbitrary intermediate time the condition \(t<\tau\) imposes a further relation on the residues and need not have the same prime scopes.
+
+## An ordinary circuit bound for all remaining times
+
+The CRT equations also improve the ordinary circuit size at a variable cutoff. Use the [prime grouping for the full-period bound](guarded-cut-negations.md). Let \(R\mid P\) be the product of the shared prime powers, with \(\log R=O((n\log(n+2))^{1/3})\). Every modulus \(d_C\) then divides \(R\) or involves just one prime outside \(R\). Split the external prime powers into two coprime groups of products \(P_1,P_2\), so \(P=RP_1P_2\). Put each power, at most \(n\), into the group with smaller current product. Their final ratio is at most \(n\), since an insertion either decreases the ratio or reverses it by a factor at most \(n\). Consequently \(P_1+P_2\le 2\sqrt{nP/R}\). An empty group has product one and its sole residue is zero.
+
+For the late part, put \(t=B+k\) and \(s=\min\{P,\max\{0,\tau-B\}\}\). The allowed values of \(k\) are exactly \(0\le k<s\) after reducing modulo \(P\). Clipping the binary clock costs \(O(h+\log(B+P+1))\) ordinary gates. The first \(B\) lengths can be handled directly by the earlier monotone tests. Enumerate each shared residue \(c=k\bmod R\). At this fixed \(c\), the grouped constraints are a flag depending only on \(c\) and the state, a predicate \(U_c(a,x)\) for \(a=k\bmod P_1\), and a predicate \(V_c(b,x)\) for \(b=k\bmod P_2\). They use the original tests at \(t=B+k\), so the phase shift by \(B\) is included in all the residue lookups. For fixed \(c,a,b\), each clock residue of a constraint is a constant. The predicates cost a polynomial in \(n\) per residue using the shared tests.
+
+Let \(\gamma(c),\alpha(a),\beta(b)\in[0,P)\) be the three CRT contributions, so \(k=(\gamma(c)+\alpha(a)+\beta(b))\bmod P\). Sort the \(\beta\) values once. For each \(c\), scan this list backwards and store at every position an existence bit and the smallest \(\beta\) in that suffix with \(V_c(b,x)=1\). At each position, select its constant \(\beta\) when its current \(V_c\) is true and the next suffix value otherwise. The existence bit is an OR, and the selection uses \(O(\log(P+1))\) ordinary gates. The whole list costs \(O(P_2\log(P+1))\) gates besides the \(V_c\) evaluations.
+
+For each \(a\), set \(A=(\gamma(c)+\alpha(a))\bmod P\). The first position with \(\beta\ge P-A\) is a fixed index and can be found at compile time. If an allowed \(\beta\) exists in this suffix, the smallest shifted residue uses its smallest \(\beta\), since every wrapped value lies below every unwrapped value. Otherwise it uses the smallest allowed \(\beta\) in the entire list. If no allowed \(\beta\) exists, reject this choice of \(a\). This chooses between two fixed suffix outputs, adds the constant shift modulo \(P\), and compares the resulting residue with \(s\), at cost \(O(\log(P+1))\) per \(a\). Conjoin \(U_c(a,x)\), take the OR over \(a\), include the shared flag, and take the OR over \(c\). The construction works also for \(P=1\), with zero CRT contributions and a one-bit clipped clock.
+
+The ordinary size bound is therefore
+\[
+O(h)+\operatorname{poly}(n)\,R(P_1+P_2)
+ \ \le\ O(h)+\operatorname{poly}(n)\sqrt{RP}.
+\]
+In the single-guard model this is \(O(h)+\exp((\tfrac12+o(1))\sqrt{m\log m})\), by Landau's bound on \(P\) and the bound on \(R\). The compiler takes time polynomial in the input length and this size bound. The binary suffix selections use ordinary gates, including NOT. The fully saturated slice retains the earlier monotone bounds.
