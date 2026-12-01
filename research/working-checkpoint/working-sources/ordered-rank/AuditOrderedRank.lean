@@ -1,0 +1,25 @@
+import OrderedSmallGenerators
+import OrderedRankEnvelope
+import OrderedSuffixRankCut
+import OrderedReplayProbe
+
+#print axioms PEqualNP.ResolutionCover.OrderedSmallGenerators.generators_order
+#print axioms PEqualNP.ResolutionCover.OrderedSmallGenerators.macros
+#print axioms PEqualNP.ResolutionCover.OrderedSmallGenerators.front_forced_bit
+#print axioms PEqualNP.ResolutionCover.OrderedSmallGenerators.back_forced_bit
+#print axioms PEqualNP.ResolutionCover.OrderedSmallGenerators.whole_block_safe
+#print axioms PEqualNP.ResolutionCover.OrderedSmallGenerators.Three.front_forced_bit
+#print axioms PEqualNP.ResolutionCover.OrderedSmallGenerators.Three.back_forced_bit
+#print axioms PEqualNP.ResolutionCover.OrderedSmallGenerators.Three.whole_block_safe
+#print axioms PEqualNP.ResolutionCover.OrderedRankEnvelope.exists_omitted
+#print axioms PEqualNP.ResolutionCover.OrderedRankEnvelope.monotone_reducedStep
+#print axioms PEqualNP.ResolutionCover.OrderedRankEnvelope.Word.decode_reduced
+#print axioms PEqualNP.ResolutionCover.OrderedRankEnvelope.Word.reachable_card_eq
+#print axioms PEqualNP.ResolutionCover.SliceComparator.OrderedSuffixRankCut.suffix_rank_large_of_forbidden
+#print axioms PEqualNP.ResolutionCover.SliceComparator.OrderedSuffixRankCut.suffixCut_valid
+#print axioms PEqualNP.ResolutionCover.SliceComparator.OrderedSuffixRankCut.interval_rank_ge_suffix_rank
+#print axioms PEqualNP.ResolutionCover.SliceComparator.OrderedSuffixRankCut.suffixImage_mono
+#print axioms PEqualNP.ResolutionCover.OrderedReplayProbe.backwardCut_valid
+#print axioms PEqualNP.ResolutionCover.OrderedReplayProbe.schedule_ordered
+#print axioms PEqualNP.ResolutionCover.OrderedReplayProbe.schedule_forced
+#print axioms PEqualNP.ResolutionCover.OrderedReplayProbe.four_state_replay_safe_forced

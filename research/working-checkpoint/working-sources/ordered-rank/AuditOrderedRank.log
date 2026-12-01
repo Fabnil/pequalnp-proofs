@@ -1,0 +1,38 @@
+'PEqualNP.ResolutionCover.OrderedSmallGenerators.generators_order' depends on axioms: [propext]
+'PEqualNP.ResolutionCover.OrderedSmallGenerators.macros' depends on axioms: [propext]
+'PEqualNP.ResolutionCover.OrderedSmallGenerators.front_forced_bit' depends on axioms: [propext, Quot.sound]
+'PEqualNP.ResolutionCover.OrderedSmallGenerators.back_forced_bit' depends on axioms: [propext, Quot.sound]
+'PEqualNP.ResolutionCover.OrderedSmallGenerators.whole_block_safe' depends on axioms: [propext, Quot.sound]
+'PEqualNP.ResolutionCover.OrderedSmallGenerators.Three.front_forced_bit' depends on axioms: [propext, Quot.sound]
+'PEqualNP.ResolutionCover.OrderedSmallGenerators.Three.back_forced_bit' depends on axioms: [propext, Quot.sound]
+'PEqualNP.ResolutionCover.OrderedSmallGenerators.Three.whole_block_safe' depends on axioms: [propext, Quot.sound]
+'PEqualNP.ResolutionCover.OrderedRankEnvelope.exists_omitted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.OrderedRankEnvelope.monotone_reducedStep' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.OrderedRankEnvelope.Word.decode_reduced' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.OrderedRankEnvelope.Word.reachable_card_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.OrderedSuffixRankCut.suffix_rank_large_of_forbidden' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.OrderedSuffixRankCut.suffixCut_valid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.OrderedSuffixRankCut.interval_rank_ge_suffix_rank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.OrderedSuffixRankCut.suffixImage_mono' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.OrderedReplayProbe.backwardCut_valid' depends on axioms: [propext]
+'PEqualNP.ResolutionCover.OrderedReplayProbe.schedule_ordered' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.OrderedReplayProbe.schedule_forced' depends on axioms: [propext, Quot.sound]
+'PEqualNP.ResolutionCover.OrderedReplayProbe.four_state_replay_safe_forced' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
