@@ -1,0 +1,79 @@
+'PEqualNP.ProofComplexity.PathInterpolation.Trace.adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ProofComplexity.PathInterpolation.Trace.label_congr' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ProofComplexity.PathInterpolation.Tape.labelAt_eq_def' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ProofComplexity.PathInterpolation.Tape.adjacent_output' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ProofComplexity.PathInterpolation.Tape.projection_card_le_of_block_width' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ProofComplexity.PathInterpolation.Tape.labelAt_congrOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ProofComplexity.PathInterpolation.Tape.labelAt_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ProofComplexity.PathInterpolation.Tape.not_labelAt_of_suffix_empty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ProofComplexity.PathInterpolation.exists_trace_of_derivation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ProofComplexity.PathInterpolation.exists_tape_of_refutation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.cmp_gateTape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.cmp_of_gateTape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.parityLayerCut_valid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.cb_parityLayerCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.promisedThirdTriple_of_criticalCut' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.promisedThirdTriple_of_parityLayerCircuits' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.calibratedTripleRank_spec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.calibratedTripleCut_valid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.cb_calibratedTripleCut' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.calibratedTripleCut_of_uniform_third' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.criticalCut_of_odd_true_top' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.exists_criticalCut_of_calibrated_uniform_third' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.criticalCut_of_promisedThirdTriple_total' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.promisedThirdTriple_total_iff_criticalCut' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.resolutionLabelLayers_spec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.criticalCut_of_resolutionTape' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.cb_resolutionLabelLayers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.promisedThirdTriple_of_resolutionTape' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.promisedThirdTriple_of_parityPath_refutation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

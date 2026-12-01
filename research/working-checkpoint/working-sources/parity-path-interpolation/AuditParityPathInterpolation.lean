@@ -1,0 +1,32 @@
+import ParityCutEquivalence
+import ParityPathResolution
+
+#print axioms PEqualNP.ProofComplexity.PathInterpolation.Trace.adjacent
+#print axioms PEqualNP.ProofComplexity.PathInterpolation.Trace.label_congr
+#print axioms PEqualNP.ProofComplexity.PathInterpolation.Tape.labelAt_eq_def
+#print axioms PEqualNP.ProofComplexity.PathInterpolation.Tape.adjacent_output
+#print axioms PEqualNP.ProofComplexity.PathInterpolation.Tape.projection_card_le_of_block_width
+#print axioms PEqualNP.ProofComplexity.PathInterpolation.Tape.labelAt_congrOn
+#print axioms PEqualNP.ProofComplexity.PathInterpolation.Tape.labelAt_zero
+#print axioms PEqualNP.ProofComplexity.PathInterpolation.Tape.not_labelAt_of_suffix_empty
+#print axioms PEqualNP.ProofComplexity.PathInterpolation.exists_trace_of_derivation
+#print axioms PEqualNP.ProofComplexity.PathInterpolation.exists_tape_of_refutation
+#print axioms PEqualNP.ResolutionCover.SliceComparator.cmp_gateTape
+#print axioms PEqualNP.ResolutionCover.SliceComparator.cmp_of_gateTape
+#print axioms PEqualNP.ResolutionCover.SliceComparator.parityLayerCut_valid
+#print axioms PEqualNP.ResolutionCover.SliceComparator.cb_parityLayerCut
+#print axioms PEqualNP.ResolutionCover.SliceComparator.promisedThirdTriple_of_criticalCut
+#print axioms PEqualNP.ResolutionCover.SliceComparator.promisedThirdTriple_of_parityLayerCircuits
+#print axioms PEqualNP.ResolutionCover.SliceComparator.calibratedTripleRank_spec
+#print axioms PEqualNP.ResolutionCover.SliceComparator.calibratedTripleCut_valid
+#print axioms PEqualNP.ResolutionCover.SliceComparator.cb_calibratedTripleCut
+#print axioms PEqualNP.ResolutionCover.SliceComparator.calibratedTripleCut_of_uniform_third
+#print axioms PEqualNP.ResolutionCover.SliceComparator.criticalCut_of_odd_true_top
+#print axioms PEqualNP.ResolutionCover.SliceComparator.exists_criticalCut_of_calibrated_uniform_third
+#print axioms PEqualNP.ResolutionCover.SliceComparator.criticalCut_of_promisedThirdTriple_total
+#print axioms PEqualNP.ResolutionCover.SliceComparator.promisedThirdTriple_total_iff_criticalCut
+#print axioms PEqualNP.ResolutionCover.SliceComparator.resolutionLabelLayers_spec
+#print axioms PEqualNP.ResolutionCover.SliceComparator.criticalCut_of_resolutionTape
+#print axioms PEqualNP.ResolutionCover.SliceComparator.cb_resolutionLabelLayers
+#print axioms PEqualNP.ResolutionCover.SliceComparator.promisedThirdTriple_of_resolutionTape
+#print axioms PEqualNP.ResolutionCover.SliceComparator.promisedThirdTriple_of_parityPath_refutation
