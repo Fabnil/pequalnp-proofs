@@ -1,0 +1,6 @@
+import ErasedCodeSupports
+import LinearSupportRank
+
+#print axioms PEqualNP.CircuitLowerBounds.ErasedCodeSupports.active_support_card_le
+#print axioms PEqualNP.CircuitLowerBounds.ErasedCodeSupports.low_weight_active_support_card_le
+#print axioms PEqualNP.CircuitLowerBounds.LinearSupportRank.exists_support_ge_finrank

@@ -1,0 +1,9 @@
+'PEqualNP.CircuitLowerBounds.ErasedCodeSupports.active_support_card_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.CircuitLowerBounds.ErasedCodeSupports.low_weight_active_support_card_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.CircuitLowerBounds.LinearSupportRank.exists_support_ge_finrank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
