@@ -1,0 +1,34 @@
+import SuccinctCoverCut
+import ListRecoveryGraph
+
+#print axioms PEqualNP.ResolutionCover.SliceComparator.cb_essential_support
+#print axioms PEqualNP.ResolutionCover.SliceComparator.ZeroSinkCut.safe_iff
+#print axioms PEqualNP.ResolutionCover.SliceComparator.ZeroSinkCut.middle_separates
+#print axioms PEqualNP.ResolutionCover.SliceComparator.ZeroSinkCut.compiledCut_iff
+#print axioms PEqualNP.ResolutionCover.SliceComparator.ZeroSinkCut.cb_graph_edge
+#print axioms PEqualNP.ResolutionCover.SliceComparator.WitnessMaskedSeparator.hitting_set_of_cb
+#print axioms PEqualNP.ResolutionCover.SliceComparator.WitnessMaskedSeparator.cb_dataDisjunction
+#print axioms PEqualNP.ResolutionCover.SliceComparator.WitnessMaskedSeparator.cb_separator_of_hitting_set
+#print axioms PEqualNP.ResolutionCover.SliceComparator.WitnessMaskedSeparator.exists_cb_separator_iff_hitting_set
+#print axioms PEqualNP.ResolutionCover.SliceComparator.MaskedGraphCut.graph_safe
+#print axioms PEqualNP.ResolutionCover.SliceComparator.MaskedGraphCut.compiledCut_iff_hitting_set
+#print axioms PEqualNP.ResolutionCover.SliceComparator.MaskedGraphCut.cb_maskedVerifier
+#print axioms PEqualNP.ResolutionCover.SliceComparator.MaskedGraphCut.cb_graph_edge_zero
+#print axioms PEqualNP.ResolutionCover.SliceComparator.SuccinctCoverCut.hits_incidence_iff
+#print axioms PEqualNP.ResolutionCover.SliceComparator.SuccinctCoverCut.cover_graph_safe
+#print axioms PEqualNP.ResolutionCover.SliceComparator.SuccinctCoverCut.compiled_cover_cut_iff
+#print axioms PEqualNP.ResolutionCover.SliceComparator.SuccinctCoverCut.cb_incidenceVerifier
+#print axioms PEqualNP.ResolutionCover.SliceComparator.SuccinctCoverCut.cb_cover_graph_edge_zero
+#print axioms PEqualNP.ResolutionCover.SliceComparator.PairMaskGap.support_card_ge_of_baselines
+#print axioms PEqualNP.ResolutionCover.SliceComparator.PairMaskGap.support_card_ge_of_all_challenges
+#print axioms PEqualNP.ResolutionCover.SliceComparator.PairMaskGap.cb_pinOr
+#print axioms PEqualNP.ResolutionCover.SliceComparator.PairMaskGap.cb_codeword_or
+#print axioms PEqualNP.ResolutionCover.SliceComparator.PairMaskGap.exists_all_challenges_pinOr
+#print axioms PEqualNP.ResolutionCover.SliceComparator.ListRecoveryCutGap.accepts_all_challenges_of_no_good
+#print axioms PEqualNP.ResolutionCover.SliceComparator.ListRecoveryCutGap.not_positive_zero
+#print axioms PEqualNP.ResolutionCover.SliceComparator.ListRecoveryCutGap.codeword_separator
+#print axioms PEqualNP.ResolutionCover.SliceComparator.ListRecoveryCutGap.always_small_separator
+#print axioms PEqualNP.ResolutionCover.SliceComparator.ListRecoveryCutGap.separator_budget_of_no_good
+#print axioms PEqualNP.ResolutionCover.SliceComparator.ListRecoveryCutGap.compiled_separator_exact
+#print axioms PEqualNP.ResolutionCover.SliceComparator.ListRecoveryCutGap.listRecovery_graph_safe
+#print axioms PEqualNP.ResolutionCover.SliceComparator.ListRecoveryCutGap.graph_cut_budget_exact
