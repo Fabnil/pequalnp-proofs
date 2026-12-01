@@ -1,0 +1,11 @@
+import AffineLimitRank
+import AffineProductApproximation
+
+#print axioms PEqualNP.ResolutionCover.SliceComparator.AffineLimitRank.exists_spanning_ports
+#print axioms PEqualNP.ResolutionCover.SliceComparator.AffineLimitRank.avoids_low_rank_cell
+#print axioms PEqualNP.ResolutionCover.SliceComparator.AffineLimitRank.binary_fiber_card_mul_rank
+#print axioms PEqualNP.ResolutionCover.SliceComparator.AffineProductApproximation.average_mul_sq_le
+#print axioms PEqualNP.ResolutionCover.SliceComparator.AffineProductApproximation.abs_average_product_error_le
+#print axioms PEqualNP.ResolutionCover.SliceComparator.AffineProductApproximation.abs_average_product_le_of_error
+#print axioms PEqualNP.ResolutionCover.SliceComparator.AffineProductApproximation.opposite_mass_eq
+#print axioms PEqualNP.ResolutionCover.SliceComparator.AffineProductApproximation.opposite_mass_ge

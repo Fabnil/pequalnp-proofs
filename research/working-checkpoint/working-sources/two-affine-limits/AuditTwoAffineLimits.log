@@ -1,0 +1,24 @@
+'PEqualNP.ResolutionCover.SliceComparator.AffineLimitRank.exists_spanning_ports' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.AffineLimitRank.avoids_low_rank_cell' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.AffineLimitRank.binary_fiber_card_mul_rank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.AffineProductApproximation.average_mul_sq_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.AffineProductApproximation.abs_average_product_error_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.AffineProductApproximation.abs_average_product_le_of_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.AffineProductApproximation.opposite_mass_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.AffineProductApproximation.opposite_mass_ge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
