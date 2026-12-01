@@ -1,0 +1,22 @@
+import ExactClockSeparation
+
+#print axioms PEqualNP.ResolutionCover.SliceComparator.ExactClock.pack_order
+#print axioms PEqualNP.ResolutionCover.SliceComparator.ExactClock.weight_split
+#print axioms PEqualNP.ResolutionCover.SliceComparator.ExactClock.cb_target
+#print axioms PEqualNP.ResolutionCover.SliceComparator.ExactClock.rank_clock_gap
+#print axioms PEqualNP.ResolutionCover.SliceComparator.ExactClock.rank_probe_positive_iff
+#print axioms PEqualNP.ResolutionCover.SliceComparator.ExactClock.notTranscriptRank_probe_positive_iff
+#print axioms PEqualNP.ResolutionCover.SliceComparator.ExactClock.notCount_ge_of_exact_clock
+#print axioms PEqualNP.ResolutionCover.SliceComparator.ExactClock.monotone_of_exact_clock
+#print axioms PEqualNP.ResolutionCover.SliceComparator.ExactClock.calibratedScore_mono
+#print axioms PEqualNP.ResolutionCover.SliceComparator.ExactClock.calibratedScore_parity
+#print axioms PEqualNP.ResolutionCover.SliceComparator.ExactClock.calibratedScore_bottom
+#print axioms PEqualNP.ResolutionCover.SliceComparator.ExactClock.calibratedScore_top
+#print axioms PEqualNP.ResolutionCover.SliceComparator.ExactClock.calibratedScore_bounds
+#print axioms PEqualNP.ResolutionCover.SliceComparator.ExactClock.calibratedCut_true_iff
+#print axioms PEqualNP.ResolutionCover.SliceComparator.ExactClock.calibratedCut_valid
+#print axioms PEqualNP.ResolutionCover.SliceComparator.ExactClock.cb_calibratedCut
+#print axioms PEqualNP.ResolutionCover.SliceComparator.ExactClock.target_has_calibrated_triple_at_budget
+#print axioms PEqualNP.ResolutionCover.SliceComparator.ExactClock.exact_clock_feasible
+#print axioms PEqualNP.ResolutionCover.SliceComparator.ExactClock.critical_clock_arity
+#print axioms PEqualNP.ResolutionCover.SliceComparator.ExactClock.exact_vs_calibrated_on_critical_clock
