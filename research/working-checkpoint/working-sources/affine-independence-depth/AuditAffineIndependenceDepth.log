@@ -1,0 +1,39 @@
+'PEqualNP.ResolutionCover.SliceComparator.AffineCellMoments.moment_as_intersection_average' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.AffineCellMoments.abs_moment_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.AffineCellMoments.abs_polynomial_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.AffineCellMoments.abs_of_polynomial_approximation_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.AffineClauseSelection.queue_weighted_potential_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.AffineClauseSelection.queue_step_potential' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.AffineClauseSelection.finite_queue_step_potential' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.AncestorCoordinateSpan.truncate_mem_code' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.AncestorCoordinateSpan.exists_ancestor_coefficients' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.AncestorCoordinateSpan.mem_span_pivot_ancestors' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.AncestorCoordinateSpan.pivotSources_card_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.AncestorCoordinateSpan.exists_pivot_ancestor_coefficients' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.SamplerDistanceInfluence.distance_mul_departures_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
