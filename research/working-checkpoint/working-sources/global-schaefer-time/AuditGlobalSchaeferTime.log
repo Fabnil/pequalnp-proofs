@@ -1,0 +1,11 @@
+'PEqualNP.GlobalSchaeferTime.bit_principal_or_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.GlobalSchaeferTime.graph_bit_principal_or_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.GlobalSchaeferTime.AndTree.signal_at_latency' does not depend on any axioms
+'PEqualNP.GlobalSchaeferTime.AndTree.signal_before_latency' does not depend on any axioms
+'PEqualNP.GlobalSchaeferTime.AndTree.signal_first_step_zero' depends on axioms: [propext]
+'PEqualNP.ResolutionCover.SliceComparator.GuardedOrbitCut.suffix_iff_canFinish' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.GuardedOrbitCut.cb_of_guarded_checkpoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

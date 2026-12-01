@@ -1,0 +1,11 @@
+import GlobalHornNormalForm
+import BalancedAndPipeline
+import GuardedOrbitCut
+
+#print axioms PEqualNP.GlobalSchaeferTime.bit_principal_or_zero
+#print axioms PEqualNP.GlobalSchaeferTime.graph_bit_principal_or_zero
+#print axioms PEqualNP.GlobalSchaeferTime.AndTree.signal_at_latency
+#print axioms PEqualNP.GlobalSchaeferTime.AndTree.signal_before_latency
+#print axioms PEqualNP.GlobalSchaeferTime.AndTree.signal_first_step_zero
+#print axioms PEqualNP.ResolutionCover.SliceComparator.GuardedOrbitCut.suffix_iff_canFinish
+#print axioms PEqualNP.ResolutionCover.SliceComparator.GuardedOrbitCut.cb_of_guarded_checkpoint
