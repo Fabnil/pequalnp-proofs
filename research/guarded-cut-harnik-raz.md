@@ -1,0 +1,44 @@
+# A smaller total-arity negation deficit using the Harnik–Raz seed
+
+For each fixed positive rational \(\epsilon\) there is an explicit family of safe graphs with one stationary Horn 3-CNF transition and a binary horizon. Its only deleting clause is a negative unit. The indexed cut has \(N\) state and layer input bits. For all sufficiently large members of the family, any fan-in-two indexed cut with at most
+\[
+\left\lfloor\log_2 N-3\log_2\log_2 N-(3+\tfrac32\epsilon)\log_2\log_2\log_2 N-C_\epsilon\right\rfloor
+\]
+NOT gates needs \(2^{\Omega((\log N)(\log\log N)^{\epsilon/2})}\) gates for a sufficiently large constant \(C_\epsilon\). The proof uses the asymmetric recursion also employed with the matching seed. The function of the pinned data for this variant has a polynomial-time verifier. [Asymmetric recursion and the matching variant](guarded-cut-near-fischer.md)
+
+## Seed and target
+
+Take a depth \(d\) and a prime \(m=\Theta(d^2(\log d)^{2+\epsilon})\). Bertrand's postulate suffices to choose \(m\) within a constant factor of the indicated scale. For the Harnik–Raz seed, take \(k=\lfloor\sqrt m\rfloor\) and \(c\) equal, up to integer rounding, to \(\sqrt m/(18B\log_2 m)\), where \(B\) is the absolute constant in the robust sunflower estimate used by Cavalar, Kumar and Rossman. For \(z\in\{0,1\}^m\), set \(h(z)=1\) precisely when there exists \(Q\in\mathbb F_m[t]\) of degree less than \(c\) such that \(\{Q(1),\ldots,Q(k)\}\) has at least \(k/2\) elements, and every coordinate \(z_{Q(s)}\) is one. Theorem 4 of Cavalar, Kumar and Rossman gives
+\[
+L_{\le0}(h)\ \ge\ 2^{\Omega(\sqrt m/\log m)}.
+\]
+The degree-one polynomial \(Q(t)=t\) satisfies the distinctness test for sufficiently large \(m\), so \(h(1^m)=1\). Since \(k/2>0\), \(h(0^m)=0\). [Cavalar–Kumar–Rossman, Sections 2.2 and 2.7 and Theorem 4](https://link.springer.com/article/10.1007/s00453-022-01000-3)
+
+Use \(T_0=h\) and
+\[
+T_{j+1}(X,Y,Z)=T_j(Y)\lor \bigl(h(Z)\land T_j(X)\bigr).
+\]
+The three restrictions \(T_{j+1}(1,0,Z)=h(Z)\), \(T_{j+1}(1,Y,z)=T_j(Y)\) when \(h(z)=0\), and \(T_{j+1}(X,0,z)=T_j(X)\) when \(h(z)=1\), give exactly the first-NOT elimination in Kardeş's Lemma 2.1 and Remark 2.2. In a size-\(<L_{\le0}(h)\) circuit, the monotone input to the first NOT disagrees with \(h\) on the first restriction. The appropriate remaining restriction then fixes that NOT and leaves a copy of \(T_j\). Induction yields \(L_{\le d}(T_d)\ge L_{\le0}(h)\). Also, a certificate for \(T_d\) consists of one root-to-leaf path and a seed certificate at each left turn and at the leaf. This follows directly by choosing the true branch of the displayed disjunction at each level. [Kardeş, Lemma 2.1 and Remark 2.2](https://eccc.weizmann.ac.il/report/2026/354/download/#page=5)
+
+## Tracks for the path certificate
+
+Let inputs have one \(m\)-bit block \(x_{j,u}\) at every tree node, where depth \(j\) has \(2^j\) nodes. The path is the residue of the clock modulo \(2^d\). Read its bits from low to high, starting at the root and coding left by zero. The index \(u\) of the current depth-\(j\) node therefore uses only the lowest \(j\) path bits. The seed at depth \(j<d\) is tested when the next bit is zero. The leaf at depth \(d\) is always tested.
+
+At every depth \(0\le j\le d\) and point \(1\le s\le k\), use a separate residue \(\alpha_{j,s}\) modulo an odd prime \(q_{j,s}\in(m,2m]\). The primes are all distinct. There are enough because \((d+1)k=O(d\sqrt m)=o(m/\log m)\) and the prime number theorem gives \(\Theta(m/\log m)\) primes in this interval. A data test for \((j,s)\) has period \(2^{\min(j+1,d)}q_{j,s}\). It is zero outside \(\alpha_{j,s}<m\). On valid residues it is the data bit \(x_{j,u,\alpha_{j,s}}\) when the path tests the current block and is one when the path skips it. This is a fixed lookup table of constants and positive copies of data bits.
+
+The test that the list \((\alpha_{j,s})_{s=1}^k\) is the evaluation list of a degree-\(<c\) polynomial with at least \(k/2\) distinct values is independent of the path. Validate it at **every** depth. This adds no condition on a skipped input block, since the identity polynomial provides a valid list there. To give an explicit bounded-arity periodic encoding of this test, introduce binary residue variables on new distinct odd primes outside \([m,2m]\), disjoint from the evaluation primes. Use \(\lceil\log_2 m\rceil\) binary residues per evaluation, with a pair track checking each bit against the evaluation residue. Coefficients and validation computation gates use additional binary residues. Horner evaluation modulo \(m\), equality with the encoded values and counting the first occurrences of distinct values all have deterministic polynomial-size circuits. A width-three Tseitin formula checks those circuits and the coefficient ranges. Each clause uses a track on the product of the odd primes of its at most three bits. Each of these markers checks the validity of all its referenced residues in addition to its clause or pair condition. Unary domain markers can check any remaining residues. The number of such variables and tracks, and the largest prime and product required, are polynomial in \(d\). None of these additional track lengths has a path-period multiplier.
+
+Every test can be represented as a rotating Boolean track. At absolute layer \(t\), each reads its test evaluated at the residues of \(t-1\). Initially its designated cell is therefore zero, because every mentioned odd-prime residue is then invalid. At all other clocks the data tracks contain exactly the inputs or constants prescribed by the corresponding fixed tests. Take the product \(P_*\) of \(2^d\) and all odd witness primes. As \(t\) runs from \(1\) through \(P_*\), the CRT enumerates every joint residue tuple exactly once. Consequently all tests pass together at some sampled clock exactly when \(T_d(x)=1\).
+
+## Guarded orbit and its arity
+
+Feed the tracks into a balanced binary AND pipeline of depth \(\ell\), with all its internal bits initialized to zero. Use distinct dummy tracks of period three for padding if necessary, with each dummy value one exactly at phase zero modulo three. This shares no marker input between tree leaves and changes the CRT period only by a factor of at most three. The root is zero before the pipeline latency and then equals the conjunction of marker bits sampled exactly \(\ell\) steps earlier. Input copies needed by the start predicate stay fixed. The start predicate also verifies a raw path certificate for the chosen data and checks the initial track contents and zero internal bits. This is a polynomial-size predicate in the graph description. Erase the raw certificate bits at the first hypothetical step. At layer one the state \(\pi(x)\) is just constants and copies of the original input bits, since all designated marker values were zero at layer zero and the pipeline bits are still zero. The update consists of track shifts, binary ANDs, identity coordinates and constants. One negative unit \(\neg\mathrm{root}\) removes its illegal edges. The update equalities are Horn clauses of width at most three. [Pipeline timing in Lean](BalancedAndPipeline.lean) · [Guarded orbit transfer in Lean](GuardedOrbitCut.lean)
+
+Include the dummy modulus in \(P_*\) when padding. Take horizon \(P_*+\ell+1\) and let every final state be a finish. The range of edge sources includes the pipeline checks for all marker times \(1,\ldots,P_*\). Every start has a valid certificate and its orbit encounters a deleted edge. If \(T_d(x)=1\), the layer-one point \(\pi(x)\) is reached from a start and every cut accepts it. If \(T_d(x)=0\), no guard test ever fails on its suffix, which reaches a finish and forces rejection. Thus a cut restricts to \(T_d\) on the positive-pin slice, preserving the NOT budget and using at most two shared constant gates. [Stationary single-guard construction](global-schaefer-time.md)
+
+The tracked data states total \(O(2^d k m)\), since the geometric sum of path-prefix factors is \(O(2^d)\). The immutable original data requires \(O(2^d m)\) states. The path-independent extra tracks, their certificate bits, and the length of the binary horizon are polynomial in \(d\). The number of pipeline states is linear in the number of tracks after padding. This proves \(2^d\le N=O(2^d m^{3/2})\) and polynomial description size in \(N\). Hence
+\[
+d\ \ge\ \log_2 N-3\log_2\log_2 N
+-(3+\tfrac32\epsilon)\log_2\log_2\log_2 N-O_\epsilon(1).
+\]
+At budget \(d\), the gate lower bound is \(2^{\Omega(\sqrt m/\log m)}=2^{\Omega(d(\log d)^{\epsilon/2})}\) after pinning. Since \(\log N=d+O(\log d)\), this gives the stated superpolynomial lower bound. The construction keeps the arithmetic validation independent of the exponentially many tree nodes. Its size estimate uses the fact that only address tests, each with one field value and a path prefix, depend on which node is selected.
