@@ -1,0 +1,109 @@
+'PEqualNP.ResolutionCover.SliceComparator.CriticalPair.rank_agrees_on_live_sample' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.ThirdRankProfile.mean_gap_of_drops' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.ThirdRankProfile.mean_gap_of_one_drop' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.ThirdRankProfile.mean_gap_of_bottom_drops' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.ThirdRankProfile.live_rank_eq_of_mean_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.ThirdRankProfile.saturation_of_drop' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.RankBarrier.clockPulsePivot_eq_probe' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.RankBarrier.clockPulseAt_le' depends on axioms: [propext, Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.RankBarrier.clockPulseBefore_data' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.RankBarrier.clockPulseAfter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.RankBarrier.clockPulse_left_point' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.RankBarrier.clockPulse_right_point' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.RankBarrier.clockPulseTarget_of_pulse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.RankBarrier.clockPulse_mean_anchors' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.RankBarrier.clockPulse_saturation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.RankBarrier.clockPulse_probe_of_rise' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.RankBarrier.clockPulse_join_odd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.RankBarrier.clockPulse_each_live_crosses' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.RankBarrier.clockPulse_each_sample_monotone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.plainThirdRound_uniform_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.negation_compiles_plainThirdRound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.monotone_compiles_clockedScore' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.RankBarrier.clockPulseScore_parity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.RankBarrier.clockPulse_cheap_third' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.RankBarrier.clockPulse_exact_bottom_third' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.RankBarrier.clockPulse_live_monotone_from_compiled' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.RankBarrier.clockPulse_calibrated_feasible_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.RankBarrier.exists_base_pulse_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.RankBarrier.dropScore_eq_base_pulse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.RankBarrier.cb_basePulseScore_threshold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.monotone_score_threshold_of_window_sharp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.overlapClockScore_window' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.cb_overlapClockScore_threshold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.overlapClockTriple_uniform_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.overlapClock_triple_approximation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.RankBarrier.overlapClockTarget_of_basePulse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.RankBarrier.overlapPulse_triple_approximation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

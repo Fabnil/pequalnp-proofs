@@ -137,7 +137,7 @@ theorem checkpoint_capacity_pair_calibration (C : CheckpointWitnessPairs p V W M
     dsimp [γ]
     ring
 
-private theorem rank_agrees_on_live_sample {A B : I → ℕ} (mass : I → ℝ)
+theorem rank_agrees_on_live_sample {A B : I → ℕ} (mass : I → ℝ)
     (nonneg : ∀ i, 0 ≤ mass i) (below : ∀ i, 0 < mass i → A i ≤ B i)
     (equal : (∑ i, mass i*(A i : ℝ)) = ∑ i, mass i*(B i : ℝ))
     {j : I} (live : 0 < mass j) : A j = B j := by
