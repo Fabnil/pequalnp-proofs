@@ -1,0 +1,49 @@
+'PEqualNP.ResolutionCover.SliceComparator.LayeredImplicationRefutation.cut_valid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.LinearPathProjection.pinned_le_of_consecutive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.LinearPathProjection.propagate_extends' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.LinearPathProjection.exists_extension_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.LayeredImplicationRefutation.cb_cut' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.LayeredImplicationRefutation.exists_occurrence_bounded_cut' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.AlternatingCycleCut.no_fullPath' depends on axioms: [propext, Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.AlternatingCycleCut.separator_on_prefix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.AlternatingCycleCut.cut_budget_ge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.AlternatingCycleCut.exists_compiled_cut' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.AlternatingCycleCut.edge_true_iff' depends on axioms: [propext, Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.AlternatingCycleCut.edgeCNF_width' depends on axioms: [propext, Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.AlternatingCycleCut.edgeCNF_count' depends on axioms: [propext, Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.AlternatingCycleCut.cut_middle_notCount_ge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.AlternatingCycleCut.cut_middle_negation_budget_ge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.ZeroSinkTrace3CNF.edge_zero_has_witness_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.ZeroSinkTrace3CNF.safe_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.ZeroSinkTrace3CNF.compiledCut_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.PairTrace3CNF.exists_graph_of_cb' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

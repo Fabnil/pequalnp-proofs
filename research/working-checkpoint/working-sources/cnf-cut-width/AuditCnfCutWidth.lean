@@ -1,0 +1,23 @@
+import LayeredCutSynthesis
+import AlternatingCycleNegations
+import PairTrace3CNF
+
+#print axioms PEqualNP.ResolutionCover.SliceComparator.LayeredImplicationRefutation.cut_valid
+#print axioms PEqualNP.ResolutionCover.SliceComparator.LinearPathProjection.pinned_le_of_consecutive
+#print axioms PEqualNP.ResolutionCover.SliceComparator.LinearPathProjection.propagate_extends
+#print axioms PEqualNP.ResolutionCover.SliceComparator.LinearPathProjection.exists_extension_iff
+#print axioms PEqualNP.ResolutionCover.SliceComparator.LayeredImplicationRefutation.cb_cut
+#print axioms PEqualNP.ResolutionCover.SliceComparator.LayeredImplicationRefutation.exists_occurrence_bounded_cut
+#print axioms PEqualNP.ResolutionCover.SliceComparator.AlternatingCycleCut.no_fullPath
+#print axioms PEqualNP.ResolutionCover.SliceComparator.AlternatingCycleCut.separator_on_prefix
+#print axioms PEqualNP.ResolutionCover.SliceComparator.AlternatingCycleCut.cut_budget_ge
+#print axioms PEqualNP.ResolutionCover.SliceComparator.AlternatingCycleCut.exists_compiled_cut
+#print axioms PEqualNP.ResolutionCover.SliceComparator.AlternatingCycleCut.edge_true_iff
+#print axioms PEqualNP.ResolutionCover.SliceComparator.AlternatingCycleCut.edgeCNF_width
+#print axioms PEqualNP.ResolutionCover.SliceComparator.AlternatingCycleCut.edgeCNF_count
+#print axioms PEqualNP.ResolutionCover.SliceComparator.AlternatingCycleCut.cut_middle_notCount_ge
+#print axioms PEqualNP.ResolutionCover.SliceComparator.AlternatingCycleCut.cut_middle_negation_budget_ge
+#print axioms PEqualNP.ResolutionCover.SliceComparator.ZeroSinkTrace3CNF.edge_zero_has_witness_iff
+#print axioms PEqualNP.ResolutionCover.SliceComparator.ZeroSinkTrace3CNF.safe_iff
+#print axioms PEqualNP.ResolutionCover.SliceComparator.ZeroSinkTrace3CNF.compiledCut_iff
+#print axioms PEqualNP.ResolutionCover.SliceComparator.PairTrace3CNF.exists_graph_of_cb
