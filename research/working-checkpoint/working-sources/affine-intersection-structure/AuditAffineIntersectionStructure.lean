@@ -1,0 +1,10 @@
+import FiniteMomentRepair
+import ShortProbeRelations
+import AffineRankBonferroni
+
+#print axioms PEqualNP.CircuitLowerBounds.FiniteMomentRepair.exists_zero_moments
+#print axioms PEqualNP.CircuitLowerBounds.ShortProbeRelations.triangle_of_short_representations
+#print axioms PEqualNP.CircuitLowerBounds.AffineRankBonferroni.alternatingChooseTail_succ
+#print axioms PEqualNP.CircuitLowerBounds.AffineRankBonferroni.abs_nor_sub_alternatingChooseTail_le
+#print axioms PEqualNP.CircuitLowerBounds.AffineRankBonferroni.choose_failureCount_eq_sum
+#print axioms PEqualNP.CircuitLowerBounds.AffineRankBonferroni.abs_signed_pass_le

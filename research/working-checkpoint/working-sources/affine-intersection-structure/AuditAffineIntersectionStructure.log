@@ -1,0 +1,18 @@
+'PEqualNP.CircuitLowerBounds.FiniteMomentRepair.exists_zero_moments' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.CircuitLowerBounds.ShortProbeRelations.triangle_of_short_representations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.CircuitLowerBounds.AffineRankBonferroni.alternatingChooseTail_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.CircuitLowerBounds.AffineRankBonferroni.abs_nor_sub_alternatingChooseTail_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.CircuitLowerBounds.AffineRankBonferroni.choose_failureCount_eq_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.CircuitLowerBounds.AffineRankBonferroni.abs_signed_pass_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
