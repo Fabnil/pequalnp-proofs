@@ -1,0 +1,96 @@
+'PEqualNP.ResolutionCover.SliceComparator.ReadTwiceProjection.eliminate_count_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.ReadTwiceProjection.project_literals_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.ReadTwiceProjection.exists_projection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.OverlapCut.exists_readOnce_projection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.OverlapCut.exists_readOnce_cut' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.CutInterfaceAbstraction.exists_supported_cut_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.OccurrenceCnf.holds_equalityCycle_iff' depends on axioms: [propext,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.OccurrenceCnf.uses_equalityCycle_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.OccurrenceCnf.projected_clone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.OccurrenceCnf.clause_width_clone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.OccurrenceCnf.uses_clone_visible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.OccurrenceCnf.uses_clone_private' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.OccurrenceCnf.projected_linkedClone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.OccurrenceCnf.projected_equalPorts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.OccurrenceCnf.linkedClone_width' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.OccurrenceCnf.linkedClone_visible_le_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.OccurrenceCnf.linkedClone_visible_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.OccurrenceCnf.linkedClone_private_le_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.SparseOccurrencePair.disjoint_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.SparseOccurrencePair.shared_occurrences' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.SparseOccurrencePair.separator_budgets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.IntervalSeparator.cb_restrict' depends on axioms: [propext, Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.IntervalSeparator.cb_budget_ge_of_binate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.IntervalSeparator.lift_compiled_separator_budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.IntervalSeparator.cb_budget_ge_of_signed_wireCopy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.IntervalSeparator.oneSided_of_readThree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.IntervalSeparator.cb_budget_ge_of_readThree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.IntervalSeparator.cb_xorOr' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.IntervalSeparator.xorOr_binate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.IntervalSeparator.xorOr_intervals_require' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.UpwardZeroSinkCut.compiled_cut_iff_hitting_set' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.UpwardZeroSinkCut.compiled_cut_upward_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.UpwardZeroSinkCut.safe_upward_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
