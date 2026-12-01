@@ -1,0 +1,89 @@
+'PEqualNP.ResolutionCover.SliceComparator.LayeredCutGraph.hasIntervalPath_iff_at_layer' does not depend on any axioms
+'PEqualNP.ResolutionCover.SliceComparator.LayeredCutGraph.intervalPaths_disjoint' does not depend on any axioms
+'PEqualNP.ResolutionCover.SliceComparator.LayeredCutGraph.intervalCut_split_safe' depends on axioms: [propext]
+'PEqualNP.ResolutionCover.SliceComparator.LayeredCutGraph.intervalCutGlue_valid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.LayeredCutGraph.intervalShortCut_valid' depends on axioms: [propext,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.LayeredCutGraph.hasIntervalPath_full_iff' depends on axioms: [propext]
+'PEqualNP.ResolutionCover.SliceComparator.LayeredCutGraph.intervalCut_full_iff' depends on axioms: [propext]
+'PEqualNP.ResolutionCover.SliceComparator.LayeredCutGraph.exists_intervalVerifier_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.LayeredCutGraph.intervalVerifier_left_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.LayeredCutGraph.intervalVerifier_right_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.LayeredCutGraph.cb_intervalVerifier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.LayeredCutGraph.intervalSeparator_of_verifierBudget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.LayeredCutGraph.intervalPairBudget_add_endpoints' depends on axioms: [propext,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.LayeredCutGraph.iteratedIntervalBudget_of_linear' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.LayeredCutGraph.intervalCut_of_verifierBudget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.LayeredCutGraph.depth_le_pow_rounds' depends on axioms: [propext, Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.LayeredCutGraph.layeredGraphCut_of_verifierBudget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.LayeredCutGraph.balancedEvenRailTriple_of_verifierBudget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.LayeredCutGraph.layeredGraphCut_of_twoEdgeBudget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.TwoEdgeVerifierCut.safe_iff_disjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.TwoEdgeVerifierCut.exists_cut_iff_separator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.TwoEdgeVerifierCut.compiled_separator_into_cut' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.TwoEdgeVerifierCut.compiled_cut_into_separator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.TwoEdgeVerifierCut.cb_graph_edge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.hasVerifierSeparatorBudget_of_twoEdgeCutBudget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.FourEdgeVerifierCut.layerSeparator_valid' depends on axioms: [propext,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.FourEdgeVerifierCut.cb_layerSeparator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.FourEdgeVerifierCut.separator_of_cut' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.TwoEdgeVerifierCut.exists_critical_arity' depends on axioms: [propext,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.TwoEdgeVerifierCut.cb_calibratedTarget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.TwoEdgeVerifierCut.calibratedTriple_of_separator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.TwoEdgeVerifierCut.separator_of_calibratedTriple' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.TwoEdgeVerifierCut.exists_total_calibrated_translation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.TwoEdgeVerifierCut.calibratedTriple_tap_separator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.layeredSeparatorReadout_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
