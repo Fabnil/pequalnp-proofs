@@ -1,0 +1,9 @@
+import AffineProbePacking
+import CharacterDensityIncrement
+import ComparisonCoverAmplification
+
+#print axioms PEqualNP.CircuitLowerBounds.AffineProbePacking.exists_rank_reducing_pack
+#print axioms PEqualNP.CircuitLowerBounds.AffineProbePacking.exists_functional_for_pack
+#print axioms PEqualNP.CircuitLowerBounds.CharacterDensityIncrement.exists_pass_fiber_density
+#print axioms PEqualNP.CircuitLowerBounds.ComparisonCoverAmplification.exists_seed_cover
+#print axioms PEqualNP.CircuitLowerBounds.ComparisonCoverAmplification.exists_exact_hash_compression

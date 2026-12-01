@@ -1,0 +1,15 @@
+'PEqualNP.CircuitLowerBounds.AffineProbePacking.exists_rank_reducing_pack' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.CircuitLowerBounds.AffineProbePacking.exists_functional_for_pack' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.CircuitLowerBounds.CharacterDensityIncrement.exists_pass_fiber_density' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.CircuitLowerBounds.ComparisonCoverAmplification.exists_seed_cover' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.CircuitLowerBounds.ComparisonCoverAmplification.exists_exact_hash_compression' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
