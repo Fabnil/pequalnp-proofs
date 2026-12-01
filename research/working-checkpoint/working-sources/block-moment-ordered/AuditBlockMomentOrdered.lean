@@ -1,0 +1,11 @@
+import BlockMomentTransfer
+import PublicMomentProjection
+import PreorderWitness
+
+#print axioms PEqualNP.CircuitLowerBounds.BlockMomentTransfer.expect_error_le
+#print axioms PEqualNP.CircuitLowerBounds.BlockMomentTransfer.transfer
+#print axioms PEqualNP.CircuitLowerBounds.PublicMomentProjection.independent_label_surjective
+#print axioms PEqualNP.CircuitLowerBounds.PublicMomentProjection.independent_label_fibers_same_size
+#print axioms PEqualNP.ResolutionCover.SliceComparator.OrderedWitness.Preorder.lexChoice_valid
+#print axioms PEqualNP.ResolutionCover.SliceComparator.OrderedWitness.Preorder.overrideChoice_closed
+#print axioms PEqualNP.ResolutionCover.SliceComparator.OrderedWitness.Preorder.forcedCone_sat_iff
