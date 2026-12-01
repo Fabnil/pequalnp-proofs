@@ -1,0 +1,31 @@
+'PEqualNP.ResolutionCover.OrderedComplementaryProbes.backward_coherent' depends on axioms: [propext]
+'PEqualNP.ResolutionCover.OrderedComplementaryProbes.suffix_bottom_safe' depends on axioms: [propext, Quot.sound]
+'PEqualNP.ResolutionCover.OrderedComplementaryProbes.suffix_top_of_earlier_hit' depends on axioms: [propext, Quot.sound]
+'PEqualNP.ResolutionCover.OrderedComplementaryProbes.forbidden_suffix_threshold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.OrderedComplementaryProbes.complementary_probe_suffix' depends on axioms: [propext,
+ Quot.sound]
+'PEqualNP.ResolutionCover.OrderedComplementaryProbes.paired_labels_force_rank_two_suffix' depends on axioms: [propext,
+ Quot.sound]
+'PEqualNP.ResolutionCover.OrderedRankTwoReset.transport_pair' does not depend on any axioms
+'PEqualNP.ResolutionCover.OrderedRankTwoReset.two_resets' depends on axioms: [propext, Quot.sound]
+'PEqualNP.ResolutionCover.OrderedRankTwoReset.one_reset' depends on axioms: [propext, Quot.sound]
+'PEqualNP.ResolutionCover.OrderedAlternationGap.penalty_nonnegative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.OrderedAlternationGap.initial_penalty_zero_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.FiniteRationalCover.exists_unmatched' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.FiniteRationalCover.averageLoss_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.FiniteRationalCover.productLoss_upper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.SliceComparator.FiniteRationalCover.error_lower_of_equal_moment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,20 @@
+import OrderedComplementaryProbes
+import OrderedRankTwoReset
+import OrderedAlternationGap
+import FiniteRationalCover
+
+#print axioms PEqualNP.ResolutionCover.OrderedComplementaryProbes.backward_coherent
+#print axioms PEqualNP.ResolutionCover.OrderedComplementaryProbes.suffix_bottom_safe
+#print axioms PEqualNP.ResolutionCover.OrderedComplementaryProbes.suffix_top_of_earlier_hit
+#print axioms PEqualNP.ResolutionCover.OrderedComplementaryProbes.forbidden_suffix_threshold
+#print axioms PEqualNP.ResolutionCover.OrderedComplementaryProbes.complementary_probe_suffix
+#print axioms PEqualNP.ResolutionCover.OrderedComplementaryProbes.paired_labels_force_rank_two_suffix
+#print axioms PEqualNP.ResolutionCover.OrderedRankTwoReset.transport_pair
+#print axioms PEqualNP.ResolutionCover.OrderedRankTwoReset.two_resets
+#print axioms PEqualNP.ResolutionCover.OrderedRankTwoReset.one_reset
+#print axioms PEqualNP.ResolutionCover.OrderedAlternationGap.penalty_nonnegative
+#print axioms PEqualNP.ResolutionCover.OrderedAlternationGap.initial_penalty_zero_iff
+#print axioms PEqualNP.ResolutionCover.SliceComparator.FiniteRationalCover.exists_unmatched
+#print axioms PEqualNP.ResolutionCover.SliceComparator.FiniteRationalCover.averageLoss_lower
+#print axioms PEqualNP.ResolutionCover.SliceComparator.FiniteRationalCover.productLoss_upper
+#print axioms PEqualNP.ResolutionCover.SliceComparator.FiniteRationalCover.error_lower_of_equal_moment
