@@ -23,3 +23,9 @@ The separate upstream card proposals can be followed in [the existing project di
 - [Sparse tables and shared advice](ordered-sparse-advice.md) proves the finite shared-advice bound and records the two exceptional alphabets' positive sparse constructions. It also gives a direct finite completion of the fully adaptive barrier.
 
 To recheck the threshold files, enter `lean/` at this PR's head with its pinned Mathlib environment. Build `OrderedSmallGenerators`, `OrderedUnanchoredReplay`, and `OrderedThresholdPacking` in that order from `../research`, putting their oleans in one directory on `LEAN_PATH`. Then run `lake env lean ../research/OrderedThresholdPackingAudit.lean`. The new oracle and entropy arguments are mathematical proofs in the notes.
+
+## Guarded replay with two generators
+
+[Guarded replay and shared seeds](ordered-gray-guards.md) gives a bounded first-bucket construction. The graph is safe on every table and every seed. Every cut reports the empty-row predicate at the probe of an exact block. A descending label across an exact reverse row locates a witness. There is also a shared random-seed argument for arbitrary tables. The bucket addressing and sampling bounds are written proofs.
+
+The finite layers are in [OrderedGrayGuards.lean](OrderedGrayGuards.lean) and [OrderedGuardedReplay.lean](OrderedGuardedReplay.lean). From the pinned Lean environment, build OrderedSmallGenerators, OrderedBinaryReplay, OrderedReplayProbe, OrderedGrayGuards and OrderedGuardedReplay in that order, writing their oleans to a directory on LEAN_PATH. Run [OrderedGrayGuardsAudit.lean](OrderedGrayGuardsAudit.lean) with that path. [Axiom output](ordered-gray-guards-audit.log)

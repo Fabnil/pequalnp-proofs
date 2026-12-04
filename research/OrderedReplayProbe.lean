@@ -44,6 +44,36 @@ private theorem run_accepts (steps : List Map) (offset : Nat) (cut : Nat → Sta
     simpa [run, Nat.add_assoc, Nat.add_comm 1 tail.length] using
       ih (offset + 1) followsTail (update q) next
 
+/-- A prefix path forces acceptance, and a suffix path to the forbidden state forces rejection. -/
+theorem label_of_probe_paths {left right : List Map} {cut : Nat → State → Bool}
+    (valid : IsCut (left ++ right) cut) (q : State) (bit : Bool)
+    (positive : bit = true → run left 0 = q)
+    (negative : bit = false → run right q = 3) : cut left.length q = bit := by
+  rcases valid with ⟨starts, rejects, follows⟩
+  cases bit with
+  | true =>
+    have reaches := positive rfl
+    have accepted := run_accepts left 0 cut (follows_left follows) 0 starts
+    simpa only [Nat.zero_add, reaches] using accepted
+  | false =>
+    have reaches := negative rfl
+    cases label : cut left.length q with
+    | false => rfl
+    | true =>
+      have accepted := run_accepts right left.length cut
+        (by simpa only [Nat.zero_add] using follows_right follows) q label
+      rw [reaches, ← List.length_append, rejects] at accepted
+      cases accepted
+
+/-- A cut label propagates along the path through any complete segment. -/
+theorem accepts_through_segment {before segment after : List Map} {cut : Nat → State → Bool}
+    (valid : IsCut (before ++ (segment ++ after)) cut) {q : State}
+    (accepted : cut before.length q = true) :
+    cut (before.length + segment.length) (run segment q) = true := by
+  have follows := follows_left (left := segment) (right := after) (follows_right valid.2.2)
+  simp only [Nat.zero_add] at follows
+  exact run_accepts segment before.length cut follows q accepted
+
 def backwardCut (steps : List Map) (t : Nat) (q : State) : Bool :=
   decide (run (steps.drop t) q ≠ 3)
 
@@ -169,27 +199,14 @@ private theorem schedule_ends (before : List (List Row)) (rows : List Row)
 theorem schedule_forced (before : List (List Row)) (rows : List Row) (after : List (List Row))
     (cut : Nat → State → Bool) (valid : IsCut (schedule before rows after) cut) :
     cut (leftSteps before rows).length 1 = selectLabel rows := by
-  rcases valid with ⟨starts, rejects, follows⟩
-  cases answer : selectLabel rows with
-  | true =>
-    have reaches : run (leftSteps before rows) 0 = 1 := by
-      rw [leftSteps, run_append, (blocks_ends before).1, forward, flat_front, front_forced_bit,
-        ← selectLabel_spec, answer]
-      rfl
-    have accepted := run_accepts (leftSteps before rows) 0 cut (follows_left follows) 0 starts
-    simpa only [Nat.zero_add, reaches] using accepted
-  | false =>
-    have reaches : run (rightSteps rows after) 1 = 3 := by
-      rw [rightSteps, run_append, reversePass, flat_back, back_forced_bit, ← selectLabel_spec, answer]
-      exact (blocks_ends after).2
-    cases readout : cut (leftSteps before rows).length 1 with
-    | false => rfl
-    | true =>
-      have accepted := run_accepts (rightSteps rows after) (leftSteps before rows).length cut
-        (by simpa only [Nat.zero_add] using follows_right follows) 1 readout
-      rw [reaches, ← List.length_append] at accepted
-      rw [← schedule, rejects] at accepted
-      cases accepted
+  refine label_of_probe_paths (right := rightSteps rows after) valid 1 (selectLabel rows) ?_ ?_
+  · intro answer
+    rw [leftSteps, run_append, (blocks_ends before).1, forward, flat_front, front_forced_bit,
+      ← selectLabel_spec, answer]
+    rfl
+  · intro answer
+    rw [rightSteps, run_append, reversePass, flat_back, back_forced_bit, ← selectLabel_spec, answer]
+    exact (blocks_ends after).2
 
 /-- Self-contained statement for a Desk card. A row consists of a label and its
 counterexample flags. Only the last row whose flags are all false is selected. -/
