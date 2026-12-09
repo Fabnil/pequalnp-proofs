@@ -77,3 +77,7 @@ Putting \(r=t=1\) is admissible for \(N\ge8\) and makes both terms equal to the 
 That record already reports exact-threshold hardness using a fourth-power dimension blow-up, and the [RIGID-R1-PAD draft record](https://opengoat.com/c/pnp/t/dee5c960db93f5e9e059cb14c4a8a26f17f7d1af0768c26e8b51c32e884a1b45.json) describes an anchored construction of quadratic output order. Here the balanced anchor and the truncated Hadamard block give linear output order and calibrate a whole interval of target thresholds. The records also give the support-rounding observation over other finite fields. For a binary input, replacing every nonzero coordinate of each factor of a field rank-one outer product by one preserves its support and improves or preserves agreement with the binary matrix. The same reduction therefore applies over any fixed finite field.
 
 On binary truth tables, polynomial-time exact membership at this admissible rank-one specialization would imply \(P=NP\). A natural proof may use a large constructive subproperty. The reduction establishes no hardness for locating such a subproperty and no usefulness statement against a circuit class.
+
+## Higher target ranks
+
+[Exact padding at higher rank](exact-rigidity-padding.md) sends binary rank-one instances to the full project threshold at rank \(r\) using one binary output that works over every field. A second construction preserves an arbitrary input rank over the binary field. The finite rank, sampling and support-dimension lemmas are covered by [the higher-rank audit](exact-rigidity-padding-audit.log).

@@ -1,0 +1,10 @@
+'PEqualNP.Research.RankSupportShattering.linearIndependent_of_shatters' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.RankSupportShattering.vcDim_le_rank_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankRigidityPivotBudget.card_support_sum_outer_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankRigidityPivotBudget.covered_mass_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankRigidityPivotBudget.exists_good_cost_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankRigidityPivotBudget.sum_prod_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankRigidityPivotBudget.four_sum_mul_le_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankRigidityPivotBudget.schur_rank_add_le' depends on axioms: [propext, Classical.choice, Quot.sound]
