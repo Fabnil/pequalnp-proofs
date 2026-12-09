@@ -112,3 +112,7 @@ Setting \(A=0\), \(d=0\) in the first construction yields explicit matrices of r
 
 - [Public-input tests](rigidity-public-compression-tests.md) give a deterministic rejection of arbitrary budget errors at \(t=1\) for a specified compression, disjoint parity tests beyond logarithmic rank, and a separation from fixed rank statistics even at an exact edit budget. [Lean inequalities](PublicCompressionBounds.lean) · [Audit](PublicCompressionBounds.audit.log)
 - [Conditional local bounds](rigidity-noise-rank-statistics.md) use Gaussian-binomial moments. [Fixed large blocks](rigidity-noise-large-block.md) include the whole observed matrix, arbitrary fixed linear row and column preprocessing, and an exact-budget flip law. [Joint overlapping local blocks](rigidity-overlapping-rank-statistics.md) use staggered truncations to compare any fixed number of locally projected ranks. [Lean inversion](TruncatedGaussianMobius.lean) · [Audit](TruncatedGaussianMobius.audit.log)
+
+## Exact thresholds at polynomially growing rank
+
+- [Randomized sparse padding](randomized-exact-padding.md) preserves the integer distance gap at \(r=\Theta(N^{2/5})\) for both Desk threshold roundings, uniformly in admissible \(t\). The new gain bound counts possible sparse bases for the rows of a positive-gain competitor. The far side has a one-sided randomized hardness reduction and the deterministic calibration remains open.
