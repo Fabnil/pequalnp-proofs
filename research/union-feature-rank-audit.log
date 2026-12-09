@@ -1,0 +1,6 @@
+'PEqualNP.Research.UnionFeatureRank.evaluation_zero_of_small_evaluations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.UnionFeatureRank.product_separator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.UnionFeatureRank.preimage_hull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.UnionFeatureRank.strict_feature_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
