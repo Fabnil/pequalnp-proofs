@@ -43,3 +43,7 @@ At rank at least two the upper endpoint of the shifted output interval is \(N-\m
  x+S_T\ge N.
 \]
 The second condition puts the translated upper endpoint at \(N\). The third says that \(x\) clips to it. A violation has an existential certificate of one or two indices and a \(\mathsf{PP}\) sum comparison, or just the direct comparison in the third condition. Thus the backward cut is in \(\mathsf{NP}^{\mathsf{PP}}\). Together with the forced probe reduction this gives a matching bound for the forced-label problem on safe full-shift instances with a singleton top forbidden and the promise that the designated label is forced.
+
+## One graph per input length
+
+The supplied-graph \(\mathsf{NP}^{\mathsf{PP}}\) reduction above uses one graph per formula. With a succinct interval of starts, a shared graph for arbitrary \(\mathsf{PP}\) languages is possible. Its matching upper bound uses two integers of advice per graph and a single count comparison. [Shared-graph equivalence and formal probes](ordered-shift-shared-cut.md)
