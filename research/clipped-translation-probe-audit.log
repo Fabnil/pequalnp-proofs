@@ -1,0 +1,9 @@
+'PEqualNP.Research.ClippedTranslationProbe.translated_step' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.ClippedTranslationProbe.distinct_composite_requires_overlap' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.ClippedTranslationProbe.composite_clip' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.ClippedTranslationProbe.upper_forbidden_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.ClippedTranslationProbe.prefix_forbidden_certificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
