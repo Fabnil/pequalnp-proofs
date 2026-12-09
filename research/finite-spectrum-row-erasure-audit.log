@@ -1,0 +1,15 @@
+'PEqualNP.Research.FiniteSpectrumRowErasure.card_le_totalDegree_of_full_mask' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.FiniteSpectrumRowErasure.card_le_sum_spectrum_degree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.FiniteSpectrumRowErasure.card_le_sum_rejected_degree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.FiniteSpectrumRowErasure.signed_spectrum_card_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.FiniteSpectrumRowErasure.positive_spectrum_card_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

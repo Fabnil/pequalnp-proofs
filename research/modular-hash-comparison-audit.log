@@ -1,0 +1,13 @@
+'PEqualNP.Research.ModularHashComparison.kernel_character_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.ModularHashComparison.kernel_character_dvd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.ModularHashComparison.sum_differences' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.ModularHashComparison.truncated_modular_difference' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.ModularHashComparison.square_guard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.ModularHashComparison.adjacent_scores' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.ModularHashComparison.modular_guard_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
