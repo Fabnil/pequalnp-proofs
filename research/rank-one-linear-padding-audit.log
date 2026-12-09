@@ -1,0 +1,8 @@
+'PEqualNP.Research.RankOneHadamard.walsh_column_orthogonality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.RankOneHadamard.walsh_rectangle_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.RankOneHadamard.exists_calibrated_pad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.RankOneLinearPadding.linear_padding_exact_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

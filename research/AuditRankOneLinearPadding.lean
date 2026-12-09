@@ -1,0 +1,6 @@
+import RankOneLinearPadding
+
+#print axioms PEqualNP.Research.RankOneHadamard.walsh_column_orthogonality
+#print axioms PEqualNP.Research.RankOneHadamard.walsh_rectangle_bound
+#print axioms PEqualNP.Research.RankOneHadamard.exists_calibrated_pad
+#print axioms PEqualNP.Research.RankOneLinearPadding.linear_padding_exact_gap

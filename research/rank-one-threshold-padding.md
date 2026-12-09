@@ -1,6 +1,6 @@
 # Exact-threshold padding for binary rank-one rigidity
 
-For a binary matrix \(A\), let \(R_1(A)\) be its Hamming distance from the matrices of rank at most one over \(\mathbb F_2\). There is a deterministic polynomial-time map from a square instance \((A,d)\), with \(A\) of order \(m\) and \(0\le d\le m^2\), to a binary matrix \(C\) of order \(N=O(m+1)\), where \(N\ge8\) is a power of two, such that
+For a binary matrix \(A\), let \(R_1(A)\) be its Hamming distance from the matrices of rank at most one over \(\mathbb F_2\). There is a deterministic polynomial-time map from a square instance \((A,d)\), with \(A\) of order \(m\) and \(0\le d\le m^2\), to a binary matrix \(C\) of order \(8\le N<40m+8192\), where \(N\) is a power of two, such that
 \[
 R_1(C)=\left\lfloor\frac{N(N-1)}4\right\rfloor+R_1(A)-d.
 \]
@@ -61,7 +61,9 @@ The construction writes \(O(m^2+1)\) entries. For each Hadamard cell the sign is
 
 ## Scope of the verification
 
-[RankOnePaddingCore.lean](RankOnePaddingCore.lean) checks the distance/score identity for rectangle indicators, both signed block score rules with attainment, and the exact additive distance gap for the binary output once the calibrated padding matrix is supplied. The finite-field rank-one characterization, Hadamard discrepancy argument, calibration, time bound and use of source NP-hardness are mathematical arguments in this note.
+[The exported theorem](RankOneLinearPadding.lean#L102) constructs the power-of-two instance and checks the displayed exact equality in the Boolean outer-product representation. [The core proof](RankOnePaddingCore.lean) checks the distance and signed block identities. [The Hadamard proof](RankOneHadamard.lean) checks Walsh orthogonality, the rectangle bound and the existence of the pad with its specified number of ones. The finite numerical inequalities and the dimension change are included in the exported theorem. The finite-field rank-one characterization, deterministic runtime analysis and application of the source NP-hardness theorem are given in this note.
+
+From the pinned Lean environment, build `RankOnePaddingCore`, `RankOneHadamard` and `RankOneLinearPadding` in that order, putting their oleans on `LEAN_PATH`. Run [AuditRankOneLinearPadding.lean](AuditRankOneLinearPadding.lean) with that path to reproduce [the axiom output](rank-one-linear-padding-audit.log).
 
 ## Relation to the existing task
 
