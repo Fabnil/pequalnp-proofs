@@ -1,0 +1,5 @@
+'PEqualNP.Research.OrderedEmptyRowProbe.prefixRow_anchors' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.OrderedEmptyRowProbe.suffixRow_anchors' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.OrderedEmptyRowProbe.prefixScan_anchors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.OrderedEmptyRowProbe.suffixScan_anchors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.OrderedEmptyRowProbe.start_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
