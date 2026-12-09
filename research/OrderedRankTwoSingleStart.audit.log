@@ -1,0 +1,3 @@
+'PEqualNP.Research.OrderedRankTwoSingleStart.forced_boundary' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.OrderedRankTwoSingleStart.probe_eq_zero' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.OrderedRankTwoSingleStart.unique_complementary_states' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,3 @@
+'PEqualNP.Research.OrderedShiftSmallWidth.suffix_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.OrderedShiftSmallWidth.odd_difference' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.OrderedShiftSmallWidth.even_difference' depends on axioms: [propext, Classical.choice, Quot.sound]

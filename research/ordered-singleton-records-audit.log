@@ -1,0 +1,10 @@
+'PEqualNP.Research.OrderedSingletonRecords.translated_safe' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.OrderedSingletonRecords.shifted_eq_lower_record' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.OrderedSingletonRecords.normalize_value' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.OrderedSingletonRecords.normalize_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.OrderedSingletonRecords.decay_of_expectations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.OrderedSingletonRecords.width_from_row_expectations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
