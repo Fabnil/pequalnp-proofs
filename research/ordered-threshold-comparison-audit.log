@@ -1,0 +1,2 @@
+'PEqualNP.Research.OrderedThresholdComparison.no_comparison_checkerboard' depends on axioms: [propext]
+'PEqualNP.Research.OrderedThresholdComparison.opposite_future_labels_have_distinct_coordinates' depends on axioms: [propext]
