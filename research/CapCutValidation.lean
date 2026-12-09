@@ -43,6 +43,37 @@ theorem evenCut_step_iff (cap : ℕ → Bool) (horizon : ℕ) :
     · apply Or.inl
       simpa [step, all t ht even] using capped_not_top s
 
+/-- In the selected block the upper label is one at even slots.
+Before that block it is always one; afterward it is always zero. -/
+def blockLabel (chosen block : ℕ) (odd : Bool) : Prop :=
+  block < chosen ∨ (block = chosen ∧ odd = false)
+
+theorem blockLabel_drop_iff (chosen block next : ℕ) (odd : Bool)
+    (advance : if odd then block ≤ next ∧ next ≤ block + 1 else next = block) :
+    (blockLabel chosen block odd ∧ ¬ blockLabel chosen next (!odd)) ↔
+      (block = chosen ∧ odd = false) := by
+  cases odd <;> simp [blockLabel] at advance ⊢ <;> omega
+
+/-- A drop with an unused field certifies the universal condition on that field. -/
+theorem drop_with_unused_field_forces_good {X Y : Type*} {k : ℕ}
+    (check : X → Y → Bool) (label : X → (Fin k → Y) → Bool → Bool)
+    (x : X) (fields : Fin k → Y) (j : Fin k)
+    (dropLeft : label x fields false = true) (dropRight : label x fields true = false)
+    (unchanged : ∀ y odd, label x (Function.update fields j y) odd = label x fields odd)
+    (propagate : ∀ v, (∃ i, check x (v i) = false) →
+      label x v false = true → label x v true = true) :
+    ∀ y, check x y = true := by
+  intro y
+  cases result : check x y with
+  | true => rfl
+  | false =>
+    have failure : ∃ i, check x (Function.update fields j y i) = false :=
+      ⟨j, by simpa using result⟩
+    have survives := propagate _ failure ((unchanged y false).trans dropLeft)
+    simp [unchanged, dropRight] at survives
+
 end PEqualNP.Research.CapCutValidation
 
 #print axioms PEqualNP.Research.CapCutValidation.evenCut_step_iff
+#print axioms PEqualNP.Research.CapCutValidation.blockLabel_drop_iff
+#print axioms PEqualNP.Research.CapCutValidation.drop_with_unused_field_forces_good
