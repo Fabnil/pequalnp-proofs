@@ -113,3 +113,9 @@ Lean verifies the live-mask feasibility equivalence. The sparse restriction, unr
 - [Three-read clock bound](ordered-rank-two-cubic-clock.md) extends the exponential prefix obstruction to cubic local guards. A random mask gives an affine parallelogram among half the even observations of a four-dimensional cube, and parity still defeats the residual pair of tests. [Lean cubic moments and pairing](CubicMomentTrade.lean) · [Audit](CubicMomentTrade.audit.log)
 
 - [Clock bounds for every fixed raw-read cap](ordered-rank-two-nof-clock.md) apply multiparty disjointness to the peak certificates. For \(d<B\) they give \(\Omega_d(\sqrt m)\) address bits in the appropriate window, independent of width. Reading a whole row allows a linear clock. The same proof bounds sound real polynomial threshold certificates on uniform nonempty tables at fixed width, and gives a clock tradeoff for unlimited reads omitting a column on each leaf. [Lean digit witness](DigitSignWitness.lean) · [Audit](digit-sign-audit.log)
+
+## Linear bounds and near-full reads
+
+- [Linear address lower bounds](ordered-clock-linear-nof.md) replace the square-root exponent by \(\Omega(m/4^{d+1})-O(d\log(m(d+1)))\) using balanced disjointness blocks. Both polarities have linear exponent for fixed \(d\), even with arbitrary cross-row reads and arbitrary width.
+- [One unread bit](ordered-rank-two-near-full-reads.md) suffices for a clock with \(O(\log(m+1)+m/2^B)\) address bits and exact rank two. [A fixed number of unread bits](ordered-rank-two-fixed-missing-reads.md) gives the extension \(O_c(\log(m+1)+mB^{c-1}/2^B)\) using a short description of a binary linear code. [Lean edge identity](OddPathCylinder.lean)
+- [One row per transition](row-additive-clock-bound.md) gives a matching lower bound at \(B=d+1\). A constant number of fixed completions eliminates the residual intersection in the prefix case.
