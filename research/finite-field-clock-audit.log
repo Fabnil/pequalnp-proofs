@@ -1,0 +1,8 @@
+'PEqualNP.Research.FiniteFieldClock.line_count_same_residue' depends on axioms: [propext]
+'PEqualNP.Research.FiniteFieldClock.trit_square_offset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.FiniteFieldClock.trit_two_diagonals_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.FiniteFieldClock.quadratic_zero_test_period_trivial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

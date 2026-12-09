@@ -1,0 +1,3 @@
+'PEqualNP.Research.TranslatedParitySweep.edit_mono' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.TranslatedParitySweep.translate_edit' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.TranslatedParitySweep.sweep_eq' depends on axioms: [propext, Classical.choice, Quot.sound]

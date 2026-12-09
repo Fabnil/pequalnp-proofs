@@ -1,0 +1,3 @@
+'PEqualNP.Research.OrderedSweepGuards.guardedShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.OrderedSweepGuards.guardedCenter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.OrderedSweepGuards.translatedCenter' depends on axioms: [propext, Quot.sound]

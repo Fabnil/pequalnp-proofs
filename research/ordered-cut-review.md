@@ -309,3 +309,10 @@ Lean verifies the live-mask feasibility equivalence. The sparse restriction, unr
 - [Joint clock degree](joint-degree-clock-rigidity.md) explains why quadratic state moves cannot be switched against identity padding at joint degree two. Affine high rows and a fixed number of nonlinear low bits give a fixed polynomial-hierarchy upper bound. [Lean mixed differences](ClockStateMixedDifference.lean)
 - [Single-threshold read-twice parity](ordered-threshold-parity-read-twice.md) requires linear width exactly and square-root width for fixed positive prediction advantage. A reversed adjoint prefix makes the approximate example safe on every input. [Lean prefix safety](AdjointPrefixCut.lean)
 
+## Fixed joint degree at polynomial physical width
+
+- [Binary periodic carries](joint-degree-pspace-binary.md) put PSPACE-complete forced labels at joint degree eleven and rank thresholds at degree fourteen over \(\mathbb F_2\), with polynomial physical width. The raw clock never needs a selector for a specific bit position or an individual challenge. [Lean](PeriodicBinaryCarry.lean)
+- [Thermometer sweeps](joint-degree-pspace-sweeps.md) give a shorter independent joint-degree compiler with exponential physical width. [Guarded operations](OrderedSweepGuards.lean)
+- [Rank and select for quadratic letters](quadratic-carry-rank-select.md) gives a polynomial-time suffix-safe cut at the maximal nonidentity rank \(3W/4\) for nontrivial joint-degree-two words. Constant slack \(K\) gives a fixed polynomial-hierarchy upper bound. [Quadratic iteration](quadratic-state-iteration.md) gives an independent \(O(s^2)\) convergence bound for repeated letters.
+- [Prime-radix clock sketches](ternary-clock-cut-compiler.md) give deterministic cut compilers at joint degree at most \(p-1\) in radix \(p\), and at degree three in radix three, with polynomial defect. [Lean](FiniteFieldClock.lean)
+
