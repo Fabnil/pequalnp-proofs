@@ -316,3 +316,10 @@ Lean verifies the live-mask feasibility equivalence. The sparse restriction, unr
 - [Rank and select for quadratic letters](quadratic-carry-rank-select.md) gives a polynomial-time suffix-safe cut at the maximal nonidentity rank \(3W/4\) for nontrivial joint-degree-two words. Constant slack \(K\) gives a fixed polynomial-hierarchy upper bound. [Quadratic iteration](quadratic-state-iteration.md) gives an independent \(O(s^2)\) convergence bound for repeated letters.
 - [Prime-radix clock sketches](ternary-clock-cut-compiler.md) give deterministic cut compilers at joint degree at most \(p-1\) in radix \(p\), and at degree three in radix three, with polynomial defect. [Lean](FiniteFieldClock.lean)
 
+## Rank at degree two and SAT at degrees three and four
+
+- [The square of one ordered quadratic map](quadratic-square-rank.md) already has \(\#\mathsf P\)-complete exact rank and a \(\mathsf{PP}\)-complete rank threshold. This holds over every field and for each fixed exponent at least two. The rank of a single letter and any queried trajectory of the repeated letter take polynomial time. [Lean cardinality identity](OrderedSquareRank.lean)
+- [An independent ordered copy construction](quadratic-copy-rank-hardness.md) has rank \(2^h+\#\mathrm{SAT}(\varphi)\) and each fixed assignment fiber is affine. [Lean phase separation](CopyPhaseSeparation.lean)
+- [Cubic SAT cuts](cubic-ordered-sat.md) use an ordered eight-state update and one graph per input length by placing the instance in the preserved high state prefix. Eight states also suffice for the uniform reduction with one graph per instance.
+- [Quartic SAT cuts at constant width](shared-degree-four.md) use a single shared graph on sixteen ordered states, with the pin entirely in the clock. Every coherent cut computes SAT at the designated pin projection. [Lean](LowDegreeOrderedCut.lean)
+
