@@ -1,0 +1,16 @@
+import OrderedFiveStates
+import OrderedDenseSix
+import OrderedSeedCheck
+import OrderedGuardLocality
+
+#print axioms PEqualNP.ResolutionCover.OrderedFiveStates.guard_tables
+#print axioms PEqualNP.ResolutionCover.OrderedFiveStates.transitions_nondecreasing
+#print axioms PEqualNP.ResolutionCover.OrderedFiveStates.five_state_replay_safe_forced
+#print axioms PEqualNP.ResolutionCover.OrderedDenseSix.physical_transitions
+#print axioms PEqualNP.ResolutionCover.OrderedDenseSix.code_acts
+#print axioms PEqualNP.ResolutionCover.OrderedDenseSix.trajectory
+#print axioms PEqualNP.ResolutionCover.OrderedDenseSix.restrict_is_cut
+#print axioms PEqualNP.ResolutionCover.OrderedDenseSix.dense_replay_forces_probe
+#print axioms PEqualNP.ResolutionCover.OrderedSeedCheck.descending_priority_probe
+#print axioms PEqualNP.ResolutionCover.OrderedGuardLocality.local_eraser_reads_all_distinct
+#print axioms PEqualNP.ResolutionCover.OrderedGuardLocality.local_eraser_reads_all

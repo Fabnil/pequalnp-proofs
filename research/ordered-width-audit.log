@@ -1,0 +1,17 @@
+'PEqualNP.ResolutionCover.OrderedFiveStates.guard_tables' depends on axioms: [propext]
+'PEqualNP.ResolutionCover.OrderedFiveStates.transitions_nondecreasing' depends on axioms: [propext]
+'PEqualNP.ResolutionCover.OrderedFiveStates.five_state_replay_safe_forced' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.OrderedDenseSix.physical_transitions' depends on axioms: [propext, Quot.sound]
+'PEqualNP.ResolutionCover.OrderedDenseSix.code_acts' depends on axioms: [propext]
+'PEqualNP.ResolutionCover.OrderedDenseSix.trajectory' depends on axioms: [propext, Quot.sound]
+'PEqualNP.ResolutionCover.OrderedDenseSix.restrict_is_cut' depends on axioms: [propext, Quot.sound]
+'PEqualNP.ResolutionCover.OrderedDenseSix.dense_replay_forces_probe' depends on axioms: [propext, Quot.sound]
+'PEqualNP.ResolutionCover.OrderedSeedCheck.descending_priority_probe' depends on axioms: [propext, Quot.sound]
+'PEqualNP.ResolutionCover.OrderedGuardLocality.local_eraser_reads_all_distinct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.OrderedGuardLocality.local_eraser_reads_all' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

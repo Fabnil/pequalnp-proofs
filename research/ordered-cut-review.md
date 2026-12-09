@@ -29,3 +29,12 @@ To recheck the threshold files, enter `lean/` at this PR's head with its pinned 
 [Guarded replay and shared seeds](ordered-gray-guards.md) gives a bounded first-bucket construction. The graph is safe on every table and every seed. Every cut reports the empty-row predicate at the probe of an exact block. A descending label across an exact reverse row locates a witness. There is also a shared random-seed argument for arbitrary tables. The bucket addressing and sampling bounds are written proofs.
 
 The finite layers are in [OrderedGrayGuards.lean](OrderedGrayGuards.lean) and [OrderedGuardedReplay.lean](OrderedGuardedReplay.lean). From the pinned Lean environment, build OrderedSmallGenerators, OrderedBinaryReplay, OrderedReplayProbe, OrderedGrayGuards and OrderedGuardedReplay in that order, writing their oleans to a directory on LEAN_PATH. Run [OrderedGrayGuardsAudit.lean](OrderedGrayGuardsAudit.lean) with that path. [Axiom output](ordered-gray-guards-audit.log)
+
+## Minimum width for two transitions
+
+- [Five states with idle steps](ordered-five-states.md) give deterministic forced replay for unrestricted counterexample counts. The four-state shared-graph oracle obstruction makes five minimal in that model. [Finite Lean theorem](OrderedFiveStates.lean)
+- [Six states with compulsory letters](ordered-dense-six.md) use a nine-letter code for the earlier four-state replay. The note reduces any dense five-state compiler to the four-state oracle model, making six minimal there. [Finite compiler and cut lifting](OrderedDenseSix.lean)
+- [Exact seed checking on four states](ordered-seed-selection.md) verifies the original random seed in the same graph. It gives a SAT-oracle conversion for an explicit cut circuit, a local certificate obstruction, and a reduction from long-stretch range avoidance. [Finite ordered-scan lemma](OrderedSeedCheck.lean)
+- [Guard locality](ordered-guard-locality.md) bounds raw reads and address length for exact two-rail erasure. [Finite read lower bound](OrderedGuardLocality.lean)
+
+The address calculations and oracle arguments are written proofs. To reproduce [the finite axiom audit](ordered-width-audit.log), use Lean 4.36.0 and the pinned Mathlib environment. Build OrderedSmallGenerators, OrderedBinaryReplay, OrderedReplayProbe, OrderedGrayGuards and OrderedGuardedReplay, then the four new Lean modules, putting their oleans on LEAN_PATH. Run [OrderedWidthAudit.lean](OrderedWidthAudit.lean) in the same environment.
