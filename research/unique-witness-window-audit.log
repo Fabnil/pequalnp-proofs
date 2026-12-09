@@ -1,0 +1,2 @@
+'PEqualNP.Research.UniqueWitnessWindow.active_window_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.UniqueWitnessWindow.recover_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]

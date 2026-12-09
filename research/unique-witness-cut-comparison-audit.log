@@ -1,0 +1,2 @@
+'PEqualNP.Research.UniqueWitnessCutComparison.completed_product' depends on axioms: [propext]
+'PEqualNP.Research.UniqueWitnessCutComparison.unique_drop_comparison' depends on axioms: [propext, Quot.sound]
