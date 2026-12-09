@@ -116,3 +116,8 @@ Setting \(A=0\), \(d=0\) in the first construction yields explicit matrices of r
 ## Exact thresholds at polynomially growing rank
 
 - [Randomized sparse padding](randomized-exact-padding.md) preserves the integer distance gap at \(r=\Theta(N^{2/5})\) for both Desk threshold roundings, uniformly in admissible \(t\). The new gain bound counts possible sparse bases for the rows of a positive-gain competitor. The far side has a one-sided randomized hardness reduction and the deterministic calibration remains open.
+
+## Deterministic padding at square-root rank
+
+- [Rank-preserving padding](deterministic-exact-padding.md) transports the distance to any input rank \(s\le m\) to the exact Desk threshold at \(r=m=\Theta_q(\sqrt N)\) over a fixed finite field. A dense evaluation-code anchor and a sparse incidence block give a deterministic map for \(1\le t\le c_q\sqrt{\log r}\) at both roundings.
+- [Binary padding in every fixed characteristic](deterministic-binary-exact-padding.md) gives the rank-one source reduction with binary output over every fixed finite field and the same square-root target rank. A prime-field indicator anchor leaves one rank available to the payload, and a rectangle comparison puts that rank in the source block. [Finite dependence and border rules](SparsePadDependence.lean) · [Audit](SparsePadDependence.audit.log)

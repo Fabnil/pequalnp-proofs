@@ -1,0 +1,8 @@
+'PEqualNP.Research.SparsePadDependence.dependence_excludes_singleton' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.SparsePadDependence.gain_le_ordered_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.SparsePadDependence.dependent_columns_gain_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.SparsePadDependence.balanced_copy_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
