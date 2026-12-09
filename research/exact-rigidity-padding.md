@@ -90,3 +90,9 @@ Setting \(A=0\), \(d=0\) in the first construction yields explicit matrices of r
 ## Circuit restrictions and clique certificates
 
 [The monotone clique projection](monotone-clique-projection.md) uses the fixed calibration to transfer monotone and bounded-inversion circuit lower bounds to a family of rigidity inputs. The exact rectangle threshold at the start of the reduction is [checked in Lean](SignedCliqueRectangle.lean). A [witness decoder](decode-near-rigidity-witness.md) recovers a clique from any near approximation in the permitted error window.
+
+## Entry queries and smaller projections
+
+[The entry-query theorem](entry-query-rigidity.md) gives a majority restriction on \(\Theta(N^2)\) entries at fixed rank, and entry-query bounds for every admissible positive rank and threshold parameter over a fixed finite field. Its [block rank-cost inequality](RankDistanceCrossBudget.lean) is checked in Lean.
+
+[Orthogonal Walsh blocks](orthogonal-walsh-block-projection.md) reduce the deterministic CLIQUE projection to order \(\Theta(v^4)\) for fixed field and rank, preserving its monotone and witness-decoding properties. [Masked Gram identities in Lean](MaskedWalshGram.lean)

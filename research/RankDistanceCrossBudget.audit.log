@@ -1,0 +1,2 @@
+'RankDistanceCrossBudget.independent_block_cost_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankDistanceCrossBudget.rigidity_diag_lower' depends on axioms: [propext, Classical.choice, Quot.sound]

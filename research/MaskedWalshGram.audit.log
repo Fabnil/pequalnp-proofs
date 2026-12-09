@@ -1,0 +1,2 @@
+'MaskedWalshGram.block_pair_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaskedWalshGram.distinct_column_groups_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
