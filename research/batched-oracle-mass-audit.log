@@ -1,0 +1,3 @@
+'PEqualNP.Research.BatchedOracleMass.exists_weighted_batch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.BatchedOracleMass.erase_mass_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.BatchedOracleMass.erase_mass_le' depends on axioms: [propext, Classical.choice, Quot.sound]

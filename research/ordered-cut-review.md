@@ -45,3 +45,10 @@ The address calculations and oracle arguments are written proofs. To reproduce [
 - [Dense threshold packing](ordered-dense-threshold.md) gives an exact contrast for graphs varying with their instance. Two compulsory letters on five states force a single \(\Sigma_2^{\mathsf P}\)-hard label, and adaptive labels recover a full \(\Delta_3^{\mathsf P}\) computation. [Finite proof](OrderedDenseThreshold.lean)
 
 The compact equivalences, succinct decoding and oracle bounds are written proofs. Compile OrderedDenseAdvice and OrderedDenseThreshold with the pinned Lean environment and place their oleans on LEAN_PATH. Run [OrderedCompactAudit.lean](OrderedCompactAudit.lean) for [the axiom output](ordered-compact-audit.log).
+
+## Mixed four-state graphs and common seed search
+
+- [Setup round lower bound](ordered-mixed-query-rounds.md) gives the nearly linear bound \(R\log_2(Q+1)\ge (1-o(1))n\) for raw tables with \(n\)-bit block addresses. A single common setup uses at most \(Q\) parallel \(\Sigma_2\) queries per round. Even fully adaptive counting queries after setup cannot avoid the bound. It applies to mixed portfolios when the common cutoff indices are produced by that setup.
+- [Deterministic selection under row structure](ordered-seed-structure.md) gives two shared four-state graphs under polynomial rank of the failure matrix or a covering condition on dense rows. The algorithms find the basis or representatives by checking raw cells and use \(\mathsf{FP}^{\Sigma_2}\) for common seed selection.
+
+From the pinned Lean environment, compile [BatchedOracleMass.lean](BatchedOracleMass.lean) to an olean on `LEAN_PATH` and run [BatchedOracleMassAudit.lean](BatchedOracleMassAudit.lean). [Axiom output](batched-oracle-mass-audit.log). Lean checks the finite batch inequality and product-mass calculation. The hard subcube and complexity arguments, including the structured compilers, are written proofs.
