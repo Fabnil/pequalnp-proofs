@@ -1,0 +1,8 @@
+'PEqualNP.Research.SharedGrayShiftGuard.grouped_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.SharedGrayShiftGuard.masked_gray_groups_alternate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.SharedGrayShiftGuard.guard_runs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.SharedGrayShiftGuard.block_fixes_anchors' depends on axioms: [propext]
+'PEqualNP.Research.SharedGrayShiftGuard.final_product_is_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.SharedGrayShiftGuard.probe_forced' depends on axioms: [propext]

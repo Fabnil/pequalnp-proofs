@@ -1,0 +1,10 @@
+'PEqualNP.Research.DisjointCheckSeparator.complete_disjoint_side' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.DisjointCheckSeparator.parity_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.DisjointCheckSeparator.complete_parity_check' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.DisjointCheckSeparator.parity_leaf_reveals_violation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

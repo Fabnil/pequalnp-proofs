@@ -1,0 +1,9 @@
+'PEqualNP.Research.VerifiedQueryPolynomial.verified_eval_of_boolean' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.VerifiedQueryPolynomial.verified_eval_zero_of_empty_row' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.VerifiedQueryPolynomial.verified_totalDegree_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
