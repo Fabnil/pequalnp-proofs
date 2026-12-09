@@ -59,3 +59,7 @@ From the pinned Lean environment, compile [BatchedOracleMass.lean](BatchedOracle
 - [Seed search and fixed affine hitting sets](ordered-seed-generality.md) reduces dense \(\Pi_2\) search to good-seed selection when the family of partitions is supplied. It constructs one shared four-state graph when each row is sparse or contains a low-codimension affine coset.
 
 Lean verifies the live-mask feasibility equivalence. The sparse restriction, unrestricted transcript argument and affine construction are written proofs.
+
+### Two reads per fixed universal test
+
+[The majority-closed case](ordered-adaptive-bijunctive.md) removes the round limit when all witness predicates are bijunctive, including when the verifier reads at most two raw bits after fixing its witnesses. For the live-repair search, a projected relation excludes the all-ones table only if it excludes a pair of its marks. [Missing-pair lemma in Lean](OrderedMajorityCover.lean) · [Axiom output](ordered-majority-cover-audit.log)
