@@ -1,0 +1,3 @@
+'PEqualNP.Research.ClippedSwitchCut.start_or_upper' depends on axioms: [propext]
+'PEqualNP.Research.ClippedSwitchCut.baseline_step' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.ClippedSwitchCut.switched_step' depends on axioms: [propext, Quot.sound]
