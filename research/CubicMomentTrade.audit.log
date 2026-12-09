@@ -1,0 +1,6 @@
+'PEqualNP.Research.CubicMomentTrade.alternating_monomial_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.CubicMomentTrade.even_odd_cubic_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.CubicMomentTrade.even_vertex_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.CubicMomentTrade.readBit_inactive_pair' does not depend on any axioms
+'PEqualNP.Research.CubicMomentTrade.readBit_active_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.CubicMomentTrade.readBit_representative' depends on axioms: [propext, Classical.choice, Quot.sound]
