@@ -107,3 +107,5 @@ Lean verifies the live-mask feasibility equivalence. The sparse restriction, unr
 ## Forced probes with a nonconstant product
 
 - [Two-sided certificates](ordered-rank-two-forced-probes.md) characterize supplied-instance forced probes as \(\mathsf{NP}\cap\mathsf{coNP}\) at four states and \(\mathsf{NP}^{\mathsf{PP}}\cap\mathsf{coNP}^{\mathsf{PP}}\) at binary widths. Pure saturated shifts and exact rank two suffice. The same certificate gives a sharp \(\Theta(m\log B)\) clock bound on a one-read forced empty-row probe. [Finite peak theorem](OrderedRankTwoProbeCertificates.lean) · [Affine covering bound](OrderedAffineClockCover.lean).
+
+- [Two-read clock bound](ordered-rank-two-quadratic-clock.md) extends the exponential-prefix obstruction to quadratic local guards at rank at least two. Four-sample moment preservation bounds each prefix certificate, and a parity restriction controls the remaining start comparison. A two-read construction uses \(O(\log(B+2)+m\log\log(B+2))\) address bits. [Lean reflection identities](QuadraticMomentTrade.lean) · [Audit](QuadraticMomentTrade.audit.log)
