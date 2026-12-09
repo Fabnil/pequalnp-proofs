@@ -295,3 +295,11 @@ Lean verifies the live-mask feasibility equivalence. The sparse restriction, unr
 
 - [Parity and nonexpansive rereads](nonexpansive-state-local-parity.md) gives \(N\le H(4H+6)B\) for arbitrary horizons, probe positions, terminal masks and depth-\(B\) state-specific query trees. An extremal correction certificate fixes the terminal state.
 
+## State degree and repeated parity scans
+
+- [Affine state transitions](affine-ordered-cut-checkpoints.md) give at most one suffix-product change per state bit and polynomial-size cuts, while forced labels on supplied graphs are \(\Delta_2^{\mathsf P}\)-complete. [Checked pivots](OrderedAffinePivot.lean)
+- [Quadratic state transitions](quadratic-state-ordered-pspace.md) simulate any logical ordered map by moves on thermometer codes and give PSPACE-complete forced labels. [Checked local order](QuadraticOrderedBlock.lean)
+- [Fixed joint degree](fixed-degree-shared-ordered-cuts.md) gives one graph per length for \(\Delta_2^{\mathsf P}\)-complete labels at degree eight, with varying probe state and exponential defect. [Rank of products](binary-degree-product-loss.md) gives degree-six words with many unit losses and degree-seven exact rank hardness.
+- [Recursive parity rounding](ordered-parity-repeated-rounding.md) computes parity with width \(O(2^q\lceil N^{1/(q+1)}\rceil)\) when each bit is read \(2^q\) times. Already two reads suffice for exact square-root width and forced defect. [Checked rounding](ParityRoundingWord.lean)
+- [Synchronous parity prediction](ordered-parity-average-case.md) has sharp square-root approximate width. [Nonexpansive correlation](nonexpansive-rank-parity-influence.md) uses a first-divergence influence bound for arbitrary rereads. [Interior nonexpansive lower bound](nonexpansive-parity-rereads.md) strengthens exact unary forced parity to \(\Omega(\sqrt{N\log N})\).
+

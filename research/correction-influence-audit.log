@@ -1,0 +1,6 @@
+'PEqualNP.Research.CorrectionInfluence.change_count_le_twice_record_count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.CorrectionInfluence.final_change_covered_by_first_divergence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

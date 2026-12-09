@@ -1,0 +1,4 @@
+'PEqualNP.Research.QuadraticOrderedBlock.upBlock_mono' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.QuadraticOrderedBlock.downBlock_mono' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.QuadraticOrderedBlock.upBlock_lt' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.QuadraticOrderedBlock.downBlock_lt' depends on axioms: [propext, Quot.sound]
