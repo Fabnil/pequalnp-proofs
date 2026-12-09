@@ -291,3 +291,7 @@ Lean verifies the live-mask feasibility equivalence. The sparse restriction, unr
 - [Binary state arithmetic](binary-state-degree-defect.md) proves sharp loss of at least \(2^{s-d}\) image states for nonidentity degree-\(d\) ordered maps on the full \(s\)-bit chain over every field. With joint clock/state degree the same bound holds for average loss on every active clock subcube. [Lean threshold coefficient](BinaryThresholdCoefficient.lean)
 - [Low-output-bit arithmetization](arithmetized-ordered-cuts.md) gives cut compilers in characteristic zero, for affine low bits over \(\mathbb F_2\) and for quadratic low bits with nonexpansive letters and rank-loss advice. It also gives a degree bound for a numerical field coordinate as the state. [Lean numerical degree](OrderedPolynomialDegree.lean)
 
+## State-local queries with unrestricted rereads
+
+- [Parity and nonexpansive rereads](nonexpansive-state-local-parity.md) gives \(N\le H(4H+6)B\) for arbitrary horizons, probe positions, terminal masks and depth-\(B\) state-specific query trees. An extremal correction certificate fixes the terminal state.
+
