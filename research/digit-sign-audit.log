@@ -1,0 +1,10 @@
+'PEqualNP.Research.DigitSignWitness.mul_truncatedSum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.DigitSignWitness.truncatedSum_le_twice_succ_add_card' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.DigitSignWitness.sum_pos_iff_exists_small_truncation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.DigitSignWitness.sum_pos_iff_exists_digit_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
