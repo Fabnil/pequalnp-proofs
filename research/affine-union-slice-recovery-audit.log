@@ -1,0 +1,7 @@
+'PNP.AffineUnionSliceRecovery.covers_sup_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PNP.AffineUnionSliceRecovery.sample_mem_of_parallel_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PNP.AffineUnionSliceRecovery.exists_parallel_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PNP.AffineUnionSliceRecovery.covered_by_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PNP.AffineUnionSliceRecovery.transfer_covered_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PNP.AffineUnionSliceRecovery.card_slice_le_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PNP.AffineUnionSliceRecovery.covered_by_near_of_far_finrank' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,8 @@
+'PEqualNP.Research.ReversedSignedTile.reverseNeg_height' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.ReversedSignedTile.tile_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.ReversedSignedTile.product_tile_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.ReversedSignedTile.virtual_slot_realization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.ReversedSignedTile.guardedWord_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.ReversedSignedTile.guardedWord_band' depends on axioms: [propext, Classical.choice, Quot.sound]
