@@ -238,3 +238,11 @@ Lean verifies the live-mask feasibility equivalence. The sparse restriction, unr
 - [The feature-span inverse](affine-union-feature-inverse.md) recovers any fixed-\(k\) affine union from the actual point generators of its degree-\(k\) span. Explicit flag enumeration gets \(O_k(q^{k+1})\) addresses, matching its own worst-case order. [Slice transfer in Lean](AffineUnionSliceRecovery.lean)
 - [Opaque affine holes](opaque-punctured-affine-flags.md) also admit quadratic addresses for any fixed number of holes. The decoder amortizes adaptive flag tests by enlarging a bounded shift space only after an all-negative coset. [Quotient growth in Lean](OpaqueHoleRecovery.lean) · [Half-density three-sum lemma](DenseTripleSum.lean)
 - [Separated affine components](separated-affine-union-exact-match.md) give quadratic addresses for any fixed number of pairwise separated arms and a matching order lower bound on prefix probes.
+
+## Quadratic addresses for arbitrary fixed affine-union size
+
+- [The fixed-component compiler](bounded-affine-union-optimal-clock.md) gives \(O_{k,h}(q^2)\) address bits and \(O_{k,h}(q)\) nonadaptive raw reads for any fixed number of opaque affine pieces and explicit affine holes. Intersections of translations can increase the number of pieces, but both recursive calls strictly lower the closure of active direction types. [Lean descent](OrbitTypeDescent.lean) · [Lean gap lemma](AffineGapFlat.lean)
+- [The reordered apex traversal](arbitrary-property-apex-order.md) gives one forced label for any polynomial-time property of the canonical support, with the same unit band. [Lean signed pairs](ReorderedApexPairs.lean)
+- [The four-to-six orbit example](affine-orbit-saturation.md) rules out induction on the number of displayed affine pieces.
+- [Ordinary cut complexity](affine-witness-cut-complexity.md) relates full cuts to affine-slice decision, recovers the support by smart promise-UniqueSAT queries, and gives explicit bounded-ambiguity applications and lower bounds when the component count grows.
+- [Affine support and bounded ambiguity](affine-oracle-ambiguity-barrier.md) give a raw-query tradeoff and a relative separation from polynomially bounded accepting counts.

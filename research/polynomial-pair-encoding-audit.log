@@ -1,0 +1,2 @@
+'PEqualNP.Research.PolynomialPairEncoding.privateDirection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.PolynomialPairEncoding.cubePair' depends on axioms: [propext, Classical.choice, Quot.sound]

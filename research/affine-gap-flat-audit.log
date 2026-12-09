@@ -1,0 +1,4 @@
+'PEqualNP.Research.AffineGapFlat.exists_gap_flat_of_not_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.AffineGapFlat.orbit_subset_iff_without_small_noise' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

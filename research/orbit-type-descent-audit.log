@@ -1,0 +1,9 @@
+'PEqualNP.Research.OrbitTypeDescent.exists_small_subfamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.OrbitTypeDescent.rank_bound_in_unionClosure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.OrbitTypeDescent.erosion_descends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.OrbitTypeDescent.residual_descends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.OrbitTypeDescent.card_unions_lt_of_rank_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

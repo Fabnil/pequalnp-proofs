@@ -1,0 +1,3 @@
+'PEqualNP.Research.ReorderedApexPairs.placedPair_order' does not depend on any axioms
+'PEqualNP.Research.ReorderedApexPairs.coloredWord_sum' depends on axioms: [propext]
+'PEqualNP.Research.ReorderedApexPairs.coloredWord_band' depends on axioms: [propext, Classical.choice, Quot.sound]
