@@ -303,3 +303,9 @@ Lean verifies the live-mask feasibility equivalence. The sparse restriction, unr
 - [Recursive parity rounding](ordered-parity-repeated-rounding.md) computes parity with width \(O(2^q\lceil N^{1/(q+1)}\rceil)\) when each bit is read \(2^q\) times. Already two reads suffice for exact square-root width and forced defect. [Checked rounding](ParityRoundingWord.lean)
 - [Synchronous parity prediction](ordered-parity-average-case.md) has sharp square-root approximate width. [Nonexpansive correlation](nonexpansive-rank-parity-influence.md) uses a first-divergence influence bound for arbitrary rereads. [Interior nonexpansive lower bound](nonexpansive-parity-rereads.md) strengthens exact unary forced parity to \(\Omega(\sqrt{N\log N})\).
 
+## Quadratic binary-chain lifts and threshold read-twice parity
+
+- [One-scratch quadratic lift](quadratic-binary-chain-lift.md) implements all ordered logical letters on a chain at most four times as wide, with exact rank transfer and a succinct decoder. Polynomial-width state-degree-two words already give PSPACE-hard forced labels and rank thresholds. [Lean local steps](OrderedScratchBlock.lean)
+- [Joint clock degree](joint-degree-clock-rigidity.md) explains why quadratic state moves cannot be switched against identity padding at joint degree two. Affine high rows and a fixed number of nonlinear low bits give a fixed polynomial-hierarchy upper bound. [Lean mixed differences](ClockStateMixedDifference.lean)
+- [Single-threshold read-twice parity](ordered-threshold-parity-read-twice.md) requires linear width exactly and square-root width for fixed positive prediction advantage. A reversed adjoint prefix makes the approximate example safe on every input. [Lean prefix safety](AdjointPrefixCut.lean)
+

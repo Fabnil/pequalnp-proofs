@@ -1,0 +1,8 @@
+'PEqualNP.Research.OrderedScratchBlock.propagate_mono' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.OrderedScratchBlock.emit_mono' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.OrderedScratchBlock.clearMarker_mono' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.OrderedScratchBlock.copyUp_mono' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.OrderedScratchBlock.propagate_encode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.OrderedScratchBlock.emit_encode' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.OrderedScratchBlock.clearMarker_encode' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.OrderedScratchBlock.copyUp_encode' depends on axioms: [propext, Quot.sound]
