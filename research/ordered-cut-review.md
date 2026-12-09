@@ -67,3 +67,9 @@ Lean verifies the live-mask feasibility equivalence. The sparse restriction, unr
 ## Unrestricted deterministic common setup
 
 [The full adaptive lower bound](ordered-adaptive-unrestricted.md) uses two conditional searches to keep a hard subcube after arbitrary common \(\Sigma_2\) preprocessing. For \(M=2^n\) independent addresses it requires at least \(M^{1-o(1)}\) shared setup queries with polynomial witness lengths and raw read bounds, even with fully adaptive counting-equality decoders. The lower bound covers the two-letter four-state portfolios, including mixed alphabets and the computation of necessary cutoff indices. A \(\Sigma_3\) setup or randomized zero-error \(\Sigma_2\) setup finds a good seed for the one-graph construction. [Lean tree and mass bounds](OrderedRepairTrees.lean) · [Axiom output](ordered-repair-trees-audit.log)
+
+## Interleaving shared counting and quantified queries
+
+- [The width-three theorem](ordered-adaptive-width-three.md) rules out arbitrary interleaving of shared counting-equality queries with \(\Sigma_2\) queries whose fixed-witness universal tests read at most three raw bits, without bounding the universal address length beyond polynomial. It reduces mixed clauses to Horn and positive clauses by fixing a small set of marked cells.
+- [The algebraic repair lemma](ordered-adaptive-algebraic-setup.md) covers intersection-, union-, majority-closed, and affine witnesses, as well as sparse clause supports. [Finite Lean lemmas](OrderedClosurePolynomial.lean) check subset-sum isolation and the full monomial support of a Boolean delta. [Axiom audit](ordered-closure-polynomial-audit.log)
+- [The counting-history lower bound](ordered-counting-history.md) permits arbitrary fixed-witness relations and forces at least \(2^{n-O(\log n)}\) possible common counting transcripts. [The exceptional alphabet notes](ordered-a1-cutoff.md) show which cut labels in shared synthesis can already be computed by quantified queries alone.
