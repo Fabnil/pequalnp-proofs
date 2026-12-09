@@ -1,0 +1,2 @@
+'CompressionCodeWeight.weight_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompressionCodeWeight.weight_outer_product' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,2 @@
+'LocalFactorFibers.card_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalFactorFibers.card_fiber_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
