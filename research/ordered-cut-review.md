@@ -277,3 +277,11 @@ Lean verifies the live-mask feasibility equivalence. The sparse restriction, unr
 
 - [Influence of ordered sweeps](ordered-mod-bounded-occurrence.md) removes the identity-on-zero condition and proves a polynomial width and rank-defect lower bound at bounded read multiplicity, plus a parity correlation bound. [Lean orthogonality](SuffixMartingale.lean)
 
+## Relativized cut hardness and local transition models
+
+- [Relativized cut hardness](relativized-succinct-parity-cuts.md) gives, for every uniformly specified diverging defect budget in the theorem, an NP-collapsing oracle with rank-two safe graphs whose forced labels resist polynomial-size oracle circuits even on a uniform probe. [Quantitative size bound](oracle-cut-size-appendix.md) · [Quantified force compiler](ordered-quantified-probes.md)
+- [Shared raw input for nonexpansive cuts](shared-parity-advice-barrier.md) forces exponential address length on a family with a linear address under arbitrary nondecreasing updates. The degree bound controls all shared advice, including incorrect advice.
+- [Inverse threshold locality](ordered-threshold-locality.md) gives \(k^2\) raw queries from depth-\(k\) individual threshold tests and preserves total defect under reversal. [Lean](OrderedThresholdDual.lean) · [Axiom audit](ordered-threshold-dual-audit.log)
+- [Adaptive bounded-read reductions](multibit-ordered-restrictions.md) restrict decision-tree transitions to unary letters. [Lean](BaselineProbeRestriction.lean) · [Axiom audit](baseline-probe-restriction-audit.log) · [Ordered collision bounds](ordered-collision-restrictions.md)
+- [Synchronous state-adaptive read-once parity](synchronous-state-adaptive-parity.md) needs width \(N+1\), even when the current state chooses which unseen bit to read.
+

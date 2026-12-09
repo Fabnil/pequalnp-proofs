@@ -1,0 +1,8 @@
+'PEqualNP.Research.OrderedThresholdDual.inverseThreshold_gc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.OrderedThresholdDual.inverseThreshold_comp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.OrderedThresholdDual.card_range_eq_of_gc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.OrderedThresholdDual.card_range_le_of_nested_granular' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
