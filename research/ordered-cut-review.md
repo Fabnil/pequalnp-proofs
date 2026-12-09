@@ -273,7 +273,7 @@ Lean verifies the live-mask feasibility equivalence. The sparse restriction, unr
 - [Growing defect for modular probes](modular-ordered-rank-defect.md) gives an ordered lower bound of \(\Omega(\log N/\log\log N)\) and an upper bound of \(O(\log N)\) at polynomial horizon and width. [Average-case ordinary cut hardness](average-case-cut-hardness.md) forces a canonical witness character under almost-regular one-wayness.
 - [Ordered branching-program width](ordered-width-and-defect.md) gives a constant-factor width-defect correspondence and sharp bounds for read-once parity scans.
 
-## Logarithmic width for bounded zero-idle occurrences
+## Polynomial width at bounded read multiplicity
 
-- [Bounded zero-idle occurrences](ordered-mod-bounded-occurrence.md) require width and forced-probe defect \(\Omega(\log N)\) for modular weight, even when the bounded repeated occurrences are arbitrarily interleaved. Homogeneous pair order yields serial groups of identical monotone powers.
+- [Influence of ordered sweeps](ordered-mod-bounded-occurrence.md) removes the identity-on-zero condition and proves a polynomial width and rank-defect lower bound at bounded read multiplicity, plus a parity correlation bound. [Lean orthogonality](SuffixMartingale.lean)
 
