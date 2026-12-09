@@ -1,0 +1,4 @@
+'PEqualNP.Research.IntegerHistogramTrade.coefficient_power_moment_vanishes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.IntegerHistogramTrade.matching_histograms' depends on axioms: [propext, Classical.choice, Quot.sound]

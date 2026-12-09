@@ -1,0 +1,2 @@
+'PEqualNP.Research.OddFiveBitThreshold.score_sign' depends on axioms: [propext]
+'PEqualNP.Research.OddFiveBitThreshold.score_positive_iff' depends on axioms: [propext]
