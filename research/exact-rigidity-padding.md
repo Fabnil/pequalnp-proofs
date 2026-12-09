@@ -121,3 +121,17 @@ Setting \(A=0\), \(d=0\) in the first construction yields explicit matrices of r
 
 - [Rank-preserving padding](deterministic-exact-padding.md) transports the distance to any input rank \(s\le m\) to the exact Desk threshold at \(r=m=\Theta_q(\sqrt N)\) over a fixed finite field. A dense evaluation-code anchor and a sparse incidence block give a deterministic map for \(1\le t\le c_q\sqrt{\log r}\) at both roundings.
 - [Binary padding in every fixed characteristic](deterministic-binary-exact-padding.md) gives the rank-one source reduction with binary output over every fixed finite field and the same square-root target rank. A prime-field indicator anchor leaves one rank available to the payload, and a rectangle comparison puts that rank in the source block. [Finite dependence and border rules](SparsePadDependence.lean) · [Audit](SparsePadDependence.audit.log)
+
+## Deterministic padding at linear rank
+
+- [Binary exact padding](linear-rank-binary-exact-padding.md) gives coNP-completeness of exact Desk far membership at a prescribed rank \(r_N=\Theta(N)\) over any fixed finite field. It covers both roundings, every fixed \(t\), and a promise gap of \(N^{1-\varepsilon}\) above the exact threshold. The [binary anchor](linear-binary-code-anchor.md) has linear order in its rank and two-sided distance. [Lean tile gain](SparseTileGain.lean) · [Audit](SparseTileGain.audit.log)
+- [Rank-preserving linear padding](rank-preserving-linear-rank.md) transports the distance to every source rank \(s\le m\) at any sufficiently small prescribed rational rank fraction \(r/N\). The output is binary over \(\mathbb F_2\). The [polynomial-rank version](rank-preserving-polynomial-rank.md) covers every fixed rational exponent in \((1/2,1)\) and \(t\le(\log_2 r)^{1/4}\). [Lean quotient bound](CheapExteriorRows.lean) · [Audit](cheap-exterior-audit.log)
+
+- [Binary anchors at every integer rank](exact-rank-binary-anchor.md) combine a bounded number of binomial ranks using polynomial Waring. The binary exact threshold reduction now applies to any sufficiently small fixed rational rank fraction over every fixed finite field.
+
+## A constant relative gap at linear rank
+
+- [Binary constant-gap reduction](constant-gap-linear-rigidity.md) transports the gap of minimum code distance to the promises \(R_r(C)\le D\) or \(R_r(C)>(1+\epsilon)D\) at the exact Desk threshold for every fixed field. Rectangular replicated codes keep the distance gap linear in the output order.
+- [Arbitrary binary payload ranks](arbitrary-payload-linear-rigidity.md) transfer the decision problem and recover the optimum by rounding. Every rank-\(s\) approximation to a pad of maximum degree \(Q\) gains at most \(Q(2Q-1)s\) edits. [Lean](SparsePadSmallRankGain.lean) · [Audit](sparse-pad-small-rank-gain-audit.log)
+
+- [Exact prime-field binarization](prime-field-to-binary-rigidity.md) transforms an arbitrary prime-field matrix of width \(d\) to a binary matrix of width \(pd\) and preserves its rigidity exactly at rank \((p-1)d+s\), with predictions over any extension of the prime field.

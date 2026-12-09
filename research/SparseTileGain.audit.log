@@ -1,0 +1,5 @@
+'PEqualNP.Research.SparseTileGain.dependent_tile_gain_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.SparseTileGain.same_tile_pairs_le_quota' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.SparseTileGain.dependent_tile_gain_le_quota' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
