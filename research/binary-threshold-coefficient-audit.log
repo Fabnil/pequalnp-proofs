@@ -1,0 +1,13 @@
+'PEqualNP.Research.BinaryThresholdCoefficient.cubeSign_ne_zero' depends on axioms: [propext]
+'PEqualNP.Research.BinaryThresholdCoefficient.thresholdCoeff_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.BinaryThresholdCoefficient.thresholdCoeff_msb' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.BinaryThresholdCoefficient.thresholdCoeff_one_sub_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.BinaryThresholdCoefficient.cutoff_rank_loss' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

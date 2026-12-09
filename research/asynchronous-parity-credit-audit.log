@@ -1,0 +1,6 @@
+'PEqualNP.Research.AsynchronousParityCredit.Layer.restore_rise' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.AsynchronousParityCredit.Layer.lower_preserves_rise_credit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

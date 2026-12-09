@@ -285,3 +285,9 @@ Lean verifies the live-mask feasibility equivalence. The sparse restriction, unr
 - [Adaptive bounded-read reductions](multibit-ordered-restrictions.md) restrict decision-tree transitions to unary letters. [Lean](BaselineProbeRestriction.lean) · [Axiom audit](baseline-probe-restriction-audit.log) · [Ordered collision bounds](ordered-collision-restrictions.md)
 - [Synchronous state-adaptive read-once parity](synchronous-state-adaptive-parity.md) needs width \(N+1\), even when the current state chooses which unseen bit to read.
 
+## Sharp adaptive read-once and algebraic degree bounds
+
+- [Adaptive read-once parity](asynchronous-state-adaptive-parity.md) requires width \(1+\lceil N/B\rceil\) for an arbitrary state-dependent depth-\(B\) transition tree, including variable-length paths and asynchronous skips. The forced-cut defect bound is sharp. [Lean cylinder parity](ProbeCylinderFlip.lean) · [Lean single-read restoration](AsynchronousParityCredit.lean)
+- [Binary state arithmetic](binary-state-degree-defect.md) proves sharp loss of at least \(2^{s-d}\) image states for nonidentity degree-\(d\) ordered maps on the full \(s\)-bit chain over every field. With joint clock/state degree the same bound holds for average loss on every active clock subcube. [Lean threshold coefficient](BinaryThresholdCoefficient.lean)
+- [Low-output-bit arithmetization](arithmetized-ordered-cuts.md) gives cut compilers in characteristic zero, for affine low bits over \(\mathbb F_2\) and for quadratic low bits with nonexpansive letters and rank-loss advice. It also gives a degree bound for a numerical field coordinate as the state. [Lean numerical degree](OrderedPolynomialDegree.lean)
+
