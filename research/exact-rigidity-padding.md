@@ -107,3 +107,8 @@ Setting \(A=0\), \(d=0\) in the first construction yields explicit matrices of r
 
 - [Two-sided low-rank compression](rigidity-compression-code.md) yields independence order \(\Omega(r^2/\log^2(en/r))\) from the exact product distance of the dual. Its noisy public version reduces to a tensor syndrome problem and has a small-block nonlinear distinguisher at the lower noise rate. [Lean](CompressionCodeWeight.lean) · [Audit](rigidity-compression-code-audit.log)
 - [Proof-system bounds](rigidity-proof-systems.md) transfer the weak-rank-principle size lower bounds to specified near-rank encodings. A direct local marginal proof yields a degree bound and exhibits where the same marginals fail sum-of-squares positivity. [Lean fiber counts](LocalFactorFibers.lean) · [Audit](rigidity-proof-systems-audit.log)
+
+## What public tensor-syndrome tests can recover
+
+- [Public-input tests](rigidity-public-compression-tests.md) give a deterministic rejection of arbitrary budget errors at \(t=1\) for a specified compression, disjoint parity tests beyond logarithmic rank, and a separation from fixed rank statistics even at an exact edit budget. [Lean inequalities](PublicCompressionBounds.lean) · [Audit](PublicCompressionBounds.audit.log)
+- [Conditional local bounds](rigidity-noise-rank-statistics.md) use Gaussian-binomial moments. [Fixed large blocks](rigidity-noise-large-block.md) include the whole observed matrix, arbitrary fixed linear row and column preprocessing, and an exact-budget flip law. [Joint overlapping local blocks](rigidity-overlapping-rank-statistics.md) use staggered truncations to compare any fixed number of locally projected ranks. [Lean inversion](TruncatedGaussianMobius.lean) · [Audit](TruncatedGaussianMobius.audit.log)

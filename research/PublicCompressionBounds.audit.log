@@ -1,0 +1,7 @@
+'PEqualNP.Research.PublicCompressionBounds.third_bonferroni_pointwise' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.PublicCompressionBounds.void_affine_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.PublicCompressionBounds.average_void_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
