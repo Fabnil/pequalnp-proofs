@@ -1,0 +1,35 @@
+# Rank defect for arbitrary clipped translations
+
+Allow a fixed-probe clock on a raw \(m\times B\) Boolean table to use letters \(x\mapsto\operatorname{clip}_{[a_j,b_j]}(x+c_j)\) on \(0,\ldots,N\). At each address a deterministic adaptive tree reads at most \(d\) bits and returns all three integers, with \(0\le a_j\le b_j\le N\). The forbidden terminal states form an upper interval \([F,N]\). On every raw table the word is safe, the full product has rank at least two and defect at most \(H\), and every coherent cut has the same bit at a public probe \((t,a)\). That bit specifies the no-empty-row predicate in either polarity.
+
+**Theorem.** Set \(D=2JHd\), with \(J=1\) when the label is one on no-empty tables, or when \(F>2H\) or \(a>H\). Otherwise \(J=2\). Then \(D\ge m\) and \(B^m\le(T+2)(\mathrm e D/m)^{2m}\) at horizon \(T\). The [factorial and near-minimum-degree bounds](rank-defect-horizon.md) apply with the same change in the number of certificates. If \(F\le N-H\) or \(H<a\le N-H\), then \(2Hd\ge mB\) in both polarities, independently of \(T\).
+
+## Bounded spectra from a large intersection
+
+For each raw table let \(P_i=\sum_{j\le i}c_j\), with \(P_0=0\). In coordinates shifted by \(-P_i\), the [clipping identities](clipped-translation-clock-bound.md) give a common interval \([L,U]\) of width \(U-L\ge N-H\). It lies in each shifted physical domain \([-P_i,N-P_i]\), so all \(P_i\) belong to \([-L,N-U]\), an interval of width at most \(H\). Each window \([a_j-P_j,b_j-P_j]\) has width at most \(N\) and contains \([L,U]\). Translating it by \(P_i\) puts a subinterval of width at least \(N-H\) inside \([0,N]\), hence its upper endpoint \(b_j+P_i-P_j\) lies in \([N-H,N+H]\). This includes the initial window \(a_0=P_0=0,\ b_0=N\).
+
+The [sound covers](clipped-translation-clock-bound.md#the-comparison-covers) compare displacements \(P_T-P_t\), \(P_t-P_0\), and caps \(b_j+P_T-P_j\), \(b_j+P_t-P_j\) to public thresholds. Each score has at most \(2H+1\) integer values. Its degree is at most \(d\) by adding the raw read tree leaf expansions. Interpolating the passing values and multiplying over the tests gives degree at most \(2JHd\). The suffix cover uses one test per certificate. In the prefix cover the sole residual has two tests, with at most \(T+2\) certificates altogether. The [singleton-count bound](rank-defect-horizon.md) now applies.
+
+If \(a>H\), the lower prefix clipping endpoint in probe coordinates is at most \(H<a\), since the prefix interval in those coordinates lies in \([0,N]\) and has width at least \(N-H\). Thus \(a-P_t>s_0\), where \(s_0\) is the largest start, already makes the probe unreachable. It can replace the residual conjunction in the zero polarity. If \(F>2H\), on any no-empty table the forced-zero probe has to reach the forbidden interval, so \(a+P_T-P_t\ge F\). It follows that \(a>H\).
+
+The strict inequalities are needed for this replacement. Take \(N=3,H=1,F=2,a=1,s_0=0,t=1\). With raw bit zero, use a prefix clip to \([1,3]\) and an identity suffix. With bit one, use an identity prefix and a saturated up suffix. Both words are safe and have defect one. The probe is forced to one on bit zero and zero on bit one. Yet \(a-P_t>s_0\) holds on both inputs.
+
+## Exact obstructions in the interior
+
+If \(F\le N-H\), every shifted upper endpoint of the suffix, including the domain at the probe, is at least \(F\) in terminal coordinates. Safety places the lower endpoint below \(F\). Hence the probe is forbidden at the end exactly when \(a+P_T-P_t\ge F\). Its forced label is an exact threshold of one degree-\(d\) score on at most \(2H+1\) levels.
+
+If \(H<a\le N-H\), the translated prefix interval shifted back to probe coordinates has endpoints \(\ell<a\le u\). When \(a-P_t>s_0\) the probe is unreachable. Otherwise the trajectory from \(s_0\) is at or above the probe at layer \(t\). Monotonicity and safety then make the probe safe. With total forcing its label is an exact threshold of \(P_t-P_0\).
+
+In either case exact interpolation produces a degree-at-most-\(2Hd\) Boolean polynomial for the no-empty predicate or its complement. The multilinear form \(\prod_i(1-\prod_j(1-X_{ij}))\) and its complement both have a nonzero full monomial of degree \(mB\). Thus in these regimes square tables with \(d=\lfloor\delta m\rfloor\) need \(H=\Omega(m/\delta)\) even with unbounded \(T\).
+
+## Top forbidden state with unrestricted horizon
+
+When \(F=N\) and the probe is one on no-empty tables, the displacement comparison rejects only levels in \([N-a,H]\), contained in \([0,H]\). Each cap comparison rejects only levels in \([N,N+H]\). The [rejected-level polynomial](rank-defect-read-obstruction.md#the-obstruction-for-finite-spectrum-tests) therefore gives \((H+1)d\ge m\), by applying it to any accepting certificate.
+
+For either polarity one can achieve \(H\le K=\max(\lceil m/d\rceil,\lceil B/d\rceil)\) at horizon \(2K(B^m+m)+K-1\) when \(d\ge1\). Use the same grouped candidate-column and empty-row catalogs as in the [unit-shift construction](rank-defect-read-obstruction.md#a-matching-order-of-defect-with-a-long-horizon). For each entry use \(K\) up or identity steps, then the reversed steps with negated displacements. Each such excursion stays in \([0,K]\), and peaks at \(K\) exactly when it passes all its group tests. Concatenate the catalogs around the probe, append a ramp of \(K-1\), and take \(N\ge K+1\) with start and probe state \(N-K+1\). Exactly one catalog reaches \(K\). As in the two-shift proof, the start terminates at \(N-1\), and swapping catalogs exchanges the forced labels. The total span is \(K\), so the actual defect equals \(K\). For \(B=m\), the unavoidable defect in the one polarity is within one of this construction.
+
+## Unrestricted-defect optimum
+
+For \(B=m\) and \(C\log m\le d\le m\), the optimum \(\log T_{\min}=\Theta(\log m(1+\log(m/d)))\) also holds when the width and forbidden upper interval are part of the construction. The [modular two-shift upper bound](modular-hash-clocks.md) takes \(F=N\). For the lower bound take \(k=\lfloor\tfrac12\log_2m-2\log_2\log_2m\rfloor\) in the [rowwise-mask bound for arbitrary weights](rowwise-mask-capacity.md#a-threshold-gate-consequence-without-clock-geometry). Apply it to the decoder bank and the sound cover by at most \(T+2\) certificates using at most two comparisons. For \(\log(T+2)=O(\log^2m)\) its discrepancy alternative is impossible since \(w_k=\Omega(\log^4m)\). The other alternative gives \(\log T\ge k\log(m/(2\mathrm e d))\). For \(m/d\ge(2\mathrm e)^2\) this is \(\Omega(\log m\log(m/d))\). For \(m/d\) bounded, evaluating every letter and computing the forced bit gives the query bound \(Td\ge m^2\). Above the quasipolynomial range the target lower order already holds.
+
+Lean checks the bounds from intersecting windows, the interior probe inequalities, and the strict condition allowing the residual to be replaced. The cover transfer, interpolation and exact-degree deduction above use the existing clip identities and the written argument. [Lean](ClippedDefectSpectrum.lean) · [Axiom audit](clipped-defect-spectrum-audit.log)
