@@ -1,0 +1,11 @@
+'PEqualNP.Research.OrderedTwoLetterCompilation.key_injective' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.OrderedTwoLetterCompilation.card_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.OrderedTwoLetterCompilation.rise_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.OrderedTwoLetterCompilation.fall_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.OrderedTwoLetterCompilation.macro_on_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.OrderedTwoLetterCompilation.last_macro_retracts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.OrderedTwoLetterCompilation.compiled_image_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

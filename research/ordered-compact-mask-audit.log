@@ -1,0 +1,6 @@
+'PEqualNP.Research.OrderedCompactMask.heavy_mass_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.OrderedCompactMask.prefix_budget_ge_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.OrderedCompactMask.sample_satisfies_horn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.OrderedCompactMask.keep_mark_of_outside_rows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
