@@ -1,0 +1,10 @@
+'PEqualNP.Research.OrderedUnitStepBarrier.up_wall' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.OrderedUnitStepBarrier.down_wall' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.OrderedUnitStepBarrier.letter_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.OrderedUnitStepBarrier.letter_nonexpanding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.OrderedUnitStepBarrier.run_nonexpanding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.OrderedUnitStepBarrier.cannot_realize_three_point_map' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
