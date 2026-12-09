@@ -246,3 +246,8 @@ Lean verifies the live-mask feasibility equivalence. The sparse restriction, unr
 - [The four-to-six orbit example](affine-orbit-saturation.md) rules out induction on the number of displayed affine pieces.
 - [Ordinary cut complexity](affine-witness-cut-complexity.md) relates full cuts to affine-slice decision, recovers the support by smart promise-UniqueSAT queries, and gives explicit bounded-ambiguity applications and lower bounds when the component count grows.
 - [Affine support and bounded ambiguity](affine-oracle-ambiguity-barrier.md) give a raw-query tradeoff and a relative separation from polynomially bounded accepting counts.
+
+## An adaptive bounded-ambiguity oracle barrier
+
+- [Adaptive oracle separation](affine-adaptive-few-oracle.md) gives one affine-slice oracle whose nonemptiness language is in relativized NP and SPP and outside randomized polynomial time with adaptive access to any fixed relativized Few language. The proof freezes the accepting-count test on the first differing inner query, even if that query never occurs on the final affine slice.
+
