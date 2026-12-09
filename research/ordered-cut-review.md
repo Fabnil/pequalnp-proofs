@@ -38,3 +38,10 @@ The finite layers are in [OrderedGrayGuards.lean](OrderedGrayGuards.lean) and [O
 - [Guard locality](ordered-guard-locality.md) bounds raw reads and address length for exact two-rail erasure. [Finite read lower bound](OrderedGuardLocality.lean)
 
 The address calculations and oracle arguments are written proofs. To reproduce [the finite axiom audit](ordered-width-audit.log), use Lean 4.36.0 and the pinned Mathlib environment. Build OrderedSmallGenerators, OrderedBinaryReplay, OrderedReplayProbe, OrderedGrayGuards and OrderedGuardedReplay, then the four new Lean modules, putting their oleans on LEAN_PATH. Run [OrderedWidthAudit.lean](OrderedWidthAudit.lean) in the same environment.
+
+## Compact verifiers and supplied graphs
+
+- [Compact shared graphs](ordered-dense-compact.md) strengthens the dense width-five upper to a single common suffix index plus NP. For an ordered fixed-state probe with a known first negative, the minimum compact width is 3, 4 or 6 depending on the stated hierarchy equalities. The note also distinguishes ordinary circuit size from uniform synthesis. [Exceptional classification and advice lower-bound paths in Lean](OrderedDenseAdvice.lean)
+- [Dense threshold packing](ordered-dense-threshold.md) gives an exact contrast for graphs varying with their instance. Two compulsory letters on five states force a single \(\Sigma_2^{\mathsf P}\)-hard label, and adaptive labels recover a full \(\Delta_3^{\mathsf P}\) computation. [Finite proof](OrderedDenseThreshold.lean)
+
+The compact equivalences, succinct decoding and oracle bounds are written proofs. Compile OrderedDenseAdvice and OrderedDenseThreshold with the pinned Lean environment and place their oleans on LEAN_PATH. Run [OrderedCompactAudit.lean](OrderedCompactAudit.lean) for [the axiom output](ordered-compact-audit.log).

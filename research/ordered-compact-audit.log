@@ -1,0 +1,14 @@
+'PEqualNP.ResolutionCover.OrderedDenseAdvice.exceptional_embeddings' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.OrderedDenseAdvice.OppositeShifts.row_preserves_low' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.OrderedDenseAdvice.OppositeShifts.row_from_top' depends on axioms: [propext, Quot.sound]
+'PEqualNP.ResolutionCover.OrderedDenseAdvice.OppositeShifts.forced_probe_paths' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.ResolutionCover.OrderedDenseThreshold.scan_tables' depends on axioms: [propext]
+'PEqualNP.ResolutionCover.OrderedDenseThreshold.writer_lengths' depends on axioms: [propext, Quot.sound]
+'PEqualNP.ResolutionCover.OrderedDenseThreshold.packed_compulsory_letters' depends on axioms: [propext, Quot.sound]
+'PEqualNP.ResolutionCover.OrderedDenseThreshold.packed_safe_forced' depends on axioms: [propext, Quot.sound]
