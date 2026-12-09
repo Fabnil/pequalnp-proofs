@@ -1,0 +1,6 @@
+'PEqualNP.Research.FourSlotRepresentatives.holds_rename' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.FourSlotRepresentatives.outsideEq_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.FourSlotRepresentatives.holds_repF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.FourSlotRepresentatives.holds_beforeF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.FourSlotRepresentatives.chain_iff_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.FourSlotRepresentatives.holds_ordinalF' depends on axioms: [propext, Classical.choice, Quot.sound]
