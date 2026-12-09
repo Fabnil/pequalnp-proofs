@@ -251,3 +251,9 @@ Lean verifies the live-mask feasibility equivalence. The sparse restriction, unr
 
 - [Adaptive oracle separation](affine-adaptive-few-oracle.md) gives one affine-slice oracle whose nonemptiness language is in relativized NP and SPP and outside randomized polynomial time with adaptive access to any fixed relativized Few language. The proof freezes the accepting-count test on the first differing inner query, even if that query never occurs on the final affine slice.
 
+## Sparse witnesses in one affine support
+
+- [Sparse-witness affine span](sparse-witness-affine-span.md) gives a membership decoder for the binary syndrome span of an opaque \(s\)-sparse witness set, with arity \(sq+1\), at most \(s\) nonadaptive source queries, and dimension exactly the witness count. Taking a parity-one slice gives the relativizing inclusion \(\mathsf{FewP}\subseteq\mathcal A_1\). [Lean power sums](SparsePowerMoments.lean)
+- [Fixed-cardinality stability](fixed-cardinality-affine-barrier.md) counts deleted points to bound semantic changes after disjoint raw flips, even with unrestricted output arity. It gives a matching-order local-read lower bound for lossless sparse encodings. [Lean incidence count](AffineDeletionCounting.lean)
+- [Adaptive query-degree bounds](affine-support-query-degree.md) handle arbitrary semantic properties and geometry promised only on reached queries. [Exact cardinality](smart-cardinality-interpolation.md) gives a sharper charge for a short count window. [Nonempty affine rank](nonempty-rank-and-sat.md) gives the ordinary-circuit transfer from UniqueSAT, with a quantitative approximation gap.
+
