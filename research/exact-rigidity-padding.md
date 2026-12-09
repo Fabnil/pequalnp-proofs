@@ -128,3 +128,8 @@ Setting \(A=0\), \(d=0\) in the first construction yields explicit matrices of r
 - [Rank-preserving linear padding](rank-preserving-linear-rank.md) transports the distance to every source rank \(s\le m\) at any sufficiently small prescribed rational rank fraction \(r/N\). The output is binary over \(\mathbb F_2\). The [polynomial-rank version](rank-preserving-polynomial-rank.md) covers every fixed rational exponent in \((1/2,1)\) and \(t\le(\log_2 r)^{1/4}\). [Lean quotient bound](CheapExteriorRows.lean) · [Audit](cheap-exterior-audit.log)
 
 - [Binary anchors at every integer rank](exact-rank-binary-anchor.md) combine a bounded number of binomial ranks using polynomial Waring. The binary exact threshold reduction now applies to any sufficiently small fixed rational rank fraction over every fixed finite field.
+
+## A constant relative gap at linear rank
+
+- [Binary constant-gap reduction](constant-gap-linear-rigidity.md) transports the gap of minimum code distance to the promises \(R_r(C)\le D\) or \(R_r(C)>(1+\epsilon)D\) at the exact Desk threshold for every fixed field. Rectangular replicated codes keep the distance gap linear in the output order.
+- [Arbitrary binary payload ranks](arbitrary-payload-linear-rigidity.md) transfer the decision problem and recover the optimum by rounding. Every rank-\(s\) approximation to a pad of maximum degree \(Q\) gains at most \(Q(2Q-1)s\) edits. [Lean](SparsePadSmallRankGain.lean) · [Audit](sparse-pad-small-rank-gain-audit.log)

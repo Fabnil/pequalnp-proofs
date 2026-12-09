@@ -1,0 +1,6 @@
+'PEqualNP.Research.SparsePadSmallRankGain.total_support_score_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.SparsePadSmallRankGain.total_hamming_gain_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
