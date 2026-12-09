@@ -122,7 +122,58 @@ theorem recover_threshold (compare : ℕ → Bool) (bits low target : ℕ)
       intro q hqlo hqhi
       exact spec _ hqlo (by omega)
 
+/-- Bisection finds a one-to-zero drop with no monotonicity assumption. -/
+theorem recover_finds_drop (label : ℕ → Bool) (bits low : ℕ)
+    (initial : label low = true) (terminal : label (low + 2 ^ bits) = false) :
+    low ≤ recover label bits low ∧ recover label bits low < low + 2 ^ bits ∧
+      label (recover label bits low) = true ∧ label (recover label bits low + 1) = false := by
+  induction bits generalizing low with
+  | zero =>
+    simpa [recover] using (show low ≤ low ∧ low < low + 1 ∧
+      label low = true ∧ label (low + 1) = false from
+      ⟨le_rfl, by omega, initial, by simpa using terminal⟩)
+  | succ bits ih =>
+    let mid := low + 2 ^ bits
+    have split : low + 2 ^ (bits + 1) = mid + 2 ^ bits := by
+      dsimp [mid]
+      rw [pow_succ]
+      omega
+    cases hit : label mid with
+    | false =>
+      have out := ih low initial (show label (low + 2 ^ bits) = false from hit)
+      simp only [recover, ← show mid = low + 2 ^ bits from rfl, hit, Bool.false_eq_true, ite_false]
+      exact ⟨out.1, by omega, out.2.2⟩
+    | true =>
+      have out := ih mid hit (by rw [← split]; exact terminal)
+      simp only [recover, ← show mid = low + 2 ^ bits from rfl, hit, ite_true]
+      exact ⟨by omega, by omega, out.2.2⟩
+
+theorem recover_cap_witness (guard label : ℕ → Bool) (bits : ℕ)
+    (initial : label 0 = true) (terminal : label (2 ^ bits) = false)
+    (propagate : ∀ i < 2 ^ bits, guard i = false →
+      label i = true → label (i + 1) = true) :
+    recover label bits 0 < 2 ^ bits ∧ guard (recover label bits 0) = true := by
+  have out := recover_finds_drop label bits 0 initial (by simpa using terminal)
+  have inside : recover label bits 0 < 2 ^ bits := by simpa using out.2.1
+  refine ⟨inside, ?_⟩
+  cases hit : guard (recover label bits 0) with
+  | true => rfl
+  | false =>
+    have inconsistent := propagate _ inside hit out.2.2.1
+    rw [out.2.2.2] at inconsistent
+    contradiction
+
+theorem saturated_cut_forces_hit (guard label : ℕ → Bool) (bits : ℕ)
+    (initial : label 0 = true) (terminal : label (2 ^ bits) = false)
+    (propagate : ∀ i < 2 ^ bits, guard i = false →
+      label i = true → label (i + 1) = true) :
+    ∃ i < 2 ^ bits, guard i = true := by
+  exact ⟨recover label bits 0, recover_cap_witness guard label bits initial terminal propagate⟩
+
 end PEqualNP.Research.UniqueWitnessWindow
 
 #print axioms PEqualNP.Research.UniqueWitnessWindow.active_window_forced
 #print axioms PEqualNP.Research.UniqueWitnessWindow.recover_threshold
+#print axioms PEqualNP.Research.UniqueWitnessWindow.recover_finds_drop
+#print axioms PEqualNP.Research.UniqueWitnessWindow.recover_cap_witness
+#print axioms PEqualNP.Research.UniqueWitnessWindow.saturated_cut_forces_hit

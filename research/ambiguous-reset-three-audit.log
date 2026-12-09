@@ -1,0 +1,6 @@
+'PEqualNP.Research.AmbiguousResetThree.letter_ordered_nonexpansive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.AmbiguousResetThree.two_anchors_reset' depends on axioms: [propext]
+'PEqualNP.Research.AmbiguousResetThree.rank_at_least_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.AmbiguousResetThree.threshold_reads_or' depends on axioms: [propext]

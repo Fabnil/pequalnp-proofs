@@ -1,2 +1,7 @@
 'PEqualNP.Research.UniqueWitnessWindow.active_window_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PEqualNP.Research.UniqueWitnessWindow.recover_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.UniqueWitnessWindow.recover_finds_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.UniqueWitnessWindow.recover_cap_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.UniqueWitnessWindow.saturated_cut_forces_hit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

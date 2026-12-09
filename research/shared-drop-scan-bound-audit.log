@@ -1,0 +1,3 @@
+'PEqualNP.Research.SharedDropScanBound.preserves_smaller_gap' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.SharedDropScanBound.trailing_hit_separation' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.SharedDropScanBound.scan_length_bound' depends on axioms: [propext, Quot.sound]
