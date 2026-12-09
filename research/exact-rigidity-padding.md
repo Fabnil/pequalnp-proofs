@@ -72,7 +72,7 @@ The fixed threshold \(D_N\) is in the allowed interval since \(N\ge4M\), \(r\le 
 
 If only a fixed \(\mathbb F_q\) is required in the rank-one lift, group equal predicted rows instead of using support packing, with \(T_q=q^r\) and \(\delta=0\). With the binary power-of-two \(L\) this gives binary output order \(O(rm+q^r r^4)\).
 
-For \(\mathbb F_q\)-valued inputs and outputs, there is also a rank-preserving map of order \(O(qrm+q^{r+1}r^4)\). Use \(T_q=q^r\) and take \(L\) to be the least power of \(q\) at least \(16q(m+1)+2^{20}T_q r^3\). The pad gain uses (1) with \(\delta=0\) and \(T_q\), by grouping equal predicted rows. Choose \(m\) pairwise nonproportional linear forms on \(\mathbb F_q^{\log_q L}\) and use their value rows, repeated at each anchor, on the borders. Their rows are uniform, so a constant predicted symbol always pays \(L(1-1/q)\). The new baseline is \(\nu=2mrL(1-1/q)\).
+For \(\mathbb F_q\)-valued inputs and outputs, there is also a rank-preserving map of order \(O(q^2rm+q^{r+1}r^4)\). Use \(T_q=q^r\) and take \(L\) to be the least power of \(q\) at least \(16q(m+1)+2^{20}T_q r^3\). The pad gain uses (1) with \(\delta=0\) and \(T_q\), by grouping equal predicted rows. Choose \(m\) pairwise nonproportional linear forms on \(\mathbb F_q^{\log_q L}\) and use their value rows, repeated at each anchor, on the borders. Their rows are uniform, so a constant predicted symbol always pays \(L(1-1/q)\). The new baseline is \(\nu=2mrL(1-1/q)\).
 
 For each symbol, its centered indicator matrix on one border has orthogonal rows of squared norm \(L(q-1)/q^2\), by pairwise independence of the forms. Repeating \(r\) times multiplies that norm squared by \(r\). An approximant has at most \(q^r\) distinct predicted rows. Within each equal-row group, partition the columns by predicted symbol. Sum the centered rectangle bounds using Cauchy–Schwarz over the symbols, then over the row groups. The gain per border is at most
 \[
@@ -86,3 +86,7 @@ Both border gains sum to less than \(L^2/128\). The two pivot arguments and exac
 Lean checks the [field-independent support VC bound](RankSupportShattering.lean), [the Schur complement rank bound](RankRigiditySchur.lean), [the finite sampling and correction estimates](RankRigidityPivotBudget.lean) and the Walsh ingredients in the earlier rank-one files. The general-rank identities, support packing, parameter estimates and reduction use the written proof. Run the three higher-rank files in the pinned Lean environment to reproduce [their axiom audit](exact-rigidity-padding-audit.log).
 
 Setting \(A=0\), \(d=0\) in the first construction yields explicit matrices of rank-\(r\) rigidity exactly \(D_N\) over every field. A uniform exact pad of polynomial order at much higher ranks would itself yield explicit quadratic rigidity there by this specialization.
+
+## Circuit restrictions and clique certificates
+
+[The monotone clique projection](monotone-clique-projection.md) uses the fixed calibration to transfer monotone and bounded-inversion circuit lower bounds to a family of rigidity inputs. The exact rectangle threshold at the start of the reduction is [checked in Lean](SignedCliqueRectangle.lean). A [witness decoder](decode-near-rigidity-witness.md) recovers a clique from any near approximation in the permitted error window.
