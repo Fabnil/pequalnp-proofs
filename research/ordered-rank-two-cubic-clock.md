@@ -1,6 +1,6 @@
 # Three raw reads still require an exponential rank-two clock
 
-Use the two saturated unit shifts on \(\{0,\ldots,N\}\) and forbid state \(N\) at the final layer. Fix the horizon \(T\), nonempty start set, and probe \((t,a)\), independently of all \(mB\) entries of an \(m\)-row table. At every fixed address a decoder makes at most three adaptive reads of individual entries, with arbitrary computation on the address and answers. On every table require safety, full product rank at least two, and the probe forced to one exactly when a row is empty.
+Use the two saturated unit shifts on \(\{0,\ldots,N\}\) and forbid state \(N\) at the final layer. Fix the horizon \(T\), nonempty start set, and probe \((t,a)\), independently of all \(mB\) entries of an \(m\)-row table. At every fixed address a decoder makes at most three adaptive reads of individual entries, with arbitrary computation on the address and answers. On every table require safety and full product rank at least two. Require every coherent cut to label the probe by one if the table has an empty row and by zero if every row is nonempty.
 
 **Theorem.** There are absolute constants \(c>1\) and \(\eta>0\) for which \(t\ge\eta c^m\) whenever \(B\ge512\) and \(m\ge 2^{511}\). The chain size is arbitrary. Therefore with \(m=2^n\) and \(B\ge512\), the clock needs \(\Omega(2^n)\) address bits. The same exponential lower bound holds for the opposite polarity, with \(T-t+1\) in place of \(t\) and \(B\ge16\).
 
