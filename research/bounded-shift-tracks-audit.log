@@ -1,0 +1,3 @@
+'PEqualNP.Research.BoundedShiftTracks.adjacent_shift_tracks_force' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

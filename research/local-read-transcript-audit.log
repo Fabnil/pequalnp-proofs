@@ -1,0 +1,4 @@
+'PEqualNP.Research.LocalReadTranscript.marked_queries_recovered' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.LocalReadTranscript.transcript_code_card' depends on axioms: [propext, Classical.choice, Quot.sound]
