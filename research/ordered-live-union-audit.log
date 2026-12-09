@@ -1,0 +1,13 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'OrderedLiveUnion.greatest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderedLiveUnion.subset_greatest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderedLiveUnion.greatest_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderedLiveUnion.changedBlocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderedLiveUnion.changedBlocks_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderedLiveUnion.live_feasible_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+OrderedLiveUnion.live_feasible_iff.{u_1, u_2} {Cell : Type u_1} {Block : Type u_2} [DecidableEq Cell]
+  [DecidableEq Block] (blockOf : Cell → Block) (upper : Finset Cell) (live : Finset Block)
+  (models : Finset (Finset Cell)) (below : ∀ table ∈ models, table ⊆ upper)
+  (closed : ∀ a ∈ models, ∀ b ∈ models, a ∪ b ∈ models) :
+  (∃ table ∈ models, table ⊆ upper ∧ OrderedLiveUnion.changedBlocks blockOf upper table ⊆ live) ↔
+    models.Nonempty ∧ OrderedLiveUnion.changedBlocks blockOf upper (OrderedLiveUnion.greatest models) ⊆ live

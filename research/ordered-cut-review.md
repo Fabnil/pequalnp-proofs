@@ -52,3 +52,10 @@ The compact equivalences, succinct decoding and oracle bounds are written proofs
 - [Deterministic selection under row structure](ordered-seed-structure.md) gives two shared four-state graphs under polynomial rank of the failure matrix or a covering condition on dense rows. The algorithms find the basis or representatives by checking raw cells and use \(\mathsf{FP}^{\Sigma_2}\) for common seed selection.
 
 From the pinned Lean environment, compile [BatchedOracleMass.lean](BatchedOracleMass.lean) to an olean on `LEAN_PATH` and run [BatchedOracleMassAudit.lean](BatchedOracleMassAudit.lean). [Axiom output](batched-oracle-mass-audit.log). Lean checks the finite batch inequality and product-mass calculation. The hard subcube and complexity arguments, including the structured compilers, are written proofs.
+
+## Fully adaptive setup with structured witnesses
+
+- [Unrestricted setup rounds](ordered-adaptive-structured.md) proves the lower bound for witness CNFs increasing outside a small witness-dependent block set, for globally union-closed witness CNFs, and for antitone witnesses. The union-closed case uses a greatest model and an independent mask of live blocks to bound how many blocks need to change. [Finite live-mask proof](OrderedLiveUnion.lean) · [Axiom output](ordered-live-union-audit.log)
+- [Seed search and fixed affine hitting sets](ordered-seed-generality.md) reduces dense \(\Pi_2\) search to good-seed selection when the family of partitions is supplied. It constructs one shared four-state graph when each row is sparse or contains a low-codimension affine coset.
+
+Lean verifies the live-mask feasibility equivalence. The sparse restriction, unrestricted transcript argument and affine construction are written proofs.
