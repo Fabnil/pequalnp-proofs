@@ -1,0 +1,4 @@
+'PEqualNP.Research.QueryTreeMonomialExpansion.evaluate_eq_sum_terms' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.QueryTreeMonomialExpansion.terms_length_le' depends on axioms: [propext, Quot.sound]

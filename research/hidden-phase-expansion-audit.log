@@ -1,0 +1,9 @@
+'PEqualNP.Research.HiddenPhaseExpansion.hidden_phase_expansion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.HiddenPhaseExpansion.hidden_phase_coefficient_mass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.HiddenPhaseExpansion.bounded_hidden_phase_correlation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

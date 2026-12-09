@@ -1,0 +1,2 @@
+'PEqualNP.Research.AffineTradeTranslation.affine_trade_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.AffineTradeTranslation.pair_affine_trade' depends on axioms: [propext, Classical.choice, Quot.sound]
