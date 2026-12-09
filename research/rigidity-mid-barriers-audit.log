@@ -1,0 +1,2 @@
+'RigidityMidBarriers.affine_robust_codimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RigidityMidBarriers.rank_le_bilinear_factor' depends on axioms: [propext, Classical.choice, Quot.sound]

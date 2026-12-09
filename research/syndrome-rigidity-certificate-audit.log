@@ -1,0 +1,12 @@
+'PEqualNP.Research.SyndromeRigidityCertificate.near_column_has_small_syndrome' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.SyndromeRigidityCertificate.cost_of_large_syndromes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.SyndromeRigidityCertificate.rectangle_rank_excess_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.SyndromeRigidityCertificate.fractional_rank_excess_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

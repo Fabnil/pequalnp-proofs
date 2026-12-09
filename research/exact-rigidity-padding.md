@@ -96,3 +96,9 @@ Setting \(A=0\), \(d=0\) in the first construction yields explicit matrices of r
 [The entry-query theorem](entry-query-rigidity.md) gives a majority restriction on \(\Theta(N^2)\) entries at fixed rank, and entry-query bounds for every admissible positive rank and threshold parameter over a fixed finite field. Its [block rank-cost inequality](RankDistanceCrossBudget.lean) is checked in Lean.
 
 [Orthogonal Walsh blocks](orthogonal-walsh-block-projection.md) reduce the deterministic CLIQUE projection to order \(\Theta(v^4)\) for fixed field and rank, preserving its monotone and witness-decoding properties. [Masked Gram identities in Lean](MaskedWalshGram.lean)
+
+## Construction and restricted certifiers at medium ranks
+
+- [Block syndrome certificate](rigidity-syndrome-certificate.md) gives a dense deterministic test at both Desk rounding conventions for a specified logarithmic rank range. It uses small bias in the quotient by each prospective low-rank column space. [Lean](SyndromeRigidityCertificate.lean) · [Audit](syndrome-rigidity-certificate-audit.log)
+- [Integral rectangle counts](rigidity-rectangle-multicover.md) always have a feasible support within the smaller Desk radius when \(r\) is superlogarithmic and the number of rectangles is polynomial. Thus integer optimization of these counts cannot bridge the threshold gap.
+- [Parity and bounded independence](rigidity-mid-barriers.md) bound affine transcripts, fixed sketches and constant-depth circuits. [Rank-one enlargement](rigidity-rank-one-enlargement.md) strengthens the adaptive affine-transcript bound using the two-sided evaluation dimension of the annihilator. [Lean](RigidityMidBarriers.lean) · [Audit](rigidity-mid-barriers-audit.log)
