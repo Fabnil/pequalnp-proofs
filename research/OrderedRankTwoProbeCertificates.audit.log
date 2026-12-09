@@ -1,0 +1,7 @@
+'PEqualNP.Research.OrderedRankTwoProbeCertificates.forced_bad_iff_prefix_certificate' depends on axioms: [propext,
+ Quot.sound]
+'PEqualNP.Research.OrderedRankTwoProbeCertificates.separated_peaks_safe_and_forced' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.OrderedRankTwoProbeCertificates.double_step_starts_even' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.OrderedRankTwoProbeCertificates.height_from_parity_and_step' depends on axioms: [propext, Quot.sound]

@@ -103,3 +103,7 @@ Lean verifies the live-mask feasibility equivalence. The sparse restriction, unr
 - [Threshold composition](krw-threshold-scope.md) specifies what restriction, formula counting and spectral sensitivity yield for a neighboring Desk question, and isolates the loss when an inner worst-case depth is replaced by an average.
 
 - [Degree in the product defect](ordered-shift-defect-barrier.md) gives a uniform exact-count readout with top forbidden and a rational-degree obstruction to adaptive black-box reductions, including arbitrary terminal predicates. With one raw read per letter the empty-row probe has sharp state range \(0,\ldots,2B\) for length-\(B\) rows. [Lean zero-test equivalence](OrderedShiftDefectPenalty.lean) · [Audit](OrderedShiftDefectPenalty.audit.log)
+
+## Forced probes with a nonconstant product
+
+- [Two-sided certificates](ordered-rank-two-forced-probes.md) characterize supplied-instance forced probes as \(\mathsf{NP}\cap\mathsf{coNP}\) at four states and \(\mathsf{NP}^{\mathsf{PP}}\cap\mathsf{coNP}^{\mathsf{PP}}\) at binary widths. Pure saturated shifts and exact rank two suffice. The same certificate gives a sharp \(\Theta(m\log B)\) clock bound on a one-read forced empty-row probe. [Finite peak theorem](OrderedRankTwoProbeCertificates.lean) · [Affine covering bound](OrderedAffineClockCover.lean).
