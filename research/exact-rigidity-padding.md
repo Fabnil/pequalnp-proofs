@@ -133,3 +133,5 @@ Setting \(A=0\), \(d=0\) in the first construction yields explicit matrices of r
 
 - [Binary constant-gap reduction](constant-gap-linear-rigidity.md) transports the gap of minimum code distance to the promises \(R_r(C)\le D\) or \(R_r(C)>(1+\epsilon)D\) at the exact Desk threshold for every fixed field. Rectangular replicated codes keep the distance gap linear in the output order.
 - [Arbitrary binary payload ranks](arbitrary-payload-linear-rigidity.md) transfer the decision problem and recover the optimum by rounding. Every rank-\(s\) approximation to a pad of maximum degree \(Q\) gains at most \(Q(2Q-1)s\) edits. [Lean](SparsePadSmallRankGain.lean) · [Audit](sparse-pad-small-rank-gain-audit.log)
+
+- [Exact prime-field binarization](prime-field-to-binary-rigidity.md) transforms an arbitrary prime-field matrix of width \(d\) to a binary matrix of width \(pd\) and preserves its rigidity exactly at rank \((p-1)d+s\), with predictions over any extension of the prime field.
