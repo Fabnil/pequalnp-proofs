@@ -1,0 +1,4 @@
+'PEqualNP.Research.RankOnePadding.distance_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.RankOnePadding.optimal_anchorMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.RankOnePadding.optimal_diagonalMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.RankOnePadding.exact_gap_of_calibration' depends on axioms: [propext, Classical.choice, Quot.sound]
