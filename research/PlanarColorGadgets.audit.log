@@ -1,0 +1,4 @@
+'PEqualNP.Research.PlanarColorGadgets.cross_forces_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.PlanarColorGadgets.cross_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.PlanarColorGadgets.split_forces_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.PlanarColorGadgets.split_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
