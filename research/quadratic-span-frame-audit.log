@@ -1,0 +1,3 @@
+'PEqualNP.Research.QuadraticSpanFrame.one_mem_span_vecMulVec_of_orthogonal_columns' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

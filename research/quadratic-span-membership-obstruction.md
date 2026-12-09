@@ -1,0 +1,23 @@
+# A symplectic obstruction to testing the quadratic witness span
+
+For each even \(q\ge4\), let \(S\subseteq\mathbb F_2^q\) be empty or a union of at most two affine spaces, accessed by raw membership queries. Homogenize \(x\) to \((1,x)\) and send it to the symmetric matrix \((1,x)(1,x)^\mathsf T\). There is a prescribed matrix query for which testing membership in the span of the feature images of \(S\) needs \(2^{\Omega(q)}\) raw queries, including for bounded-error randomized tests. The same example holds for the affine slice of that span on which the entry at the homogenizing coordinate is one.
+
+The test being ruled out uses only the candidate matrix and raw membership in \(S\). The subspaces, offsets, and witnesses are hidden. The matrix and the coordinate change are chosen before the input support. This is a restriction on the quadratic moment encoding, rather than on affine encodings in general.
+
+## A fixed matrix in many sparse spans
+
+Put \(n=q+1\), which is odd, and \(V=\mathbb F_2^n\) with its coordinate dot product. Let \(v=(1,\ldots,1)\), \(\lambda(z)=v\cdot z\), and \(H=\ker\lambda\). The affine hyperplane \(P=\{z:\lambda(z)=1\}\) is identified with \(\mathbb F_2^q\) once and for all by an invertible linear change of the homogenized coordinates. Work first in the dot-product coordinates and query the matrix \(I_n\).
+
+Split the coordinate indices into two nonempty blocks of sizes \(a=\lfloor n/2\rfloor\) and \(b=n-a\). Inside \(P\) let \(A\) consist of the points supported on the first block and \(B\) the points supported on the second. Both are affine. Their disjoint union \(S_0\) contains all standard basis vectors and excludes \(v\). Its size is \(K=2^{a-1}+2^{b-1}\). The feature images of the basis vectors sum to \(I_n\), and \(\lambda I_n\lambda^\mathsf T=1\). Lean checks the orthogonal-frame span identity. [Lean](QuadraticSpanFrame.lean) · [Axiom audit](quadratic-span-frame-audit.log)
+
+The dot product restricted to \(H\) is alternating, since \(z\cdot z=\lambda(z)\) in characteristic two. It is nondegenerate, as \(v\cdot v=1\) gives the orthogonal direct sum \(V=\langle v\rangle\oplus H\). Extend the symplectic group of \(H\) linearly to \(V\) by fixing \(v\). Each such transformation \(g\) preserves \(P\) and satisfies \(gI_ng^\mathsf T=I_n\). Thus the union \(S_g=g(S_0)\) always has the queried matrix in its quadratic span. The action on \(P\setminus\{v\}\) is transitive. Indeed each nonzero vector of \(H\) can start a symplectic basis, by choosing a partner of pairing one and extending in the perpendicular complement. The translation \(w\mapsto v+w\) carries this action to the indicated orbit in \(P\).
+
+For uniform \(g\) in the group and every prescribed point \(y\ne v\) of \(P\), the probability that \(y\in S_g\) is exactly \(K/(2^{n-1}-1)\). The probability for \(v\) is zero. This uniformity applies to queries chosen with knowledge of \(I_n\) and the public coordinates. In the original homogenized coordinates query the congruent transform of \(I_n\). Congruence preserves the feature-span identity, and the homogenizing matrix entry is \(\lambda I_n\lambda^\mathsf T=1\).
+
+## Query lower bound
+
+On the empty support the feature span is the zero space, and the requested answer is false. Run a deterministic membership algorithm on the empty support and record at most \(d\) points queried. With probability at least \(1-dK/(2^{n-1}-1)\) over \(g\), none of these points is in \(S_g\). On that event the entire adaptive transcript and output are identical by induction. The true answer on \(S_g\) is true. Exact correctness therefore requires \(d\ge(2^{n-1}-1)/K=2^{\Omega(q)}\).
+
+For a randomized algorithm couple its tape on the two inputs and condition on the empty-input transcript. The same union bound applies. A success probability of at least \(2/3\) on every input makes the average probability of output one on the positive distribution exceed that on empty by at least \(1/3\), so \(d\ge(2^{n-1}-1)/(3K)\) for a worst-case query cap. With expected rather than worst-case cost the argument lower bounds the expected number of queries on empty by the same amount.
+
+Sparse BCH features have a local membership algorithm because a candidate syndrome specifies a short recoverable subset to check. Here a single public quadratic moment admits basis presentations supported on exponentially many possible hidden affine unions. This explains the failure of the direct quadratic replacement even though degree-two features suffice to separate individual points outside a two-affine union from its lifted span. [Sparse BCH construction](sparse-witness-affine-span.md) · [Lifted feature separation](affine-union-feature-inverse.md)
