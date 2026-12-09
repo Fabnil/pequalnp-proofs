@@ -215,3 +215,7 @@ Lean verifies the live-mask feasibility equivalence. The sparse restriction, unr
 - [Single-instance top taboo](adaptive-clipped-oracle-obstruction.md) rules out even adaptive querying of many clipped-translation words on one raw OR, with a linear exact tradeoff in defect, decoder locality and probe count. An interior taboo gives a concrete counterexample to extending this result to individually chosen graphs without the upper-interval condition. [Lean switch cut](ClippedSwitchCut.lean)
 - [Seed robustness and range avoidance](robust-seed-boundary.md) distinguish an all-tapes rank guarantee from safety alone. A fixed list of bucket partitions can fail on a single injective stretching circuit, even though half its outputs are missing. [Lean peeling bound](PortfolioPeeling.lean)
 - [Complementary peak certificates](paired-peaks-forced-cuts.md) treat the per-input bounded-span model, including a polynomial-span counting upper bound and an exact zero-height span-one characterization.
+
+## Arbitrary terminal sets at an exact prescribed rank
+
+- [Exact-rank forced probes](exact-rank-forced-window.md) give an \(\mathsf{NP}^{\mathsf{SPP}}\cap\mathsf{coNP}^{\mathsf{SPP}}\) upper bound for per-input clipped-translation words with polynomial absolute defect known exactly. Two window endpoints certify the full intersection. One side of the probe then proves the forced label, including for arbitrary terminal taboo sets. Four pure-shift states of exact rank two give precisely \(\mathsf{NP}\cap\mathsf{coNP}\). [Lean endpoint rule](ForcedEndWindow.lean)
