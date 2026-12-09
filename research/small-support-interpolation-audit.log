@@ -1,0 +1,15 @@
+'PEqualNP.Research.SmallSupportInterpolation.coefficients_zero_of_small_support_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.SmallSupportInterpolation.eval_zero_of_small_support_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.SmallSupportInterpolation.local_terms_degree_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.SmallSupportInterpolation.local_terms_zero_of_small_support_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.SmallSupportInterpolation.single_toggle_substitution_degree_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

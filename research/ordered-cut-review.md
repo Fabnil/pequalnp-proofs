@@ -128,3 +128,9 @@ Lean verifies the live-mask feasibility equivalence. The sparse restriction, unr
 - [Symmetric scores and the phase bound](row-orbits-and-phase-obstruction.md) separate two cases of the unrestricted cross-row problem. The parity swap gives an \(m/2^B\) exponent for symmetric scores once it exceeds the logarithmic term. An independent-row Fourier phase test cannot give that exponent for all low-degree phases.
 
 - [Sharp weighted guards with two unread bits](ordered-rank-two-anti-hadamard-guards.md) use Alon–Vũ matrices to reduce the numerator to \(\log B/\log\log B\). This matches the determinant lower bound for all nonnegative row-penalty catalogs, with arbitrary real weights, up to additive logarithmic address overhead.
+
+## A growing number of unread bits and sharp signed row bounds
+
+- [Growing unread budget](ordered-rank-two-growing-unread-guards.md) gives an exact-rank-two clock with polynomial horizon at \(B=\lceil\log_2(m+1)\rceil\) while leaving \(\lfloor\log_2 B/\log_2\log_2 B\rfloor\) bits unread per letter. Constrained counts, moment interpolation on swap neighborhoods, and balanced parity corrections keep the public decoder polynomial. [Lean interpolation](SmallSupportInterpolation.lean)
+- [Truncation of signed row scores](row-additive-threshold-truncation.md) matches the two-unread-bit upper bound for all row-local clocks, for both polarities. It applies to arbitrary real row scores in the threshold formulation and to mixed-row scores with a large independent set of rows.
+- [The balanced disjointness law](unique-special-row-density.md) admits explicit sound certificates with conditional yes mass \(L^{-\lfloor m/L\rfloor}\) for block length \(L=\Theta(4^B)\). [Zero-mask moments](zero-mask-moments.md) describe exact matching laws and show why matching scalar powers of a strict score alone fails, even for bounded integer scores. [Lean finite moment correction](ZeroMaskMomentTrade.lean)
