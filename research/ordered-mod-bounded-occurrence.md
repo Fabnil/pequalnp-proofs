@@ -2,15 +2,15 @@
 
 Consider a fixed, input-oblivious list of instructions on a chain of width \(w\). Each instruction either applies a fixed nondecreasing self-map or names one input bit and uses one of two nondecreasing self-maps according to that bit. The start state and final acceptance mask are fixed. The instruction schedule may revisit bits in any order.
 
-**Theorem.** Suppose each of the \(N\) bits occurs at most \(R\ge 1\) times. For parity, the absolute correlation of the output with parity under uniform inputs is at most
+**Theorem.** Suppose each of the \(N\) bits occurs at most \(R\ge 1\) times. Set \(L=(2N)^{1/2^{R-1}}/2\). For parity, the absolute correlation of the output with parity under uniform inputs is at most
 \[
-\min\!\left(1,\frac{(w-1)(1+(R-1)w)}{N^{1/(2\cdot 3^R)}}\right).
+\min\!\left(1,\frac{(w-1)(1+(R-1)w)}{\sqrt L}\right).
 \]
-For \(N^{1/3^R}\ge p\), if the program computes a fixed nonconstant Boolean predicate of weight modulo \(p\ge 2\) exactly, then
+For \(L\ge p\), if the program computes a fixed nonconstant Boolean predicate of weight modulo \(p\ge 2\) exactly, then
 \[
-(w-1)(1+(R-1)w)\ \ge\ 2^{-(p-1)}N^{1/(2\cdot 3^R)}.
+(w-1)(1+(R-1)w)\ \ge\ 2^{-(p-1)}\sqrt L.
 \]
-For fixed \(R,p\), the necessary width is \(\Omega_{R,p}(N^{1/(4\cdot 3^R)})\). The same width lower bound holds for parity prediction with any fixed positive advantage over \(1/2\).
+For fixed \(R,p\), the necessary width is \(\Omega_{R,p}(N^{1/(4\cdot 2^{R-1})})\). The same width lower bound holds for parity prediction with any fixed positive advantage over \(1/2\).
 
 ## Influence of an ordered read-once scan
 
@@ -26,9 +26,15 @@ For a scan starting from a specified state, a change in the ending state changes
 
 ## Extracting scans from an arbitrary schedule
 
-We use the combinatorial lemma of Cai and Lipton in the form stated by Barrington and Straubing. If every variable appears exactly \(R\) times in a schedule on \(N\) indexed variables, some set \(I\) of size \(m\ge N^{1/3^R}\) has the following property. Keeping all occurrences of indices in \(I\) leaves a concatenation of at most \(R\) segments, each weakly monotone in index, in either direction. In applying this lemma one can pad with dummy reads to make every count exactly \(R\). A dummy read applies the identity on either branch. [Cai–Lipton, Section 4](https://www.cs.umd.edu/~gasarch/TOPICS/ramsey/CaiLipton.pdf#page=7), [Barrington–Straubing, Lemma 4.1](https://www.cs.umd.edu/~gasarch/TOPICS/ramsey/superlinearbp.pdf#page=11)
+Pad with dummy reads so each variable occurs exactly \(R\) times. A dummy read uses the identity on either branch. We construct a set \(I\) of at least \(L\) live variables so that their schedule can be viewed as at most \(R\) serial scans after fusing consecutive occurrences of the same live variable. The index order may differ between scans.
 
-Now fix any values for indices outside \(I\). Each instruction on a fixed index becomes a constant map. Compose those constants into the adjacent instructions or into boundary maps. Within a monotone segment, repetitions of the same surviving variable are consecutive and combine into a single instruction. The result is at most \(R\) read-once scans, with constants absorbable at their boundaries. The set \(I\) and the segment boundaries are determined by the schedule for every assignment to the fixed bits.
+After retaining the first \(r\) slots of each of the current \(m\) live variables, maintain a decomposition into at most \(r\) scans. Every scan consists of disjoint blocks, one per current variable, in some order. For \(r=1\), the first occurrence of each variable makes one scan. To add the next slot, let \(B_i\) be the last scan's block for variable \(i\), and let \(t_i\) be its \((r+1)\)-st occurrence. Thus \(t_i>\max B_i\). Use the extended intervals \([\min B_i,t_i]\). If we keep a disjoint family of these intervals, the new occurrence appends to its own variable's block in the last scan of the restricted schedule. All earlier scans still precede the last one.
+
+Alternatively, keep intervals sharing a point \(u\). At most one original block interval \([\min B_i,\max B_i]\) contains \(u\), since those intervals are disjoint. Remove that variable if present. Each other retained block ends before \(u\), because its extended interval starts at or before \(u\). Its new occurrence is at or after \(u\) and joins a new scan after all retained blocks.
+
+If \(\alpha\) is the maximum size of a disjoint extended family, the extended intervals partition into at most \(\alpha\) common-point families. Pick the smallest right endpoint among intervals left, group every remaining interval containing it, and repeat. The intervals supplying the chosen endpoints are pairwise disjoint, since each new one lies strictly after the preceding chosen endpoint. Thus a common-point family has size at least \(\lceil m/\alpha\rceil\), and the two branches retain \(s\ge \max(\alpha,\lceil m/\alpha\rceil-1)\). This entails \(m\le s(s+1)\le 2s^2\). Applying \(s\ge\sqrt{m/2}\) at most \(R-1\) times leaves at least \(L=(2N)^{1/2^{R-1}}/2\) live variables. At each stage the restriction is structural, independent of all bit values.
+
+Fix any values for indices outside \(I\). Each instruction on a fixed index becomes a constant map. Compose constants into adjacent instructions or boundary maps. Within a scan, the occurrences of a live variable are consecutive among the live occurrences, so they combine into a single instruction after absorbing the intervening constants. All composed maps are nondecreasing. The result is at most \(R\) read-once scans, with constants absorbable at their boundaries. The set \(I\) and the scan boundaries work for every assignment to the fixed bits.
 
 The full program's answer can change on a bit flip only if the first scan's output state from its fixed start changes or a later scan's entire map changes. Otherwise each scan receives the same starting state in the two runs and the final mask gives the same value. Hence the total influence of the restricted program is at most
 \[
@@ -50,12 +56,12 @@ Average this inequality over the live bits and use the upper bound \(B\sqrt m\).
 
 For fixed \(p\) and any fixed \(C>0\), a width-\(w\le(\ln N)^C\) program computing a nonconstant predicate of weight modulo \(p\) needs at least
 \[
-Q\ \ge\ N\left(\log_3\ln N-\log_3\ln\ln N-O_{C,p}(1)\right)
+Q\ \ge\ N\left(\log_2\ln N-\log_2\ln\ln N-O_{C,p}(1)\right)
 \]
-variable-query instructions. The same conclusion holds for parity with any fixed positive prediction advantage, with the constant also depending on the advantage. To see this assume \(Q/N\le 2\log_3\ln N\), since larger query counts satisfy the claim. Take \(\delta=1/\ln\ln N\) and \(R=\lceil (1+\delta)Q/N\rceil=Q/N+O(1)\). By counting occurrences, at least \(N\delta/(1+\delta)\) variables have count at most \(R\). Restrict to these \(N_0\) variables by fixing the others and apply the theorem. For approximate parity, the restriction can be chosen with advantage at least the original advantage, by averaging signed parity correlations. If \(N_0^{1/3^R}<p\), the inequality itself implies the lower bound on \(R\). Otherwise, for exact modular weight the theorem gives
+variable-query instructions. The same conclusion holds for parity with any fixed positive prediction advantage, with the constant also depending on the advantage. To see this assume \(Q/N\le 2\log_2\ln N\), since larger query counts satisfy the claim. Take \(\delta=1/\ln\ln N\) and \(R=\lceil (1+\delta)Q/N\rceil=Q/N+O(1)\). By counting occurrences, at least \(N\delta/(1+\delta)\) variables have count at most \(R\). Restrict to these \(N_0\) variables by fixing the others and apply the theorem. For approximate parity, the restriction can be chosen with advantage at least the original advantage, by averaging signed parity correlations. Write \(L_0=(2N_0)^{1/2^{R-1}}/2\). If \(L_0<p\), this inequality itself implies the lower bound on \(R\). Otherwise, for exact modular weight the theorem gives
 \[
-\frac{\ln N_0}{2\cdot 3^R}
-\le (p-1)\ln 2+\ln R+2\ln w=O_{C,p}(\ln\ln N).
+\frac{\ln(2N_0)}{2^R}
+\le (p-1)\ln 2+\tfrac12\ln 2+\ln R+2\ln w=O_{C,p}(\ln\ln N).
 \]
 For approximate parity the first summand is replaced by the logarithm of the reciprocal of twice the advantage. Since \(\ln N_0\ge (\ln N)/2\) for large \(N\), solving gives the claimed query count.
 
@@ -63,7 +69,7 @@ For a fixed forced cut probe, the suffix trajectory from the probe determines th
 
 ## Relation to earlier results
 
-Barrington and Straubing use the same combinatorial extraction followed by a finite-monoid Ramsey argument. Their Theorem 1.1 gives an \(\Omega(N\log\log N)\) length lower bound for modular weight over any fixed finite aperiodic monoid. In the ordered-state model the estimate above keeps explicit dependence on width, allowing width to grow with \(N\). The proof after the restriction uses the nesting of threshold pullbacks in a total order. It bounds average parity correlation and gives a polynomial-width lower bound at fixed read count. [Barrington–Straubing, Theorem 1.1 and Sections 3–4](https://www.cs.umd.edu/~gasarch/TOPICS/ramsey/superlinearbp.pdf)
+Cai and Lipton extract scans sharing a common index order up to reversal. Our interval extraction lets the order vary across scans. This weaker requirement suffices for the influence proof and gives the bound above on the surviving set. Barrington and Straubing follow the common-order extraction by a finite-monoid Ramsey argument. Their Theorem 1.1 gives an \(\Omega(N\log\log N)\) length lower bound for modular weight over any fixed finite aperiodic monoid. In the ordered-state model the estimate above keeps explicit dependence on width, allowing width to grow with \(N\). The proof after the restriction uses the nesting of threshold pullbacks in a total order. It bounds average parity correlation and gives a polynomial-width lower bound at fixed read count. [Cai–Lipton, Section 5](https://www.cs.umd.edu/~gasarch/TOPICS/ramsey/CaiLipton.pdf#page=7), [Barrington–Straubing, Theorem 1.1 and Sections 3–4](https://www.cs.umd.edu/~gasarch/TOPICS/ramsey/superlinearbp.pdf)
 
 Doron, Meka, Reingold, Tal and Vadhan study the same state-monotone model, including arbitrary read-once variable order. Their results relate constant-width polynomial-size monotone programs to \(\mathsf{AC^0}\) and give pseudorandom generators for monotone read-once scans. Steinberger's influence bound for read-once programs assumes monotonicity of the computed Boolean function as a function of its input bits. Here a threshold predicate of the ending state can have either derivative sign for each bit, depending on the fixed later bits. [Doron–Meka–Reingold–Tal–Vadhan](https://eccc.weizmann.ac.il/report/2021/018/), [Steinberger, Theorem 2](https://doi.org/10.1109/CCC.2013.33)
 
