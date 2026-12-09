@@ -77,4 +77,4 @@ Every accepting table has at least \(M\) marks, while a nonempty antitone compon
 
 Finally, fix all pairs of all but one seed to \(11\). For the remaining seed choose exactly one mark from its pair independently in every block. This gives \(2^M\) accepting tables. The union of any two distinct such tables is rejecting, so a union-closed component contains at most one. An existential decomposition into such components would need at least \(M\) witness bits. All three separations concern affirmative witnesses of this specific query.
 
-These proofs use the finite row-mass inequality and rational composition. They leave unrestricted common \(\Sigma_2\) setup open. Lean verifies the greatest-table and live-feasibility lemmas. The probability, setup transcript and hard-cube arguments are written proofs.
+These proofs use the finite row-mass inequality and rational composition. The [unrestricted result](ordered-adaptive-unrestricted.md) handles all polynomial-width witness CNFs. Lean verifies the greatest-table and live-feasibility lemmas. The probability, setup transcript and hard-cube arguments are written proofs.

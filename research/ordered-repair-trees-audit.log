@@ -1,0 +1,7 @@
+'PEqualNP.Research.OrderedRepairTrees.exists_added_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.OrderedRepairTrees.exists_removed_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.OrderedRepairTrees.traces_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.OrderedRepairTrees.length_of_mem_traces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.OrderedRepairTrees.exists_eligible_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.OrderedRepairTrees.fixed_marks_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.OrderedRepairTrees.eligible_trace_mass_le' depends on axioms: [propext, Classical.choice, Quot.sound]

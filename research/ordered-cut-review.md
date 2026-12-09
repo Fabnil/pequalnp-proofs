@@ -63,3 +63,7 @@ Lean verifies the live-mask feasibility equivalence. The sparse restriction, unr
 ### Two reads per fixed universal test
 
 [The majority-closed case](ordered-adaptive-bijunctive.md) removes the round limit when all witness predicates are bijunctive, including when the verifier reads at most two raw bits after fixing its witnesses. For the live-repair search, a projected relation excludes the all-ones table only if it excludes a pair of its marks. [Missing-pair lemma in Lean](OrderedMajorityCover.lean) · [Axiom output](ordered-majority-cover-audit.log)
+
+## Unrestricted deterministic common setup
+
+[The full adaptive lower bound](ordered-adaptive-unrestricted.md) uses two conditional searches to keep a hard subcube after arbitrary common \(\Sigma_2\) preprocessing. For \(M=2^n\) independent addresses it requires at least \(M^{1-o(1)}\) shared setup queries with polynomial witness lengths and raw read bounds, even with fully adaptive counting-equality decoders. The lower bound covers the two-letter four-state portfolios, including mixed alphabets and the computation of necessary cutoff indices. A \(\Sigma_3\) setup or randomized zero-error \(\Sigma_2\) setup finds a good seed for the one-graph construction. [Lean tree and mass bounds](OrderedRepairTrees.lean) · [Axiom output](ordered-repair-trees-audit.log)
