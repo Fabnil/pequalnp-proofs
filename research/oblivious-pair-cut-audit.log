@@ -1,0 +1,7 @@
+'PEqualNP.Research.ObliviousPairCut.live_track_step' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.ObliviousPairCut.up_pair_reset' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.ObliviousPairCut.down_pair_reset' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.ObliviousPairCut.reset_cut_step' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.ObliviousPairCut.scan_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.ObliviousPairCut.canonical_suffix_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.ObliviousPairCut.terminal_clearances_ordered' does not depend on any axioms

@@ -219,3 +219,9 @@ Lean verifies the live-mask feasibility equivalence. The sparse restriction, unr
 ## Arbitrary terminal sets at an exact prescribed rank
 
 - [Exact-rank forced probes](exact-rank-forced-window.md) give an \(\mathsf{NP}^{\mathsf{SPP}}\cap\mathsf{coNP}^{\mathsf{SPP}}\) upper bound for per-input clipped-translation words with polynomial absolute defect known exactly. Two window endpoints certify the full intersection. One side of the probe then proves the forced label, including for arbitrary terminal taboo sets. Four pure-shift states of exact rank two give precisely \(\mathsf{NP}\cap\mathsf{coNP}\). [Lean endpoint rule](ForcedEndWindow.lean)
+
+## Affine flags and seedless shared cuts
+
+- [Affine flags](affine-flag-address.md) give a deterministic word of band one for an empty or affine support specified by membership. Each slot needs at most \(q+1\) calls and \(q(q+1)/2+O(q)\) address bits. Möbius inversion and interpolation give \(d\ge q+1\) and \(T3^d\ge\prod_{j=1}^q(2^j-1)\) for exact signed readout. [Lean interpolation](AffineFlagInterpolation.lean)
+- [Other cone constructions](opaque-coset-gray-cuts.md) give deterministic shared graphs for general graph isomorphism and pinned Horn CNF. No isomorphism or automorphism group is supplied. Parallel Horn probes select the least model and feed SparsePinnedTriples on every total pin family. [Lean Gray parity](GrayCone.lean)
+- [Oblivious advice](shared-span-two-oblivious-advice.md) exactly characterizes adaptive use of one common pure-shift graph of span two. Arbitrary cuts give \(\mathsf{YP}^*\), while the canonical backward cut gives \(\mathsf P/\mathsf{OptP}\). The distinction separates relative to an oracle even on singleton-or-empty witness rows. [Lean equal-pair cut](ObliviousPairCut.lean)

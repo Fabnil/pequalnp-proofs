@@ -1,0 +1,3 @@
+'PEqualNP.Research.GrayCone.gray_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.GrayCone.gray_freezes' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.GrayCone.gray_cone_parities' depends on axioms: [propext, Classical.choice, Quot.sound]
