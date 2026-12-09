@@ -1,5 +1,7 @@
 # Fully adaptive interleaving for bounded-width witness CNFs
 
+> The [unrestricted mixed setup bound](ordered-adaptive-near-linear.md) removes this note's width restriction beyond polynomial. The finite Horn strengthening below remains a separate proof.
+
 In the [common setup model](ordered-adaptive-unrestricted.md), a polynomial-time deterministic setup independent of the requested block address may interleave relative \(\Sigma_2\) and relative \(C_{=}\mathsf P\) calls. Each fixed existential witness of a \(\Sigma_2\) query has an arbitrary width-at-most-\(r\) CNF universal test in the raw bits, where \(r\ge1\) and \(r\log n=o(n)\). The polynomial-time decoder has adaptive relative \(C_{=}\mathsf P\) access. For every sufficiently large \(n\), some table and address make the decoder err. This includes every fixed width, with no bound on the number of clauses or a restriction on their signs. In particular at most \(r\) adaptive raw reads per universal assignment suffice, with any polynomial number of universal address bits.
 
 ## A low-degree witness of small support

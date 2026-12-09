@@ -1,0 +1,60 @@
+# Sparse nonvanishing for arbitrary signed witness CNFs
+
+The [mixed common-setup lower bound](ordered-adaptive-near-linear.md) allows arbitrary adaptive interleaving of relative \(\Sigma_2\) and \(C_{=}\mathsf P\) queries. The fixed-witness CNFs can have arbitrary signs, polynomial width and any number of clauses. The key is a short-support result for all polynomials at once under a sparse product mask.
+
+## Monomial expansion and the mask bound
+
+Let \(\mathcal C\) be a family of at most \(2^\tau\) CNFs of width at most \(r\ge1\) on \(J\) variables. Let \(X\) mark variables independently with probability \(\gamma\), and put \(\ell=\lceil\log_2(J+1)\rceil\). For \(2r\gamma\le1\) and integers \(q\ge0\), \(t\ge1\), except on an event of probability at most
+\[
+2^{\tau+q\ell}(2r\gamma)^t,
+\]
+the following holds simultaneously for every \(C\in\mathcal C\) and every polynomial \(P\) of degree at most \(q\) over a commutative ring with identity. If \(P(Y)\ne0\) for some model \(Y\subseteq X\) of \(C\), then it is nonzero at some model \(Z\subseteq X\) of \(C\) with \(|Z|<q+t\). The good event depends only on the mask and formulas. In particular it works for a polynomial chosen after observing the mask.
+
+On marked sets write \(I_S(Y)=\mathbf 1_{S\subseteq Y}\), the monomial in the variables of \(S\). Multilinearize \(P\) on the Boolean cube. For every current monomial \(I_S\) with \(S\) failing \(C\), choose the first false clause in a fixed order. Its negative variables are all in \(S\), and its positive set \(B\) is disjoint from \(S\). On the models of \(C\) this gives the exact replacement
+\[
+I_S=\sum_{\varnothing\ne D\subseteq B}(-1)^{|D|+1}I_{S\cup D}.
+\tag{1}
+\]
+For any model containing \(S\), the clause requires a mark in \(B\) and the sum is inclusion–exclusion for that event. For models not containing \(S\), every term vanishes. A pure negative false clause has \(B=\varnothing\) and the sum is zero. Singleton replacements alone fail even for \(C=(a\lor b)\), since their sum on \(\{a,b\}\) is two. The subset term supplies the missing correction.
+
+Iterate (1), stopping at model sets. Each expansion step adds a nonempty set of new variables. To count a marked prefix, grow each added subset one bit at a time. Use an arbitrary fixed ordering within the subset. At each individual addition choose a bit from the current set of at most \(r\) positive literals and one flag indicating whether the current subset is complete. When it is complete, use the enlarged support to choose the next false clause, stopping if it is a model. While a subset is open, continue using the same clause and exclude bits already added. The open expansion policy can allow all orders and still has branching at most \(2r\). It depends on the formula and seed, not on \(X\).
+
+A reachable expansion node contained in \(X\) at distance at least \(t\) added marks therefore gives a length-\(t\) prefix of distinct marked bits in this tree. This also handles an expansion that jumps from fewer than \(t\) marks to strictly more than \(t\). For a fixed seed and formula there are at most \((2r)^t\) prefixes, each with marked probability \(\gamma^t\). Union over the formulas and at most \((J+1)^q\) seeds of size at most \(q\), encoding each seed as a padded ordered list. This proves the probability bound. [Lean, labeled trace mass and the bit-plus-flag count](OrderedSignedTrace.lean)
+
+On the good event, discard every term not contained in \(X\). It evaluates to zero on all subsets of \(X\). Every remaining expansion terminates at a model of size less than \(q+t\), or contributes zero through an empty sum. Thus the restrictions of all degree-at-most-\(q\) polynomials to feasible models lie in the span of the indicators \(I_Z\) with such small feasible \(Z\). Combine the coefficients with the same model support. If \(P\) is nonzero on the feasible domain, an inclusion-minimal model support with nonzero combined coefficient isolates that coefficient when evaluated at itself. This yields the claimed smaller model without any closure assumption. [Lean, the clause identity, span and small model](OrderedAlgebraicRepair.lean)
+
+## Two conditionings for block erasure
+
+Use the [empty-row oracle model](ordered-adaptive-unrestricted.md), where \(M=2^n\) data blocks each have \(M\) rows of \(B=4M^2\) bits. Use \(K=\lfloor M/(32rW)\rfloor\) variable blocks, \(N=KM\) variable rows, independently marked raw cells at rate \(\rho=W/B\), and independently live blocks at rate \(\alpha=1/(4r)\). All other data blocks are fixed with nonempty rows. Let \(J=NB\) in the preceding bound and use the degree upper bound \(q\) on the product of the setup's nonzero equality-test polynomials.
+
+First condition on the live mask and dormant bits. Simplify candidate formulas by these fixed bits. Choose
+\[
+t_1=\left\lceil\frac{\tau+q\ell+n+12}{n}\right\rceil,\qquad b_1=q+t_1.
+\]
+For sufficiently large \(n\), \(2r\rho\le 2^{-n}\). With failure probability at most \(2^{-n-12}\), every feasible pair \(C,P\) admits a model retaining at most \(b_1\) marks in all the live blocks combined and agreeing with the base in dormant blocks.
+
+Next condition on the base and enumerate every candidate \(C\) and protected set \(U\) of at most \(b_1\) marks. Introduce one erasure bit per variable block. A cell outside \(U\) that is marked in the base becomes one minus its block's erasure bit. Other cells are constant. This substitution preserves the CNF width and the polynomial degree. For the protected set from the first phase, the first-phase guide is exactly the table at the live mask. Apply the same simultaneous property to subsets of this mask with description exponent \(\tau+b_1\ell\), density \(\alpha\), and
+\[
+t_2=\tau+b_1\ell+q\ell+n+12,\qquad D=q+t_2.
+\]
+The second failure probability is at most \(2^{-n-12}\). Outside both failures, every feasible pair has a repair with \(P\ne0\) changing at most \(D=O(\tau+qn+n)\) live blocks. The possible first-phase guides and protected sets can depend jointly on the base and mask. Neither probability bound conditions on a guide selected that way.
+
+## Queries that combine existential witnesses and nonvanishing
+
+The transcript argument also allows queries of the form \(\exists w\;[C_w(X)\wedge P_w(X)\ne0]\), or their complements, with the same witness-length, width and degree budgets. At an affirmative answer select one feasible witness, conjoin \(C_w\) and multiply the maintained polynomial by \(P_w\). A negative answer holds throughout the current domain and persists. Multiple nonzero tests for one witness can be combined by multiplying their polynomials, charging the sum of their degrees. This allows a counted condition inside the same witness as the universal raw test. The zero-test-only decoder and the blockwise degree argument still apply. An existential *zero* test in the decoder can already express the target at an address by choosing one row and checking whether its mark count is zero.
+
+One may also use relative counting tests modulo a fixed prime with \(\mathbb F_p\) throughout. Inclusion–exclusion and evaluation on square-free monomials hold in that field, and products preserve nonvanishing of simultaneous nonzero factors. A [prime-power construction](ordered-mixed-prime-counting.md) further permits mixing exact counts and counts modulo one prime with polynomial resources.
+
+## Consequences for shared cuts and seed selection
+
+Consider a deterministic polynomial-time compiler producing polynomially many common safe graphs on four ordered states, with two nonidentity nondecreasing transitions in each graph. The letter evaluators use polynomial-depth raw queries and polynomial-length binary layer addresses. The preparation is independent of the requested \(n\)-bit data address and may interleave relative \(\Sigma_2\) and \(C_{=}\mathsf P\) queries in any order. A polynomial-time decoder may select graphs and vertices adaptively from the prepared portfolio, make raw reads and relative \(C_{=}\mathsf P\) queries, and must work for every choice of coherent cuts.
+
+The [four-state classification](ordered-adaptive-unrestricted.md) supplies equivalent relative \(\mathsf{FP}^{\Sigma_2}\) preparation for the ordinary suffix indices and relative \(\mathsf P^{C_{=}\mathsf P}\) cut evaluators. Consequently the mixed preparation and the simulated decoder would solve the addressed empty-row problem. By the near-linear bound this is impossible. [The five-state construction](ordered-five-states.md) works on the same tables with one raw read per layer. Thus five remains the minimum deterministic width in this model, even with mixed common preprocessing. The restriction to common preprocessing matters since an address-dependent \(\Sigma_2\) call can itself ask whether that block has an empty row.
+
+There is also a total-search consequence for the fixed [priority-seed family](ordered-gray-guards.md). A correct seed for the whole table gives a common advice string: using the canonical cut evaluator for \(\{0013,1233\}\), each addressed empty-row bit is computed in relative \(\mathsf P^{C_{=}\mathsf P}\). Thus deterministic seed selection with fully interleaved mixed queries also needs at least \(2^n/\operatorname{poly}(n)\) queries in the worst case with polynomial local resources. The good-seed relation is dense and \(\Pi_2\). Random sampling and relative \(\Sigma_2\) verification select a good seed with zero error in bounded expected trials. Relative \(\Sigma_3\) prefix search is a deterministic polynomial-time upper bound. [Verification and compact range avoidance](ordered-seed-selection.md)
+
+These finite table bounds also give a single recursive oracle where this deterministic total-search separation holds. Encode the table at length parameter \(n\) with unary header \(1^n0\), followed by the \(n\)-bit block address, \(n\)-bit row address and \((2n+2)\)-bit column address. Enumerate clocked deterministic common algorithms, including the oracle verifiers and counting machines, with every algorithm visited infinitely often. At each stage choose a parameter \(n\) whose table encoding length is beyond all lengths fixed so far. Use a length cap covering both the encoding and the maximum query length, including queries of oracle verifiers. For this trial set every as-yet-unfixed string up to the cap to zero except the chosen table, and apply the table theorem. Exhaustive enumeration of the finite tables and addresses yields a counterexample at sufficiently large \(n\). Search over successive fresh \(n\) until it does, committing the successful trial only. Freeze its table and all strings through its cap before moving on. No later stage changes the failing computation. Every string is eventually fixed and the stage search is effective, giving a recursive oracle. The randomized and \(\Sigma_3\) algorithms for good seeds work for every choice of tables, including the resulting oracle.
+
+With relative \(\mathsf{PP}\) calls during common setup, the good-seed prefix search is polynomial by the relativized form of Toda's theorem, since the prefix questions are in \(\Sigma_3\). The same seed and four-state decoder then work. Relative \(\mathsf{PP}\) after the address is supplied also suffices to compute the empty-row bit directly in polynomial time with no common advice. These upper bounds distinguish equality of counts from access to their signs. [Toda](https://doi.org/10.1137/0220053) · [Fortnow, relativized formulation](https://theoryofcomputing.org/articles/v005a007/)
+
+The sparse-mask lemma uses CNF clauses as exact algebraic identities. In the final lower bound, a polynomial supported on an output fiber is a nondeterministic polynomial in de Wolf's terminology. The disjoint-block degree argument compounds this support requirement after the setup transcript has been fixed. [De Wolf, nondeterministic polynomial degree](https://arxiv.org/abs/cs/0001014) · [Green, exact counting and deterministic query hierarchies](https://mathcs.clarku.edu/~fgreen/papers/cep.pdf)
