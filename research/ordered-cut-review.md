@@ -422,3 +422,10 @@ to full trajectories when the payload after the activity bit has at least two bi
 The [adjacent endpoint example](sticky-ladder-variable-short-runs.md) shows exactly
 where the short-run scheduling argument can fail.
 
+### Identity feedback with mixed short and long runs
+
+The [mixed singleton and double-run compiler](medium-identity-short-singletons.md)
+handles identity feedback when the singleton is strictly shorter than the queue
+and the double leaves enough room to reset. It evaluates the one-bit word of
+double-run entry types without inspecting each intervening run.
+
