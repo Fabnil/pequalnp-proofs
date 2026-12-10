@@ -1,0 +1,3 @@
+'PEqualNP.Research.CubicFibreModes.earliest_slope_vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.CubicFibreModes.ordered_thirding' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.CubicFibreModes.odd_divide_three_low_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
