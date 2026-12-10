@@ -363,3 +363,13 @@ fresh-low regime with invariant high quotient and time-varying affine activity b
 Two maximal-run searches detect absorption of the inverse threshold without
 enumerating the binary horizon.
 
+### Five-state compression of the active overwrite
+
+The [active overwrite compiler](active-overwrite-five-thresholds.md) retains
+five inverse thresholds per checkpoint and gives a uniform
+\(\Delta_4^{\mathsf P}\) bound at exponential width and horizon.
+[Lean](ActiveOverwriteInverse.lean) checks the inverse and rounded halving.
+There is a [polynomial algorithm at the short and long clock scales](beta-zero-long-short.md).
+In the [middle scale](beta-zero-medium-many-renewals.md), adjacent thresholds can
+have different reset histories through exponentially many runs.
+

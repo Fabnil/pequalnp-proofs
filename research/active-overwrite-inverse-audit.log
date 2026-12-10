@@ -1,0 +1,4 @@
+'PEqualNP.Research.ActiveOverwriteInverse.pullback_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.ActiveOverwriteInverse.roundedRun_short_positive' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.ActiveOverwriteInverse.roundedRun_at_width' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.ActiveOverwriteInverse.roundedRun_one' depends on axioms: [propext, Classical.choice, Quot.sound]
