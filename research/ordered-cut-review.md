@@ -559,3 +559,9 @@ rank and arbitrarily long aligned packets. [Lean](WidthThirtyTwoRankFour.lean)
 
 - [Order recognition](ordered-decoder-recognition.md) is polynomial for joint quadratic decoders at variable width and coNP-complete for joint cubic decoders. Cubic hardness holds for letters reading one state bit with at most two outputs.
 
+## Sharp width threshold for the tabular quadratic clock
+
+- [Three states](three-state-log-profile-polynomial.md) admit exact binary-interval evaluation in \(2^{O(d)}N^{O(1)}\) time. Unary event avoidance in a clipped interval only requires affine-fibre interpolation. The result also applies to wider maps with a unary three-ordinal decoder. [Lean image transport](OrderedThreeState.lean)
+- [Four states](width-four-eth.md) exclude \(N^{o(d)}\) time at \(d=\Theta(\log N)\) under ETH, even for five fixed ordered idempotents of rank at most three. The terminal suffix monitor also yields a forced readout in a safe graph. [Replay](selector-width-four-replay.log)
+- [One shared graph on five states](shared-five-state-clipped-probes.md) packs the queries for all inputs of a fixed verifier. Its size is \(2^{O(\sqrt m)}\) times a polynomial, where \(m\) is the verifier clause count. [Lean routing](PackedQueryRouter.lean)
+
