@@ -1,0 +1,3 @@
+'PEqualNP.Research.ExtremalRankTerminal.upward_pair_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.ExtremalRankTerminal.opposite_pair_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.ExtremalRankTerminal.consecutive_image_laws' depends on axioms: [propext, Quot.sound]

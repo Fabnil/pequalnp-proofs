@@ -1,0 +1,388 @@
+'PEqualNP.Research.QuantifierStackCertificate.projected_0_1_2_3' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_0_1_2_3._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_0_1_2_4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_0_1_2_4._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_0_1_2_5' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_0_1_2_5._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_0_1_2_6' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_0_1_2_6._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_0_1_2_7' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_0_1_2_7._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_0_1_2_8' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_0_1_2_8._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_0_1_2_9' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_0_1_2_9._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_0_1_2_10' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_0_1_2_10._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_0_1_2_11' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_0_1_2_11._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_0_1_2_12' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_0_1_2_12._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_0_1_2_13' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_0_1_2_13._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_0_1_2_14' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_0_1_2_14._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_0_1_2_15' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_0_1_2_15._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_0_1_3_4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_0_1_3_4._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_0_1_3_5' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_0_1_3_5._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_0_1_3_7' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_0_1_3_7._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_0_1_3_8' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_0_1_3_8._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_0_1_3_9' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_0_1_3_9._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_0_1_3_10' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_0_1_3_10._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_0_1_3_11' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_0_1_3_11._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_0_1_3_12' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_0_1_3_12._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_0_1_3_13' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_0_1_3_13._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_0_1_3_14' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_0_1_3_14._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_0_1_3_15' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_0_1_3_15._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_0_2_3_4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_0_2_3_4._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_0_2_3_5' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_0_2_3_5._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_0_2_3_6' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_0_2_3_6._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_0_2_3_7' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_0_2_3_7._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_0_2_3_8' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_0_2_3_8._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_0_2_3_9' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_0_2_3_9._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_0_2_3_10' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_0_2_3_10._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_0_2_3_11' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_0_2_3_11._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_0_2_3_12' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_0_2_3_12._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_0_2_3_13' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_0_2_3_13._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_0_2_3_14' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_0_2_3_14._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_0_2_3_15' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_0_2_3_15._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_1_2_3_4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_1_2_3_4._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_1_2_3_5' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_1_2_3_5._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_1_2_3_8' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_1_2_3_8._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_1_2_3_9' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_1_2_3_9._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_1_2_3_10' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_1_2_3_10._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_1_2_3_11' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_1_2_3_11._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_1_2_3_12' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_1_2_3_12._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_1_2_3_13' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_1_2_3_13._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_1_2_3_14' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_1_2_3_14._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_1_2_3_15' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_1_2_3_15._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_4_5_6_7' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_4_5_6_7._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_4_5_6_8' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_4_5_6_8._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_4_5_6_9' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_4_5_6_9._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_4_5_6_10' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_4_5_6_10._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_4_5_6_11' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_4_5_6_11._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_4_5_6_12' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_4_5_6_12._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_4_5_6_13' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_4_5_6_13._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_4_5_6_14' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_4_5_6_14._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_4_5_6_15' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_4_5_6_15._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_4_5_7_8' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_4_5_7_8._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_4_5_7_9' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_4_5_7_9._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_4_5_7_11' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_4_5_7_11._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_4_5_7_12' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_4_5_7_12._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_4_5_7_13' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_4_5_7_13._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_4_5_7_14' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_4_5_7_14._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_4_5_7_15' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_4_5_7_15._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_4_6_7_8' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_4_6_7_8._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_4_6_7_9' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_4_6_7_9._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_4_6_7_10' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_4_6_7_10._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_4_6_7_11' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_4_6_7_11._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_4_6_7_12' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_4_6_7_12._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_4_6_7_13' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_4_6_7_13._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_4_6_7_14' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_4_6_7_14._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_4_6_7_15' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_4_6_7_15._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_5_6_7_8' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_5_6_7_8._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_5_6_7_9' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_5_6_7_9._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_5_6_7_10' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_5_6_7_10._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_5_6_7_11' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_5_6_7_11._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_5_6_7_12' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_5_6_7_12._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_5_6_7_13' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_5_6_7_13._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_5_6_7_14' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_5_6_7_14._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_5_6_7_15' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_5_6_7_15._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_8_9_10_11' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_8_9_10_11._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_8_9_10_12' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_8_9_10_12._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_8_9_10_13' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_8_9_10_13._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_8_9_10_14' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_8_9_10_14._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_8_9_10_15' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_8_9_10_15._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_8_9_11_12' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_8_9_11_12._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_8_9_11_13' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_8_9_11_13._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_8_9_11_15' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_8_9_11_15._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_8_10_11_12' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_8_10_11_12._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_8_10_11_13' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_8_10_11_13._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_8_10_11_14' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_8_10_11_14._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_8_10_11_15' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_8_10_11_15._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_9_10_11_12' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_9_10_11_12._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_9_10_11_13' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_9_10_11_13._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.projected_12_13_14_15' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.projected_12_13_14_15._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.full_0_1_3_6' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.full_0_1_3_6._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.full_1_2_3_6' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.full_1_2_3_6._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.full_1_2_3_7' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.full_1_2_3_7._native.bv_decide.ax_1_9]
+'PEqualNP.Research.QuantifierStackCertificate.full_4_5_7_10' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.QuantifierStackCertificate.full_4_5_7_10._native.bv_decide.ax_1_10]

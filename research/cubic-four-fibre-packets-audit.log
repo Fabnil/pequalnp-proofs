@@ -1,0 +1,6 @@
+'PEqualNP.Research.CubicFourFibrePackets.step_bits' depends on axioms: [propext]
+'PEqualNP.Research.CubicFourFibrePackets.step_mono' depends on axioms: [propext]
+'PEqualNP.Research.CubicFourFibrePackets.step_fibre_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.CubicFourFibrePackets.reflect_step' depends on axioms: [propext]
+'PEqualNP.Research.CubicFourFibrePackets.offset_bits' depends on axioms: [propext]
+'PEqualNP.Research.CubicFourFibrePackets.probe_outcomes' depends on axioms: [propext]

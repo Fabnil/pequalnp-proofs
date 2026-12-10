@@ -1,0 +1,8 @@
+'PEqualNP.Research.PrefixFibrePotential.squared_deviation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.PrefixFibrePotential.unequal_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.PrefixFibrePotential.normalized_unequal_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.PrefixFibrePotential.dyadic_bit_ignores_base' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
