@@ -489,3 +489,9 @@ deterministic rule recovers subsequent colours on a mark-free bin.
 This improves the four-slot case and the two-slot case with a supported weight-four bit to polynomial time.
 [Finite replay](medium-four-slot-poly-replay.log)
 
+### Sparse quadratic gaps and rank three
+
+- [Sparse quadratic gaps](constant-profile-quadratic-bridges.md) give polynomial-time products for ordered letters of rank at most three under a constant-size affine profile and one quadratic bit. The runtime is quasipolynomial for logarithmic profiles. [Lean binary-prefix count](BinaryPrefixCover.lean)
+- [Sixteen-state jointly quadratic trajectories](sixteen-state-joint-quadratic.md) are uniformly polynomial. The critical packet bound also gives a variable-width quasipolynomial compiler. [Critical packet proof](strict-critical-rank-three.md) · [Finite kernels](StrictCriticalPackets.lean)
+- [Clipped motif avoidance](clipped-motif-eth-bound.md) and [rank-three tabular endpoints](rank-three-clipped-clock-eth.md) exclude \(N^{o(d)}\) time under ETH at logarithmic profile dimension \(d\). The endpoint reduction also forces a probe in every safe cut. [Replay](rank-three-clipped-clock-replay.log)
+
