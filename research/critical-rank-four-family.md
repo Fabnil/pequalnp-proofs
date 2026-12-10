@@ -1,0 +1,14 @@
+# Rank four persists for arbitrarily wide critical sticky ladders
+
+Let \(K=2^k\ge4\), \(w=K+1\), and \(m(t)\) be clock bit \(k\). Use the [sticky B-guard update](mixed-sticky-active-ladder.md): on raw words with head \(B=1-m\), shift the whole register left and append \(h\); otherwise write \(m\) into its first \(K\) output bits and append \(h\). Denote the second and third raw bits by \(G,Z\), and its last by \(A\). Define
+\[
+h=H_m(G,Z)+(B+m)(1+G+Z+A+m),\qquad
+H_0=G\lor Z,\quad H_1=G\land Z.
+\]
+All arithmetic outside the displayed OR and AND is over \(\mathbb F_2\). This is joint quadratic since \(H_m=G+Z+GZ+m(G+Z)\). Each one-step map is ordered. At mode zero its inactive block has upper output zero and last bit \(G\lor Z\), which is increasing in numerical order. The active upper output is strictly increasing. The first active input, \(10^K\), has the same upper output as the inactive group and last bit one. Thus the boundary is ordered. Mode one is the bitwise reflection, which preserves nondecreasingness.
+
+Consider a mode-zero block of \(K\) letters. Every input except \(1^K0,1^K1\) has an inactive step by its last letter. Its output is one of \(R_0=0^{K+1}, R_1=0^K1\). The exceptional inputs remain active and their outputs \(S_0,S_1\) are distinct, with respective head bits zero and one. From \(1^K0\), the first \(K-2\) emissions are zero because \(G=Z=1,A=0\). At the penultimate step \(G=1,Z=0,A=0\), giving one. At the last step \(G=Z=0,A=1\), giving zero. Thus \(S_0=0^{K-1}10\). In mode one that word first fails at the last letter, with \(G=0\), so its inactive output has last bit zero and upper word \(1^K\). It is the atypical endpoint \(1^K0\), distinct from the canonical endpoint \(1^{K+1}\). By reflection \(R_1\) is likewise attained at mode zero from the reflected \(S_0\). The all-zero input attains \(R_0\). Neither \(S\) is an endpoint, since \(S_0\) has a one among the first \(K\) bits and \(S_1\) has head one. Thus the block image has exactly four points.
+
+The two mode-zero endpoints map under the next mode-one block to its two exceptional outputs, because their first \(K\) bits are all zero. The old \(S_0\) maps to the atypical endpoint as above. The old \(S_1\) has head one, resets immediately, and ends at the canonical endpoint. So the four-point image is mapped bijectively to the next four-point image, and the other direction follows by reflection. The rank is exactly four after any nonempty product of these aligned alternating blocks.
+
+This example has no pure quadratic clock term, so it is covered by the low-rank compiler. It shows that the factorization in the [high-rank theorem](high-rank-feedback-fibres.md) is important for simplifying the medium-scale image. In particular, in the unrestricted feedback model the rank-three example from the [previous analysis](critical-mode-persistent-rank.md) is not a bound at larger widths.

@@ -435,3 +435,16 @@ An explicit [critical-length family](critical-mode-persistent-rank.md)
 has rank three after every full run, at arbitrary register width. A three-bit
 example retains rank four throughout arbitrarily many full runs.
 
+### High-rank feedback fibres and critical block lengths
+
+A high polar rank forces [feedback to factor through the upper image](high-rank-feedback-fibres.md).
+This removes one queue bit and gives [polynomial trajectories for the identity quotient at every scale](identity-feedback-all-scales.md),
+with no clock-rank assumption. [Lean](ClockFibreDecoration.lean) checks the two-order fibre argument.
+
+The [critical alternating independent overwrite](critical-alternating-independent-overwrite.md)
+is polynomial-time when the block length equals the shortened queue length.
+At the original queue length the [alternating bound](exact-queue-length-four-state.md)
+is \(\Delta_2^{\mathsf P}\), and the [bound with double runs](exact-queue-length-double-runs.md)
+is \(\Delta_3^{\mathsf P}\). A [rank-four family](critical-rank-four-family.md)
+transports four ordinals indefinitely in the unrestricted critical setting.
+
