@@ -1,0 +1,3 @@
+Checked all 16 local labels for order and rank at most three.
+Checked 340 pairs of affine test-value strings through length four,
+including exact pre-sentinel bad carries and safe reflected forced labels.

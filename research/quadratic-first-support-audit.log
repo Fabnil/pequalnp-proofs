@@ -1,0 +1,6 @@
+'PEqualNP.Research.QuadraticFirstSupport.nonzero_subset_card_le_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.QuadraticFirstSupport.first_support_card_le_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

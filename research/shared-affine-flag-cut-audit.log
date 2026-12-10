@@ -1,0 +1,3 @@
+'PEqualNP.Research.SharedAffineFlagCut.routing_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.SharedAffineFlagCut.routing_stabilizes' depends on axioms: [propext]
+'PEqualNP.Research.SharedAffineFlagCut.block_fate' depends on axioms: [propext, Classical.choice, Quot.sound]

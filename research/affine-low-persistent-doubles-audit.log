@@ -1,0 +1,9 @@
+'PEqualNP.Research.AffineLowPersistentDoubles.letter_monotone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.AffineLowPersistentDoubles.stabilized' depends on axioms: [propext]
+'PEqualNP.Research.AffineLowPersistentDoubles.commonImage_fixed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.AffineLowPersistentDoubles.twoPhase_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.AffineLowPersistentDoubles.commonImage_card' depends on axioms: [propext, Quot.sound]

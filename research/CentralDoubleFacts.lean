@@ -52,9 +52,31 @@ theorem endpoint_rank_from_routes {X Y : Type*} [Fintype X] [DecidableEq Y]
     exact eliminated high x
   exact (Finset.card_le_card subsetG).trans (by simpa using Finset.card_insert_le a' ({b'} : Finset Y))
 
+/-- An old four-head periodic queue starts with the wrong head at a genuine
+phase flip. After the two repeated slots and the next slot, its continuation
+is already on the corresponding fixed-control or toggling track. -/
+theorem ideal_phase_flip_retires (e control append₀ append₁ append₂ : Bool) :
+    step e append₂
+        (step (!e) append₁
+          (step (!e) append₀ (control, shift (uniform e) (!e)))) =
+      if control = e then (e, shift (uniform e) append₂) else (!e, uniform e) := by
+  cases e <;> cases control <;> cases append₀ <;> cases append₁ <;> cases append₂ <;> decide
+
+/-- A fixed control matching the double must enter the toggling track if its
+second queued head is wrong. The other queued bit and feedback are arbitrary. -/
+theorem fixed_control_switches_at_double (f last append₀ append₁ append₂ : Bool) :
+    step (!f) append₂
+        (step f append₁
+          (step f append₀
+            (f, Fin.ofNat 8 (4 * f.toNat + 2 * (!f).toNat + last.toNat)))) =
+      (f, uniform (!f)) := by
+  cases f <;> cases last <;> cases append₀ <;> cases append₁ <;> cases append₂ <;> decide
+
 end PEqualNP.Research.CentralDoubleFacts
 
 #print axioms PEqualNP.Research.CentralDoubleFacts.head_after_three
 #print axioms PEqualNP.Research.CentralDoubleFacts.late_change_coalesces
 #print axioms PEqualNP.Research.CentralDoubleFacts.early_change_head
 #print axioms PEqualNP.Research.CentralDoubleFacts.endpoint_rank_from_routes
+#print axioms PEqualNP.Research.CentralDoubleFacts.ideal_phase_flip_retires
+#print axioms PEqualNP.Research.CentralDoubleFacts.fixed_control_switches_at_double

@@ -1,0 +1,2 @@
+'PEqualNP.Research.IsolatedCarrierIdentity.plateau_images' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.IsolatedCarrierIdentity.restored_ordinals' depends on axioms: [propext]

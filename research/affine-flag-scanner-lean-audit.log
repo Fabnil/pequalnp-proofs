@@ -1,0 +1,6 @@
+'PEqualNP.Research.AffineFlagScanner.scan_ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.AffineFlagScanner.scan_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.AffineFlagScanner.scan_live_buffer' depends on axioms: [propext]
+'PEqualNP.Research.AffineFlagScanner.scan_two_false_flags' depends on axioms: [propext]
+'PEqualNP.Research.AffineFlagScanner.sentinel_rule' depends on axioms: [propext]
+'PEqualNP.Research.AffineFlagScanner.scan_absorbs' depends on axioms: [propext]
