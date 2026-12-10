@@ -338,3 +338,9 @@ bits changes strictly at most \(4s(s+1)\) times. Fixed-degree clock polynomials 
 the fresh scratch, and bounded-degree interval tests skip each waiting stretch.
 [Lean](RectangularTwoChanges.lean)
 
+## Formula readout and ordered multicolor barriers
+- [Formula readout](quadratic-formula-forced-cuts.md) forces every \(\mathsf{NC}^1\) function in a single probe of one repeated ordered quadratic transition. The Andreev lower bound applies to cut formulas in the number of unfixed inputs. [Lean](FormulaCursorMark.lean) · [Replay](check-formula-cursor.py)
+- [Ordered color width](ordered-color-width.md) is exponential for rejecting equal neighbors or equal disjoint pairs on at least three unrestricted colors. This holds even for arbitrary position-dependent monotone transitions. [Lean](OrderedColorCounting.lean)
+- [The serialized OR of two binary inequalities](serialized-pair-or-width.md) instead needs only linear ordered width in the number of blocks. The lower bound still rules out a fixed finite monitor.
+- [Binary affine scans](affine-binary-candidate-aggregation.md) count qualifying candidates for arbitrary two-letter ordered dynamics at fixed width. [Vector shift compatibility](rank-stable-affine-shifts.md) separates a pointwise ordered architecture from an abstract four-letter hard instance. [Fresh high offsets](fresh-high-offset.md) give bounded forgetting when two or more fresh high bits feed a fixed quadratic ordered register.
+
