@@ -1,0 +1,4 @@
+p=2: full raw order, 4 exact blocks
+p=4: full raw order, 112 exact blocks
+p=8: full raw order, 32512 exact blocks
+joint cubic ANF at p=2,4 and the delayed scratch count verified

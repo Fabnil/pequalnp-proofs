@@ -3,7 +3,9 @@
 'PEqualNP.Research.CubicLiveTransport.exact_carry_sweep' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PEqualNP.Research.CubicLiveTransport.exact_overflow_sweep' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PEqualNP.Research.CubicLiveTransport.denseRight_overflow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.CubicLiveTransport.denseRight_ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PEqualNP.Research.CubicLiveTransport.equal_fresh_pair' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.CubicLiveTransport.dense_scratch_block' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PEqualNP.Research.CubicLiveTransport.left_ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PEqualNP.Research.CubicLiveTransport.right_ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PEqualNP.Research.CubicLiveTransport.conditional_increment_packet' depends on axioms: [propext,

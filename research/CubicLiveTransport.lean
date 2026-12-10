@@ -284,6 +284,75 @@ def denseRight (half x : Nat) : Nat :=
   let f := decode (2 * half) x
   if f.word < 4 * half then right half x else code (2 * half) (defer half f)
 
+private theorem frame_tail_bound {place : Nat} {f : Frame} (hf : valid place f) :
+    place * f.carry + f.tail < 2 * place := by
+  have hb := Nat.mul_le_mul_left place hf.1
+  have ht := hf.2
+  simp only [mul_one] at hb
+  omega
+
+private theorem frame_order {place : Nat} {f g : Frame}
+    (hf : valid place f) (hg : valid place g) (h : code place f ≤ code place g) :
+    f.word < g.word ∨ (f.word = g.word ∧ place * f.carry + f.tail ≤ place * g.carry + g.tail) := by
+  simp only [code, add_assoc] at h
+  exact block_order (frame_tail_bound hf) h (frame_tail_bound hg)
+
+private theorem code_le_of_word_lt {place : Nat} {f g : Frame} (hf : valid place f)
+    (hh : f.word < g.word) : code place f ≤ code place g := by
+  have hstep := Nat.mul_le_mul_left (2 * place) (show f.word + 1 ≤ g.word by omega)
+  rw [Nat.mul_succ] at hstep
+  have htail := frame_tail_bound hf
+  unfold code
+  omega
+
+private theorem defer_code_le {half : Nat} {f g : Frame}
+    (hf : valid (2 * half) f) (hg : valid (2 * half) g) (hhigh : 4 * half ≤ f.word)
+    (h : code (2 * half) f ≤ code (2 * half) g) :
+    code (2 * half) (defer half f) ≤ code (2 * half) (defer half g) := by
+  rcases frame_order hf hg h with hword | ⟨hw, hrest⟩
+  · apply code_le_of_word_lt (defer_valid hf)
+    change f.word - 2 * half < g.word - 2 * half
+    omega
+  · have hcf := hf.1
+    have hcg := hg.1
+    have htf := hf.2
+    have htg := hg.2
+    rcases block_order htf hrest htg with hc | ⟨hbc, htail⟩
+    · have hcf₀ : f.carry = 0 := by omega
+      have hcg₁ : g.carry = 1 := by omega
+      have hmon := Nat.mul_le_mul_left (2 * half) (show f.word % 2 ≤ 1 by omega)
+      simp only [code, defer, hw, hcf₀, hcg₁, max_zero, max_eq_right (show g.word % 2 ≤ 1 by omega),
+        mul_zero, mul_one, add_zero, zero_add, ite_true, one_ne_zero, ite_false] at hmon ⊢
+      omega
+    · have hdiv : f.tail / 2 ≤ g.tail / 2 := Nat.div_le_div_right htail
+      simp only [code, defer, hw, hbc]
+      split <;> omega
+
+theorem denseRight_ordered {half : Nat} (hpos : 0 < half) : Monotone (denseRight half) := by
+  intro x y hxy
+  let f := decode (2 * half) x
+  let g := decode (2 * half) y
+  have hv (z : Nat) : valid (2 * half) (decode (2 * half) z) := by
+    refine ⟨?_, Nat.mod_lt _ (by omega)⟩
+    change z / (2 * half) % 2 ≤ 1
+    omega
+  have heqf : code (2 * half) f = x := code_decode _ _
+  have heqg : code (2 * half) g = y := code_decode _ _
+  have hfg : code (2 * half) f ≤ code (2 * half) g := by rwa [heqf, heqg]
+  change (if f.word < 4 * half then right half x else code (2 * half) (defer half f)) ≤
+    (if g.word < 4 * half then right half y else code (2 * half) (defer half g))
+  by_cases hf : f.word < 4 * half <;> by_cases hg : g.word < 4 * half <;>
+    simp only [hf, hg, ite_true, ite_false]
+  · exact right_ordered hpos hxy
+  · apply code_le_of_word_lt (valid_next (hv x))
+    change f.word / 2 < g.word - 2 * half
+    omega
+  · have hwords : f.word < g.word ∨
+        (f.word = g.word ∧ 2 * half * f.carry + f.tail ≤ 2 * half * g.carry + g.tail) :=
+      frame_order (hv x) (hv y) hfg
+    rcases hwords with h | ⟨h, _⟩ <;> omega
+  · exact defer_code_le (hv x) (hv y) (by omega) hfg
+
 def denseRightRun (half : Nat) : Nat → Nat → Nat
   | 0, x => x
   | steps + 1, x => denseRightRun half steps (denseRight half x)
@@ -350,7 +419,8 @@ private theorem appendLeft_room {cap x : Nat} (bit : Bool) (bits : List Bool)
   have htail : 2 ^ bits.length * (2 * x + bit.toNat + 1) ≤ cap + 1 := by
     rw [pow_succ, mul_assoc] at hroom
     exact (Nat.mul_le_mul_left _ (show 2 * x + bit.toNat + 1 ≤ 2 * (x + 1) by omega)).trans hroom
-  have hscale : 1 ≤ 2 ^ bits.length := by positivity
+  have hpositive : 0 < (2 : Nat) ^ bits.length := by positivity
+  have hscale : 1 ≤ 2 ^ bits.length := by omega
   have hz := (Nat.mul_le_mul_right (2 * x + bit.toNat + 1) hscale).trans htail
   simp only [one_mul] at hz
   exact ⟨min_eq_left (by omega), htail⟩
@@ -465,6 +535,7 @@ theorem conditional_increment_packet {cap w bit : Nat} (digitSteps : Nat) (hb : 
 #print axioms exact_carry_sweep
 #print axioms exact_overflow_sweep
 #print axioms denseRight_overflow
+#print axioms denseRight_ordered
 #print axioms equal_fresh_pair
 #print axioms dense_scratch_block
 #print axioms left_ordered
