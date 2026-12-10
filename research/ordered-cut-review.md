@@ -463,3 +463,11 @@ improving the earlier oracle upper bounds to deterministic polynomial time.
 The [independent strict-alternation proof](independent-exact-polynomial.md)
 also gives a canonical coefficient identity and a two-reset argument.
 
+### Rank and channel limits for quadratic clocks
+
+- [Bilinear clock folding](one-channel-affine-fold.md) partitions the parameter cube into affine cells with one quadratic test. The bound depends on the sum of initial ranks minus one per letter. A third-difference correlation calculation gives a width, profile and clock tradeoff. [Lean](RankStableFold.lean)
+- [Carry-coded 3-colourability](quadratic-carry-scan-hardness.md) forces a cut at five states and rank four with one quadratic channel, or four states and rank three with two channels. Shared input-length graphs force the same answer and have total product rank two. The lower bound uses arbitrary label lookup. [Lean](OrderedCarryScanner.lean)
+- [A hierarchy upper bound](quadratic-forced-rank-hierarchy.md) places fixed threshold \(r\) in the \((r-1)\)-st deterministic level of the polynomial hierarchy.
+- [Rank retention](quadratic-carry-cuts.md) over unknown parameter blocks is NP-complete at rank three. The same scan with rank four gives another safe forced SAT construction via reflection. [Lean](CarryProbeRankFour.lean)
+- [Medium overwrite](medium-overwrite-complement-obstruction.md) has joint-quadratic examples with both complementary ranks at least three, and examples with both ranks four. Increasing the packet size cannot extend the exact-length rank-two argument. [Lean](MediumOverwriteCounterexample.lean)
+
