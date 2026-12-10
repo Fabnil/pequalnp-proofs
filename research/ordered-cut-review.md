@@ -519,3 +519,7 @@ rank and arbitrarily long aligned packets. [Lean](WidthThirtyTwoRankFour.lean)
 
 - [Affine-local short carrier compiler](affine-local-short-carrier-compiler.md) gives deterministic polynomial evaluation for all taps at fixed trailing free dimension of the affine carrier, and for all but one tap choice at logarithmic trailing free dimension. It tolerates exponentially many flagged plateaus and arbitrary mixed rank. [Mandatory flip invariant](ordinary-to-ordinary-identity.md) · [Extremal-event lemma](robust-flag-extrema.md) · [Finite replay](mandatory-flip-replay.log)
 
+## Polynomial trajectories on the full five-bit chain
+
+- [Deterministic polynomial evaluation on all thirty-two jointly quadratic ordered states](thirty-two-state-polynomial.md) removes the NP oracle. The remaining affine-local clock is handled by [coarse units of arbitrary binary length](affine-local-coarse-compiler.md) and [symbolic rank-one certificates for short windows](short-coarse-rank-one.md). Long gaps pin the within-unit slopes from their ordinary even boundaries, including for the tap choice where a flagged excursion can restore the three ordinals. [Independent audit](coarse-unit-compiler-audit.md) · [Lean dense affine pinning](DenseAffinePinning.lean)
+
