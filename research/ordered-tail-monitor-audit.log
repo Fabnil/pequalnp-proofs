@@ -1,0 +1,4 @@
+'PEqualNP.Research.OrderedTailMonitor.step_monotone' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.OrderedTailMonitor.sentinel_fixed' depends on axioms: [propext]
+'PEqualNP.Research.OrderedTailMonitor.run_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.OrderedTailMonitor.run_monitor' depends on axioms: [propext, Classical.choice, Quot.sound]
