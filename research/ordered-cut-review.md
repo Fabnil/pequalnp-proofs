@@ -481,3 +481,11 @@ also gives a canonical coefficient identity and a two-reset argument.
 - [One distinct unmarked map](quadratic-coincident-high-products.md) covers arbitrary scalar-clock products on three states. [Long motifs](parametric-long-motif-avoidance.md) give polynomial full-block parameter counting.
 - [Quantified carry scans](quadratic-quantified-carry-cuts.md) force the answer for \(k\) alternating blocks at rank at most \(k+3\). [Lean](QuantifiedIntervalFlags.lean)
 
+### Four-slot sign scale without an oracle
+
+[At \(w=3,M=4\)](medium-four-slot-poly.md), every packet has rank at most three.
+Either a sensitive profile pins the low quadratic on its affine fibre, or a finite
+deterministic rule recovers subsequent colours on a mark-free bin.
+This improves the four-slot case and the two-slot case with a supported weight-four bit to polynomial time.
+[Finite replay](medium-four-slot-poly-replay.log)
+
