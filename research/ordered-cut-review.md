@@ -646,3 +646,9 @@ rank and arbitrarily long aligned packets. [Lean](WidthThirtyTwoRankFour.lean)
 - [Quadratic challenge barrier](quadratic-trace-challenge-barrier.md) bounds the probabilistic degree of pointwise quadratic trace verifiers by the number of fresh outputs. A [temporal Gray verifier](quartic-gray-trace-validation.md) can instead check NAE clauses at degree four, with exact rank one or two. [Lean coefficient extraction](QuadraticTraceChallenges.lean) · [Lean monitor](QuarticGrayTraceValidation.lean)
 - [Direct guard capacity](quartic-direct-guard.md) bounds the number of surviving low flags over a common coarse fibre. Two disjoint cubic terms obstruct a direct latch with a quadratic work shift, including challenge-dependent off-code extensions. [Lean](DirectGuardCapacity.lean) · [Audit](direct-guard-capacity-audit.log)
 
+## Quartic synchronization and width constraints
+
+- [Exact full product rank one](quartic-rank-one-prefix.md) adds one clock bit with affine-compatible changes to the left shift. After \(4p+2\) transitions every physical start agrees, while the shared forced probes and endpoint evaluation remain PSPACE-complete. A second initialization preserves arbitrary rank on the entire initial numerical interval. [Lean](QuarticRankOnePrefix.lean) · [Audit](quartic-rank-one-prefix-audit.log) · [Replay](quartic-rank-one-prefix-replay.log)
+- [Saturated shift rigidity](shift-slot-rigidity.md) classifies ordered replacements with one fixed state derivative. In the four-slot scheduler a change in just the left-shift slot can exchange the saturation polarity. [Lean](ShiftSlotRigidity.lean) · [Audit](shift-slot-rigidity-audit.log)
+- [Quartic phase rigidity and half-clamp](quartic-half-clamp-obstruction.md) gives a synchronized guarded switch and pins the two affine phase controls when the existing quadratic shift and cubic flag signatures are fixed. [Lean](QuarticPhaseRigidity.lean) · [Audit](quartic-phase-rigidity-audit.log)
+

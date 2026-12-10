@@ -1,0 +1,5 @@
+'ShiftSlotRigidity.many_disjoint_increases' depends on axioms: [propext, Quot.sound]
+'ShiftSlotRigidity.no_increase_in_every_pair' depends on axioms: [propext, Quot.sound]
+'ShiftSlotRigidity.active_block_identity' depends on axioms: [propext, Quot.sound]
+'ShiftSlotRigidity.active_lower_forces_constant_upper' depends on axioms: [propext, Quot.sound]
+'ShiftSlotRigidity.active_upper_forces_constant_lower' depends on axioms: [propext, Quot.sound]

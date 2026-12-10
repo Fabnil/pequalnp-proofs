@@ -36,3 +36,4 @@ The simulation guarantees boundary trajectories, rather than an exact image of t
 
 A nonextensive work reset allows reuse of the same physical work block and remains the missing operation for the polynomial-width variant. Exact full-chain rank preservation at degree four is a separate requirement. The current lower bound is for safety, forced labels and endpoint evaluation. Lean checks the ordered rising letters and the arbitrary monotone-offset factorization. The binary clock assembly and complexity transfer are written arguments.
 
+The [rank-one extension](quartic-rank-one-prefix.md) adds a globally constant prefix at the same degree and preserves forcing. It also gives exact rank preservation on the entire raw interval of valid initial work values.
