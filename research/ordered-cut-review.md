@@ -549,3 +549,9 @@ rank and arbitrarily long aligned packets. [Lean](WidthThirtyTwoRankFour.lean)
 - [Fixed-width theorem](fixed-width-quadratic-trajectories.md) exhausts all sign scales and gives a polynomial evaluator for every fixed raw state bit count. It gives polynomial canonical suffix-safe cuts and a barrier to hardness via this uniform fixed-width model.
 - [Lean two-order compatibility and avoidance](TwoOrderLeading.lean) checks which leading coordinate in the second order is possible after a leading coordinate in the first order has been specified. [Axiom audit](two-order-leading-audit.log)
 
+## Quasipolynomial evaluation at variable state width
+
+- [Uniform theorem](fixed-width-quadratic-trajectories.md) runs in \(2^{O((\log N)^3)}\) time with the decoder, raw width and binary interval supplied. It constructs the canonical cut when the terminal predicate is polynomial-time.
+- [Strict-medium effective carrier](strict-medium-variable-width.md) includes the residue-match slope condition in the carrier. A positive macro anchor restricts that slope to at most 32 values. The long-gap search intersects only a constant number of branch sets, even though the full alphabet has polynomially many labels.
+- [Checked 2,048-state examples](LongMediumExamples.lean) give complementary ranks \(4,2\) and \(3,3\), with the rank-three maps both fixing their images. [Axiom audit](long-medium-lean-audit.log)
+
