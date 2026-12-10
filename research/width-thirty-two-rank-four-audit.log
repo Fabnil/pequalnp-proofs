@@ -1,0 +1,4 @@
+'PEqualNP.Research.WidthThirtyTwoRankFour.letter_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.WidthThirtyTwoRankFour.packet_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.WidthThirtyTwoRankFour.packet_rank_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.WidthThirtyTwoRankFour.packet_idempotent' depends on axioms: [propext, Classical.choice, Quot.sound]

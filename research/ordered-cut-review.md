@@ -495,3 +495,9 @@ This improves the four-slot case and the two-slot case with a supported weight-f
 - [Sixteen-state jointly quadratic trajectories](sixteen-state-joint-quadratic.md) are uniformly polynomial. The critical packet bound also gives a variable-width quasipolynomial compiler. [Critical packet proof](strict-critical-rank-three.md) · [Finite kernels](StrictCriticalPackets.lean)
 - [Clipped motif avoidance](clipped-motif-eth-bound.md) and [rank-three tabular endpoints](rank-three-clipped-clock-eth.md) exclude \(N^{o(d)}\) time under ETH at logarithmic profile dimension \(d\). The endpoint reduction also forces a probe in every safe cut. [Replay](rank-three-clipped-clock-replay.log)
 
+### Persistent rank four on thirty-two states
+
+[Two complementary packets](width-thirty-two-rank-four.md) on the full five-bit
+chain are both idempotent of rank four, with arbitrarily high quadratic clock
+rank and arbitrarily long aligned packets. [Lean](WidthThirtyTwoRankFour.lean)
+
