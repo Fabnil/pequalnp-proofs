@@ -1,0 +1,7 @@
+Checked 8192 ordered packets and their complementary pairs.
+ranks (2, 2): 512
+ranks (2, 3): 1792
+ranks (2, 4): 1024
+ranks (3, 2): 1792
+ranks (3, 3): 2048
+ranks (4, 2): 1024

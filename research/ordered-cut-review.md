@@ -501,3 +501,10 @@ This improves the four-slot case and the two-slot case with a supported weight-f
 chain are both idempotent of rank four, with arbitrarily high quadratic clock
 rank and arbitrarily long aligned packets. [Lean](WidthThirtyTwoRankFour.lean)
 
+### Opposite low-rank alternatives and thirty-two states
+
+- [Opposite low-rank alternative](opposite-low-rank-alternative.md) gives polynomial-time products at fixed affine-profile dimension when each alternative of rank at least four has an opposite alternative of rank at most two. A rank-three piece can certify a merge without a universal noncollision check.
+- [Thirty-two jointly quadratic states](thirty-two-state-joint-quadratic.md) admit uniform evaluation with one NP oracle. The five-bit two-slot case is polynomial when the next sign bit has weight four or eight. [Central double bound](width-thirty-two-central-double.md) · [Higher phase change](separated-phase-double.md)
+- [Low feedback terms and rare doubles](width32-rare-double-polar-compiler.md) give symbolic rank-three packet descriptions. [The periodic rank-four family](periodic-rank-four-double-compiler.md) is polynomial even with arbitrary quadratic rank and genuine doubles.
+- [Fixed-profile rank hierarchy](fixed-profile-rank-hierarchy.md) saves an oracle level when every physical letter has bounded rank. [Symbolic bounded-polar products](symbolic-affine-clock-products.md) and [clipped local avoidance](fixed-profile-arbitrary-clipped-motifs.md) treat parameterized words on fixed intervals.
+

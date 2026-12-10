@@ -1,0 +1,29 @@
+# Symbolic local avoidance in arbitrary fixed clipped intervals
+
+Given parameter \(a\), let the affine profile of a clock address \(u\) be \(D(a)+L(u)\) with \(d\) bits, and let its scalar clock bit be \(Q(a,u)=c(a)+C(a)\cdot u+Q_0(u)\). The functions \(C,D\) are affine, \(c\) is quadratic, and \(Q_0\) is fixed quadratic with arbitrary polar rank. Fix any binary interval of addresses and a list of forbidden pairs of consecutive labels. For fixed \(d\), its avoiding parameters have a polynomial-size symbolic partition into systems of affine equations and at most one quadratic equation. Thus existence and exact counting are polynomial. In contrast to the [sparse-extremum method](constant-profile-quadratic-bridges.md), the clipping endpoints need not be sparse. The proof uses only a bounded number of independently branching full-cube calls.
+
+## A relative carry case propagates to larger suffix pieces
+
+First consider a terminal suffix \((A,2^q-1]\) of a cube. Its dyadic pieces correspond to the zero indices \(j\) of \(A\): piece \(j\) fixes coordinates above \(j\) to \(A\), coordinate \(j\) to one, and all lower coordinates free. For an interior adjacent pair carrying at \(i<j\), the old and new low coordinates through \(i\) are \((0,1^i)\) and \((1,0^i)\), and its higher coordinates \(v\) are shared. A seam between pieces carries at the exponent of the later, larger piece, with all higher coordinates fixed.
+
+Fix \(D(a)\) by enumeration. For a prescribed forbidden pair, carry index \(i\), and a proposed value of the guard \(\sigma_i(a)=\sum_{k\le i}C_k(a)\), the relative profile and scalar-bit requirements have the form
+\[
+\Gamma_i(v)=w,\qquad \Gamma_i=(L_{>i},\text{the linear carry derivative of }Q_0\text{ above }i).
+\]
+They may be inconsistent before any parameters are considered, in which case discard them. Otherwise this is a fixed affine fibre of a map with at most \(d+1\) rows, intersected with the high coordinates allowed by the piece or seam. The same relative target \(w\) applies throughout the suffix.
+
+Suppose a relative case occurs geometrically in a smaller piece or at a seam. In a larger piece of exponent \(j>i\), reuse all its previous high coordinates except coordinate \(j\), which changes from \(A_j=0\) to one. All coordinates strictly between \(i\) and \(j\) are free in the larger piece. If \(\Gamma_i(e_j)\) lies in the span of \(\Gamma_i(e_k)\) for \(i<k<j\), this change can be canceled there, so the same relative case is feasible. Hence the case can fail to occur in a larger piece only when its boundary column adds a new dimension. There are at most \(d+1\) such indices.
+
+## One case pins all but a bounded number of pieces
+
+Call a geometrically feasible case active when its affine guard holds. If none is active, impose the negation of every feasible guard, all affine conditions. Otherwise enumerate the least active carry \(i\) and a first active forbidden type at that carry, including the guard value. All earlier choices must be inactive, an affine constraint per guard. The remaining parameter branches are disjoint by taking a fixed order among types at a given carry.
+
+For the chosen type take its largest geometrically feasible interior piece \(j_0\). If none exists, the witness must be a seam at carry \(i\), and set \(j_0=i\). Since every larger piece fails to realize this witness, there are at most \(d+1\) pieces with exponent above \(j_0\). If an interior piece was chosen, its affine constraint fibre in coordinates \(i+1,\ldots,j_0-1\) has codimension at most \(d+1\). To avoid the forbidden pair, the first scalar sample must be constantly opposite its forbidden value on that fibre. Check that the restricted fixed polar form vanishes and enumerate the resulting affine coset of permitted slope coefficients on these coordinates. This determines \(C_{i+1},\ldots,C_{j_0-1}\) after at most \(2^{d+1}\) choices. The active guard already fixes \(\sigma_i\). In the seam-only case there are no such slopes to determine.
+
+In each piece of exponent at most \(j_0\), every internal carry smaller than \(i\) is inactive by choice, and every remaining internal guard is determined by the pinned segment. The same holds for seams below exponent \(j_0\). For their active cases check constancy on the appropriate fibre, now with known varying slope coefficients. Each representative value supplies one equation with pure parameter quadratic part \(c(a)\). The seam at exponent \(j_0\), if present, is checked directly by enumerating its two scalar bits.
+
+Treat the at most \(d+1\) larger pieces by the [symbolic full-cube avoidance algorithm](parametric-long-motif-avoidance.md), and check their seams separately. This incurs only \(O(d+1)\) independent choices among polynomial-size lists. After selecting their branches, every remaining quadratic equation has pure part \(c(a)\), so all but one can be subtracted as affine equations. The choices of pinned slope values, active guards and symbolic full-cube branches partition the avoiding parameters.
+
+An arbitrary fixed interval splits at the midpoint of its least containing dyadic cube into a suffix and a prefix. Reverse the addresses within the prefix cube and reverse the forbidden pair order to bring it to suffix form. Fixed upper coordinates and this reflection change \(c(a)\) only by an affine term, leaving its pure parameter quadratic part unchanged. Combine the two polynomial lists and test the one crossing pair separately. The running time is polynomial in the explicit bit length for fixed \(d\), or \(2^{O(d^2)}N^{O(d+1)}\) with varying \(d\).
+
+The proof is textual and applies to local pairs, not to pairs of consecutive events after compressing arbitrary long gaps between them. It does not contradict the [logarithmic-profile ETH lower bound](clipped-motif-eth-bound.md).
