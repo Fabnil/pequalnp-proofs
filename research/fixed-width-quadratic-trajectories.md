@@ -17,7 +17,8 @@ Constant sign is covered by the [active-core algorithm](closed-active-core-compi
 | Scale | Uniform bound | Exact-trajectory compiler |
 | --- | --- | --- |
 | \(2M\le n\) | Polynomial | [Short and exact doubled length](overwrite-double-shortened-length.md) |
-| \(M<n<2M\) | \(2^{O((\log N)^3)}\) | [Strict medium with effective carrier](strict-medium-variable-width.md) |
+| \(M<n<2M\), weight \(2M\) absent | Polynomial | [Guarded paired plateaus](strict-medium-uniform-paired-guard.md) |
+| \(M<n<2M\), weight \(2M\) supported | Polynomial for [specified deficits and sign weights](strict-medium-second-weight.md), otherwise \(2^{O((\log N)^3)}\) | [Strict medium with effective carrier](strict-medium-variable-width.md) |
 | \(M=n\), weight \(2M\) supported | Polynomial | [Critical doubled scale](critical-supported-double-uniform.md) |
 | \(M=n\), weight \(2M\) absent | Polynomial | [Strict critical scale](strict-critical-polynomial.md) |
 | \(M=w\) | Polynomial | [Exact raw length](exact-queue-length-polynomial.md) |
@@ -27,7 +28,7 @@ Constant sign is covered by the [active-core algorithm](closed-active-core-compi
 
 The new two-run lemma covers both signs across all aligned packets for arbitrary later sign weights. The [ten-bit corollary](ten-state-bits-polynomial.md) illustrates the previous split. The general scale argument replaces its finite complementary check with a proof for every \(w<M<2w\).
 
-At \(M<n<2M\), growing the state width grows the ordinary affine label to \(O(\log w)\) bits. The effective carrier incorporates the slope condition for matching the entire initial residue period. A true macro tag then fixes its origin syndrome up to a five-dimensional space. This leaves constantly many anchored labels for the positive-event avoidance test, and the polynomial number of generic labels can be used separately in the exact image and baseline computations. As a result only the existing symbolic opposite-low packet algorithm contributes \(2^{O((\log N)^3)}\).
+At \(M<n<2M\), growing the state width grows the ordinary affine label to \(O(\log w)\) bits. The effective carrier incorporates the slope condition for matching the initial residue period. A true macro tag then fixes its origin syndrome up to a five-dimensional space. This leaves constantly many anchored labels for the positive-event avoidance test, and the polynomial number of generic labels can be used in the exact image and baseline computations. A paired-plateau guard also bounds the profile on all mark-free intervals when the second sign weight is at least \(4M\). It replaces the symbolic opposite-low search there by the polynomial guarded search. [Effective carrier and endpoint bounds](strict-medium-variable-width.md) · [Paired packet guard](strict-medium-uniform-paired-guard.md)
 
 The core reduction, cube composition, and tail lift make polynomially many calls and do polynomial work around them. The high-rank reduction uses at most six auxiliary clock channels throughout, so the low-rank branch still costs polynomial time at variable width. The bound for each fixed width follows by keeping the logarithmic packet profiles and every complete raw state width fixed.
 

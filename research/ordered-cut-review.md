@@ -577,3 +577,10 @@ rank and arbitrarily long aligned packets. [Lean](WidthThirtyTwoRankFour.lean)
 - [Anchored avoidance](anchored-full-cube.md) treats a quadratic event on a common affine carrier with one optional row per carry. High-only clipping permits a bounded-rank high anchor even when the low carrier rank is large.
 - [Lean product criterion](OrderedThreeState.lean) proves that an ordered three-state product can be identity only when all its factors are identity. The [narrow long-medium representation](delta-one-strict-route-alphabet.md) derives a common carrier matrix for \(w=M-1\) on singleton runs.
 
+## Guarded polynomial paired-plateau evaluation
+
+- [Guarded opposite-low products](guarded-opposite-low.md) give full-block symbolic merger and transport at logarithmic profile dimension when ranks above two require an affine small-profile carrier or one prescribed quadratic sample.
+- [Uniform strict medium](strict-medium-uniform-paired-guard.md) handles \(M<w-1<2M\) for all deficits when weight \(2M\) is absent. [Supported weight \(2M\)](strict-medium-second-weight.md) is polynomial at fixed fractional deficit. [Bounded next phase and the exact raw boundary](supported-double-bounded-next-uniform.md) give polynomial endpoints for all deficits at bounded next scale and all scales at \(w=2M\).
+- [Small-deficit obstruction](small-deficit-guard-obstruction.md) gives complementary rank three for every fine profile in a family of individual \(4M\)-packets. The useful guard comes from a longer physical word. [Replay](ambiguity-replay.log)
+- [Narrow long-medium progress](control-one-strict-singletons.md) gives polynomial strict-singleton evaluation for \(w=M-1\) and control tap one. A [separate real-double guard](real-double-guard.md) bounds the fine slopes to two values in a rank-three true double.
+
