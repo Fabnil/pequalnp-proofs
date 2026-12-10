@@ -565,3 +565,9 @@ rank and arbitrarily long aligned packets. [Lean](WidthThirtyTwoRankFour.lean)
 - [Four states](width-four-eth.md) exclude \(N^{o(d)}\) time at \(d=\Theta(\log N)\) under ETH, even for five fixed ordered idempotents of rank at most three. The terminal suffix monitor also yields a forced readout in a safe graph. [Replay](selector-width-four-replay.log)
 - [One shared graph on five states](shared-five-state-clipped-probes.md) packs the queries for all inputs of a fixed verifier. Its size is \(2^{O(\sqrt m)}\) times a polynomial, where \(m\) is the verifier clause count. [Lean routing](PackedQueryRouter.lean)
 
+## Uniform polynomial evaluation in two physical packet ranges
+
+- [Critical doubled scale](critical-supported-double-uniform.md) is polynomial at variable width for \(M=w-1\) with weight \(2M\) supported. Every rank-three packet either fixes the fine residue coefficients or imposes one scalar feedback equation. An event-free reference bin therefore yields exact reconstruction or a constant-profile bridge search.
+- [Fractional long-medium margin](long-medium-fractional-margin-uniform.md) gives uniform polynomial time for \(w<M<2w\) with \(M-w\ge\epsilon M\) for fixed \(\epsilon>0\). This preserves the full opposite-low rank promise while reducing the profile dimension in symbolic gaps.
+- [Lean sharp examples](CriticalDoubleColourExamples.lean) check both complementary images of rank three at the doubled scale and the counterexample to requiring the early survivor's head unconditionally.
+

@@ -1,0 +1,5 @@
+'PEqualNP.Research.CriticalDoubleColourExamples.both_colour_images' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.CriticalDoubleColourExamples.both_colour_images_fixed' depends on axioms: [propext]
+'PEqualNP.Research.CriticalDoubleColourExamples.survival_exception' depends on axioms: [propext]

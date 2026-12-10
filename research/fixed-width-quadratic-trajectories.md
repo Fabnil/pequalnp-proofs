@@ -18,9 +18,11 @@ Constant sign is covered by the [active-core algorithm](closed-active-core-compi
 | --- | --- | --- |
 | \(2M\le n\) | Polynomial | [Short and exact doubled length](overwrite-double-shortened-length.md) |
 | \(M<n<2M\) | \(2^{O((\log N)^3)}\) | [Strict medium with effective carrier](strict-medium-variable-width.md) |
-| \(M=n\) | \(2^{O((\log N)^2)}\) | [Critical shortened length](strict-critical-rank-three.md) |
+| \(M=n\), weight \(2M\) supported | Polynomial | [Critical doubled scale](critical-supported-double-uniform.md) |
+| \(M=n\), weight \(2M\) absent | \(2^{O((\log N)^2)}\) | [Critical shortened length](strict-critical-rank-three.md) |
 | \(M=w\) | Polynomial | [Exact raw length](exact-queue-length-polynomial.md) |
-| \(w<M<2w\) | \(2^{O((\log N)^3)}\) | [Strict two-run opposite-low lemma](strict-long-medium-opposite-low.md) |
+| \(w<M<2w\), \(M-w\ge\epsilon M\) for fixed \(\epsilon>0\) | Polynomial | [Fractional margin](long-medium-fractional-margin-uniform.md) |
+| \(w<M<2w\) in general | \(2^{O((\log N)^3)}\) | [Strict two-run opposite-low lemma](strict-long-medium-opposite-low.md) |
 | \(M\ge2w\) | Polynomial | [Long constant packets](overwrite-double-shortened-length.md#long-aligned-runs) |
 
 The new two-run lemma covers both signs across all aligned packets for arbitrary later sign weights. The [ten-bit corollary](ten-state-bits-polynomial.md) illustrates the previous split. The general scale argument replaces its finite complementary check with a proof for every \(w<M<2w\).
@@ -39,6 +41,6 @@ In a uniform family of shared graphs at fixed state width, a polynomial-time red
 
 [Beaudry, McKenzie, Péladeau and Thérien](https://epubs.siam.org/doi/10.1137/S0097539793249530) evaluate circuits over a finite monoid when the product circuit is supplied. Here the input is an address-indexed quadratic transition polynomial. After pinning the local clock, a small product circuit evaluates a macroblock, but the argument must first locate and constrain the long spans between irreversible merges without expanding the word. The simultaneous basis for two flags is the classical relative-position statement from [Bruhat decomposition](https://www.cambridge.org/core/journals/mathematical-proceedings-of-the-cambridge-philosophical-society/article/relative-richardson-varieties/21C8EDFA23BAD518DA432682E7B9C125). The extra calculation is a polynomial list of affine branches for absence of a translated event under two first-coordinate orders with a variable numerical bound.
 
-The remaining uniform-width question is whether the quasipolynomial packet searches can be made polynomial. The example with both complementary ranks equal to three rules out a direct reduction of the strict two-run packet to the stronger forced rank-two promise by repeating the same packet. [Exact example](LongMediumExamples.lean)
+The remaining uniform-width question is whether the quasipolynomial packet searches can be made polynomial. Repeated complementary packets with both ranks equal to three rule out strengthening the rank promise by merely repeating fixed packets. The generic rank-three search is already ETH-hard on four states in the more expressive tabular model. The new polynomial ranges also use constraints on actual physical feedback. [Exact example](LongMediumExamples.lean) · [Tabular lower bound](width-four-eth.md)
 
 The complexity proof is textual. Lean checks the [two-order compatibility and avoidance criteria](TwoOrderLeading.lean), including the boundary case with no forced one and the case of a specified first forced one. [Lean audit](two-order-leading-audit.log)
