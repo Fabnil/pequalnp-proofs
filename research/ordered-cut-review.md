@@ -555,3 +555,7 @@ rank and arbitrarily long aligned packets. [Lean](WidthThirtyTwoRankFour.lean)
 - [Strict-medium effective carrier](strict-medium-variable-width.md) includes the residue-match slope condition in the carrier. A positive macro anchor restricts that slope to at most 32 values. The long-gap search intersects only a constant number of branch sets, even though the full alphabet has polynomially many labels.
 - [Checked 2,048-state examples](LongMediumExamples.lean) give complementary ranks \(4,2\) and \(3,3\), with the rank-three maps both fixing their images. [Axiom audit](long-medium-lean-audit.log)
 
+## Recognizing the order promise
+
+- [Order recognition](ordered-decoder-recognition.md) is polynomial for joint quadratic decoders at variable width and coNP-complete for joint cubic decoders. Cubic hardness holds for letters reading one state bit with at most two outputs.
+

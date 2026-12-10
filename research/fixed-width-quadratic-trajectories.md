@@ -6,6 +6,8 @@ T_{e-1}\circ\cdots\circ T_s(x).
 \]
 At every fixed \(d\), a deterministic algorithm runs in time polynomial in the description and address lengths. With \(d\) part of the input and explicit input length \(N\), a deterministic algorithm runs in \(2^{O((\log N)^3)}\) time. These bounds count the binary layer address, the bit count of the state, the explicit coefficients, and the binary interval bounds. Neither bound depends on expanding the numerical horizon or the full state chain.
 
+The order promise is itself recognizable in deterministic polynomial time in this representation. A failure yields an explicit decreasing adjacent pair and its layer. The corresponding promise check becomes coNP-complete at joint degree three. [Recognition theorem](ordered-decoder-recognition.md)
+
 ## Exhaust the scale of the remaining core
 
 The [canonical-core reduction](eight-state-joint-quadratic.md#the-remaining-core-problem) splits the query into dyadic clock cubes and solves invariant prefixes, triangular maps, low feedback polar rank, identity and absorbing cores. The [tail lift](canonical-core-tail-lifting.md) recovers an arbitrary triangular tail by polynomially many core queries. At high polar rank the remaining core is independent overwrite, with one control bit, \(w\) raw queue bits, shortened queue length \(n=w-1\), and an affine activity sign. Small cores are covered by the [eight-state result](eight-state-joint-quadratic.md).
