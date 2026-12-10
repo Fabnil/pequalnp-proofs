@@ -356,3 +356,10 @@ the fresh scratch, and bounded-degree interval tests skip each waiting stretch.
 - [Four persistent states with a fresh low bit](coarse-four-fresh-low.md) admit a time-varying joint-degree-two compiler from a four-letter classification and a shifted maximal-run algorithm. Coupled with the fine-phase inverse compiler this solves interior and scattered overwrites with at most two persistent bits above the highest refreshed position. [Lean](CoarseFourLetters.lean)
 - [Active low refresh](active-fresh-low-structure.md) leaves at most one changing control bit above a shift/reset register. [Separated image clocks](separated-image-clock.md) give periodic threshold evaluation and a contiguous-block compiler of bounded degree at polynomial width. [Large clock polar rank](top-clock-polar-rank.md) forces state independence of the highest row on full valid clock cubes.
 
+### Time-varying identity quotient at exponential width
+
+The [rounded inverse compiler](identity-shift-rounded-inverse.md) handles the active
+fresh-low regime with invariant high quotient and time-varying affine activity bit.
+Two maximal-run searches detect absorption of the inverse threshold without
+enumerating the binary horizon.
+
