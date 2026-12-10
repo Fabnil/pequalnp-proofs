@@ -594,3 +594,10 @@ rank and arbitrarily long aligned packets. [Lean](WidthThirtyTwoRankFour.lean)
 - [Both control taps at \(w=M-1\)](strict-delta-one-polynomial.md) give uniform polynomial evaluation for arbitrary later sign weights. In the zero-control case rank preservation forces a two-run head comparison. The resulting mark-free scalar pin combines with the real-double guard and the exact three-image macro search. [Raw guard replay](check-delta-one-guards.py)
 - [Persistent rank three with unconstrained fine slopes](near-exact-rank-three-persistence.md) shows why the pin uses rank-sensitive adjacent modes. It also gives an explicit failure of closure of joint degree two under translating the physical clock by a half-run.
 
+## Uniform polynomial trajectories for the full joint-quadratic decoder
+
+- [Uniform polynomial theorem](fixed-width-quadratic-trajectories.md) evaluates a supplied binary interval on the numerical chain with variable state width, when all output coordinates have joint degree at most two and all letters are ordered.
+- [Long-medium singleton modes](strict-long-medium-all-margins-uniform.md) give exact symbolic merge and transport for aligned and half-offset runs. Their mode recurrence fixes the scalar on an identity span and restricts the possible coarse slopes. [Independent recurrence replay](rescue-replay.log)
+- [Full affine sign](affine-sign-lift.md) incorporates [real-double guards](real-double-finite-slopes.md) to close the entire long-medium range. [Remote supported doubles](remote-supported-double-assembly.md) use the shifted solver to close the final strict-medium range with a supported doubled sign bit.
+- The same uniform bound evaluates the canonical suffix-safe cut for polynomial-time terminal predicates. The earlier tabular width-four lower bound concerns explicit affine-profile lookup tables, which are more expressive than joint-quadratic output coordinates.
+
