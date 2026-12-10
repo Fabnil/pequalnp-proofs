@@ -1,0 +1,2 @@
+'QuadraticStickyBarrier.oddForcesIncrease' depends on axioms: [propext, Quot.sound]
+'QuadraticStickyBarrier.threeBlockParity' depends on axioms: [propext, Quot.sound]
