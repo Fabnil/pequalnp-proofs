@@ -330,3 +330,11 @@ Lean verifies the live-mask feasibility equivalence. The sparse restriction, unr
 - [A sixteen-state alternating processor](joint2-alternating-processor.md) recognizes alternating binary colors with a quadratic time-only signal and constant state Hessian. [Quadratic block elimination](quadratic-block-elimination.md) rules out hardness by bounded Boolean combinations of affine systems and quadratic tests at fixed alternation. [Sticky flag constraint](quadratic-sticky-barrier.md)
 - [Rectangular influence](ordered-rectangular-influence.md) limits how many freshly written low bits an ordered register can consume. At bounded degree and polynomial persistent width, a fixed upper update admits a polynomial-time full cut compiler. Gray carries give an explicit two-tap NAE-3SAT adjacency test that this architecture cannot directly process.
 
+### Fixed quadratic upper updates at exponential width
+
+A [two-change comparison](rectangular-two-changes.md) sharpens the fixed rectangular upper
+update result to exponential state width and arbitrary rank. The upper register on \(s\)
+bits changes strictly at most \(4s(s+1)\) times. Fixed-degree clock polynomials determine
+the fresh scratch, and bounded-degree interval tests skip each waiting stretch.
+[Lean](RectangularTwoChanges.lean)
+
