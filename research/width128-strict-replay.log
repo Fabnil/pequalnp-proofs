@@ -1,0 +1,7 @@
+ranks (1,2): 48736 pairs, example taps 0 and masks 1,31
+ranks (1,3): 12960 pairs, example taps 0 and masks 17,31
+ranks (2,2): 1018528 pairs, example taps 0 and masks 0,0
+ranks (2,3): 963552 pairs, example taps 0 and masks 0,7
+ranks (2,4): 10528 pairs, example taps 0 and masks 28,11
+ranks (3,3): 42848 pairs, example taps 0 and masks 15,4
+Checked 2097152 complementary pairs. No opposite-low violation.

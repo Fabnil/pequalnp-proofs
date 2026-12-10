@@ -525,3 +525,8 @@ rank and arbitrarily long aligned packets. [Lean](WidthThirtyTwoRankFour.lean)
 
 - [Six-bit corollary](sixty-four-state-polynomial.md). The full sixty-four-state jointly quadratic chain also admits deterministic polynomial trajectories. The additional five-slot independent-overwrite register uses exact doubled-run and rank-three packet regimes.
 
+## The seven-bit frontier
+
+- [Least sign weight eight](width128-strict-complementary.md) is polynomial for the 128- and 256-state canonical independent overwrite cores. The strict sixteen-slot pattern has rank at most four with the opposite-low property, checked over every scalar feedback word by a finite C++ replay.
+- [Ideal paths can create physical events](width128-ghost-creation.md) in the remaining 128-state weight-four regime, even in a periodic word with no nonidentity virtual events. For a different clock where every boundary flips phase, [a bad guard can be erased](wrong-guard-restoration.md) by a single ideal carrier.
+
