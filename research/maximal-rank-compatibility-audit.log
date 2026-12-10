@@ -1,0 +1,2 @@
+'PEqualNP.Research.MaximalRankCompatibility.up_down_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.MaximalRankCompatibility.up_up_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

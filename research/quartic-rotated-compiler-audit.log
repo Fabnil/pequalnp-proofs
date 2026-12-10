@@ -1,0 +1,17 @@
+'PEqualNP.Research.QuarticRotatedCompiler.carry_word_of_expanded' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.QuarticRotatedCompiler.positive_pad_sum' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.QuarticRotatedCompiler.negative_pad_sum' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.QuarticRotatedCompiler.padded_reflection' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.QuarticRotatedCompiler.carry_digit' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.QuarticRotatedCompiler.enough_digits' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.QuarticRotatedCompiler.real_expansion_erases_scratch' does not depend on any axioms
+'PEqualNP.Research.QuarticRotatedCompiler.dummy_expansion_keeps_a_zero' depends on axioms: [propext]
+'PEqualNP.Research.QuarticRotatedCompiler.last_dummy_expansion' does not depend on any axioms
+'PEqualNP.Research.QuarticRotatedCompiler.dummy_residual_fits' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.QuarticRotatedCompiler.shift_no_saturation' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.QuarticRotatedCompiler.reflection_has_margin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.QuarticRotatedCompiler.phase_rotation' does not depend on any axioms
