@@ -23,7 +23,7 @@ Constant sign is covered by the [active-core algorithm](closed-active-core-compi
 | \(M=n\), weight \(2M\) absent | Polynomial | [Strict critical scale](strict-critical-polynomial.md) |
 | \(M=w\) | Polynomial | [Exact raw length](exact-queue-length-polynomial.md) |
 | \(w<M<2w\), \(M-w\ge\epsilon M\) for fixed \(\epsilon>0\) | Polynomial | [Fractional margin](long-medium-fractional-margin-uniform.md) |
-| \(w=M-1\), control tap one | Polynomial | [Full affine sign with real doubles](control-one-real-doubles.md) |
+| \(w=M-1\) | Polynomial | [Both control taps with real doubles](strict-delta-one-polynomial.md) |
 | \(w<M<2w\) in general | \(2^{O((\log N)^3)}\) | [Strict two-run opposite-low lemma](strict-long-medium-opposite-low.md) |
 | \(M\ge2w\) | Polynomial | [Long constant packets](overwrite-double-shortened-length.md#long-aligned-runs) |
 

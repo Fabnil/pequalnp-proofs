@@ -589,3 +589,8 @@ rank and arbitrarily long aligned packets. [Lean](WidthThirtyTwoRankFour.lean)
 - [Unit control tap with real doubles](control-one-real-doubles.md) closes the narrow long-medium range w=M−1 at control tap one for arbitrary later sign weights. Rank-three doubles pin fine coefficients, and the surviving singleton interiors bound coarse coefficients by an exact prohibition of adjacent zeros.
 - [Exact-rank-three lower bound](width-four-eth.md#every-letter-can-have-rank-exactly-three) uses a least significant phase bit to factor the reset and latch into rank-three idempotents while preserving the full scan and forced probe. [Lean factorizations](RankThreeClockFactors.lean)
 
+## Uniform evaluation just below the raw sign scale
+
+- [Both control taps at \(w=M-1\)](strict-delta-one-polynomial.md) give uniform polynomial evaluation for arbitrary later sign weights. In the zero-control case rank preservation forces a two-run head comparison. The resulting mark-free scalar pin combines with the real-double guard and the exact three-image macro search. [Raw guard replay](check-delta-one-guards.py)
+- [Persistent rank three with unconstrained fine slopes](near-exact-rank-three-persistence.md) shows why the pin uses rank-sensitive adjacent modes. It also gives an explicit failure of closure of joint degree two under translating the physical clock by a half-run.
+
