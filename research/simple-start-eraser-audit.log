@@ -1,0 +1,9 @@
+'PEqualNP.Research.SimpleStartEraser.extra_bounds' does not depend on any axioms
+'PEqualNP.Research.SimpleStartEraser.mark_displacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.SimpleStartEraser.mark_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.SimpleStartEraser.pivot_inBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.SimpleStartEraser.pivot_strictMono' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.SimpleStartEraser.markedGate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.SimpleStartEraser.eraseGate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.SimpleStartEraser.encodeBit_zero' does not depend on any axioms
+'PEqualNP.Research.SimpleStartEraser.encodeBit_enabled' does not depend on any axioms

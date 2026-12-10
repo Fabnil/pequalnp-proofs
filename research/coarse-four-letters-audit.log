@@ -1,0 +1,5 @@
+'PEqualNP.Research.CoarseFourLetters.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.CoarseFourLetters.rank_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.CoarseFourLetters.rank_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.CoarseFourLetters.rank_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.CoarseFourLetters.middle_pair_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
