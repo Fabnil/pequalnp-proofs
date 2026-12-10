@@ -390,3 +390,19 @@ suffices for a uniform polynomial algorithm. An affine clock sketch generates
 a polynomial-size straight-line word of block labels. A finite carry-and-reset
 transducer evaluates this word even when the inverse visits the midpoint exponentially often.
 
+### Polynomial triangular words and the contiguous quadratic active block
+
+An affine retention guard [synchronizes a range of resets](triangular-synchronized-resets.md).
+Its controlling prefix has at most two insertion depths per binary clock cube.
+A local template test therefore gives a [polynomial-time evaluator](triangular-two-gap-compiler.md)
+for every ordered joint-quadratic triangular word.
+[Lean](OrderedRetainingBlock.lean) checks the ordered injection, saturation, and template equivalence.
+
+The rows that read below their position form a [contiguous active block](contiguous-active-block.md).
+Its [closed core with feedback](closed-active-core-compilers.md) has several
+polynomial-time regimes, while a mixed AND/OR top has
+[three possible guards](mixed-sticky-active-ladder.md).
+For active overwrite with quadratic fresh clock,
+[macro-letter search](beta-zero-delta-three.md) removes the first oracle from
+the five-state compression and gives a \(\Delta_3^{\mathsf P}\) bound.
+

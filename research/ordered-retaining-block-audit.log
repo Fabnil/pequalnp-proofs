@@ -1,0 +1,5 @@
+'PEqualNP.Research.OrderedRetainingBlock.retainedPrefixInjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.OrderedRetainingBlock.alignedBlockPreservesIndex' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.OrderedRetainingBlock.matchesTemplateIff' depends on axioms: [propext, Quot.sound]
