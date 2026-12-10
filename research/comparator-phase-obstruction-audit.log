@@ -1,0 +1,14 @@
+'ComparatorPhaseObstruction.even_threshold_forces_no_payload_term' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ComparatorPhaseObstruction.ordered_configuration_obstruction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ComparatorPhaseObstruction.standard_signature' depends on axioms: [propext]
+'ComparatorPhaseObstruction.comparator_top_rows' does not depend on any axioms
+'ComparatorPhaseObstruction.no_quartic_comparator_configuration' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ComparatorPhaseObstruction.differing_top_rows_in_open_window' depends on axioms: [propext, Quot.sound]
+'ComparatorPhaseObstruction.inverse_zero_window' depends on axioms: [propext, Quot.sound]
+'ComparatorPhaseObstruction.inverse_one_window' depends on axioms: [propext, Quot.sound]

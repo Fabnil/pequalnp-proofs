@@ -652,3 +652,10 @@ rank and arbitrarily long aligned packets. [Lean](WidthThirtyTwoRankFour.lean)
 - [Saturated shift rigidity](shift-slot-rigidity.md) classifies ordered replacements with one fixed state derivative. In the four-slot scheduler a change in just the left-shift slot can exchange the saturation polarity. [Lean](ShiftSlotRigidity.lean) · [Audit](shift-slot-rigidity-audit.log)
 - [Quartic phase rigidity and half-clamp](quartic-half-clamp-obstruction.md) gives a synchronized guarded switch and pins the two affine phase controls when the existing quadratic shift and cubic flag signatures are fixed. [Lean](QuarticPhaseRigidity.lean) · [Audit](quartic-phase-rigidity-audit.log)
 
+## Computing full product rank at joint degree four
+
+- [Rank one versus two](quartic-rank-threshold.md) is PSPACE-complete for an explicitly given joint-degree-four decoder and a binary horizon. An affine lane transfer sends the initialized upper track to an invariant strip. The lower track joins it precisely when the simulated threshold answer is positive. The physical width can be exponential. [Lean](QuarticRankThreshold.lean) · [Audit](quartic-rank-threshold-audit.log) · [Replay](quartic-rank-threshold-replay.log)
+- [Exact rank counting](quartic-rank-counting.md) uses invariant parameter prefixes to represent the number of satisfying assignments to any polynomial-space predicate, plus the known baseline. [Lean rank sum](LaneRankSum.lean) · [Audit](lane-rank-sum-audit.log)
+- [Comparator phase obstruction](comparator-phase-obstruction.md) proves that programming two independent target reads with the existing forward and backward letters requires degree five. [Lean](ComparatorPhaseObstruction.lean) · [Audit](comparator-phase-obstruction-audit.log)
+- [Synchronized tail promotion](synchronized-tail-promotion.md) rules out placing one further tail bit at the alignment plane by a matched pair of ordered quadratic copy and carry replacements. [Lean](SynchronizedTailPromotion.lean) · [Audit](synchronized-tail-promotion-audit.log) · [Replay](synchronized-tail-promotion-replay.log)
+
