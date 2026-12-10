@@ -1,0 +1,4 @@
+'PEqualNP.Research.OrderedRankRetraction.clamp_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.OrderedRankRetraction.retract_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.OrderedRankRetraction.retract_fixed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.OrderedRankRetraction.canonical_injective' depends on axioms: [propext, Quot.sound]

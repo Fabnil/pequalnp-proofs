@@ -1,0 +1,4 @@
+p = 4 rounding and repeat cases = 2
+p = 8 rounding and repeat cases = 62
+p = 16 rounding and repeat cases = 94
+checked total rounding 158 validation sequences 2048
