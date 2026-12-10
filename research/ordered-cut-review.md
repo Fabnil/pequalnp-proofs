@@ -517,3 +517,5 @@ rank and arbitrarily long aligned packets. [Lean](WidthThirtyTwoRankFour.lean)
 
 - [Opposite-rank affine-flag hardness](opposite-rank-affine-flag-hardness.md) keeps one common three-point image for all unflagged letters, with realized rank four and rank two alternatives on the flag. The clock retains an NP-hard endpoint problem and admits a safe forced probe. [Lean cutoff inequality](ReversedFlagCutoff.lean) · [Lean table images](OppositeFlagScanner.lean)
 
+- [Affine-local short carrier compiler](affine-local-short-carrier-compiler.md) gives deterministic polynomial evaluation for all taps at fixed trailing free dimension of the affine carrier, and for all but one tap choice at logarithmic trailing free dimension. It tolerates exponentially many flagged plateaus and arbitrary mixed rank. [Mandatory flip invariant](ordinary-to-ordinary-identity.md) · [Extremal-event lemma](robust-flag-extrema.md) · [Finite replay](mandatory-flip-replay.log)
+

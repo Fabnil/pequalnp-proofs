@@ -196,6 +196,7 @@ def test_doubles():
     print("64 plateaus with genuine doubles; {} carrier changes; rank never below three".format(changes))
 
 
-test_random()
-test_examples()
-test_doubles()
+if __name__ == "__main__":
+    test_random()
+    test_examples()
+    test_doubles()
