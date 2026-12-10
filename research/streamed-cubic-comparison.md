@@ -2,7 +2,7 @@
 
 An adjacent move on an ordered chain of $m=2^n$ logical states has a $2n+3$-letter implementation on the full numerical binary chain of $4m^2$ physical states. The letters come from a fixed number of templates. Each output has joint Boolean degree at most three in the physical state and the supplied template parameters. An implementation for the move at $t$ uses the bits of $t$ in forward and reverse order. This is a different interface from the [state-quadratic lift](quadratic-binary-chain-lift.md), whose individual letters use different state coordinates selected by an unrestricted binary address decoder.
 
-A binary clock can address exponentially many letters, but exponentially many canceling pushes and pops do not in general turn a low-degree clock into a stream of arbitrary target bits. More precisely, a state-independent raw binary-clock schedule with bounded-degree push, pop and symbol selectors, a legal empty start, and height bounded by $H$ can be evaluated by replaying at most $[4(H+1)]^D$ letters, where $D\geq1$ bounds the clock degree. With $H=\operatorname{poly}(n)$ and fixed $D$, such a schedule cannot produce all $n$-bit target stacks at a fixed local address. This restriction applies even if the binary clock has exponentially many addresses in $n$.
+An exponentially long schedule of pushes and pops can collapse to a short replay. A state-independent raw binary-clock schedule with bounded-degree push, pop and symbol selectors, a legal empty start, and height bounded by $H$ can be evaluated by replaying at most $[4(H+1)]^D$ letters, where $D\geq1$ bounds the clock degree. With $H=\operatorname{poly}(n)$ and fixed $D$, such a schedule cannot produce all $n$-bit target stacks at a fixed local address. This restriction applies even if the binary clock has exponentially many addresses in $n$.
 
 ## Two ordered comparison letters
 
@@ -67,10 +67,22 @@ For the counting consequence, suppose $T$ is independent of a parameter $t\in\{0
 
 possible triples of forms. For $H=\operatorname{poly}(n)$ and fixed $D$, this is $2^{O((\log n)^D)}$. For large $n$ it is fewer than $2^n$. A compiler consisting only of these clock-selected comparisons and their inverses cannot arrange for every $t$ to be the current comparison prefix at one fixed transfer address using a polynomial bound on active comparisons. The argument permits exponentially long stretches of clock addresses and cancellations. A schedule whose stage or symbol depends on an additional evolving state register is outside the hypothesis.
 
+If the degree bound is joint in $t$ and the clock bits, every coefficient of a degree-$D$ low clock monomial is independent of $t$. The bound then improves to $2^{\,3\sum_{j=0}^{\min(D-1,r)}\binom rj}$.
+
 ### Starting with a nonempty stack
 
-Even a height-one example can change the stack across an aligned block with zero net height. Start with symbol zero, pop it at the even slot and push symbol one at the odd slot. Nevertheless the whole computation, with arbitrary explicitly supplied initial stack and polynomial $H$, is in $\mathsf{FP}^{\mathsf{NP}}$ for fixed $D$ and polynomial-time clock evaluators. The same conclusion holds for an unaligned start address.
+Even a height-one example can change the stack across an aligned block with zero net height. Start with symbol zero, pop it at the even slot and push symbol one at the odd slot. The whole computation, with arbitrary explicitly supplied initial stack and polynomial $H$, is in $\mathsf{FP}^{\mathsf{NP}}$ for fixed $D$ and polynomial-time clock evaluators. The same conclusion holds for an unaligned start address.
 
 First replay any partial initial block. Each full aligned block then has zero net height. At fixed entering height $h_0$, the maximum drop below $h_0$ within a block is the number of its old top entries that the block overwrites. Other entries are left alone. No result for an overwritten entry depends on the incoming symbols because the commands are independent of those symbols. For each of the at most $H$ depths, ask whether there is a full block in a designated range that overwrites that depth. A certificate is one block address, and computing its maximum drop takes at most $2^r$ direct steps. Binary search with these NP queries finds the last overwriting block, if any. Replay the push and pop commands on dummy incoming symbols, ignoring any promised symbol match, and read the inserted entry. Entries with no such block retain their initial symbols. Replay the final partial block with the reconstructed stack.
+
+The search for an overwriting block also has a deterministic quasipolynomial algorithm. Write an address inside an aligned cube as its high block index $u$ followed by its $r$ low bits. For each of the two command polynomials, the coefficient of a low monomial of size $j$ is a polynomial of degree at most $D-j$ in $u$. For a fixed depth, the overwrite predicate is some Boolean function of all these coefficients. Its degree in $u$ is therefore at most
+
+\[
+E=2\sum_{j=0}^{\min(D-1,r)}(D-j)\binom rj=O_D((1+\log(H+1))^{D-1}).
+\]
+
+Indeed, in the unique multilinear form of the Boolean function each coefficient is used at most once, and the total degree contributed by their substitution is at most the sum of their individual degrees. Coefficients with $j=D$ are constant and contribute nothing. Evaluating the overwrite predicate only requires replay of the two command bits in the block. Its algebraic normal form need never be expanded.
+
+Decompose the queried range of block indices into aligned dyadic cubes. On each such cube, a degree-at-most-$E$ Boolean polynomial is zero exactly when it vanishes at every relative point of Hamming weight at most $E$. Each ANF coefficient is the parity on a cube of dimension equal to the size of its support, which proves this test. If $N$ counts the input description and clock bits, the running time is bounded by a polynomial in $H$ times $N^{O_D((1+\log(H+1))^{D-1})}$. It is quasipolynomial for polynomial $H$, and polynomial for fixed $H$ or $D=1$. The NP-query algorithm uses a different block existence test.
 
 The finite comparison maps, padding inverse and neighbors are checked in Lean. The degree accounting, word assembly, divisibility proof and algorithmic scope are established by the arguments above. [Finite replay of the bit formulas, degree checks and both directions](check-streamed-cubic-comparison.py)

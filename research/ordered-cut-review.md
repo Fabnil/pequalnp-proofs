@@ -633,3 +633,8 @@ rank and arbitrarily long aligned packets. [Lean](WidthThirtyTwoRankFour.lean)
 - [Arithmetic during both modes](joint-degree-five-run-through.md) gives an independent degree-five PSPACE compiler preserving trajectories and both forcing witnesses, with validation disabling arithmetic changes by its entering scratch. [Lean](DegreeFiveRunThrough.lean) · [Audit](degree-five-run-through-audit.log) · [Replay](degree-five-run-through-replay.log)
 - [Streamed cubic comparison](streamed-cubic-comparison.md) gives globally ordered cubic forward and inverse templates and an exact adjacent move. A state-independent raw clock of bounded degree and polynomial stack height cannot load arbitrary target strings by canceling pushes and pops at a fixed address. Aligned block replay gives polynomial time from an empty stack. [Lean comparison](StreamedCubicComparison.lean) · [Lean replay](AlignedStackReplay.lean)
 
+## Arithmetic of degree four and low-degree stack schedules
+
+- [Quartic upward arithmetic](quartic-upward-arithmetic.md) implements the conditional binary increment on a polynomial-width register with two affine phase controls. An ordered half-clamp lets the logical factorization use upward moves alone. This isolates the remaining degree-four requirement in validation and scratch initialization.
+- [Stack replay with arbitrary initial contents](streamed-cubic-comparison.md#starting-with-a-nonempty-stack) gives a deterministic quasipolynomial algorithm at polynomial height and fixed degree by testing low-weight points of each block-index subcube. At a fixed target address, the joint-degree-\(D\) bound on the logarithm of the number of possible stack outputs improves to \(O_D((1+\log(H+1))^{D-1})\).
+
