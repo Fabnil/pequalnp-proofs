@@ -1,0 +1,4 @@
+'PEqualNP.Research.MediumSixteenPackets.forced_rank_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.MediumSixteenPackets.constant_four_forced_rank_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

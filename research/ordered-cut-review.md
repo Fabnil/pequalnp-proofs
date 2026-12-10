@@ -471,3 +471,13 @@ also gives a canonical coefficient identity and a two-reset argument.
 - [Rank retention](quadratic-carry-cuts.md) over unknown parameter blocks is NP-complete at rank three. The same scan with rank four gives another safe forced SAT construction via reflection. [Lean](CarryProbeRankFour.lean)
 - [Medium overwrite](medium-overwrite-complement-obstruction.md) has joint-quadratic examples with both complementary ranks at least three, and examples with both ranks four. Increasing the packet size cannot extend the exact-length rank-two argument. [Lean](MediumOverwriteCounterexample.lean)
 
+### Joint-quadratic small cores and rank hierarchies
+
+- [Eight-state compiler](eight-state-joint-quadratic.md) evaluates all ordered joint-quadratic words on the full three-bit chain. A full unmarked bin fixes the quadratic clock's low slopes. [Lean table](OverwriteFourOrdinals.lean)
+- [Canonical tail lift](canonical-core-tail-lifting.md) permits arbitrary triangular tails and reduces the full model to high-polar independent overwrite. [Exact affine transversal](CanonicalOverwriteAffineTransversal.lean)
+- [Short and long runs](overwrite-double-shortened-length.md) are polynomial when the longest run fits the shortened register or a packet fits two raw queue lengths.
+- [Sixteen-state packets](medium-sixteen-packets.md) leave a forced rank-three alternative in both intermediate clock scales. This covers all binary four-bit chains in \(\Delta_2^{\mathsf P}\). [Lean](MediumSixteenPackets.lean)
+- [Residual clock masks](residual-clock-masks.md) give an independent eight-state solution and a general factorization for variable output masks. [Lean](ResidualClockMasks.lean)
+- [One distinct unmarked map](quadratic-coincident-high-products.md) covers arbitrary scalar-clock products on three states. [Long motifs](parametric-long-motif-avoidance.md) give polynomial full-block parameter counting.
+- [Quantified carry scans](quadratic-quantified-carry-cuts.md) force the answer for \(k\) alternating blocks at rank at most \(k+3\). [Lean](QuantifiedIntervalFlags.lean)
+
