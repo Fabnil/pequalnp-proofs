@@ -584,3 +584,8 @@ rank and arbitrarily long aligned packets. [Lean](WidthThirtyTwoRankFour.lean)
 - [Small-deficit obstruction](small-deficit-guard-obstruction.md) gives complementary rank three for every fine profile in a family of individual \(4M\)-packets. The useful guard comes from a longer physical word. [Replay](ambiguity-replay.log)
 - [Narrow long-medium progress](control-one-strict-singletons.md) gives polynomial strict-singleton evaluation for \(w=M-1\) and control tap one. A [separate real-double guard](real-double-guard.md) bounds the fine slopes to two values in a rank-three true double.
 
+## A narrow physical polynomial case and exact-rank tabular hardness
+
+- [Unit control tap with real doubles](control-one-real-doubles.md) closes the narrow long-medium range w=M−1 at control tap one for arbitrary later sign weights. Rank-three doubles pin fine coefficients, and the surviving singleton interiors bound coarse coefficients by an exact prohibition of adjacent zeros.
+- [Exact-rank-three lower bound](width-four-eth.md#every-letter-can-have-rank-exactly-three) uses a least significant phase bit to factor the reset and latch into rank-three idempotents while preserving the full scan and forced probe. [Lean factorizations](RankThreeClockFactors.lean)
+
