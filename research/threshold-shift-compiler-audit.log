@@ -1,0 +1,11 @@
+'PEqualNP.Research.ThresholdShiftCompiler.letter_mono' depends on axioms: [propext]
+'PEqualNP.Research.ThresholdShiftCompiler.letter_range' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.ThresholdShiftCompiler.encode_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.ThresholdShiftCompiler.encode_range' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.ThresholdShiftCompiler.two_copy_compiler' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.ThresholdShiftCompiler.bounded_two_copy_compiler' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.ThresholdShiftCompiler.productRank_at_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.ThresholdShiftCompiler.productRank_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.ThresholdShiftCompiler.sharp_productRank' depends on axioms: [propext, Classical.choice, Quot.sound]

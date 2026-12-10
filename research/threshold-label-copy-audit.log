@@ -1,0 +1,12 @@
+'PEqualNP.Research.ThresholdLabelCopy.step_preserves_width' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.ThresholdLabelCopy.emit_stored' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.ThresholdLabelCopy.ascending_source' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.ThresholdLabelCopy.descending_source' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.ThresholdLabelCopy.LabelSteps.replace_slot' depends on axioms: [propext]
+'PEqualNP.Research.ThresholdLabelCopy.LabelSteps.realized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.ThresholdLabelCopy.LabelSteps.compile_labels' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.ThresholdLabelCopy.encode_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.ThresholdLabelCopy.encode_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.ThresholdLabelCopy.compile_ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
