@@ -53,8 +53,46 @@ theorem preserves_two_ordinals (g : Fin 3 → Fin 3) (ordered : Ordered g)
   have h := ordered lower upper (by omega)
   omega
 
+theorem product_identity_iff (letters : List (Fin 3 → Fin 3))
+    (ordered : ∀ f ∈ letters, Ordered f) :
+    (∀ i, letters.foldl (fun j f => f j) i = i) ↔
+      ∀ f ∈ letters, ∀ i, f i = i := by
+  induction letters with
+  | nil => simp
+  | cons head tail ih =>
+    have head_ordered := ordered head (by simp)
+    have tail_ordered : ∀ f ∈ tail, Ordered f := by
+      intro f mem
+      exact ordered f (List.mem_cons_of_mem _ mem)
+    constructor
+    · intro product_id
+      change (∀ i, tail.foldl (fun j f => f j) (head i) = i) at product_id
+      have separate (i j : Fin 3) (distinct : i ≠ j) : head i ≠ head j := by
+        intro same
+        apply distinct
+        calc
+          i = tail.foldl (fun j f => f j) (head i) := (product_id i).symm
+          _ = tail.foldl (fun j f => f j) (head j) := by rw [same]
+          _ = j := product_id j
+      have head_id := full_rank_eq_identity head head_ordered
+        (separate 0 1 (by decide)) (separate 1 2 (by decide))
+      have tail_id : ∀ i, tail.foldl (fun j f => f j) i = i := by
+        intro i
+        simpa only [head_id] using product_id i
+      intro f mem i
+      rcases List.mem_cons.mp mem with same | later
+      · subst f
+        exact head_id i
+      · exact (ih tail_ordered).mp tail_id f later i
+    · intro individual i
+      have tail_id := (ih tail_ordered).mpr fun f mem => individual f (List.mem_cons_of_mem _ mem)
+      change tail.foldl (fun j f => f j) (head i) = i
+      rw [individual head (by simp) i]
+      exact tail_id i
+
 #print axioms full_rank_eq_identity
 #print axioms two_output_merge_iff
 #print axioms preserves_two_ordinals
+#print axioms product_identity_iff
 
 end PEqualNP.Research.OrderedThreeState

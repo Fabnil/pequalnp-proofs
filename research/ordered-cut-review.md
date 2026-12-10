@@ -571,3 +571,9 @@ rank and arbitrarily long aligned packets. [Lean](WidthThirtyTwoRankFour.lean)
 - [Fractional long-medium margin](long-medium-fractional-margin-uniform.md) gives uniform polynomial time for \(w<M<2w\) with \(M-w\ge\epsilon M\) for fixed \(\epsilon>0\). This preserves the full opposite-low rank promise while reducing the profile dimension in symbolic gaps.
 - [Lean sharp examples](CriticalDoubleColourExamples.lean) check both complementary images of rank three at the doubled scale and the counterexample to requiring the early survivor's head unconditionally.
 
+## Uniform polynomial evaluation at the full critical scale
+
+- [Strict critical compiler](strict-critical-polynomial.md) closes \(M=w-1\) when the sign omits weight \(2M\), with arbitrary higher sign weights. A product on three roles, allowing aliases, reduces nonidentity to an interior vulnerability or one explicit physical seam. The seam fixes the initial residue slopes throughout a long identity span. [Normalized transport](uniform-transport-vulnerability.md) · [Empty-carrier specialization](empty-transport-carrier.md)
+- [Anchored avoidance](anchored-full-cube.md) treats a quadratic event on a common affine carrier with one optional row per carry. High-only clipping permits a bounded-rank high anchor even when the low carrier rank is large.
+- [Lean product criterion](OrderedThreeState.lean) proves that an ordered three-state product can be identity only when all its factors are identity. The [narrow long-medium representation](delta-one-strict-route-alphabet.md) derives a common carrier matrix for \(w=M-1\) on singleton runs.
+

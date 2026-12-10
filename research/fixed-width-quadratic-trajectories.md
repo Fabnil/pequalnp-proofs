@@ -19,7 +19,7 @@ Constant sign is covered by the [active-core algorithm](closed-active-core-compi
 | \(2M\le n\) | Polynomial | [Short and exact doubled length](overwrite-double-shortened-length.md) |
 | \(M<n<2M\) | \(2^{O((\log N)^3)}\) | [Strict medium with effective carrier](strict-medium-variable-width.md) |
 | \(M=n\), weight \(2M\) supported | Polynomial | [Critical doubled scale](critical-supported-double-uniform.md) |
-| \(M=n\), weight \(2M\) absent | \(2^{O((\log N)^2)}\) | [Critical shortened length](strict-critical-rank-three.md) |
+| \(M=n\), weight \(2M\) absent | Polynomial | [Strict critical scale](strict-critical-polynomial.md) |
 | \(M=w\) | Polynomial | [Exact raw length](exact-queue-length-polynomial.md) |
 | \(w<M<2w\), \(M-w\ge\epsilon M\) for fixed \(\epsilon>0\) | Polynomial | [Fractional margin](long-medium-fractional-margin-uniform.md) |
 | \(w<M<2w\) in general | \(2^{O((\log N)^3)}\) | [Strict two-run opposite-low lemma](strict-long-medium-opposite-low.md) |
