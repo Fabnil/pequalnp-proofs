@@ -1,0 +1,7 @@
+'PEqualNP.Research.QuadraticCarryHyperplane.vanishes_on_kernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.QuadraticCarryHyperplane.affine_agreement_on_hyperplane' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.QuadraticCarryHyperplane.polar_decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
