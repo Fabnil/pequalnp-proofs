@@ -1,0 +1,10 @@
+'PEqualNP.Research.MaxLookaheadCapacity.odd_fibre_exceeds_even_average' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.MaxLookaheadCapacity.pivot_runs_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.MaxLookaheadCapacity.orderedDeletion_inRange' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.MaxLookaheadCapacity.orderedDeletion_monotone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
