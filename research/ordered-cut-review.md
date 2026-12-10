@@ -448,3 +448,18 @@ is \(\Delta_2^{\mathsf P}\), and the [bound with double runs](exact-queue-length
 is \(\Delta_3^{\mathsf P}\). A [rank-four family](critical-rank-four-family.md)
 transports four ordinals indefinitely in the unrestricted critical setting.
 
+### Forced rank-two quadratic packets
+
+[Ordered quadratic packet products](quadratic-forced-rank-two-products.md) are
+computable in uniform polynomial time when each affine profile has at most
+one realised quadratic alternative with rank above two. A full bin in a
+gap between rank drops constrains the high-low clock coefficients via the
+[kernel fibre criterion](QuadraticFibreKernel.lean).
+
+[At the exact overwrite length](exact-queue-length-polynomial.md) the
+complementary packet alternatives yield this property even with double runs,
+improving the earlier oracle upper bounds to deterministic polynomial time.
+[Lean](ComplementPacket.lean) checks the alternating finite packet lemma.
+The [independent strict-alternation proof](independent-exact-polynomial.md)
+also gives a canonical coefficient identity and a two-reset argument.
+
