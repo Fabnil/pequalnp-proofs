@@ -1,0 +1,5 @@
+'PEqualNP.Research.SaturatingCountPrefix.append_run_saturates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.SaturatingCountPrefix.sweep_ones' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.SaturatingCountPrefix.short_edge_sweep' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,3 @@
+p=4: both modes ordered; 384 state-dependent blocks; 9 complete candidate runs
+p=8: both modes ordered; 6144 state-dependent blocks; 189 complete candidate runs
+joint cubic ANF verified with a cubic clock colour, a work tap and both modes

@@ -1,0 +1,5 @@
+'PEqualNP.Research.CubicClockHistory.shifted_sample' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.CubicClockHistory.scratch_tail_discriminates' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.CubicClockHistory.constant_xor_pairs_force_capacity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

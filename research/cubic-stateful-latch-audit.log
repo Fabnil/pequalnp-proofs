@@ -1,0 +1,8 @@
+'PEqualNP.Research.CubicStatefulLatch.latchDefer_ordered_on_upper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.CubicStatefulLatch.latchRight_ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.CubicStatefulLatch.latch_scratch_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.CubicStatefulLatch.modeRight_ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.CubicStatefulLatch.guarded_scratch_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.CubicStatefulLatch.execute_then_reset' depends on axioms: [propext, Classical.choice, Quot.sound]
