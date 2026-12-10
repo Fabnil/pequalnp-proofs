@@ -383,3 +383,10 @@ second changing pure offset preserve the bound.
 The [equal-width alternating overwrite](overwrite-alternating-equal-width.md)
 also admits a P algorithm even with exponentially many resets.
 
+### Active overwrite with logarithmic clock polar rank
+
+For the active overwrite, [logarithmic polar rank of the fresh clock](overwrite-low-polar-clock.md)
+suffices for a uniform polynomial algorithm. An affine clock sketch generates
+a polynomial-size straight-line word of block labels. A finite carry-and-reset
+transducer evaluates this word even when the inverse visits the midpoint exponentially often.
+
