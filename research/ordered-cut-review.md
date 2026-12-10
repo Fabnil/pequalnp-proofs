@@ -406,3 +406,19 @@ For active overwrite with quadratic fresh clock,
 [macro-letter search](beta-zero-delta-three.md) removes the first oracle from
 the five-state compression and gives a \(\Delta_3^{\mathsf P}\) bound.
 
+### Closed feedback and full trajectories at low clock rank
+
+A closed active block has [six affine clock channels and one quadratic channel](feedback-clock-channels.md),
+and an aligned short product has a linear-size image. Under logarithmic polar rank,
+the resulting labelled blocks give a [polynomial-time evaluator of the full word](low-polar-full-decoder.md),
+including its triangular tail. [Lean](ActiveBlockCover.lean) checks the image cover bound.
+
+For arbitrary clock rank the [short-run compiler](variable-short-active-core.md)
+uses an exact ordinal reset schedule. On the long-run side, the
+[identity quotient](medium-identity-feedback-core.md) and the
+[independent overwrite](long-beta-zero-feedback.md) have polynomial compilers.
+The [deep-tail lemma](deep-active-tail-synchronization.md) lifts these endpoint results
+to full trajectories when the payload after the activity bit has at least two bits.
+The [adjacent endpoint example](sticky-ladder-variable-short-runs.md) shows exactly
+where the short-run scheduling argument can fail.
+
