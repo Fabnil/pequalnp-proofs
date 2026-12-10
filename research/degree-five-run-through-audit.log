@@ -1,0 +1,8 @@
+'PEqualNP.Research.DegreeFiveRunThrough.runFreshRight_upper' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.DegreeFiveRunThrough.prepare_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.DegreeFiveRunThrough.validation_preserves_level' depends on axioms: [propext]
+'PEqualNP.Research.DegreeFiveRunThrough.commit_rounds_level' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.DegreeFiveRunThrough.guardUpdate_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.DegreeFiveRunThrough.verify_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.DegreeFiveRunThrough.scheduler_balance' depends on axioms: [propext]
+'PEqualNP.Research.DegreeFiveRunThrough.trace_mask_degree_two' depends on axioms: [propext]

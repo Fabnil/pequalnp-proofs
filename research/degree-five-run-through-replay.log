@@ -1,0 +1,3 @@
+global order on 1024 raw states 384 letter instances
+challenge packets 3280 arithmetic and validation instances
+complete factor blocks 120 three-trace instances

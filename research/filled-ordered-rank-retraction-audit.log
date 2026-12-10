@@ -1,0 +1,11 @@
+'PEqualNP.Research.FilledOrderedRankRetraction.leftStep_width' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.FilledOrderedRankRetraction.leftRun_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.FilledOrderedRankRetraction.clamp_work' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.FilledOrderedRankRetraction.normalizedPrefix_fixes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.FilledOrderedRankRetraction.normalizedPrefix_image' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
