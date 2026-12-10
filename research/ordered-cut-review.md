@@ -523,3 +523,5 @@ rank and arbitrarily long aligned packets. [Lean](WidthThirtyTwoRankFour.lean)
 
 - [Deterministic polynomial evaluation on all thirty-two jointly quadratic ordered states](thirty-two-state-polynomial.md) removes the NP oracle. The remaining affine-local clock is handled by [coarse units of arbitrary binary length](affine-local-coarse-compiler.md) and [symbolic rank-one certificates for short windows](short-coarse-rank-one.md). Long gaps pin the within-unit slopes from their ordinary even boundaries, including for the tap choice where a flagged excursion can restore the three ordinals. [Independent audit](coarse-unit-compiler-audit.md) · [Lean dense affine pinning](DenseAffinePinning.lean)
 
+- [Six-bit corollary](sixty-four-state-polynomial.md). The full sixty-four-state jointly quadratic chain also admits deterministic polynomial trajectories. The additional five-slot independent-overwrite register uses exact doubled-run and rank-three packet regimes.
+
