@@ -1,0 +1,4 @@
+'PEqualNP.Research.UpwardOffsetFactorization.letter_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.UpwardOffsetFactorization.rise_inside' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.UpwardOffsetFactorization.compile_offset' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.UpwardOffsetFactorization.compile_length_le' depends on axioms: [propext, Quot.sound]

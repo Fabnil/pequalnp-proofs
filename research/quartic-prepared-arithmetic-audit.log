@@ -1,0 +1,13 @@
+'PEqualNP.Research.QuarticPreparedArithmetic.preparedLeft_mono' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.QuarticPreparedArithmetic.preparedRight_mono' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.QuarticPreparedArithmetic.preparedRight_upper' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.QuarticPreparedArithmetic.incrementLevel_work' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.QuarticPreparedArithmetic.incrementLevel_marker' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

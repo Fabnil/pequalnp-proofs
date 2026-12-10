@@ -1,0 +1,12 @@
+'PEqualNP.Research.QuarticGuardedUp.low_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.QuarticGuardedUp.leftFresh_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.QuarticGuardedUp.rightFresh_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.QuarticGuardedUp.real_leftCopy_canonical' does not depend on any axioms
+'PEqualNP.Research.QuarticGuardedUp.dummy_first_two_not_all_true' does not depend on any axioms
+'PEqualNP.Research.QuarticGuardedUp.real_unmatched_emissions' does not depend on any axioms
+'PEqualNP.Research.QuarticGuardedUp.real_valid_emissions' does not depend on any axioms
+'PEqualNP.Research.QuarticGuardedUp.real_rejected_emissions' does not depend on any axioms
+'PEqualNP.Research.QuarticGuardedUp.real_execute_emissions' does not depend on any axioms
+'PEqualNP.Research.QuarticGuardedUp.dummy_emissions_not_all_true' does not depend on any axioms
+'PEqualNP.Research.QuarticGuardedUp.dummy_final_pair' does not depend on any axioms
+'PEqualNP.Research.QuarticGuardedUp.primitive_pair_masks' depends on axioms: [propext]
