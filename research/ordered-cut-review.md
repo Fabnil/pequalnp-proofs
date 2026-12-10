@@ -543,3 +543,9 @@ rank and arbitrarily long aligned packets. [Lean](WidthThirtyTwoRankFour.lean)
 - [Full ten-bit consequence](ten-state-bits-polynomial.md) gives polynomial evaluation on up to 1024 ordered states. The scale split combines the strict-medium compiler, exact-length and long-run bounds, and the finite complementary check.
 - [Local-channel lower bound](one-bit-local-channel-barrier.md) shows that one common Boolean bit and one varying affine bit per target still require at least \(m-1\) common affine readouts to decode \(m\) independent OR targets. The bound is sharp.
 
+## Polynomial evaluation at every fixed state width
+
+- [Strict two-run rank theorem](strict-long-medium-opposite-low.md) closes \(w<M<2w\). The first run has four routes up to the first opposite-sign letter. Rank four forces two feedback tests whose complementary values eliminate two routes. [Exact examples](long-medium-replay.log)
+- [Fixed-width theorem](fixed-width-quadratic-trajectories.md) exhausts all sign scales and gives a polynomial evaluator for every fixed raw state bit count. It gives polynomial canonical suffix-safe cuts and a barrier to hardness via this uniform fixed-width model.
+- [Lean two-order compatibility and avoidance](TwoOrderLeading.lean) checks which leading coordinate in the second order is possible after a leading coordinate in the first order has been specified. [Axiom audit](two-order-leading-audit.log)
+
