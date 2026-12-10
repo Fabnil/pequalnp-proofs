@@ -373,3 +373,13 @@ There is a [polynomial algorithm at the short and long clock scales](beta-zero-l
 In the [middle scale](beta-zero-medium-many-renewals.md), adjacent thresholds can
 have different reset histories through exponentially many runs.
 
+### Clock-only offsets at exponential width and horizon
+
+A fixed quadratic kernel with clock-only output XOR offsets admits
+[a polynomial trajectory and cut evaluator](clock-offset-quadratic-compiler.md)
+at binary horizon with no rank promise. Arbitrary mixed dynamics below the
+second changing pure offset preserve the bound.
+[Lean](ClockOffsetOrder.lean) checks the first-difference restriction and shift delay.
+The [equal-width alternating overwrite](overwrite-alternating-equal-width.md)
+also admits a P algorithm even with exponentially many resets.
+
