@@ -429,3 +429,9 @@ handles identity feedback when the singleton is strictly shorter than the queue
 and the double leaves enough room to reset. It evaluates the one-bit word of
 double-run entry types without inspecting each intervening run.
 
+### Persistent rank at the critical mode length
+
+An explicit [critical-length family](critical-mode-persistent-rank.md)
+has rank three after every full run, at arbitrary register width. A three-bit
+example retains rank four throughout arbitrarily many full runs.
+
