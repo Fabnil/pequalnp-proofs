@@ -536,3 +536,10 @@ rank and arbitrarily long aligned packets. [Lean](WidthThirtyTwoRankFour.lean)
 - [Polynomial trajectories with nonaffine discrepancy and even flips](even-boundary-width128.md) use affine interval avoidance to handle created events without fixed raw-offset extrema. [Affine geometry](affine-interval-avoidance.md) · [Lean prefix test](AffineIntervalPrefix.lean)
 - [NP-complete endpoint synthesis](physical-ghost-avoidance.md) uses a width-128 jointly quadratic physical clock. An affine choice of the binary cutoff and its high parameter realizes three-colourability via two surviving ordinals. [Lean transition tables](GhostReceiver.lean) · [Raw replay](physical-ghost-avoidance-replay.log)
 
+## Polynomial trajectories through ten state bits
+
+- [Strict-medium polynomial compiler](strict-medium-polynomial.md) handles every fixed \(w\) with \(M<w-1<2M\), for arbitrary higher sign bits and feedback ranks. Ordinary even boundaries pin the quadratic clock inside a long identity gap. The [independent audit](strict-medium-independent-audit.md) treats short and clipped plateaus and the exact-length edge case.
+- [Adjacent carrier gaps](pinned-adjacent-carriers.md) reduce positive tags to [two-order affine decision-list avoidance](affine-decision-list-avoidance.md) with affine-valued numerical bounds. All-false events are handled by fixed extremal witnesses. [Lean forced-bit test](FirstOneWithForcedBits.lean) · [Finite replay](two-order-replay.log)
+- [Full ten-bit consequence](ten-state-bits-polynomial.md) gives polynomial evaluation on up to 1024 ordered states. The scale split combines the strict-medium compiler, exact-length and long-run bounds, and the finite complementary check.
+- [Local-channel lower bound](one-bit-local-channel-barrier.md) shows that one common Boolean bit and one varying affine bit per target still require at least \(m-1\) common affine readouts to decode \(m\) independent OR targets. The bound is sharp.
+
