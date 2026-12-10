@@ -530,3 +530,9 @@ rank and arbitrarily long aligned packets. [Lean](WidthThirtyTwoRankFour.lean)
 - [Least sign weight eight](width128-strict-complementary.md) is polynomial for the 128- and 256-state canonical independent overwrite cores. The strict sixteen-slot pattern has rank at most four with the opposite-low property, checked over every scalar feedback word by a finite C++ replay.
 - [Ideal paths can create physical events](width128-ghost-creation.md) in the remaining 128-state weight-four regime, even in a periodic word with no nonidentity virtual events. For a different clock where every boundary flips phase, [a bad guard can be erased](wrong-guard-restoration.md) by a single ideal carrier.
 
+## Width-128 ideal retirement and endpoint synthesis
+
+- [Polynomial trajectories with ordinal-preserving retirement](all-flip-affine-discrepancy.md) cover affine local discrepancy, including every-boundary flips, with arbitrary carrier rank and runs. The sufficient clock condition is decidable from neighboring plateaus.
+- [Polynomial trajectories with nonaffine discrepancy and even flips](even-boundary-width128.md) use affine interval avoidance to handle created events without fixed raw-offset extrema. [Affine geometry](affine-interval-avoidance.md) · [Lean prefix test](AffineIntervalPrefix.lean)
+- [NP-complete endpoint synthesis](physical-ghost-avoidance.md) uses a width-128 jointly quadratic physical clock. An affine choice of the binary cutoff and its high parameter realizes three-colourability via two surviving ordinals. [Lean transition tables](GhostReceiver.lean) · [Raw replay](physical-ghost-avoidance-replay.log)
+

@@ -1,0 +1,2 @@
+'PEqualNP.Research.GhostReceiver.ghost_receiver_table' depends on axioms: [propext]
+'PEqualNP.Research.GhostReceiver.ordinary_macro_table' depends on axioms: [propext]
