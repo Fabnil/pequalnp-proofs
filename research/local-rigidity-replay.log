@@ -1,0 +1,16 @@
+characteristic 3, 334 rows, prefix counts [7, 6, 2]
+ordinary pairs (00aa,ccf0) (f0aa,cc00) (f0aa,ccff) (ffaa,ccf0)
+ordinary seam (ffaa,ccf0)
+reflected pairs (00cc,aaf0) (f0cc,aa00) (f0cc,aaff) (ffcc,aaf0)
+reflected seam (f0cc,aa00)
+characteristic 5, 222 rows, prefix counts [1, 6, 2]
+ordinary pairs (00aa,ccf0) (f0aa,cc00) (f0aa,ccff) (ffaa,ccf0)
+ordinary seam (ffaa,ccf0)
+reflected pairs (00cc,aaf0) (f0cc,aa00) (f0cc,aaff) (ffcc,aaf0)
+reflected seam (f0cc,aa00)
+integer, 222 rows, prefix counts [1, 6, 2]
+ordinary pairs (00aa,ccf0) (f0aa,cc00) (f0aa,ccff) (ffaa,ccf0)
+ordinary seam (ffaa,ccf0)
+reflected pairs (00cc,aaf0) (f0cc,aa00) (f0cc,aaff) (ffcc,aaf0)
+reflected seam (f0cc,aa00)
+768 complete right exits exclude upper word one for all incoming carries

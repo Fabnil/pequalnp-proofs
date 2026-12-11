@@ -756,3 +756,8 @@ rank and arbitrarily long aligned packets. [Lean](WidthThirtyTwoRankFour.lean)
 - [Symmetry on a diagonal](symmetric-modular-channel.md) forces exponentially many gates for an arbitrary accepting set under that channel symmetry. The same probe theorem handles a singleton in the alternating-mask case. A symmetric ternary support gives a stretched-exponential bound for the common-singleton problem.
 - [Near-minimum ternary rank](near-minimal-ternary-rank.md) excludes polynomial-size alternating-mask circuits when the joint span of the binary channel's ternary frequencies has rank at most \(n+n^{1-\eta}\) for any fixed \(\eta>0\). A kernel argument first finds a restriction with independent pair swaps, which then allows a diagonal restriction of bounded native degree in the other channel.
 
+## Quantitative swap restriction and cubic phase rigidity
+
+- [Quantitative near-minimum rank](near-minimal-ternary-rank.md) raises the bound to \(\exp(\Omega((\log n)^2))\). Products of ternary atoms preserve the atom alphabet, so the bounded-degree-component argument allows degree proportional to \(\log n\) on the diagonal.
+- [Cubic phase rigidity](wide-cubic-phase-rigidity.md) classifies all upper modes over odd fields when one raw phase pair uses the ordinary wide upper rows. Even mixed-mode sweeps cannot take the minimum start to upper word one at a complete right-block exit. [Four-bit table replay](local_rigidity.py) · [Lean and native axiom audit](wide-cubic-phase-rows-audit.log)
+
