@@ -45,6 +45,23 @@ At all-zero parity after $A$, the two bits at $a$ must be equal and their disjun
 
 Conversely, take a satisfying assignment and its evaluation run, put those values on the relevant first bits, and set $a_0=1$. For any parity vector, choose the partner bit in each block to realize it. The first-bit computation satisfies every stored clause, and $a_0=1$ satisfies $A$ under either parity at $a$. This proves full extension after the download exactly for satisfiable $F$.
 
+## The full-cube test is $\Pi_2^{\mathsf P}$-complete
+
+The full-cube test has the form $\forall p\,\exists\sigma$, with a polynomial-time test that the raw assignment $\sigma$ has parities $p$ and satisfies the updated configuration. For hardness, reduce a quantified formula $\forall u\,\exists v\,F(u,v)$ with a 3-CNF matrix. The program still evaluates $F$. Insert an identity-copy row immediately after the starting input registers. [Quantified 3-SAT and the polynomial hierarchy](https://arxiv.org/pdf/1908.05361#page=6)
+
+For each universal input register $x$ and its copy head $h$, add the two clauses
+
+$
+\gamma\lor Q_h^+\lor\neg x_1,\qquad
+\gamma\lor Q_h^-\lor\neg x_1.
+$
+
+Use the same partner resolution, now retaining the second coordinate of $x$ instead of the first. The coordinates can be exchanged in the local derivation since the parity premises and the expanded axiom set are symmetric in them. Cancel the other parent's two singleton signs. This gives each guarded clause exactly, with the same width and resource bounds. All parities still extend before $A$, by the common guard.
+
+If the updated cube is full, fix an arbitrary vector $u$ and prescribe it as the parities of the universal input registers. Set all other parities to zero. Then $A$ makes $\gamma$ false. At each copy head the two head disjunctions are opposite literals, so the displayed pair forces $x_1=0$. Consequently $x_0=p_x$. The computation now supplies existential values $v$ with $F(u,v)$ true. This holds for each $u$.
+
+Conversely, suppose the quantified formula is true. For arbitrary $p$, set $a_0=1$ and $x_1=0,\ x_0=p_x$ at each universal input. Pick $v$ making $F$ true and assign all remaining first bits according to that run. Choose their partner bits to realize $p$. The anchor clauses hold by $\neg x_1$ and the gate clauses hold by the first-bit calculation. This also satisfies $A$. Therefore the full-cube test is $\Pi_2^{\mathsf P}$-complete under the same width-six preparation and first-download promises. Testing whether the download deletes any old parity is $\Sigma_2^{\mathsf P}$-complete, already when the old set is the whole cube. In general, guess a parity and an old lift, then universally exclude lifts for the updated configuration.
+
 ## The historically unused source block
 
 There is also a necessary condition for a first download to change the parity set. For $d$-bit XOR, let $S_a$ be the even-parity raw values at the positive source $a$ that satisfy every expansion of its source unit already used anywhere in the derivation. At every $b\in S_a$, the subclause on the $a$-block in each historical axiom mentioning $a$ has value true. This holds for the other axioms because $a$ occurs as a negative parent and their forbidden tuple requires odd parity at $a$.
@@ -53,6 +70,6 @@ The property persists under resolution. A pivot outside the block retains any su
 
 ## Verification scope
 
-[`XorPebbleResolution.lean`](XorPebbleResolution.lean) checks the exact partner resolutions and sign cancellations using the project's `IsResolvent` and `IsDerivation`. [`PyramidRouting.lean`](PyramidRouting.lean) checks the adjacent writes, finite row bounds and the three-write XOR swap. The induction for guarded premises along the cone, the Boolean circuit compiler, width and space accounting, and the complexity reduction are given above.
+[`XorPebbleResolution.lean`](XorPebbleResolution.lean) checks the exact partner resolutions and sign cancellations using the project's `IsResolvent` and `IsDerivation`. [`PyramidRouting.lean`](PyramidRouting.lean) checks the adjacent writes, finite row bounds and the three-write XOR swap. The induction for guarded premises along the cone, the Boolean circuit compiler, width and space accounting, and the two complexity reductions are given above.
 
 The pebbling literature transfers proof space and length between games and refutations. This theorem addresses a different operation within that framework, the cost of deciding one exact projected bit at a reachable configuration. [Nordström, *On the Relative Strength of Pebbling and Resolution*](https://arxiv.org/abs/1003.3047)

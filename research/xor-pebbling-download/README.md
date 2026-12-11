@@ -10,7 +10,7 @@ The input to the point problem is the explicit graph, configuration $C$, a fresh
 2. At every fixed $d\ge3$ the point problem is NP-complete, even when $\operatorname{Ext}(C)$ is the entire cube and $A$ is a single fresh **internal** axiom. The graph, $A$ and $p$ can all be fixed by the input length up to polynomial padding. Only the configuration records the graph to be colored.
 3. In the hard family, the chosen $p$ survives exactly when the **entire** parity cube still extends after the download. In that family the full-extension question is also NP-complete.
 
-[DerivedPyramid.md](DerivedPyramid.md) removes the axiom-only restriction. With derived clauses, one exact source update is NP-complete already on an ordinary two-bit pyramid. The configuration can be prepared by width-six resolution without weakening, without ever loading the new source clause, and with a polynomial-length preparation certificate.
+[DerivedPyramid.md](DerivedPyramid.md) removes the axiom-only restriction. With derived clauses, one exact point update is NP-complete already on an ordinary two-bit pyramid, and deciding whether the whole cube survives is $\Pi_2^{\mathsf P}$-complete. The configuration can be prepared by width-six resolution without weakening, without ever loading the new source clause, and with a polynomial-length preparation certificate.
 
 ## The graph at a fixed parity
 
