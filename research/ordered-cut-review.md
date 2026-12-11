@@ -720,3 +720,11 @@ rank and arbitrarily long aligned packets. [Lean](WidthThirtyTwoRankFour.lean)
 - [Odd-characteristic quadratic trajectories](ordered-odd-field-quadratic.md) give a polynomial-time ordered endpoint and cut evaluator at arbitrary binary width. [Lean field and order lemmas](OrderedOddQuadratic.lean)
 - [Odd prime polynomial products](odd-prime-ordered-word-products.md) evaluate cubic products at polynomial physical width even without order, using bounded affine observations from the literature and a constructive clock compression. The [quadratic ternary specialization](order-free-ternary-quadratic-products.md) uses at most eight observations per output.
 
+## Quartic compilation over the ternary field
+
+- [Joint quartic compiler](ternary-quartic-polynomial-width.md) gives PSPACE-complete endpoints and safe forced labels at polynomial physical width, and a modular-circuit lower bound with the same modulus as the decoder. [Lean](TernaryQuarticPacket.lean)
+- [Exact full rank](ternary-quartic-rank.md) uses the complete clock cube. The upper preset absorbs the accepting work orbit, giving rank one on acceptance and two on rejection. [Lean](FThreeQuarticRank.lean)
+- [Sixteen-state SAT probe](ternary-quartic-forced-sat.md) uses two identical scans and an ordered bridge. The same word forces the SAT bit in every cut and has exact rank one or two. [Lean](TernaryQuarticForcedSat.lean)
+- [Eight-state lexicographic readout](ternary-quartic-lex.md) gives a complete endpoint problem for the second deterministic level of the polynomial hierarchy. The [four-state one-colour case](ternary-single-colour-width-four.md) has a polynomial product algorithm. [Lean](TernaryQuarticLex.lean)
+- [Order recognition](order-recognition-degree-frontier.md) is polynomial at joint degree two and coNP-complete at three over fixed finite fields with binary clocks. [Lean](CubicOrderRecognition.lean)
+

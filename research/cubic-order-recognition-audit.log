@@ -1,0 +1,25 @@
+'PEqualNP.Research.CubicOrderRecognition.naeFailurePolynomial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.CubicOrderRecognition.naeClauseSplit' does not depend on any axioms
+'PEqualNP.Research.CubicOrderRecognition.equalityFailurePolynomial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.CubicOrderRecognition.decreasingBitPolynomial' depends on axioms: [propext]
+'PEqualNP.Research.CubicOrderRecognition.oddDecreasingBitPolynomial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.CubicOrderRecognition.ternarySelector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.CubicOrderRecognition.ternarySlack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.CubicOrderRecognition.ternaryResidualSquare' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.CubicOrderRecognition.ternaryBinaryDigitTest' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.CubicOrderRecognition.halfComparisonInside' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.CubicOrderRecognition.twoImageSet' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.CubicOrderRecognition.decreasesAtBoundaryIff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.CubicOrderRecognition.twoImageOrderIff' depends on axioms: [propext, Classical.choice, Quot.sound]

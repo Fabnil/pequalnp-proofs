@@ -1,0 +1,15 @@
+'PEqualNP.Research.TernaryQuarticForcedSat.phasePolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.TernaryQuarticForcedSat.challengePolynomial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.TernaryQuarticForcedSat.stepOrdered' depends on axioms: [propext]
+'PEqualNP.Research.TernaryQuarticForcedSat.prepareExact' depends on axioms: [propext]
+'PEqualNP.Research.TernaryQuarticForcedSat.checkExact' depends on axioms: [propext]
+'PEqualNP.Research.TernaryQuarticForcedSat.commitExact' depends on axioms: [propext]
+'PEqualNP.Research.TernaryQuarticForcedSat.candidateExact' depends on axioms: [propext]
+'PEqualNP.Research.TernaryQuarticForcedSat.scanExact' depends on axioms: [propext]
+'PEqualNP.Research.TernaryQuarticForcedSat.bridgeExact' depends on axioms: [propext]
+'PEqualNP.Research.TernaryQuarticForcedSat.finishExact' depends on axioms: [propext]
+'PEqualNP.Research.TernaryQuarticForcedSat.fullRawImage' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.TernaryQuarticForcedSat.actualStartSafe' depends on axioms: [propext]
+'PEqualNP.Research.TernaryQuarticForcedSat.forcedProbe' depends on axioms: [propext]

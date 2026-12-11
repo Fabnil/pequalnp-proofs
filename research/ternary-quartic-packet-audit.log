@@ -1,0 +1,13 @@
+'PEqualNP.Research.TernaryQuarticPacket.carry_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.TernaryQuarticPacket.head_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.TernaryQuarticPacket.tail_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.TernaryQuarticPacket.gated_pad_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.TernaryQuarticPacket.within_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.TernaryQuarticPacket.across_bands' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.TernaryQuarticPacket.tie_scratch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.TernaryQuarticPacket.active_fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.TernaryQuarticPacket.late_digit' does not depend on any axioms
+'PEqualNP.Research.TernaryQuarticPacket.live_bridge' does not depend on any axioms
+'PEqualNP.Research.TernaryQuarticPacket.overflow_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.TernaryQuarticPacket.and_linear_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.TernaryQuarticPacket.flag_metadata' depends on axioms: [propext, Classical.choice, Quot.sound]
