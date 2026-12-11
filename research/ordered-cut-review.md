@@ -749,3 +749,10 @@ rank and arbitrarily long aligned packets. [Lean](WidthThirtyTwoRankFour.lean)
 - [Rank-sensitive character bounds](joint-atom-rank-frontier.md) use the local linear dependencies of the other field. [Dense parity obstruction](ternary-merged-projection-barrier.md) rules out reducing their degree on all large signed merged projections.
 - [Odd-degree clock reflection](odd-degree-clock-reflection.md) supplies a full-chain cubic reset in a reflected sector. [Lean identities](CubicReflection.lean)
 
+## Cross-characteristic atoms and the alternating mask
+
+- [Observation fibres](observation-fibre-cut-lower.md) give a matrix-rank bound for every residue mask. In the alternating MOD₆ case, a single dense direction in either observation kernel forces exponentially many gates. The [Lean cover theorem](CrossOrderProbes.lean) bounds atomic sparsity whenever a radial sum has a parameter outside the atom alphabet.
+- [Translations and row separation](canonical-xor-translations.md) treat the two operands jointly, including signed translations, a second derivative with full initial rank, and almost-coincident rows. The examples give barriers to short row relations and low affine rank of the projected derivatives.
+- [Symmetry on a diagonal](symmetric-modular-channel.md) forces exponentially many gates for an arbitrary accepting set under that channel symmetry. The same probe theorem handles a singleton in the alternating-mask case. A symmetric ternary support gives a stretched-exponential bound for the common-singleton problem.
+- [Near-minimum ternary rank](near-minimal-ternary-rank.md) excludes polynomial-size alternating-mask circuits when the joint span of the binary channel's ternary frequencies has rank at most \(n+n^{1-\eta}\) for any fixed \(\eta>0\). A kernel argument first finds a restriction with independent pair swaps, which then allows a diagonal restriction of bounded native degree in the other channel.
+
