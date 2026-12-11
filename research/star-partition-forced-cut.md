@@ -126,3 +126,5 @@ remaining variable at most once, so its width-\(w\), length-\(L\)
 run from the probe yields a read-once branching program with at
 most \(wL+2\) nodes. The lower and upper bounds therefore meet at
 the transition from two occurrences to three.
+
+[StarPartitionFixedProbe.lean](StarPartitionFixedProbe.lean) checks the regrouping, the five-state tables, the safety and the forced probe, including exact rank two at every nonempty prefix. Expansion, treewidth and size transfer are proved in the text.
