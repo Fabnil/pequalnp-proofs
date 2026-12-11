@@ -1,0 +1,6 @@
+'PEqualNP.Research.SuccinctRectangularFactors.exact_padding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.SuccinctRectangularFactors.chronological_padding' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.SuccinctRectangularFactors.rising_length_bound' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.SuccinctRectangularFactors.rising_destination' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.SuccinctRectangularFactors.falling_target_reflect' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.SuccinctRectangularFactors.falling_destination_reflect' depends on axioms: [propext, Quot.sound]

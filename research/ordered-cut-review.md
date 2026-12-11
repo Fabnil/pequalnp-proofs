@@ -728,3 +728,10 @@ rank and arbitrarily long aligned packets. [Lean](WidthThirtyTwoRankFour.lean)
 - [Eight-state lexicographic readout](ternary-quartic-lex.md) gives a complete endpoint problem for the second deterministic level of the polynomial hierarchy. The [four-state one-colour case](ternary-single-colour-width-four.md) has a polynomial product algorithm. [Lean](TernaryQuarticLex.lean)
 - [Order recognition](order-recognition-degree-frontier.md) is polynomial at joint degree two and coNP-complete at three over fixed finite fields with binary clocks. [Lean](CubicOrderRecognition.lean)
 
+## Mixed moduli and growing physical width
+
+- [Mixed-modulus cut lower bounds](mixed-modulus-cut-lower.md) cover conjunctions of CRT-product tests and bounded terms over different prime characteristics. A fixed constant-width rank-one family contains all the required inner-product probes. [Lean cover and obstruction](MixedModulusCutCover.lean)
+- [Depth-two cut lower bounds](depth-two-mixed-modulus-cuts.md) use the same type of probes with a linear verifier. The bound is exponential in the number of pins and nearly exponential in the indexed description length.
+- [Source-class bounds](acc-cut-source-frontier.md) identify the exact nonuniform question at constant and polynomial physical width. They also give fixed-exponent and logspace-uniform consequences and audit the loss from quasipolynomial sources.
+- [Cubic compilation at exponential width](wide-cubic-ordered-compiler.md) gives PSPACE-complete endpoints and forced labels over all finite fields, including odd fields where the polynomial-width cubic product is tractable. [Lean carry](WideCubicCarry.lean) · [Lean factor schedule](SuccinctRectangularFactors.lean)
+

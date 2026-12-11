@@ -1,0 +1,7 @@
+'MixedModulusCutCover.linearForm_eq_sum_signature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedModulusCutCover.equal_observations_of_equal_fibreSums' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedModulusCutCover.card_profiles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedModulusCutCover.card_le_sum_nonzero_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedModulusCutCover.modSixExample_surjective_first' depends on axioms: [propext, Quot.sound]
+'MixedModulusCutCover.modSixExample_surjective_second' depends on axioms: [propext, Quot.sound]
+'MixedModulusCutCover.modSixExample_no_one_coordinate_support' depends on axioms: [propext, Quot.sound]
