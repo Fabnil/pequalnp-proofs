@@ -1,0 +1,7 @@
+'PEqualNP.Research.DenseQuarticWitnessBlock.step_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.DenseQuarticWitnessBlock.step_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.DenseQuarticWitnessBlock.finishRun_eq' depends on axioms: [propext]
+'PEqualNP.Research.DenseQuarticWitnessBlock.block_certificates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.DenseQuarticWitnessBlock.forced_hold' depends on axioms: [propext, Classical.choice, Quot.sound]

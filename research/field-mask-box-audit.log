@@ -1,0 +1,3 @@
+'PEqualNP.Research.FieldMaskBox.sum_mask_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.FieldMaskBox.cube_mask_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.FieldMaskBox.sum_masked_boxes' depends on axioms: [propext, Classical.choice, Quot.sound]

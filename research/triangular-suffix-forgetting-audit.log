@@ -1,0 +1,2 @@
+'PEqualNP.Research.TriangularSuffixForgetting.fold_agrees' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.TriangularSuffixForgetting.suffix_forget' depends on axioms: [propext, Quot.sound]
