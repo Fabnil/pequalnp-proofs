@@ -14,9 +14,9 @@ The point test is in NP by checking one raw assignment. Thus one exact source up
 
 Write $Q_v^+=v_0\lor v_1$ and $Q_v^-=\neg v_0\lor\neg v_1$, the two clauses requiring odd parity at vertex $v$. Let $h$ have parents $u,v$, let $\ell_u,\ell_v$ be signed literals on their first bits, and use a prime to denote the same sign on the second bit. For either head sign $s$ a genuine expanded internal axiom is
 
-$
+$$
 Q_h^s\lor\ell_u\lor\neg\ell'_u\lor\ell_v\lor\neg\ell'_v.
-$
+$$
 
 Each parent pair forbids an odd pattern and the head pair forbids an even pattern. Resolve on the second bit of $u$ against $\ell_u\lor\ell'_u$ and on the second bit of $v$ against $\ell_v\lor\ell'_v$. The result is exactly $Q_h^s\lor\ell_u\lor\ell_v$. If either parent premise includes a common guard literal on a variable other than the pivots, the resolvents retain it by set union. Derive the four sign combinations and cancel both first bits to obtain $Q_h^s$, with the guard when present.
 
@@ -51,10 +51,10 @@ The full-cube test has the form $\forall p\,\exists\sigma$, with a polynomial-ti
 
 For each universal input register $x$ and its copy head $h$, add the two clauses
 
-$
+$$
 \gamma\lor Q_h^+\lor\neg x_1,\qquad
 \gamma\lor Q_h^-\lor\neg x_1.
-$
+$$
 
 Use the same partner resolution, now retaining the second coordinate of $x$ instead of the first. The coordinates can be exchanged in the local derivation since the parity premises and the expanded axiom set are symmetric in them. Cancel the other parent's two singleton signs. This gives each guarded clause exactly, with the same width and resource bounds. All parities still extend before $A$, by the common guard.
 

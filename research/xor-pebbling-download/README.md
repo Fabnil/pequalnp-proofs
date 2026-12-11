@@ -12,6 +12,8 @@ The input to the point problem is the explicit graph, configuration $C$, a fresh
 
 [DerivedPyramid.md](DerivedPyramid.md) removes the axiom-only restriction. With derived clauses, one exact point update is NP-complete already on an ordinary two-bit pyramid, and deciding whether the whole cube survives is $\Pi_2^{\mathsf P}$-complete. The configuration can be prepared by width-six resolution without weakening, without ever loading the new source clause, and with a polynomial-length preparation certificate.
 
+[ParityProjectionCompiler.md](ParityProjectionCompiler.md) realizes any existential 3-CNF predicate on the entire half-cube where a fresh source axiom can affect feasibility. The retained clauses have width at most four. This gives fixed configurations for query, witness and unary allowed-value hardness, and transfers uniform-error circuit bounds. [BalancedParityCounts.md](BalancedParityCounts.md) gives a width-six preparation for which the whole old count function is explicit, and updating a single fiber recovers a #P count.
+
 ## The graph at a fixed parity
 
 Fix $p$. Within each block there are $q=2^{d-1}$ raw assignments at its specified parity. An expanded internal axiom at $v$ can constrain these assignments only when each parent has parity one and $v$ has parity zero. Otherwise all its raw tuples are excluded by the parity pattern alone, so every such clause is satisfied.
@@ -59,15 +61,21 @@ Pebbling substitution-space arguments use semantic projection relations and do n
 - [`MonotoneParityDownload.lean`](MonotoneParityDownload.lean) uses the project's clause objects to check the two-bit positive width-three reduction, the exact response at each parity vector, and axiom membership in the fixed satisfiable source formula.
 - [`XorPebbleResolution.lean`](XorPebbleResolution.lean) checks the exact guarded resolution inferences used to prepare the derived-clause configuration.
 - [`PyramidRouting.lean`](PyramidRouting.lean) checks the register moves, finite row bounds, and adjacent XOR swap used to compile a verifier into the pyramid.
+- [`SharedTail.lean`](SharedTail.lean), [`PyramidTransport.lean`](PyramidTransport.lean), and [`HeightOnePin.lean`](HeightOnePin.lean) check the one-bit projection formula, the exterior geometry, and the complete height-one certificate for fixing one raw input.
 
 The text proves the size of the fixed-graph construction, the complexity classifications and the pyramid circuit bound. With the project's Lean toolchain and Mathlib cache, run the following from the repository root.
 
 ```sh
 src="$PWD/research/xor-pebbling-download"
+build="$(mktemp -d "$src/.lean-build.XXXXXX")"
 cd lean
 lake build PEqualNP.Defs.ProofComplexity
-for module in PebblingParityLocality XorPebbleColor MonotoneParityDownload \
-    XorPebbleResolution PyramidRouting; do
-  lake env lean "$src/$module.lean"
-done
+lake env bash -c '
+  set -eu
+  export LEAN_PATH="$2${LEAN_PATH:+:$LEAN_PATH}"
+  for module in PebblingParityLocality XorPebbleColor MonotoneParityDownload \
+      XorPebbleResolution PyramidRouting PyramidTransport SharedTail HeightOnePin; do
+    lean --root="$1" -o "$2/$module.olean" "$1/$module.lean"
+  done
+' check "$src" "$build"
 ```
