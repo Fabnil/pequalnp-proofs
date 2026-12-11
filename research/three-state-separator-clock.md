@@ -37,3 +37,9 @@ Moreover, under a fixed-state literal-wired probe, the two-state cutoff label is
 The general equivalence between disjoint verifier pairs and short graph cuts was already available for wide two-edge graphs. This construction gives the separator transfer with constant physical width, ordered deterministic transitions, a rank-two product, and literal address projection. [Prior layered-graph transfer](https://github.com/Fabnil/pequalnp-proofs/blob/8b79bf405214356db3f2bbdc2a7da7ef2b450763/research/layered-cut-equivalence.md)
 
 [ThreeStateSeparator.lean](ThreeStateSeparator.lean) verifies the rank-two product, both forced probe directions for arbitrary cuts, and the equivalence with the explicitly compiled separator cut. The succinct binary addressing, gate bounds and embedding into the four-code representation are given in the text. [BinaryOrderedCut.lean](BinaryOrderedCut.lean) verifies the two-state cutoff and its failure to read XOR under the affine sum identity of literal-wired addresses.
+
+## Reading a unique witness in parallel
+
+Suppose the original verifier \(W(x,w)\) has at most one accepting \(p\)-bit witness per data input. Use \(U\) on the expanded data field \((x,i)\) to mean that an accepting witness has bit \(i=1\), and \(V\) to mean that it has bit \(i=0\). In each case the certificate is the witness, checked together with one indexed bit condition. The two sides are disjoint by uniqueness. Invalid indices belong to neither side.
+
+A \(g\)-gate cut of the resulting common graph gives a correct witness on every populated row. Use one copy at the fixed wired probe for each \(i\). All \(p\) reads are parallel, with at most \(pg+2\) gates including the two shared constants, and depth of one copy with fixed inputs. Empty rows leave all witness bits free. The [earlier witness extraction](OrderedWitnessCut.lean) uses the same gate bound with successive dependent addresses.
