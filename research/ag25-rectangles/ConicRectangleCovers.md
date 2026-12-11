@@ -48,7 +48,7 @@ rectangles. This is an existence bound for full-conic row sets. The deletion bou
 
 ## Covers using only affine ovals
 
-An affine oval is the full point set of a nonsingular conic disjoint from the projective line at infinity. Restricting all rows to affine ovals preserves the lower bound and still gives a cover with at most \((4+o(1))q\log_2 q\) rectangles.
+An affine oval is the full point set of a nonsingular conic with no rational point at infinity. Restricting all rows to affine ovals preserves the lower bound and still gives a cover with at most \((4+o(1))q\log_2 q\) rectangles.
 
 Identify the affine plane with \(\mathbb F_{q^2}\) as a two-dimensional vector space over \(\mathbb F_q\). The \(q-1\) nonzero fibers \(N(z)=c\) of \(N(z)=z^{q+1}\) partition all points except the origin. Each fiber is an affine oval of size \(q+1\). For example, if \(\delta\) is a nonsquare and \(z=x+y\sqrt\delta\), the homogeneous equation is \(x^2-\delta y^2=ch^2\). It is nonsingular for \(c\ne 0\), and \(h=0\) has no projective solutions over \(\mathbb F_q\). The fiber size follows from the surjectivity of the norm on the multiplicative group.
 
