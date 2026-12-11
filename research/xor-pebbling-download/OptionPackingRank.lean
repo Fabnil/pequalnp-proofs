@@ -67,8 +67,22 @@ theorem rank_drops_after_queries (S H : Submodule K V) (hit : ¬ Disjoint S H) :
   rw [hRange] at hdim
   omega
 
+/-- An option supported on the endpoint space can avoid the earlier
+requirements after quotienting by the coupling constraints. -/
+theorem exists_disjoint_after_quotient {I : Type*} [Fintype I]
+    (P E A : Submodule K V) (S : I → Submodule K (V ⧸ A))
+    (hS : iSupIndep S) (hE : ∀ i, S i ≤ E.map A.mkQ)
+    (hbig : finrank K (P ⊓ E : Submodule K V) + finrank K A < Fintype.card I) :
+    ∃ i, Disjoint (S i) (P.map A.mkQ) := by
+  obtain ⟨i, hi⟩ := exists_disjoint_member S hS (P.map A.mkQ ⊓ E.map A.mkQ)
+    ((projected_intersection_rank P E A).trans_lt hbig)
+  have hSub : S i ⊓ P.map A.mkQ ≤ S i ⊓ (P.map A.mkQ ⊓ E.map A.mkQ) :=
+    le_inf inf_le_left (le_inf inf_le_right (inf_le_left.trans (hE i)))
+  exact ⟨i, disjoint_iff.mpr (bot_unique (hSub.trans (disjoint_iff.mp hi).le))⟩
+
 end OptionPackingRank
 
 #print axioms OptionPackingRank.exists_disjoint_member
 #print axioms OptionPackingRank.projected_intersection_rank
 #print axioms OptionPackingRank.rank_drops_after_queries
+#print axioms OptionPackingRank.exists_disjoint_after_quotient
