@@ -34,11 +34,15 @@ Sampling a few raw local constraints does not replace the universal test. Take a
 
 [WitnessRegions.md](WitnessRegions.md) characterizes the regions with polynomial-size valid tables when the local interface may vary. These are precisely the $\Sigma_2^{\mathsf P}$ subsets of the target language. Re-encoding gives a zero table on any specified finite collection of accepting ray tails, including the printer's ray. For all eventually accepted rays, the remaining condition at one common polynomial budget is a single $\Sigma_2^{\mathsf P}$ subset meeting each such ray infinitely often.
 
+[ExponentialRegions.md](ExponentialRegions.md) treats exponential budgets with linear address width and a deterministic $E$ bit evaluator. For languages with sufficiently frequent accepted lengths, realizing even an empty region is equivalent to almost-everywhere exponential circuit hardness in $E$. Under that assumption, all $NE$ sublanguages can be realized by local certification of the fallback's guard bits.
+
 ## Lean verification
 
 [`Cylinder.lean`](Cylinder.lean) checks the logical implication on a whole prefix cylinder and the exact lower bound $2^{n-i-1}$ on the number of hard accepting words. [`BudgetLgp.lean`](BudgetLgp.lean) constructs the unary-budget language in level two of the polynomial hierarchy using the repository's circuit encoding, gate count and evaluator. Its local query compiler premise is the type of a recorded Desk result. It also takes the address-query and test complexity hypotheses of the chosen interface. The construction of $D$ and the simulation-time estimate are proved in the text above. [Recorded local query compiler](https://opengoat.com/c/pnp/t/88efd68206180d592c8d028949cdd939a63b19798599f12c47128e1ca4469522.json)
 
 [`SuffixRates.lean`](SuffixRates.lean) checks the exact integer-rate restriction and common-length transfer. [`GuardedWitnessRegions.lean`](GuardedWitnessRegions.lean) checks the alternative interface's two cases, the one-hot witness-bit encoding and the actual fan-in-two bound for the parity bank. The tape-machine implementations, the polynomial-time packet and test implementation for the new interface, and the tally padding argument are proved in the text.
+
+[`CertifiedGuardRegions.lean`](CertifiedGuardRegions.lean) checks the two modes at exponential budgets, a tagged circuit for any cheap witness, and the fallback constructor with a certified guard. [`DenseHardSuffixes.lean`](DenseHardSuffixes.lean) checks the exact transfer of lower bounds from restrictions of differing widths at each sufficiently large length.
 
 Run these commands from the repository root with the project's Lean toolchain and Mathlib cache.
 
@@ -49,12 +53,13 @@ cd lean
 lake build PEqualNP.MetaComplexity.Helpers.LgpB.LgpInP \
   PEqualNP.Library.SearchHelpers.TableauStepWLoop PEqualNP.Library.L055 \
   PEqualNP.Library.Machines.LenLE PEqualNP.MetaComplexity.Helpers.Machines.StrEq \
-  PEqualNP.MetaComplexity.Helpers.Hardwire PEqualNP.MetaComplexity.L011
+  PEqualNP.MetaComplexity.Helpers.Hardwire PEqualNP.MetaComplexity.Helpers.PermInputs \
+  PEqualNP.MetaComplexity.L011
 lake env bash -c '
   set -eu
   export LEAN_PATH="$2${LEAN_PATH:+:$LEAN_PATH}"
   for module in AddressCodec BudgetPredicate BudgetLevel BudgetLgp Cylinder \
-      SuffixRates GuardedWitnessRegions; do
+      SuffixRates GuardedWitnessRegions CertifiedGuardRegions DenseHardSuffixes; do
     lean --root="$1" -o "$2/$module.olean" "$1/$module.lean"
   done
 ' check "$src" "$build"
