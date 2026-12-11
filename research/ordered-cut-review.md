@@ -735,3 +735,10 @@ rank and arbitrarily long aligned packets. [Lean](WidthThirtyTwoRankFour.lean)
 - [Source-class bounds](acc-cut-source-frontier.md) identify the exact nonuniform question at constant and polynomial physical width. They also give fixed-exponent and logspace-uniform consequences and audit the loss from quasipolynomial sources.
 - [Cubic compilation at exponential width](wide-cubic-ordered-compiler.md) gives PSPACE-complete endpoints and forced labels over all finite fields, including odd fields where the polynomial-width cubic product is tractable. [Lean carry](WideCubicCarry.lean) · [Lean factor schedule](SuccinctRectangularFactors.lean)
 
+## Arbitrary accepting residues and full wide cubic rank
+
+- [Arbitrary accepting residues](arbitrary-residue-cut-lower.md) gives exponential exact lower bounds and inverse-polynomial probe error when all but one prime component have bounded raw degree. [Hamming slice in Lean](PrimePowerHammingSlice.lean)
+- [Equality rank bound](crt-equality-rank.md) works when the frozen degree grows logarithmically. [Unrestricted modulo six](unrestricted-mod-six-cut-floor.md) gives a nearly quadratic gate bound for full generalized modular bottoms and arbitrary top masks.
+- [Zero-test recoding](periodic-mask-weak-degree.md) characterizes when a periodic weight mask has bounded degree as a polynomial zero test over a fixed ring. [Prime-power sphere in Lean](ModularSphereWeights.lean)
+- [Full wide cubic rank](joint-cubic-wide-rank.md) gives PSPACE-completeness of rank two versus three and of safe forced labels at fixed full rank two, over every fixed finite field. [Lean arithmetic](WideCubicRank.lean)
+
