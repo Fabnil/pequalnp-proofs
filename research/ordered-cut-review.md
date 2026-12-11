@@ -742,3 +742,10 @@ rank and arbitrarily long aligned packets. [Lean](WidthThirtyTwoRankFour.lean)
 - [Zero-test recoding](periodic-mask-weak-degree.md) characterizes when a periodic weight mask has bounded degree as a polynomial zero test over a fixed ring. [Prime-power sphere in Lean](ModularSphereWeights.lean)
 - [Full wide cubic rank](joint-cubic-wide-rank.md) gives PSPACE-completeness of rank two versus three and of safe forced labels at fixed full rank two, over every fixed finite field. [Lean arithmetic](WideCubicRank.lean)
 
+## Accepting-set classification and joint modular support
+
+- [Checkerboard-free top masks](robust-crt-mask-lower.md) give exponential two-layer cut lower bounds over bounded-weight symmetric bottoms, and inverse-power error estimates. Of the 64 masks modulo six, 46 satisfy the criterion. Periodic bottom gates give exact normalization of the remaining masks to a single XOR predicate. [Lean fibre bound](CRTMaskFibres.lean) · [Lean normalization](ModSixMaskNormalization.lean)
+- [Coprime-channel normal form](coprime-channel-normal-form.md) separates the prime components of any fixed depth-two modular basis with polynomial overhead. An isolated common support of two character sums is equivalent to computing the one-party point indicator at modulus six.
+- [Rank-sensitive character bounds](joint-atom-rank-frontier.md) use the local linear dependencies of the other field. [Dense parity obstruction](ternary-merged-projection-barrier.md) rules out reducing their degree on all large signed merged projections.
+- [Odd-degree clock reflection](odd-degree-clock-reflection.md) supplies a full-chain cubic reset in a reflected sector. [Lean identities](CubicReflection.lean)
+

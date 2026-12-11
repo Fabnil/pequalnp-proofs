@@ -1,0 +1,3 @@
+'ModSixMaskNormalization.opposite_rows_of_attained_column' depends on axioms: [propext]
+'ModSixMaskNormalization.ternary_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModSixMaskNormalization.attained_mod_six_normalization' depends on axioms: [propext, Classical.choice, Quot.sound]
