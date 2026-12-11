@@ -14,6 +14,8 @@ The input to the point problem is the explicit graph, configuration $C$, a fresh
 
 [ParityProjectionCompiler.md](ParityProjectionCompiler.md) realizes any existential 3-CNF predicate on the entire half-cube where a fresh source axiom can affect feasibility. The retained clauses have width at most four. This gives fixed configurations for query, witness and unary allowed-value hardness, and transfers uniform-error circuit bounds. [BalancedParityCounts.md](BalancedParityCounts.md) gives a width-six preparation for which the whole old count function is explicit, and updating a single fiber recovers a #P count.
 
+[RetainedWidth.md](RetainedWidth.md) gives the sharp retained-width thresholds. At width three one exact parity query is NL-complete, while detecting any lost parity is NP-complete and counting the losses is #P-complete. Width two gives product boxes, and width four allows the next quantifier level.
+
 ## The graph at a fixed parity
 
 Fix $p$. Within each block there are $q=2^{d-1}$ raw assignments at its specified parity. An expanded internal axiom at $v$ can constrain these assignments only when each parent has parity one and $v$ has parity zero. Otherwise all its raw tuples are excluded by the parity pattern alone, so every such clause is satisfied.
@@ -63,18 +65,22 @@ Pebbling substitution-space arguments use semantic projection relations and do n
 - [`PyramidRouting.lean`](PyramidRouting.lean) checks the register moves, finite row bounds, and adjacent XOR swap used to compile a verifier into the pyramid.
 - [`SharedTail.lean`](SharedTail.lean), [`PyramidTransport.lean`](PyramidTransport.lean), and [`HeightOnePin.lean`](HeightOnePin.lean) check the one-bit projection formula, the exterior geometry, and the complete height-one certificate for fixing one raw input.
 
+- [HeightThreeClause.lean](HeightThreeClause.lean) checks a full width-six history from the height-three axioms to a guard with three distinct payload literals.
+- [PhaseNormalization.lean](PhaseNormalization.lean), [PyramidReferencePhase.lean](PyramidReferencePhase.lean), and [RetainedWidthDeletion.lean](RetainedWidthDeletion.lean) check the width drop, its pyramid hypothesis, and the loss criterion.
+
 The text proves the size of the fixed-graph construction, the complexity classifications and the pyramid circuit bound. With the project's Lean toolchain and Mathlib cache, run the following from the repository root.
 
 ```sh
 src="$PWD/research/xor-pebbling-download"
 build="$(mktemp -d "$src/.lean-build.XXXXXX")"
 cd lean
-lake build PEqualNP.Defs.ProofComplexity
+lake build PEqualNP.ProofComplexity.Helpers.Resolution
 lake env bash -c '
   set -eu
   export LEAN_PATH="$2${LEAN_PATH:+:$LEAN_PATH}"
   for module in PebblingParityLocality XorPebbleColor MonotoneParityDownload \
-      XorPebbleResolution PyramidRouting PyramidTransport SharedTail HeightOnePin; do
+      XorPebbleResolution PyramidRouting PyramidTransport SharedTail HeightOnePin \
+      PhaseNormalization PyramidReferencePhase RetainedWidthDeletion HeightThreeClause; do
     lean --root="$1" -o "$2/$module.olean" "$1/$module.lean"
   done
 ' check "$src" "$build"

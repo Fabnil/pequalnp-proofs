@@ -48,6 +48,8 @@ If $p_a=0$, satisfying $A$ forces $(a_0,a_1)=(1,1)$, so $\gamma$ is false. The a
 
 For a concrete one-input pin, height one suffices. Let the bottom vertices be $a,x$ and the sink $h$. Use the two expanded internal axioms with common parent part $B=(\neg a_0\lor a_1\lor x_0\lor\neg x_1)$. Erase the sink by step 3 above. Resolve $B$ against $Q_a^-$ on $a_1$ and against $Q_x^-$ on $x_0$ to retain just $\neg a_0\lor\neg x_1$. In the fiber above any $p$, write the first bits as $(\alpha,\xi,\eta)$ at $(a,x,h)$. Before $A$, the fiber consists of $\alpha=0$ with $\xi,\eta$ arbitrary, and $\alpha=1,\xi=p_x$ with $\eta$ arbitrary. After the download the first part is allowed exactly when $p_a=1$. Thus the size is six before, and six or two after according as $p_a=1$ or $p_a=0$. This gives a pin for both sink parities by an ordinary width-six derivation.
 
+A separate [height-three replay](HeightThreeClause.lean) derives the four-literal clause $\neg a_0\lor u_0\lor v_0\lor w_0$ from the bare pyramid axioms. It checks the two parent payload supports, the sink elimination, all intermediate widths, and the absence of $A$ throughout.
+
 ## Uniform queries, circuits, and counting
 
 For a language in NP, take the circuit of its polynomial-time verifier at each input length, with the query on free inputs. Use gate constraints to make a 3-CNF $F_n(x,w)$ with existential gate values and a required accepting output. This gives one uniformly constructible configuration, pyramid and axiom per input length. To query a particular word, vary only the designated parity bits. The configuration and the positions of its inputs can be prepared before receiving a query.
@@ -55,34 +57,6 @@ For a language in NP, take the circuit of its polynomial-time verifier at each i
 Let $f(x)=\exists w\,F(x,w)$ and $H(p)=\operatorname{Ext}_{C_F\cup\{A\}}(p)$. A circuit for $f$ gives one for $H$ with one additional OR. A circuit for $H$ gives one for $f$ by setting $p_a=0$ and fixing the unused parity bits. For bounded-fan-in AND/OR/NOT circuits these restrictions preserve any positive gate budget.
 
 For a circuit for $H$ with error $\varepsilon$ under uniform $p$, condition on $p_a=0$. The error on this slice is at most $2\varepsilon$. Averaging over the other unused parities gives one fixed auxiliary assignment with average error at most $2\varepsilon$ on $x$. Conversely OR-ing a circuit for $f$ with $p_a$ halves its error under uniform $p$. The hardness-preserving slice fills the entire half where a first download of $A$ can affect feasibility. On the other half $A$ is satisfied by every lift.
-
-For example, parity has a linear-size verifier with uniquely determined gate values. In this example a polynomial-size fixed-depth AND/OR circuit for $H$ has uniform error at least $1/4-o(1)$ by the parity correlation bound. The constant-one circuit attains $1/4$ exactly. For the exact model, take a linear-size MOD$_3$ verifier. Restricting its projection to $p_a=0$ transfers the fixed-depth AND/OR/MOD$_2$ size lower bound. Both families have height $O(k)$ and $O(k)$ retained clauses. [Håstad on parity correlation](https://epubs.siam.org/doi/10.1137/120897432) · [Smolensky on MOD gates](https://people.cs.umass.edu/~immerman/cs601/Smolensky.pdf)
-
-At $p_a=0$, dividing the number of lifts by $2^{N-1-k-\ell}$ recovers the number of satisfying witnesses. Before the download the fiber count is that number of lifts plus $2^{N-1}$, contributed by $a_0=0$. The number of distinct parity vectors in the updated image is $2^{N-1}+2^{N-1-k}|\{x:\exists w\,F(x,w)\}|$. This counts accepted inputs, while a single post-download fiber counts witnesses for its fixed input.
-
-## Finding a lift and updating allowed values
-
-Any circuit that selects a valid raw lift on feasible parity queries gives a witness selector for $F$. Fix $p_a=0$ and all auxiliary parities, then read the first bits of the designated witness vertices. Conversely a witness selector supplies such lifts by setting the controlled first bits and computing each partner from its parity. This uses only linear additional gates in the number of vertices for rephasing and for the $p_a=1$ case.
-
-This holds even when the decision function is constant. Use a total verifier forcing a distinguished witness bit $s$ to be $\operatorname{PARITY}(x)$, with gate-value variables. Every parity vector extends after the download. At $p_a=0$ every legal lift's first bit at the fixed vertex $s$ computes parity. Thus an exact fixed-depth AND/OR circuit for a lift selector inherits the parity size lower bound on the $k$ query bits, with $O(k)$ retained clauses.
-
-There is a separate hardness for a unary allowed-value query, even with both parity images and the whole old unary summary fixed. For any $F(x,w)$, compile $\neg s\lor F(x,w)$ to 3-CNF with functional auxiliary gates and use the same construction. Here $s$ is a witness bit. Both parity images are full because $s=0$ always allows a witness. Before the download, at every $p$ the value $a_0=0$ frees every other first bit, and $a_0=1$ extends by choosing $s=0$. Thus all old first-bit unary allowed-value sets are $\{0,1\}$. After the download and at $p_a=0$, the value $1$ is allowed at $s_0$ exactly when $\exists w\,F(p_x,w)$. Taking a fixed SAT verifier gives NP-hardness for this single new unary entry even with the full old unary summary. The argument concerns sets of allowed values.
-
-## Lean scope and literature
-
-- [`SharedTail.lean`](SharedTail.lean) checks exact sink elimination using the project's resolution rule, the local width estimates, and the all-parity formula and witness interpretation for the retained clauses.
-- [`PyramidTransport.lean`](PyramidTransport.lean) checks the exterior paths, the left boundary, and the last parent incidences.
-- [`HeightOnePin.lean`](HeightOnePin.lean) builds the complete six-axiom, five-resolution height-one certificate, excluding the designated source axiom throughout, and checks what the retained clause forces after the download.
-
-The global transport schedule and resource bounds, fiber counts, uniform circuit reductions, and unary-summary application are proved in the text. The pebbling literature uses semantic projection to transfer refutation space. Here the projection predicate and its lift relation encode a verifier in a reachable configuration of a fixed pyramid. [Nordström's survey](https://lmcs.episciences.org/1111/pdf#page=47)
-
-## Uniform queries, circuits, and counting
-
-For a language in NP, take the circuit of its polynomial-time verifier at each input length, with the query on free inputs. Use gate constraints to make a 3-CNF $F_n(x,w)$ with existential gate values and a required accepting output. This gives one uniformly constructible configuration, pyramid and axiom per input length. To query a particular word, vary only the designated parity bits. The configuration and the positions of its inputs can be prepared before receiving a query.
-
-Let $f(x)=\exists w\,F(x,w)$ and $H(p)=\operatorname{Ext}_{C_F\cup\{A\}}(p)$. A circuit for $f$ gives one for $H$ with one additional OR. A circuit for $H$ gives one for $f$ by setting $p_a=0$ and fixing the unused parity bits. For bounded-fan-in AND/OR/NOT circuits these restrictions preserve any positive gate budget.
-
-For a circuit for $H$ with error $\varepsilon$ under uniform $p$, condition on $p_a=0$. The error on this slice is at most $2\varepsilon$. Averaging over the other unused parities gives one fixed nuisance assignment with average error at most $2\varepsilon$ on $x$. Conversely OR-ing a circuit for $f$ with $p_a$ halves its error under uniform $p$. The hardness-preserving slice fills the entire half where a first download of $A$ can affect feasibility. On the other half $A$ is satisfied by every lift.
 
 For example, parity has a linear-size verifier with uniquely determined gate values. In this example a polynomial-size fixed-depth AND/OR circuit for $H$ has uniform error at least $1/4-o(1)$ by the parity correlation bound. The constant-one circuit attains $1/4$ exactly. For the exact model, take a linear-size MOD$_3$ verifier. Restricting its projection to $p_a=0$ transfers the fixed-depth AND/OR/MOD$_2$ size lower bound. Both families have height $O(k)$ and $O(k)$ retained clauses. [Håstad on parity correlation](https://epubs.siam.org/doi/10.1137/120897432) · [Smolensky on MOD gates](https://people.cs.umass.edu/~immerman/cs601/Smolensky.pdf)
 
