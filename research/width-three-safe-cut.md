@@ -104,3 +104,63 @@ tables, the classification of exits, the two extremes on either
 side, and the correctness of the OR of clamped hits. The explicit
 subcube and DNNF construction and its size analysis are above.
 [WidthThreeSafeCut.lean](WidthThreeSafeCut.lean)
+
+## A fixed address in a grammar-compressed word
+
+The same fixed-address upper bound is polynomial in the compressed
+description for a straight-line grammar. Terminal rules name fixed
+table templates, with one fixed raw bit or a constant per coordinate.
+A terminal uses the same raw names in every occurrence. Slice the
+grammar at the specified layer and reverse the suffix. Binary lengths
+and the at most one partial child per level specify the slice with
+polynomially many rules. Let \(B\) be the number of templates and
+\(S\) the resulting number of rules.
+
+The first departure from \((1,2)\) is at the first occurrence of
+a template, since earlier occurrences of the same selected table
+would already have caused departure. Thus there are \(O(B+1)\)
+subcube cases. Requiring every earlier template to be the identity
+imposes unary coordinate constraints, and specifying the exit pair
+fixes the exiting table. Within a case the remaining reverse tail
+is another grammar slice.
+
+After clamping, the moving endpoint follows identity or reset
+letters. Consider a hit of the accepting extreme at template \(T\)
+from live value \(r\). If the preceding clamped trajectory has no
+reset, the first occurrence of \(T\) in the tail is a sufficient hit
+candidate. Its conditions are that every template strictly before
+it is an identity after clamping and that the specified boundary
+coordinate of \(T\) hits the extreme from \(r\).
+
+Otherwise let \(R\) be the template of the last preceding clamped
+reset, which resets to \(r\). Use the first \(T\) strictly after
+that occurrence of \(R\). There is no selected reset between them.
+The two occurrences are adjacent in the projection to the names
+\(R,T\). For \(R=T\) these are consecutive occurrences of that one
+name. In any grammar rule \(X=YZ\), at most one such adjacent pair
+crosses its child boundary. The two endpoints are the last
+selected name in \(Y\) and the first selected name in \(Z\).
+Every adjacent pair is either internal to a descendant or crosses
+one such rule. Consequently there are only \(O(S)\) relevant
+sets of gap templates for each ordered \(R,T\) pair. Compute these
+sets from the first and last relevant templates in each child and
+the intervening prefix or suffix. No traversal of the expanded
+positions is needed.
+
+For each gap impose the reset to \(r\), the hitting test, and
+identity after clamping for every template in its interior.
+These conditions constrain individual raw bits and define one
+subcube. Inconsistent conditions discard the term, including
+when a raw name is shared by the reset and hit coordinates.
+For the final live test retain the last occurrence of each
+template and sort those occurrences backwards. The last enabled
+reset is determined by a decision list of \(O(B+1)\) tests, even
+if the binary horizon is exponential.
+
+The same OR over success hits and the final live test now
+gives a DNNF of size polynomial in \(S+B\) for the specified
+address, with a uniform polynomial-time construction of that
+circuit. This claim fixes the address before constructing the
+DNNF. Combining the circuits for every binary address can
+require exponential size even when there are no raw bits.
+[Compressed binary-address separation](slp-addressed-cut-lower.md)
