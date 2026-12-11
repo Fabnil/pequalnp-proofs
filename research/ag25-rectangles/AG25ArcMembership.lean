@@ -76,6 +76,44 @@ theorem coveredLine {p a b c : Point} {A B C : Finset Point} (cover : CoversAt p
   · exact gb b hb ib
   · exact gc c hc ic
 
+/-- If both of two row sets have another point, they must lie on one line to cover p. -/
+theorem twoNonsingletonCollinear {p a b : Point} {A B : Finset Point}
+    (cover : CoversAt p A A B) (pA : p ∈ A) (pB : p ∈ B)
+    (aA : a ∈ A) (bB : b ∈ B) (aDifferent : a ≠ p) (bDifferent : b ≠ p) :
+    ∃ l, Incident p l ∧ (∀ x ∈ A ∪ B, Incident x l) ∧ A ∩ B = {p} := by
+  have intersection : A ∩ B = {p} := by
+    ext q
+    simp only [Finset.mem_inter, Finset.mem_singleton]
+    constructor
+    · rintro ⟨qA, qB⟩
+      by_contra h
+      obtain ⟨k, qk, notPk⟩ := someLineAvoids (Ne.symm h)
+      exact notPk (coveredLine cover qA qA qB qk qk qk)
+    · rintro rfl
+      exact ⟨pA, pB⟩
+  have cross {u v : Point} (uA : u ∈ A) (vB : v ∈ B) (different : u ≠ p) :
+      ∃ l, Incident p l ∧ Incident u l ∧ Incident v l := by
+    have uv : u ≠ v := by
+      rintro rfl
+      have inside : u ∈ A ∩ B := Finset.mem_inter.mpr ⟨uA, vB⟩
+      exact different (by simpa [intersection] using inside)
+    obtain ⟨l, ul, vl, _⟩ := uniqueLine uv
+    exact ⟨l, coveredLine cover uA uA vB ul ul vl, ul, vl⟩
+  obtain ⟨l, pl, al, bl⟩ := cross aA bB aDifferent
+  obtain ⟨_, _, _, uniqueA⟩ := uniqueLine aDifferent
+  obtain ⟨_, _, _, uniqueB⟩ := uniqueLine bDifferent
+  refine ⟨l, pl, ?_, intersection⟩
+  intro x hx
+  by_cases hxp : x = p
+  · simpa [hxp] using pl
+  rcases Finset.mem_union.mp hx with xA | xB
+  · obtain ⟨k, pk, xk, bk⟩ := cross xA bB hxp
+    have equal := (uniqueB k bk pk).trans (uniqueB l bl pl).symm
+    simpa [equal] using xk
+  · obtain ⟨k, pk, ak, xk⟩ := cross aA xB aDifferent
+    have equal := (uniqueA k ak pk).trans (uniqueA l al pl).symm
+    simpa [equal] using xk
+
 /-- If an additional rectangle shares p and q with the anchor, the other
 rectangle at p can use only points on pq and cannot use q. -/
 theorem sharedAnchorForcesCollinear {p q : Point} {A B C : Finset Point}
