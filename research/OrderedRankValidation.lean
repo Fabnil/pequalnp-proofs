@@ -155,4 +155,87 @@ theorem letters_legal :
   unfold legalLetter
   decide
 
+namespace Locality
+
+abbrev State₃ := Fin 3
+abbrev Letter₃ := State₃ → State₃
+
+def enter (q : State₃) : State₃ := if q = 0 then 0 else 1
+def raise (q : State₃) : State₃ := if q = 0 then 0 else 2
+def finish (q : State₃) : State₃ := if q = 2 then 2 else 0
+def guarded (bad : Bool) : Letter₃ := if bad then raise else id
+
+def replay (bits : List Bool) (q : State₃) : State₃ :=
+  bits.foldl (fun s b => guarded b s) q
+
+private theorem replay_zero (bits : List Bool) : replay bits 0 = 0 := by
+  induction bits with
+  | nil => rfl
+  | cons b bits ih => cases b <;> exact ih
+
+private theorem replay_two (bits : List Bool) : replay bits 2 = 2 := by
+  induction bits with
+  | nil => rfl
+  | cons b bits ih => cases b <;> exact ih
+
+private theorem replay_one (bits : List Bool) :
+    replay bits 1 = if bits.any id then 2 else 1 := by
+  induction bits with
+  | nil => rfl
+  | cons b bits ih =>
+    cases b
+    · exact ih
+    · exact replay_two bits
+
+theorem three_state_rank (bad : List Bool) :
+    (Finset.univ.image fun q => finish (replay bad (enter q))).card =
+      if bad.any id then 2 else 1 := by
+  have eq : (fun q => finish (replay bad (enter q))) =
+      fun q => if (q != 0 && bad.any id) then (2 : State₃) else 0 := by
+    funext q
+    fin_cases q <;> simp [enter, finish, replay_zero, replay_one]
+  rw [eq]
+  cases bad.any id <;> decide
+
+end Locality
+
 end OrderedRankValidation
+
+theorem OrderedRankValidation.clock_rank_closed :
+∀ (tests : List (Option Bool × List Bool)),
+  let write := fun (b : Bool) (q : Fin 4) => if q = 0 ∨ q = 3 then q else if b then 1 else 2
+  let kill := fun (b : Bool) (q : Fin 4) => if b = true ∧ q = 2 then 3 else q
+  let word := fun (t : Option Bool × List Bool) => match t.1 with
+    | none => write false :: t.2.map (fun b => if b then write true else id) ++ [kill true]
+    | some b => write b :: t.2.map kill
+  let passes := fun (t : Option Bool × List Bool) => match t.1 with
+    | none => t.2.any id
+    | some b => b || !(t.2.any id)
+  let steps := (fun q : Fin 4 => if q = 0 then 0 else 2) ::
+    tests.flatMap word ++ [fun q => if q = 3 then 3 else 0]
+  (Finset.univ.image fun q => steps.foldl (fun r f => f r) q).card =
+    if tests.all passes then 1 else 2 := by
+  intro tests
+  dsimp only
+  let encode (t : Option Bool × List Bool) : OrderedRankValidation.Test :=
+    match t.1 with
+    | none => .clause t.2
+    | some b => .allowance b t.2
+  have words : (fun t => (encode t).letters) =
+      fun t => match t.1 with
+        | none => OrderedRankValidation.write false :: t.2.map OrderedRankValidation.mark ++
+            [OrderedRankValidation.reject true]
+        | some b => OrderedRankValidation.write b :: t.2.map OrderedRankValidation.reject := by
+    funext t
+    rcases t with ⟨mode, ys⟩
+    cases mode <;> rfl
+  have passes : OrderedRankValidation.Test.passes ∘ encode =
+      fun t => match t.1 with
+        | none => t.2.any id
+        | some b => b || !(t.2.any id) := by
+    funext t
+    rcases t with ⟨mode, ys⟩
+    cases mode <;> rfl
+  have h := OrderedRankValidation.clock_rank (tests.map encode)
+  simp only [OrderedRankValidation.clock, List.flatMap_map, List.all_map, words, passes] at h
+  with_unfolding_all exact h

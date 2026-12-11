@@ -16,6 +16,12 @@ An individual rank-one update collapses the full product to rank one. When all c
 
 Enumerate the candidate positions \(i<j\) and their two tables. Check the merge condition on the state tables and require every intervening table to be an identity. Also test possible individual rank-one tables. A choice of table in any slot imposes a unary restriction on its public bit. Intersect these restrictions for each queried address, including repeated addresses. The test takes polynomial time in the explicit list, and a consistent choice is exactly a public assignment witnessing rank one.
 
+## Dependence on the number of raw reads
+
+Suppose each table can instead be selected by an explicit decision tree of depth at most \(d\) on raw public bits. Requiring a particular table is expressed by forbidding every root-to-leaf conjunction that outputs another table. This gives a CNF of width at most \(d\), including for adaptive reads. Thus at three states the preceding algorithm works for \(d\le2\) using 2-SAT. At two states a product loses rank if and only if one of its letters is constant, which can be tested by checking the consistency of any leaf outputting a constant.
+
+At depth three, three states suffice for coNP-hardness. Start with table \(011\), which sends the nonzero states to 1. For every clause of a 3-CNF, use the table \(022\) when the clause is false, and the identity when it is true. End with \(002\). When some clause is false, the first \(022\) sends the live state from 1 to 2 and it stays there, so the product has rank two. If every clause is true, the live state remains 1 until the last table sends it to 0, giving rank one. All tables are idempotent. This proves a sharp distinction between two and three raw reads on three states.
+
 ## Four states
 
 Use state 0 as an anchor, states 1 and 2 as live states, and state 3 as an absorbing failure state within the tests. All tables fix 0. The initial preset sends the other three states to 2. Use these four operations within the tests:
@@ -37,4 +43,4 @@ The two Boolean scans also yield the dual width-three example for *existence* of
 
 The fixed-zero three-state ordered monoid has prior NP-hard program satisfiability without the read restriction. Prior width-three oblivious read-twice hardness uses arbitrary transition maps. The explicit rank-promise result above controls the direction of the rank test, the order of states and the full product. [Barrington et al., Theorem 8](https://doi.org/10.1007/3-540-44612-5_13) · [Meinel and Theobald, Theorem 4.32](https://book.huihoo.com/pdf/algorithms-and-data-structures-in-vlsi-design/OBDD-Book.pdf#page=85)
 
-[Lean](OrderedRankValidation.lean) checks the four-state block semantics and the exact product ranks. The explicit two-pass ordering and the algorithm on three states are proved in the text.
+[Lean](OrderedRankValidation.lean) checks legality of the four-state tables, their block semantics and both exact product ranks. It also checks the rank calculation of the three-state depth-three construction. The two-pass ordering, CNF encodings and upper algorithms are proved in the text.
