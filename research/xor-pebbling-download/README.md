@@ -18,6 +18,8 @@ The input to the point problem is the explicit graph, configuration $C$, a fresh
 
 [FullOldImage.md](FullOldImage.md) shows that the width-three deletion test stays NP-complete even with a full old image, a fixed first-bit selector and polynomial-time raw counts at each queried parity. The same switch construction transfers the relative approximation complexity of counting independent sets.
 
+[PreservationResolution.md](PreservationResolution.md) constructs safe width-three instances on N vertices whose direct loss CNF needs linear resolution width and clause space, and exponentially many resolution lines.
+
 ## The graph at a fixed parity
 
 Fix $p$. Within each block there are $q=2^{d-1}$ raw assignments at its specified parity. An expanded internal axiom at $v$ can constrain these assignments only when each parent has parity one and $v$ has parity zero. Otherwise all its raw tuples are excluded by the parity pattern alone, so every such clause is satisfied.
@@ -71,6 +73,8 @@ Pebbling substitution-space arguments use semantic projection relations and do n
 - [PhaseNormalization.lean](PhaseNormalization.lean), [PyramidReferencePhase.lean](PyramidReferencePhase.lean), and [RetainedWidthDeletion.lean](RetainedWidthDeletion.lean) check the width drop, its pyramid hypothesis, and the loss criterion.
 - [IntervalPairSwitch.lean](IntervalPairSwitch.lean) checks the seven-clause switch, the explicit old lift and the equivalence with covering every gap. [IntervalCoverCounting.lean](IntervalCoverCounting.lean) checks that the clause cover and the vertex-cover assignments are in bijection.
 
+- [PyramidPacking.lean](PyramidPacking.lean) checks the packed layout and [ResolutionLiteralProjection.lean](ResolutionLiteralProjection.lean) checks preservation of width and length under signed projection. [PairedImplicationPaths.lean](PairedImplicationPaths.lean) checks splicing of consistent switch paths and the symmetry criterion.
+
 The text proves the size of the fixed-graph construction, the complexity classifications and the pyramid circuit bound. With the project's Lean toolchain and Mathlib cache, run the following from the repository root.
 
 ```sh
@@ -83,7 +87,8 @@ lake env bash -c '
   export LEAN_PATH="$2${LEAN_PATH:+:$LEAN_PATH}"
   for module in PebblingParityLocality XorPebbleColor MonotoneParityDownload \
       XorPebbleResolution PyramidRouting PyramidTransport SharedTail HeightOnePin \
-      PhaseNormalization PyramidReferencePhase RetainedWidthDeletion HeightThreeClause IntervalPairSwitch IntervalCoverCounting; do
+      PhaseNormalization PyramidReferencePhase RetainedWidthDeletion HeightThreeClause IntervalPairSwitch IntervalCoverCounting \
+      PairedImplicationPaths PyramidPacking ResolutionLiteralProjection; do
     lean --root="$1" -o "$2/$module.olean" "$1/$module.lean"
   done
 ' check "$src" "$build"
