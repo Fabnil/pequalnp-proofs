@@ -20,6 +20,8 @@ The input to the point problem is the explicit graph, configuration $C$, a fresh
 
 [PreservationResolution.md](PreservationResolution.md) constructs safe width-three instances on N vertices whose direct loss CNF needs linear resolution width and clause space, and exponentially many resolution lines.
 
+[AlgebraicPreservation.md](AlgebraicPreservation.md) gives characteristic-dependent PC and SOS bounds on the cubic family and a different width-three loss CNF hard in PC over all fields. [LinearProofPreservation.md](LinearProofPreservation.md) transfers unrestricted binary-pigeonhole and bounded-depth parity lower bounds by affine projection.
+
 ## The graph at a fixed parity
 
 Fix $p$. Within each block there are $q=2^{d-1}$ raw assignments at its specified parity. An expanded internal axiom at $v$ can constrain these assignments only when each parent has parity one and $v$ has parity zero. Otherwise all its raw tuples are excluded by the parity pattern alone, so every such clause is satisfied.
@@ -76,20 +78,23 @@ Pebbling substitution-space arguments use semantic projection relations and do n
 
 - [PyramidPacking.lean](PyramidPacking.lean) checks the packed layout and [ResolutionLiteralProjection.lean](ResolutionLiteralProjection.lean) checks preservation of width and length under signed projection. [PairedImplicationPaths.lean](PairedImplicationPaths.lean) checks splicing of consistent switch paths and the symmetry criterion.
 
+- [AffineRefutationPullback.lean](AffineRefutationPullback.lean) checks proof transfer in resolution over parities. [LocalParityProofIdentities.lean](LocalParityProofIdentities.lean), [ParityProofLiftingAudit.lean](ParityProofLiftingAudit.lean) and [CubicTseitinTable.lean](CubicTseitinTable.lean) check the local algebra, parity derivation and truth table.
+
 The text proves the size of the fixed-graph construction, the complexity classifications and the pyramid circuit bound. With the project's Lean toolchain and Mathlib cache, run the following from the repository root.
 
 ```sh
 src="$PWD/research/xor-pebbling-download"
 build="$(mktemp -d "$src/.lean-build.XXXXXX")"
 cd lean
-lake build PEqualNP.ProofComplexity.Helpers.Resolution
+lake build PEqualNP.ProofComplexity.Helpers.Resolution PEqualNP.Defs.ProofComplexityLin
 lake env bash -c '
   set -eu
   export LEAN_PATH="$2${LEAN_PATH:+:$LEAN_PATH}"
   for module in PebblingParityLocality XorPebbleColor MonotoneParityDownload \
       XorPebbleResolution PyramidRouting PyramidTransport SharedTail HeightOnePin HeightTwoParents \
       PhaseNormalization PyramidReferencePhase RetainedWidthDeletion HeightThreeClause IntervalPairSwitch IntervalCoverCounting \
-      PairedImplicationPaths PyramidPacking ResolutionLiteralProjection; do
+      PairedImplicationPaths PyramidPacking ResolutionLiteralProjection \
+      LocalParityProofIdentities ParityProofLiftingAudit CubicTseitinTable AffineRefutationPullback; do
     lean --root="$1" -o "$2/$module.olean" "$1/$module.lean"
   done
 ' check "$src" "$build"
