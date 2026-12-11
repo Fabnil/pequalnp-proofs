@@ -1,0 +1,5 @@
+'PEqualNP.Research.DeadProfileRescue.two_children_saturate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.DeadProfileRescue.outputTail_ordered' does not depend on any axioms
+'PEqualNP.Research.DeadProfileRescue.outputCode_ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.DeadProfileRescue.dead_fixed' depends on axioms: [propext]
+'PEqualNP.Research.DeadProfileRescue.dead_fixed_distinct' depends on axioms: [propext]

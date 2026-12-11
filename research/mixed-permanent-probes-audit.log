@@ -1,0 +1,9 @@
+'PEqualNP.Research.MixedPermanentProbes.permanent_scale_rows_cols' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.MixedPermanentProbes.permanent_matching_gauge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.MixedPermanentProbes.tensor_sym_identity_card_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
