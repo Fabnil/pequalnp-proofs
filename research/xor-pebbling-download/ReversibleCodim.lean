@@ -227,9 +227,45 @@ theorem full_cube_of_pair_patterns {I : Type} (R : Set (I → Bool))
 
 end ReversibleCodim
 
-#print axioms ReversibleCodim.Lift.twice_phase
-#print axioms ReversibleCodim.retained_coordinate_iff
-#print axioms ReversibleCodim.kernel_coordinates_bound
-#print axioms ReversibleCodim.four_positions_of_mutual_escape
-#print axioms ReversibleCodim.four_phase_differences_of_swap
-#print axioms ReversibleCodim.full_cube_of_pair_patterns
+
+namespace ReversibleCodim
+
+theorem four_phase_differences_closed :
+∀ (n : ℕ),
+  let L := (Bool → Bool) × (Bool → Bool) × (Fin n → Bool) × (Fin n → Bool)
+  let phase := fun (w : L) j => w.2.2.1 j ^^ w.2.2.2 j
+  let maj := fun {ι : Type} (a b c : ι → Bool) j => if a j = b j then a j else c j
+  let liftMaj := fun (a b c : L) =>
+    (maj a.1 b.1 c.1, maj a.2.1 b.2.1 c.2.1,
+      maj a.2.2.1 b.2.2.1 c.2.2.1, maj a.2.2.2 b.2.2.2 c.2.2.2)
+  let frame := fun (R : L → Prop) (s : Bool) (a : L) (b : Bool → L) =>
+    R a ∧ (∀ i, R (b i)) ∧ (∀ i, phase a = phase (b i)) ∧
+    (∀ i j, a.1 j ≠ (b i).1 j ↔ j = i) ∧
+    (∀ i j, a.2.1 j ≠ (b i).2.1 j ↔ j = (i ^^ s)) ∧
+    (∀ l, ¬ (a.2.2.1 l ≠ (b false).2.2.1 l ∧ a.2.2.1 l ≠ (b true).2.2.1 l))
+  ∀ (R : L → Prop) (Q : (Fin n → Bool) → Prop) (a b : L) (A B : Bool → L),
+    (∀ x y z, R x → R y → R z → R (liftMaj x y z)) →
+    (∀ x y, R x → R y → Q (phase x) → phase x = phase y →
+      (x.1 = y.1 ↔ x.2.1 = y.2.1)) →
+    frame R false a A → frame R true b B →
+    Q (phase a) → Q (phase b) →
+    4 ≤ (Finset.univ.filter fun j => phase a j ≠ phase b j).card := by
+  intro n
+  dsimp only
+  intro R Q a b A B closed reversible fa fb ha hb
+  let pack (w : (Bool → Bool) × (Bool → Bool) × (Fin n → Bool) × (Fin n → Bool)) :
+      Lift Bool (Fin n) := ⟨w.1, w.2.1, w.2.2.1, w.2.2.2⟩
+  let unpack (w : Lift Bool (Fin n)) := (w.input, w.output, w.left, w.right)
+  let R' : Set (Lift Bool (Fin n)) := {w | R (unpack w)}
+  let Q' : Set (Fin n → Bool) := {w | Q w}
+  let f : SwapFrame (Fin n) R' false :=
+    ⟨pack a, fun i => pack (A i), fa.1, fa.2.1, fa.2.2.1,
+      fa.2.2.2.1, fa.2.2.2.2.1, fa.2.2.2.2.2⟩
+  let g : SwapFrame (Fin n) R' true :=
+    ⟨pack b, fun i => pack (B i), fb.1, fb.2.1, fb.2.2.1,
+      fb.2.2.2.1, fb.2.2.2.2.1, fb.2.2.2.2.2⟩
+  exact four_phase_differences_of_swap R' Q'
+    (fun x y z => closed (unpack x) (unpack y) (unpack z))
+    (fun x y => reversible (unpack x) (unpack y)) f g ha hb
+
+end ReversibleCodim
