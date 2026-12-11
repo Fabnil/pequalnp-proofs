@@ -73,3 +73,5 @@ Any ordinary separator circuit for \(U,V\) can be compiled to a positive separat
 [OrderedCutMonotoneInterpolation.lean](OrderedCutMonotoneInterpolation.lean) checks the exact padded graph, the readout in both forced cases, existence of the ordinary cut, and `clock_iff_projected_separator` for arbitrary finite comparison relations and projected certificate positions. [OrderedMonotoneSelection.lean](OrderedMonotoneSelection.lean) checks the general equivalence between data-monotone clear-scan labels and isotone witness ranks. The Boolean field layout, gate arithmetic, proof-to-interpolant calculation and literature lower bound are given above in text.
 
 The [two-state interpolation clock](binary-monotone-clock.md) realizes the same transfer with one reset per block and a top-address comparison. Its ordinary cuts also admit a one-NOT bound.
+
+For ordinary circuits, a [three-state separator clock](three-state-separator-clock.md) forces a separator at the probes of every coherent cut. It scans both certificates directly and uses the separator alone to compile a cut.
