@@ -22,6 +22,10 @@ The input to the point problem is the explicit graph, configuration $C$, a fresh
 
 [PureParityKernel.md](PureParityKernel.md) compresses the pure paired-XOR decision problem to quadratically many clause options in the number of free parity trees. It gives a single-exponential search and a deterministic relative approximation of the loss count despite exact counting hardness at zero free trees. [PhaseUnitAmalgamation.md](PhaseUnitAmalgamation.md) rules out clean outgoing selectors, even with arbitrarily many auxiliary pairs.
 
+[PhasePromiseDichotomy.md](PhasePromiseDichotomy.md) classifies disjoint phase promises for single-arc switches. Equality matching already makes missing-phase search NP-complete at formula interaction treewidth two, even when only the matching varies. [PairedIdleRails.md](PairedIdleRails.md) gives a further barrier to implementing those correlations by a fixed idle assignment.
+
+[RawPathNormalForm.md](RawPathNormalForm.md) reduces unrestricted paired-XOR fullness to raw implications on disjoint paths of at most three vertices. [PureParityBlockCut.md](PureParityBlockCut.md) composes tests across unary cut variables and gives a linear decision algorithm and a relative randomized count approximation when all parity edges are bridges.
+
 [PreservationResolution.md](PreservationResolution.md) constructs safe width-three instances on N vertices whose direct loss CNF needs linear resolution width and clause space, and exponentially many resolution lines.
 
 [AlgebraicPreservation.md](AlgebraicPreservation.md) gives characteristic-dependent PC and SOS bounds on the cubic family and a different width-three loss CNF hard in PC over all fields. [LinearProofPreservation.md](LinearProofPreservation.md) transfers unrestricted binary-pigeonhole and bounded-depth parity lower bounds by affine projection.
@@ -88,6 +92,8 @@ Pebbling substitution-space arguments use semantic projection relations and do n
 
 - [AvoidRepresentatives.lean](AvoidRepresentatives.lean) and [ParityRepresentativeReplacement.lean](ParityRepresentativeReplacement.lean) check the bounded options and consistent replacement in the pure paired-XOR compression. [DisjointClauseCounts.lean](DisjointClauseCounts.lean) checks the local product count for the deterministic estimator. [PhaseUnitAmalgamation.lean](PhaseUnitAmalgamation.lean) checks simultaneous compatible routing to independently forceable outputs.
 
+- [PairedPhasePromises.lean](PairedPhasePromises.lean) checks the one-arc switch and the two exclusive activations obtainable from each nonrectangular relation. [RawPathNormalForm.lean](RawPathNormalForm.lean) checks the no-loss lift and the all-even implication through the relay tree. [UnaryPhaseComposition.lean](UnaryPhaseComposition.lean) checks the independent unary support composition.
+
 The text proves the size of the fixed-graph construction, the complexity classifications and the pyramid circuit bound. With the project's Lean toolchain and Mathlib cache, run the following from the repository root.
 
 ```sh
@@ -104,7 +110,8 @@ lake env bash -c '
       PairedImplicationPaths PyramidPacking ResolutionLiteralProjection \
       LocalParityProofIdentities ParityProofLiftingAudit CubicTseitinTable AffineRefutationPullback \
       ParityLossPaths ParityPairWeight SignedShuffles MarginalCoverSign \
-      AvoidRepresentatives ParityRepresentativeReplacement DisjointClauseCounts PhaseUnitAmalgamation; do
+      AvoidRepresentatives ParityRepresentativeReplacement DisjointClauseCounts PhaseUnitAmalgamation \
+      PairedPhasePromises RawPathNormalForm UnaryPhaseComposition; do
     lean --root="$1" -o "$2/$module.olean" "$1/$module.lean"
   done
 ' check "$src" "$build"
