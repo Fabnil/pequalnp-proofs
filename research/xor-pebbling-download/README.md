@@ -26,6 +26,8 @@ The input to the point problem is the explicit graph, configuration $C$, a fresh
 
 [RawPathNormalForm.md](RawPathNormalForm.md) reduces unrestricted paired-XOR fullness to raw implications on disjoint paths of at most three vertices. [PureParityBlockCut.md](PureParityBlockCut.md) composes tests across unary cut variables and gives a linear decision algorithm and a relative randomized count approximation when all parity edges are bridges.
 
+[RepeatedSignsFPT.md](RepeatedSignsFPT.md) gives a singly exponential search in the minimum number of pairs whose deletion prevents a signed literal from reaching two different surviving neighbors. This includes linear-time decision on directed raw paths with arbitrary pairing. [SubcubicSigning.md](SubcubicSigning.md) gives exact admissible ladders in the full raw path normal form and constant immersed witnesses in the directed-path case. [LeafPortSubstitution.md](LeafPortSubstitution.md) shows where a local replacement with one-occurrence ports fails.
+
 [PreservationResolution.md](PreservationResolution.md) constructs safe width-three instances on N vertices whose direct loss CNF needs linear resolution width and clause space, and exponentially many resolution lines.
 
 [AlgebraicPreservation.md](AlgebraicPreservation.md) gives characteristic-dependent PC and SOS bounds on the cubic family and a different width-three loss CNF hard in PC over all fields. [LinearProofPreservation.md](LinearProofPreservation.md) transfers unrestricted binary-pigeonhole and bounded-depth parity lower bounds by affine projection.
@@ -94,6 +96,8 @@ Pebbling substitution-space arguments use semantic projection relations and do n
 
 - [PairedPhasePromises.lean](PairedPhasePromises.lean) checks the one-arc switch and the two exclusive activations obtainable from each nonrectangular relation. [RawPathNormalForm.lean](RawPathNormalForm.lean) checks the no-loss lift and the all-even implication through the relay tree. [UnaryPhaseComposition.lean](UnaryPhaseComposition.lean) checks the independent unary support composition.
 
+- [LocalPhaseTurns.lean](LocalPhaseTurns.lean) checks the local opposite signs and minority port used in the fixed planar minor. [NoncrossingChordOrbit.lean](NoncrossingChordOrbit.lean), [ProtectedHandleMinimality.lean](ProtectedHandleMinimality.lean), [ForklessImmersion.lean](ForklessImmersion.lean), and [LeafPortSubstitution.lean](LeafPortSubstitution.lean) check the orbit, pruning, simultaneous-turn, and local substitution lemmas. [ParityRelay.lean](ParityRelay.lean) gives a reachability criterion for a relay network to admit a lift at every phase.
+
 The text proves the size of the fixed-graph construction, the complexity classifications and the pyramid circuit bound. With the project's Lean toolchain and Mathlib cache, run the following from the repository root.
 
 ```sh
@@ -111,7 +115,9 @@ lake env bash -c '
       LocalParityProofIdentities ParityProofLiftingAudit CubicTseitinTable AffineRefutationPullback \
       ParityLossPaths ParityPairWeight SignedShuffles MarginalCoverSign \
       AvoidRepresentatives ParityRepresentativeReplacement DisjointClauseCounts PhaseUnitAmalgamation \
-      PairedPhasePromises RawPathNormalForm UnaryPhaseComposition; do
+      PairedPhasePromises RawPathNormalForm UnaryPhaseComposition \
+      ParityRelay LocalPhaseTurns NoncrossingChordOrbit ProtectedHandleMinimality \
+      ForklessImmersion LeafPortSubstitution; do
     lean --root="$1" -o "$2/$module.olean" "$1/$module.lean"
   done
 ' check "$src" "$build"
