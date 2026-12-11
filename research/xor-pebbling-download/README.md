@@ -20,6 +20,8 @@ The input to the point problem is the explicit graph, configuration $C$, a fresh
 
 [ParityLossTreewidth.md](ParityLossTreewidth.md) gives tight conditional treewidth bounds for decision and exact counting. It uses local degree certificates for decision and signed counts of orders for exact counting. The counting lower bound already holds in the pure guarded subclass with a full old image.
 
+[PureParityKernel.md](PureParityKernel.md) compresses the pure paired-XOR decision problem to quadratically many clause options in the number of free parity trees. A simple contradictory cycle also gives a single-exponential algorithm in that parameter and an affine certificate of missing parities.
+
 [PreservationResolution.md](PreservationResolution.md) constructs safe width-three instances on N vertices whose direct loss CNF needs linear resolution width and clause space, and exponentially many resolution lines.
 
 [AlgebraicPreservation.md](AlgebraicPreservation.md) gives characteristic-dependent PC and SOS bounds on the cubic family and a different width-three loss CNF hard in PC over all fields. [LinearProofPreservation.md](LinearProofPreservation.md) transfers unrestricted binary-pigeonhole and bounded-depth parity lower bounds by affine projection.
@@ -84,6 +86,8 @@ Pebbling substitution-space arguments use semantic projection relations and do n
 
 - [ParityLossPaths.lean](ParityLossPaths.lean), [ParityPairWeight.lean](ParityPairWeight.lean), and [SignedShuffles.lean](SignedShuffles.lean) check the degree certificate, connectivity and pin semantics, parity weights, and signed order identities.
 
+- [AvoidRepresentatives.lean](AvoidRepresentatives.lean) and [ParityRepresentativeReplacement.lean](ParityRepresentativeReplacement.lean) check the bounded options and consistent replacement in the pure paired-XOR compression.
+
 The text proves the size of the fixed-graph construction, the complexity classifications and the pyramid circuit bound. With the project's Lean toolchain and Mathlib cache, run the following from the repository root.
 
 ```sh
@@ -99,7 +103,8 @@ lake env bash -c '
       PhaseNormalization PyramidReferencePhase RetainedWidthDeletion HeightThreeClause IntervalPairSwitch IntervalCoverCounting \
       PairedImplicationPaths PyramidPacking ResolutionLiteralProjection \
       LocalParityProofIdentities ParityProofLiftingAudit CubicTseitinTable AffineRefutationPullback \
-      ParityLossPaths ParityPairWeight SignedShuffles MarginalCoverSign; do
+      ParityLossPaths ParityPairWeight SignedShuffles MarginalCoverSign \
+      AvoidRepresentatives ParityRepresentativeReplacement; do
     lean --root="$1" -o "$2/$module.olean" "$1/$module.lean"
   done
 ' check "$src" "$build"
