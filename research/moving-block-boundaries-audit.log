@@ -1,0 +1,20 @@
+'PEqualNP.Research.MovingBlockBoundaries.union_card_le_of_uniform_occurrence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.MovingBlockBoundaries.exists_clock_for_all_cuts_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.MovingBlockBoundaries.floor_band_prefix' depends on axioms: [propext]
+'PEqualNP.Research.MovingBlockBoundaries.capped_square_tangent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.MovingBlockBoundaries.capped_square_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.MovingBlockBoundaries.capped_fibre_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.MovingBlockBoundaries.capped_fibre_gap_strict' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.MovingBlockBoundaries.capped_fibre_gap_strict_inline' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

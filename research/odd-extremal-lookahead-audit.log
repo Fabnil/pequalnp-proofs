@@ -1,0 +1,6 @@
+'OddExtremalLookahead.omitted_pin_coefficient' depends on axioms: [propext]
+'OddExtremalLookahead.distinguished_fibre_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddExtremalLookahead.unit_distinguisher_excludes_other_weight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OddExtremalLookahead.no_constant_quarter_weights' depends on axioms: [propext, Quot.sound]

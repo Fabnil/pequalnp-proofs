@@ -1,0 +1,3 @@
+'WidePacketLookahead.packet_oneLookahead' depends on axioms: [propext, Quot.sound]
+'WidePacketLookahead.right_closed_below_head' depends on axioms: [propext, Quot.sound]
+'WidePacketLookahead.left_opens_each_internal_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
