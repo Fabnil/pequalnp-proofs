@@ -1,0 +1,10 @@
+'PEqualNP.Research.OrderedOddQuadratic.booleanAffinePair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.OrderedOddQuadratic.booleanAffineAtMostOne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.OrderedOddQuadratic.decreasingDifferenceTest' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.OrderedOddQuadratic.orderedBooleanTriple' depends on axioms: [propext]
+'PEqualNP.Research.OrderedOddQuadratic.fixedUpperForcesFeedback' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.OrderedOddQuadratic.fixedFeedbackKillsMixedClockTerm' depends on axioms: [propext]

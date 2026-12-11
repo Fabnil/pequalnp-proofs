@@ -712,3 +712,11 @@ rank and arbitrarily long aligned packets. [Lean](WidthThirtyTwoRankFour.lean)
 - [Affine addressed gates with a fixed tap](dense-cubic-seam-moves.md) use two short runs in a periodic work pattern. Falling edges implement both conjugating translations in dense cubic time. [Lean](CubicSeamMoves.lean)
 - [First selection on thirty-two states](cubic-first-selection.md) retains both committed labels while scanning universal predicates. The exact-rank-two endpoint problem in the explicit verifier family is complete for the third deterministic level of the polynomial hierarchy. [Lean](CubicFirstSelection.lean)
 
+## Full-chain cubic rank and odd-field evaluation
+
+- [Cubic full-rank threshold](cubic-rank-one-or-two.md) gives exact rank one or two on the entire polynomial-width physical chain, with every clock address ordered. It also gives full-rank-two safe forced probes and a rank-counting extension. [Lean arithmetic](CubicRawRankThreshold.lean) · [Replay](cubic-rank-one-or-two-replay.log)
+- [Live reset](cubic-live-reset.md) synchronizes all raw starts to a valid simulated trajectory and gives safe forced probes at exact rank one. [Lean](CubicLiveReset.lean) · [Replay](cubic-live-reset-replay.log)
+- [Finite-horizon terminal interpolation](cubic-terminal-rank.md) uses the absorbing negative underflow orbit to obtain a second rank reduction. The interpolation is ordered at legal addresses, and an explicit decreasing pair shows why it cannot simply replace the all-clock construction. [Lean](CubicTerminalRank.lean)
+- [Odd-characteristic quadratic trajectories](ordered-odd-field-quadratic.md) give a polynomial-time ordered endpoint and cut evaluator at arbitrary binary width. [Lean field and order lemmas](OrderedOddQuadratic.lean)
+- [Odd prime polynomial products](odd-prime-ordered-word-products.md) evaluate cubic products at polynomial physical width even without order, using bounded affine observations from the literature and a constructive clock compression. The [quadratic ternary specialization](order-free-ternary-quadratic-products.md) uses at most eight observations per output.
+
