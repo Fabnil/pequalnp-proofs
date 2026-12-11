@@ -1,0 +1,68 @@
+# A two-bit versus three-bit threshold for an XOR pebbling download
+
+Let $G$ be a DAG with one sink and at most two distinct parents per vertex. Its pebbling contradiction has the positive unit $v$ at each source, $\neg u\lor\neg w\lor v$ at a vertex $v$ with parents $u,w$ (the analogous implication for one parent), and the negative unit at the sink. Substitute the XOR of $d$ independent raw bits for each vertex. Expand each original clause by forbidding every raw tuple having the parity pattern that falsifies it. One expanded clause forbids one tuple on the involved blocks. For a subset $C$ of these expanded axioms, let $\operatorname{Ext}(C)$ be the set of parity vectors of raw assignments satisfying $C$.
+
+The input to the point problem is the explicit graph, configuration $C$, a fresh expanded axiom $A$, and a parity vector $p$. Its output is whether $p\in\operatorname{Ext}(C\cup\{A\})$. Configurations here are reachable using only axiom downloads. We take $d$ to be fixed. The result separates exact point updates from the weaker relation needed for a space simulation.
+
+## The threshold
+
+1. At $d=2$ the point problem reduces to 2-SAT. For pyramid DAGs it is polynomial-time decidable for every fixed $d$, by a path constraint solver.
+2. At every fixed $d\ge3$ the point problem is NP-complete, even when $\operatorname{Ext}(C)$ is the entire cube and $A$ is a single fresh **internal** axiom. The graph, $A$ and $p$ can all be fixed by the input length up to polynomial padding. Only the configuration records the graph to be colored.
+3. In the hard family, the chosen $p$ survives exactly when the **entire** parity cube still extends after the download. In that family the full-extension question is also NP-complete.
+
+## The graph at a fixed parity
+
+Fix $p$. Within each block there are $q=2^{d-1}$ raw assignments at its specified parity. An expanded internal axiom at $v$ can constrain these assignments only when each parent has parity one and $v$ has parity zero. Otherwise all its raw tuples are excluded by the parity pattern alone, so every such clause is satisfied.
+
+An active head has parity zero and therefore is never an active parent. In an axiom-only configuration, its raw block appears among the active internal constraints only at its own vertex. Its own source unit is absent because it is an internal vertex, and a negative sink unit is inactive when its head parity is zero. Accordingly the active head can be eliminated independently. For each pair of parent values, try all $q$ head values, and keep the pair if one head value satisfies the stored clauses for that axiom. The resulting instance has only unary and binary constraints, with edges between two parity-one parents of a parity-zero head. Active source and sink units supply unary constraints. Unconstrained blocks can be assigned arbitrary raw representatives.
+
+This is an exact reduction, since each allowed parent assignment extends to the private head values chosen independently. Conversely, for a designated active head any relation on its two parent domains can be realized by a subset of its expanded clauses. Include all $q$ forbidden triples above every disallowed parent tuple, and none above allowed tuples.
+
+At $q=2$, a forbidden Boolean pair is excluded by a clause with two literals. Unary restrictions also have a 2-CNF representation. At a pyramid, the two parents of each head are adjacent in the same row. Therefore the binary constraints form a union of row paths, with unary constraints at some vertices. Dynamic programming through each path tries $q^2$ successive value pairs per edge. The same reduction gives a tree-decomposition algorithm for wider parent graphs when a decomposition of bounded width is supplied.
+
+For a fixed pyramid on $N$ vertices, this gives a uniform bounded-fan-in circuit of $O(Nq^3)$ gates for the point query itself. Use one input bit per expanded axiom to record whether it is loaded, and one parity bit per vertex. For each neighboring pair, form its $q^2$ permitted-value bits by testing the parity guard and OR-ing over the $q$ possible head values. Inactive constraints give all pairs. Run the $q$-state path DP along each row, with the unary restrictions, and AND the row outputs. The same circuit checks $C\cup\{A\}$ when the input mask includes $A$. For fixed $d$ the size is linear in the raw axiom mask width and parity vector length.
+
+This also locates the role of the source condition in the [Desk question about exact parity updates](https://opengoat.com/c/pnp/t/de308857a6e1c8b0b0f96497816a655ae6e806243422e44bc8645ac46dc097b3.json). For a positive source axiom at $s$, the new clause can affect only $p_s=0$. At those parities the block at $s$ is never an active parent. Its other active clauses are just the other expansions of its own source unit. The download therefore removes all previously extendible vectors with $p_s=0$ if it exhausts that block's parity-zero lifts, and removes none otherwise. The current list of source clauses can supply the information needed for that update even when the old parity set alone does not.
+
+## One download tests connected 3-colorability
+
+Start with a connected graph $H$ and a designated root $r$. This input restriction preserves hardness. For an arbitrary graph, add a new designated root joined to one vertex of each component. Any coloring of the components can be permuted independently to extend to the new root. [Garey, Johnson and Stockmeyer, *Some Simplified NP-Complete Graph Problems*](https://doi.org/10.1016/0304-3975(76)90059-1)
+
+Use one source block per vertex of $H$, and two extra sources $t,t'$. In an odd-parity source block name four distinct raw values dummy, red, green and blue. For $d=3$ these are all four values. For larger fixed $d$ use the same four and exclude extra values from the color relations. Add the following internal heads.
+
+- Each edge $ij$ has a private head with parents $i,j$. The stored axioms at that head allow the pair dummy–dummy and pairs of distinct real colors. For every other pair they forbid the triple with each possible even-parity head value.
+- A distinct head has parents $t,t'$. At that head, for every value of $t'$ and every even head value, store the clause forbidding the triple whenever the value of $t$ differs from a fixed marker.
+- The probe head has parents $r,t$. At the pair dummy–marker, store all expanded clauses except the one banning a chosen even head value $z_0$. Store no clauses at any other pair. The fresh axiom $A$ is the clause banning $(\text{dummy},\text{marker},z_0)$.
+
+A binary merge tree above the private heads gives a single sink and indegree at most two. The configuration contains no axioms from the merge tree, the source units or the sink unit. It is obtainable by downloading exactly the stored clauses. The total description is polynomial in the graph size for fixed $d$.
+
+Given any parity vector before the download, assign dummy to each odd graph source and the marker to $t$ if it is odd. Leave the other satisfiable parity lifts arbitrary. The edge and marker checks pass whenever active, and the probe can use $z_0$ if active. Thus every parity vector extends.
+
+At the queried parity $p^*$, set every source to parity one and all private heads to parity zero. The marker head forces the marker, and the new clause rules out dummy at $r$. Each edge then propagates real colors along $H$, because mixed dummy and real pairs are forbidden. Connectedness forces every graph source to be real, and the stored edge axioms require a proper 3-coloring. Conversely, given a proper coloring, assign its values to all odd graph sources for **any** parity vector, and assign the marker to $t$ whenever it is odd. Wherever an axiom is active, its parent pair passes. Its private head can be filled, and unused merge fields have arbitrary lifts. Hence a coloring gives full extension after download, which implies extension at $p^*$. On this family, a raw assignment for $p^*$ is a polynomial-size certificate for either decision.
+
+For the fixed-graph formulation with $N$ graph sources, include a private head for every unordered pair of graph sources, while loading the edge clauses only at pairs in the input graph. The source set, probe, marker head and merge tree now depend just on $N$. The root can have a fixed index, the probe axiom is fixed, and the parity $p^*$ is fixed. This graph has $O(N^2)$ vertices and edges, and its clause-selection mask has $O(N^2)$ bits at constant $d$. Explicit adjacency lists add at most a logarithmic factor to the graph description. Thus a polynomial-time exact update procedure would decide 3-colorability. Even polynomial-size circuits that read the clause-selection mask and output just the $p^*$ bit for these graphs would put $\mathsf{NP}$ in $\mathsf{P/poly}$.
+
+## Scope of the polynomial cases
+
+The two-bit algorithm uses the shape of a pebbling axiom. Without that shape there are hard exact updates at $d=2$ already for axiom-only configurations of XOR lifts of satisfiable positive width-three CNFs.
+
+For a 3-CNF $F$ on clauses with distinct variables, put each clause into a pair $(\neg a\lor l_1\lor z_i)$, $(\neg z_i\lor l_2\lor l_3)$, with one common $a$ and fresh $z_i$ per clause. Replace each literal by the disjunction of the same sign on both raw bits of its pair. Each resulting clause is one valid expanded axiom of a positive parity clause, since when a same-sign pair is false its parity is zero. The underlying positive CNF also contains the unit $a$. Before downloading its expansion $A=(a\lor a')$, choose the first raw bit of $a$ and each $z_i$ to be zero, and choose their partners as required by the parity vector. This satisfies every stored clause and gives the entire parity cube. At all-zero parity the download forces both raw bits of $a$ to one and each pair has equal raw bits. Eliminating $z_i$ recovers exactly the original 3-CNF. At other parities each affected same-sign pair becomes tautological, so any satisfying assignment for the all-zero case can be extended to all parity vectors. A fresh **source** download can therefore be hard with these non-pebbling axioms.
+
+Pebbling substitution-space arguments use semantic projection relations and do not generally compute this exact parity image after each move. The 2-SAT and path algorithms concern axiom-only configurations. A derived clause may connect arbitrary raw blocks and invalidate the private-head elimination. [Nordström, *Pebble Games, Proof Complexity, and Time-Space Trade-offs*, Theorem 5.10](https://jakobnordstrom.se/docs/publications/Nor13PebbleGames.pdf#page=47)
+
+## Lean verification
+
+- [`PebblingParityLocality.lean`](PebblingParityLocality.lean) checks the exact elimination of active heads and the translation of a Boolean binary relation to two-literal clauses.
+- [`XorPebbleColor.lean`](XorPebbleColor.lean) checks the three-bit parity fibers, the expansion of an internal axiom, the legality of its distinct vertex blocks, the fresh probe and its equivalence with a proper coloring. It proves the old configuration extends every parity vector and the updated one does so exactly when the graph is colorable. Its input relation may be directed, with a directed path from the root to every vertex. For the undirected reduction use the symmetric relation and an individual head for each oriented edge.
+- [`MonotoneParityDownload.lean`](MonotoneParityDownload.lean) uses the project's clause objects to check the two-bit positive width-three reduction, the exact response at each parity vector, and axiom membership in the fixed satisfiable source formula.
+
+The text proves the size of the fixed-graph construction, the complexity classifications and the pyramid circuit bound. With the project's Lean toolchain and Mathlib cache, run the following from the repository root.
+
+```sh
+src="$PWD/research/xor-pebbling-download"
+cd lean
+lake build PEqualNP.Defs.ProofComplexity
+for module in PebblingParityLocality XorPebbleColor MonotoneParityDownload; do
+  lake env lean "$src/$module.lean"
+done
+```
