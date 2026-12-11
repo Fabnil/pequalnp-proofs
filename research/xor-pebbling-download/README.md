@@ -40,6 +40,8 @@ The input to the point problem is the explicit graph, configuration $C$, a fresh
 
 [ForcedFiberSelectors.md](ForcedFiberSelectors.md) proves the sharp degree bound of $r+1$ for every globally forced raw output on the full cube, with $r$ retained free trees. The other outputs may have multiple lifts. The proof rules out simultaneous quadratic factors from two free trees and gives a linear lower bound on the number of free trees needed to encode conjunction as a single forced bit. A six-variable example rules out making all lifts unique by extra 2-CNF constraints while preserving the full phase image.
 
+[AffineForcedQuartic.md](AffineForcedQuartic.md) shows where this bound fails. Two trees with one internal affine equation each and no cross-tree equations force a quartic output. With just one retained tree every forced output is still quadratic, including outputs at erased ports.
+
 [SplitSwitchCycles.md](SplitSwitchCycles.md) tests for a missing phase by branching on ambiguous switches inside self-mate components. A separate reduction shows NP-completeness of searching for a regular contradictory split cycle even with one active pair. [TwoSeedClosure.md](TwoSeedClosure.md) treats a different restricted network where two simultaneous failures can be searched in polynomial time on acyclic graphs or with few internal choices per component.
 
 [SplitSwitchTorso.md](SplitSwitchTorso.md) prunes phase conflicts with dominators and gives a single-exponential algorithm in the treewidth of the remaining phase interface. [TwoBasinCore.md](TwoBasinCore.md) gives a polynomial-time test for the planar reverse choice digraph of single-output two-seed networks and characterizes markers forced into a basin.
@@ -121,6 +123,8 @@ Pebbling substitution-space arguments use semantic projection relations and do n
 
 - [AntipodalClauses.lean](AntipodalClauses.lean), [MedianCopy.lean](MedianCopy.lean), and [ProductCubeDegree.lean](ProductCubeDegree.lean) check the signed-literal, functional-output, and fiber-degree ingredients. [NormalizedPhaseRows.lean](NormalizedPhaseRows.lean) checks the even parity of majority rows in the normalized two-tree case. [BijunctiveTransversalObstruction.lean](BijunctiveTransversalObstruction.lean) checks the counterexample to unique 2-CNF strengthening. [BasinAttractor.lean](BasinAttractor.lean) checks the universal reachability characterization.
 
+- [AffineForcedQuartic.lean](AffineForcedQuartic.lean) checks lift feasibility and the multilinear polynomial of the forced output under the two affine equations.
+
 The reduction to the two-tree case, the global forced-degree bound, and the algorithmic estimates have text proofs. With the project's Lean toolchain and Mathlib cache, run the following from the repository root.
 
 ```sh
@@ -145,7 +149,7 @@ lake env bash -c '
       WeightedClauseBalance BalanceExchange CoherentPhaseGates ParityRelayFixedPhase \
       OptionPackingRank LeafReachSelector SwitchMatchingConflict TwoSeedClosure \
       AntipodalClauses MedianCopy ProductCubeDegree NormalizedPhaseRows \
-      BijunctiveTransversalObstruction BasinAttractor; do
+      BijunctiveTransversalObstruction BasinAttractor AffineForcedQuartic; do
     lean --root="$1" -o "$2/$module.olean" "$1/$module.lean"
   done
 ' check "$src" "$build"
