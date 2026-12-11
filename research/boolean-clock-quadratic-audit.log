@@ -1,0 +1,5 @@
+'PEqualNP.Research.BooleanClockQuadratic.booleanQuadraticFourClockCoefficients' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.BooleanClockQuadratic.reachableSpanStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.BooleanClockQuadratic.reachableSpanAnnihilation' depends on axioms: [propext, Quot.sound]

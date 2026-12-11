@@ -1,0 +1,7 @@
+'PEqualNP.Research.ModularPhaseProbes.close_pairs_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.ModularPhaseProbes.mod_seven_unique_difference' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.ModularPhaseProbes.six_phase_squared_margin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

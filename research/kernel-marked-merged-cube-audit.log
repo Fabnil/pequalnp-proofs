@@ -1,0 +1,11 @@
+Lean 4.36.0 via pequalnp-proofs/lean
+lake env lean <path-to-KernelMarkedMergedCube.lean>
+exit code: 0
+
+'PEqualNP.Research.KernelMarkedMergedCube.markedTranslationProduct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.KernelMarkedMergedCube.mergedZero_translationProduct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
