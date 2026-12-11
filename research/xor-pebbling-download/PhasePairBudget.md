@@ -1,0 +1,33 @@
+# How many paired phases can select distinct data bits?
+
+Take a finite raw 2-CNF with disjoint XOR pairs and one designated output. At every allowed phase and every state in a majority-closed Boolean domain, a lift exists and the output is unique. A nonconstant phase branch is a signed copy of a state coordinate by the [majority-copy lemma](MedianCopy.lean). Count copies that agree up to sign on the state domain as one predecessor class. Call a branch active when its output is nonconstant on the state domain.
+
+Choose one realizing phase for each of \(K\) distinct predecessor classes, and write \(u_i\) for the selected signed predicate at that phase. Suppose any two chosen \(u_i,u_j\) can both be true on the state domain. This holds on a full Boolean state cube with distinct coordinate indices. It also holds for positive threshold coordinates of a chain, since all of them are true at the top state. If all phase coordinates vary over the allowed domain and there are \(b\) pairs, then
+\[
+K\le b+1.
+\]
+For independent state coordinates the bound improves to \(K\le\max(1,b)\). Both bounds allow constant branches elsewhere and arbitrary auxiliary variables.
+
+## Paths identify pairs
+
+Eliminate auxiliary variables by projection. Projections of finite 2-CNFs retain 2-CNF descriptions, since elimination resolves the two opposite occurrences of a variable and each resolvent has width at most two. A finite majority-closed state domain also has a 2-CNF description. One can see this by forbidding every unrealizable assignment on at most two coordinates. Any word passing these tests can be realized on larger coordinate subsets by induction: for a set of at least three coordinates, take realizations omitting three different single coordinates and use their majority. [Bijunctive relations](https://arxiv.org/pdf/cs/0609072#page=3)
+
+At the phase chosen for \(i\), the resulting 2-CNF forces \(t=u_i\), where \(t\) is the output literal. Hence its implication graph has a path \(u_i\leadsto t\). To see why, both unit extensions by \(u_i\) and by \(\neg t\) are individually satisfiable. If the union of their two reachability closures were consistent, setting those literals true would leave only clauses on unassigned variables, a satisfiable subset of the original formula. The two units together are inconsistent, so some literal is reachable from \(u_i\) and its complement from \(\neg t\). Reversing and complementing the latter path gives \(u_i\leadsto t\).
+
+Any state literal on the path has the same truth signature as \(u_i\), because it lies between \(u_i\) and \(t=u_i\) at the selected phase. The literal \(\neg t\) cannot occur on the path since a model with \(u_i\) true exists. If a state literal goes directly to \(t\), that base clause forces \(t\) under its condition at every phase. A different active branch would then have a state making the source predicate true and its output false, unless the support of the source is included in the support of the other chosen predicate. For the promised pairwise-compatible case, a direct edge can be handled as an extra constraint on which branches are allowed. The count below uses either a successor rail or a direct edge as specified.
+
+Consider the first step out of the state predicates. If it enters a rail, it is a base implication, since phase constraints only join the two rails of a pair. Assign the corresponding pair to \(i\). If two distinct classes attach to the same rail in the same polarity, set the source condition of one true and the other's false, in whichever direction is possible, and use the phase of the false predecessor. The attached rail forces its output true along the path, a contradiction. Opposite signs on one rail contradict a state satisfying both source conditions. Attachments to opposite rails of the same pair pin its XOR when both source conditions hold, also impossible as that phase bit varies. Thus the rail pairs assigned by this argument are distinct. [Lean attachment lemma](PhasePairBudget.lean)
+
+When state coordinates are independent, a direct edge excludes every other predecessor, giving the displayed bound. For general pairwise-compatible predicates a direct edge may coexist with larger supports, giving the safe bound \(K\le b+1\). Indeed, two different classes with direct edges would require both support inclusions, forcing the same class. The extra one is immaterial for the growth rates below.
+
+## Sparse equations on the phases
+
+Suppose the allowed phases are described by consistent binary affine equations of rank \(r\) with at most \(w\) variables in each equation. Take a basis from those equations. At most \(wr\) phase coordinates occur in it, and the other phase coordinates are independent of that constrained part. Fix a common setting of the independent coordinates. Substitute every phase fixed after this restriction and project out its rails. The remaining pairs vary and number at most \(wr\).
+
+If the output is active at every allowed phase, this fixing preserves all predecessor classes. For each setting of the constrained coordinates, the remaining phases before the fixing form a full cube, and the [fixed-predecessor theorem](PhasePredecessor.md) gives the same class on all of it. Thus \(K\le wr+1\) under pairwise compatibility, and \(K\le\max(1,wr)\) for independent state coordinates. Two-variable equality and disequality promises give a bound linear in their rank.
+
+With constant branches, write \(D_i\) for the probability, over a uniform common fixing of the independent phases, that some constrained assignment still realizes class \(i\). The expected number of surviving classes is \(\sum_i D_i\), so the same argument gives \(\sum_i D_i\le wr+1\) for pairwise-compatible chosen predecessors, or \(\sum_i D_i\le\max(1,wr)\) on a full state cube. An arbitrarily rare class may disappear on most fixings. [General affine bounds without a fixing](AffineCodim.md)
+
+As an application, in the unary code of an \(M\)-state chain consider ordered maps whose first output threshold selects each of the \(M-1\) input thresholds somewhere and remains active throughout. Two-variable phase equations need rank at least \((M-2)/2\). The order of growth is attained by a binary tree of the [two-phase multiplexers](PhasePromise.lean), one independent affine equation per internal mux. It uses \(M-2\) equations and can select any leaf under suitable phase values.
+
+Lean verifies distinctness of the attached pairs under the local semantic conditions. The passage from 2-CNF paths to those conditions and the restriction to sparse equations are given above.
