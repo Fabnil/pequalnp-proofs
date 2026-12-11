@@ -93,4 +93,8 @@ finite-prefix diagonalization to the budget condition, use as the
 machine output the Boolean test for the conjunction of correctness and
 the budget on the selected run. This Boolean function still has finite
 oracle dependence, and the true reference output is the constant \(1\).
-The polynomial certificate-size accounting above is a text proof.
+The [query-tree proof](PrunedSeparatorTree.lean) verifies that the
+pruned leaf outputs are exactly the feasible outcomes and that a tree
+of height \(d\) with per-path budget \(k\) has at most \(d\,2^k\)
+pruned nodes. The polynomial encoding and runtime bounds for machines
+and NP witnesses are proved in the text.
