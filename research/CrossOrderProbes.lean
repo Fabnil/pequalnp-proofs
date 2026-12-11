@@ -149,9 +149,45 @@ theorem atom_cover_bound [DecidableEq α] {D σ : Type*} [Fintype D] [DecidableE
     simp
   simpa [Fintype.card_pi, count] using Fintype.card_le_of_injective e he
 
+/-- The Boolean restrictions of two distinct one-coordinate characters detect every
+    nonzero combination of their distinct tensor products. -/
+theorem separate_boolean_frequencies (rootValue : K) (hRoot : rootValue ≠ 1)
+    (coefficient : (ι → Bool) → K) (witness : ι → Bool) (hc : coefficient witness ≠ 0) :
+    ∃ y : ι → Bool,
+      (∑ u : ι → Bool, coefficient u * ∏ i, if y i && u i then rootValue else 1) ≠ 0 := by
+  classical
+  let a (u : ι → Bool) (i : ι) : K := if u i then rootValue else 1
+  let r (i : ι) : K := if witness i then 1 else rootValue
+  have hFrequency (u : ι → Bool) (hu : u ≠ witness) :
+      (∏ i, (a u i - r i)) = 0 := by
+    obtain ⟨i, hi⟩ : ∃ i, u i ≠ witness i := by
+      by_contra! h
+      exact hu (funext h)
+    apply Finset.prod_eq_zero (Finset.mem_univ i)
+    cases hw : witness i <;> cases ht : u i <;> simp_all [a, r]
+  have hWitness : (∏ i, (a witness i - r i)) ≠ 0 := by
+    apply Finset.prod_ne_zero_iff.mpr
+    intro i _
+    apply sub_ne_zero.mpr
+    cases hw : witness i
+    · simpa [a, r, hw] using Ne.symm hRoot
+    · simpa [a, r, hw] using hRoot
+  have hn :
+      probe r (fun y ↦ ∑ u, coefficient u * atom (a u) y) ≠ 0 := by
+    rw [probe_sum, Finset.sum_eq_single witness]
+    · exact mul_ne_zero hc hWitness
+    · intro u _ hu
+      rw [hFrequency u hu, mul_zero]
+    · simp
+  by_contra! hz
+  have hzero (y : ι → Bool) : (∑ u, coefficient u * atom (a u) y) = 0 := by
+    simpa only [atom, a, Bool.and_eq_true, ite_and] using hz y
+  exact hn (by simp [probe, hzero])
+
 end PEqualNP.Research.CrossOrderProbes
 
 #print axioms PEqualNP.Research.CrossOrderProbes.probe_atom
 #print axioms PEqualNP.Research.CrossOrderProbes.probe_sum
 #print axioms PEqualNP.Research.CrossOrderProbes.two_point_grid_detects
 #print axioms PEqualNP.Research.CrossOrderProbes.atom_cover_bound
+#print axioms PEqualNP.Research.CrossOrderProbes.separate_boolean_frequencies
