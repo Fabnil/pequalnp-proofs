@@ -38,7 +38,11 @@ The input to the point problem is the explicit graph, configuration $C$, a fresh
 
 [QuadraticOrientationSelector.md](QuadraticOrientationSelector.md) replaces sequential orientation choices by a single reference-query tree of quadratic depth on the full cube. The bound on affine promises depends on the rank of coupling between trees. Two shared reachability passes recover the erased ports with linear overhead on the full cube and preserve the degree bound.
 
+[ForcedFiberSelectors.md](ForcedFiberSelectors.md) proves the sharp degree bound of $r+1$ for every globally forced raw output on the full cube, with $r$ retained free trees. The other outputs may have multiple lifts. The proof rules out simultaneous quadratic factors from two free trees and gives a linear lower bound on the number of free trees needed to encode conjunction as a single forced bit. A six-variable example rules out making all lifts unique by extra 2-CNF constraints while preserving the full phase image.
+
 [SplitSwitchCycles.md](SplitSwitchCycles.md) tests for a missing phase by branching on ambiguous switches inside self-mate components. A separate reduction shows NP-completeness of searching for a regular contradictory split cycle even with one active pair. [TwoSeedClosure.md](TwoSeedClosure.md) treats a different restricted network where two simultaneous failures can be searched in polynomial time on acyclic graphs or with few internal choices per component.
+
+[SplitSwitchTorso.md](SplitSwitchTorso.md) prunes phase conflicts with dominators and gives a single-exponential algorithm in the treewidth of the remaining phase interface. [TwoBasinCore.md](TwoBasinCore.md) gives a polynomial-time test for the planar reverse choice digraph of single-output two-seed networks and characterizes markers forced into a basin.
 
 [PreservationResolution.md](PreservationResolution.md) constructs safe width-three instances on N vertices whose direct loss CNF needs linear resolution width and clause space, and exponentially many resolution lines.
 
@@ -115,7 +119,9 @@ Pebbling substitution-space arguments use semantic projection relations and do n
 
 - [OptionPackingRank.lean](OptionPackingRank.lean) checks the rank steps of simultaneous orientation selection. [LeafReachSelector.lean](LeafReachSelector.lean) checks recovery of a satisfying implication assignment. [SwitchMatchingConflict.lean](SwitchMatchingConflict.lean) and [TwoSeedClosure.lean](TwoSeedClosure.lean) check the local switch compatibility and closure arguments.
 
-The text proves the size of the fixed-graph construction, the complexity classifications and the pyramid circuit bound. With the project's Lean toolchain and Mathlib cache, run the following from the repository root.
+- [AntipodalClauses.lean](AntipodalClauses.lean), [MedianCopy.lean](MedianCopy.lean), and [ProductCubeDegree.lean](ProductCubeDegree.lean) check the signed-literal, functional-output, and fiber-degree ingredients. [NormalizedPhaseRows.lean](NormalizedPhaseRows.lean) checks the even parity of majority rows in the normalized two-tree case. [BijunctiveTransversalObstruction.lean](BijunctiveTransversalObstruction.lean) checks the counterexample to unique 2-CNF strengthening. [BasinAttractor.lean](BasinAttractor.lean) checks the universal reachability characterization.
+
+The reduction to the two-tree case, the global forced-degree bound, and the algorithmic estimates have text proofs. With the project's Lean toolchain and Mathlib cache, run the following from the repository root.
 
 ```sh
 src="$PWD/research/xor-pebbling-download"
@@ -137,7 +143,9 @@ lake env bash -c '
       ForklessImmersion LeafPortSubstitution \
       BinaryProjectionSelector AffineClauseShape AndChainDegree AdaptiveParityBalance \
       WeightedClauseBalance BalanceExchange CoherentPhaseGates ParityRelayFixedPhase \
-      OptionPackingRank LeafReachSelector SwitchMatchingConflict TwoSeedClosure; do
+      OptionPackingRank LeafReachSelector SwitchMatchingConflict TwoSeedClosure \
+      AntipodalClauses MedianCopy ProductCubeDegree NormalizedPhaseRows \
+      BijunctiveTransversalObstruction BasinAttractor; do
     lean --root="$1" -o "$2/$module.olean" "$1/$module.lean"
   done
 ' check "$src" "$build"
