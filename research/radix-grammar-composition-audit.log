@@ -1,0 +1,3 @@
+'PEqualNP.Research.RadixGrammarComposition.composeFloors' depends on axioms: [propext]
+'PEqualNP.Research.RadixGrammarComposition.twoFloorValues' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.RadixGrammarComposition.floorSwitch' depends on axioms: [propext, Classical.choice, Quot.sound]
