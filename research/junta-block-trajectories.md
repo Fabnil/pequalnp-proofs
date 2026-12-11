@@ -66,4 +66,4 @@ At degree \(P\), a dyadic divisor conclusion and a bound on activity support wou
 \]
 Each residue indicator has degree at most \(P-1\) over the field. The own-bit activity \([r=(P-1)/2]\) can depend on arbitrarily many higher raw bits. Once sufficiently many other bit weights coincide modulo \(P\), their binary subset sums realize each residue, so toggling any specified bit can change the activity. This letter still has fibres of size at most \(P\).
 
-The common-prefix convergence step is checked in [Lean](BlockSuffixForgetting.lean). The pinned-domain potential, support induction and endpoint algorithm are text proofs. Karam's results give the low-degree coordinate bound and the affine observations for the selected original rows.
+Lean checks [common-prefix convergence](BlockSuffixForgetting.lean) and the [support reduction on each restricted child](ActivitySupportRestriction.lean). The pinned-domain potential, support induction and endpoint algorithm are text proofs. [Support axiom audit](activity-support-restriction-audit.log) Karam's results give the low-degree coordinate bound and the affine observations for the selected original rows.
