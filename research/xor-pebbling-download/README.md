@@ -99,7 +99,7 @@ lake env bash -c '
       PhaseNormalization PyramidReferencePhase RetainedWidthDeletion HeightThreeClause IntervalPairSwitch IntervalCoverCounting \
       PairedImplicationPaths PyramidPacking ResolutionLiteralProjection \
       LocalParityProofIdentities ParityProofLiftingAudit CubicTseitinTable AffineRefutationPullback \
-      ParityLossPaths ParityPairWeight SignedShuffles; do
+      ParityLossPaths ParityPairWeight SignedShuffles MarginalCoverSign; do
     lean --root="$1" -o "$2/$module.olean" "$1/$module.lean"
   done
 ' check "$src" "$build"
