@@ -36,6 +36,10 @@ The input to the point problem is the explicit graph, configuration $C$, a fresh
 
 [ParityRelayFixedPhase.md](ParityRelayFixedPhase.md) gives both allowable root values at a fixed phase and checks the interface to the clause copies. It distinguishes the all-even recovery condition from extension at every phase. [Lean source](ParityRelayFixedPhase.lean)
 
+[QuadraticOrientationSelector.md](QuadraticOrientationSelector.md) replaces sequential orientation choices by a single reference-query tree of quadratic depth on the full cube. The bound on affine promises depends on the rank of coupling between trees. Two shared reachability passes recover the erased ports with linear overhead on the full cube and preserve the degree bound.
+
+[SplitSwitchCycles.md](SplitSwitchCycles.md) tests for a missing phase by branching on ambiguous switches inside self-mate components. A separate reduction shows NP-completeness of searching for a regular contradictory split cycle even with one active pair. [TwoSeedClosure.md](TwoSeedClosure.md) treats a different restricted network where two simultaneous failures can be searched in polynomial time on acyclic graphs or with few internal choices per component.
+
 [PreservationResolution.md](PreservationResolution.md) constructs safe width-three instances on N vertices whose direct loss CNF needs linear resolution width and clause space, and exponentially many resolution lines.
 
 [AlgebraicPreservation.md](AlgebraicPreservation.md) gives characteristic-dependent PC and SOS bounds on the cubic family and a different width-three loss CNF hard in PC over all fields. [LinearProofPreservation.md](LinearProofPreservation.md) transfers unrestricted binary-pigeonhole and bounded-depth parity lower bounds by affine projection.
@@ -109,6 +113,8 @@ Pebbling substitution-space arguments use semantic projection relations and do n
 - [BinaryProjectionSelector.lean](BinaryProjectionSelector.lean) checks the ordinary full-projection step used to recover inactive trees. [AffineClauseShape.lean](AffineClauseShape.lean) checks the restriction on binary clauses satisfied by affine images. [AndChainDegree.lean](AndChainDegree.lean) checks the unique conjunction lift and the agreement-set dimension bound. [AdaptiveParityBalance.lean](AdaptiveParityBalance.lean) checks adaptive character cancellation and the uniform error count.
 - [WeightedClauseBalance.lean](WeightedClauseBalance.lean) checks weighted tightness. [BalanceExchange.lean](BalanceExchange.lean) and [CoherentPhaseGates.lean](CoherentPhaseGates.lean) check the relevant cut, exchange, projection and wire identities.
 
+- [OptionPackingRank.lean](OptionPackingRank.lean) checks the rank steps of simultaneous orientation selection. [LeafReachSelector.lean](LeafReachSelector.lean) checks recovery of a satisfying implication assignment. [SwitchMatchingConflict.lean](SwitchMatchingConflict.lean) and [TwoSeedClosure.lean](TwoSeedClosure.lean) check the local switch compatibility and closure arguments.
+
 The text proves the size of the fixed-graph construction, the complexity classifications and the pyramid circuit bound. With the project's Lean toolchain and Mathlib cache, run the following from the repository root.
 
 ```sh
@@ -130,7 +136,8 @@ lake env bash -c '
       ParityRelay LocalPhaseTurns NoncrossingChordOrbit ProtectedHandleMinimality \
       ForklessImmersion LeafPortSubstitution \
       BinaryProjectionSelector AffineClauseShape AndChainDegree AdaptiveParityBalance \
-      WeightedClauseBalance BalanceExchange CoherentPhaseGates ParityRelayFixedPhase; do
+      WeightedClauseBalance BalanceExchange CoherentPhaseGates ParityRelayFixedPhase \
+      OptionPackingRank LeafReachSelector SwitchMatchingConflict TwoSeedClosure; do
     lean --root="$1" -o "$2/$module.olean" "$1/$module.lean"
   done
 ' check "$src" "$build"
