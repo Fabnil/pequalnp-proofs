@@ -40,7 +40,7 @@ The input to the point problem is the explicit graph, configuration $C$, a fresh
 
 [ForcedFiberSelectors.md](ForcedFiberSelectors.md) proves the sharp degree bound of $r+1$ for every globally forced raw output on the full cube, with $r$ retained free trees. The other outputs may have multiple lifts. The proof rules out simultaneous quadratic factors from two free trees and gives a linear lower bound on the number of free trees needed to encode conjunction as a single forced bit. A six-variable example rules out making all lifts unique by extra 2-CNF constraints while preserving the full phase image.
 
-[AffineForcedQuartic.md](AffineForcedQuartic.md) shows where this bound fails. Two trees with one internal affine equation each and no cross-tree equations force a quartic output. With just one retained tree every forced output is still quadratic, including outputs at erased ports.
+[AffineForcedQuartic.md](AffineForcedQuartic.md) shows where this bound fails. Two trees with one internal affine equation each and no cross-tree equations force a quartic output. Every forced bit is still quadratic with one retained tree, and the general affine bound is $r+e+1+\delta$, with $e$ restricted free trees and $\delta$ dimensions coupling the trees.
 
 [SplitSwitchCycles.md](SplitSwitchCycles.md) tests for a missing phase by branching on ambiguous switches inside self-mate components. A separate reduction shows NP-completeness of searching for a regular contradictory split cycle even with one active pair. [TwoSeedClosure.md](TwoSeedClosure.md) treats a different restricted network where two simultaneous failures can be searched in polynomial time on acyclic graphs or with few internal choices per component.
 
