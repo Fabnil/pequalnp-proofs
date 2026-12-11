@@ -705,3 +705,10 @@ rank and arbitrarily long aligned packets. [Lean](WidthThirtyTwoRankFour.lean)
 - [Signed arithmetic at joint degree three](dense-cubic-bidirectional-arithmetic.md) implements alternating additions and subtractions on a common logical work range using padded compact codes. Its delayed cubic guard can include a fixed linear work tap. The [signed evaluator](signed-cubic-clock-evaluation.md) is polynomial for clock-only guards and uses NP queries for a single fixed threshold. [Lean](CubicBandBridge.lean) · [Audit](cubic-band-bridge-audit.log)
 - [Pending-band alias obstruction](cubic-pending-alias-stack.md) excludes a three-high-status single-square flush even with only one retained scratch bit. The high outputs alone admit an explicit four-letter countermodel. [Lean kernel certificate](AliasStackKernelCertificate.lean) · [Audit](alias-stack-kernel-audit.log)
 
+## Joint cubic compilation at polynomial physical width
+
+- [Polynomial-width cubic compiler](cubic-polynomial-width-compiler.md) compiles arbitrary succinct ordered words with fixed checkpoint encodings. It gives PSPACE-complete forced labels on safe words with a polynomial number of physical states. [Lean trace invariant](CubicGuardedTrace.lean) · [Audit](cubic-guarded-trace-audit.log) · [Raw flag schedule replay](cubic-flag-schedule-replay.log)
+- [Signed test pads](cubic-target-signed.md) implement full address equality or multiple quadratic guard tests without increasing the joint degree. A failed pad test clears the carry before the work digits. [Lean](CubicTargetSigned.lean) · [Replay](cubic-target-signed-replay.log)
+- [Affine addressed gates with a fixed tap](dense-cubic-seam-moves.md) use two short runs in a periodic work pattern. Falling edges implement both conjugating translations in dense cubic time. [Lean](CubicSeamMoves.lean)
+- [First selection on thirty-two states](cubic-first-selection.md) retains both committed labels while scanning universal predicates. The exact-rank-two endpoint problem in the explicit verifier family is complete for the third deterministic level of the polynomial hierarchy. [Lean](CubicFirstSelection.lean)
+

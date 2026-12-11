@@ -1,0 +1,7 @@
+'PEqualNP.Research.CubicSeamMoves.run_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.CubicSeamMoves.rep_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.CubicSeamMoves.move_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.CubicSeamMoves.move_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.CubicSeamMoves.seam_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.CubicSeamMoves.pad_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.CubicSeamMoves.static_schedule_cubic' depends on axioms: [propext]
