@@ -165,4 +165,47 @@ theorem finite_range_of_low_weight_tests {I : Type*} [DecidableEq I]
   obtain ⟨a, member, diff⟩ := Finset.prod_eq_zero_iff.mp h
   rwa [sub_eq_zero.mp diff]
 
+/-- Large overlap of translated windows follows from low-weight tests of the
+same overlap and the individual window widths. -/
+theorem window_tests_on_low_weight (n T d H : ℕ) (N : ℤ)
+    (lo hi : Fin (T + 1) → MvPolynomial (Fin n) ℤ)
+    (degree : ∀ i, (lo i).totalDegree ≤ d ∧ (hi i).totalDegree ≤ d)
+    (anchor : lo 0 = 0 ∧ hi 0 = C N) :
+    let ev (A : Finset (Fin n)) (p : MvPolynomial (Fin n) ℤ) : ℤ :=
+      eval (fun i => if i ∈ A then 1 else 0) p
+    (∀ A, A.card ≤ d * (3 * H + 1) →
+      (∀ i, ev A (hi i) - ev A (lo i) ≤ N) ∧
+      (∀ i j, ev A (lo i) + (N - (H : ℤ)) ≤ ev A (hi j))) →
+    ∀ A i j, ev A (lo i) + (N - (H : ℤ)) ≤ ev A (hi j) := by
+  intro ev tests
+  let values : Finset ℤ := Finset.Icc (-2 * (H : ℤ)) (H : ℤ)
+  have count : values.card = 3 * H + 1 := by
+    change (Finset.Icc (-2 * (H : ℤ)) (H : ℤ)).card = _
+    rw [Int.card_Icc]
+    omega
+  intro A i j
+  let score := C N + lo i - hi j
+  have degreeScore : score.totalDegree ≤ d := by
+    apply (totalDegree_sub _ _).trans
+    refine max_le ?_ (degree j).2
+    apply (totalDegree_add _ _).trans
+    exact max_le (by rw [totalDegree_C]; exact Nat.zero_le d) (degree i).1
+  have mem (A' : Finset (Fin n)) : ev A' score = N + ev A' (lo i) - ev A' (hi j) := by
+    simp [ev, score]
+  have tested (A' : Finset (Fin n)) (small : A'.card ≤ score.totalDegree * values.card) :
+      ev A' score ∈ values := by
+    have bound : A'.card ≤ d * (3 * H + 1) := by
+      rw [← count]
+      exact small.trans (Nat.mul_le_mul_right _ degreeScore)
+    have loZero : ev A' (lo 0) = 0 := by simp [ev, anchor.1]
+    have hiZero : ev A' (hi 0) = N := by simp [ev, anchor.2]
+    rw [mem, Finset.mem_Icc]
+    exact (window_scores_iff 0 (fun k => ev A' (lo k)) (fun k => ev A' (hi k))
+      N H loZero hiZero (tests A' bound).1).mp (tests A' bound).2 i j
+  have final := finite_range_of_low_weight_tests score values tested A
+  change ev A score ∈ values at final
+  rw [mem, Finset.mem_Icc] at final
+  have upper := final.2
+  omega
+
 end RankSampleCore
