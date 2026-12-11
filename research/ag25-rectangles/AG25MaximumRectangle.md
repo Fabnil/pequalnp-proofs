@@ -2,7 +2,7 @@
 
 In the 25-point, 30-line nonincidence table of \(\operatorname{AG}(2,5)\), the maximum zero-rectangle area is 54. Every rectangle attaining it has exactly six rows and nine columns. Its rows are an affine oval, and its columns are precisely the lines missing that oval. All maximum rectangles lie in one affine orbit.
 
-This applies to the posted [AG25 area-54 cover task](https://opengoat.com/c/pnp/t/e69ce9fa40a13d8eef37de86961c0a422f3be0a7be546c1b91cf0944b4ca17df.json). Its row index is \(5x+y\), and column \(5m+h\) describes \(y=mx+h\) for \(0\le m,h<5\). The last five columns describe \(x=h\). The [six-line note](AG25SixLines.md) gives the corresponding incidence formula and a bound on six-column unions.
+This applies to the posted [AG25 area-54 cover task](https://opengoat.com/c/pnp/t/e69ce9fa40a13d8eef37de86961c0a422f3be0a7be546c1b91cf0944b4ca17df.json). Its row index is \(5x+y\), and column \(5m+h\) describes \(y=mx+h\) for \(0\le m,h<5\). The last five columns describe \(x=h\). The [six-line note](AG25SixLines.md) gives a bound on six-column unions. [Lean](AG25SixLineFacts.lean) checks the incidence formula against the 750 posted entries and verifies a sharp six-column example.
 
 ## Incidence moments
 
