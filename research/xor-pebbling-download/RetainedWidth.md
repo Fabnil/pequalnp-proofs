@@ -2,7 +2,7 @@
 
 Let $G$ be a finite acyclic directed graph with at most two parents per vertex, a unique sink, and a source $a$ reaching the sink. Each vertex $v$ has raw bits $v_0,v_1$. Expand the pebbling contradiction after substituting $v=v_0\oplus v_1$. Let $A=a_0\lor a_1$ be one of its expanded source clauses at $a$. A configuration $C$ contains the retained clauses of an ordinary resolution and erasure history that has not loaded $A$. Write $\operatorname{Ext}_C(p)$ for the existence of a raw satisfying assignment of parity $p$. Retained width is the maximum clause width in $C$ before the download.
 
-At retained width three each point query reduces to at most two 2-SAT instances. Deciding whether **any** parity is lost is nevertheless $\mathsf{NP}$-complete at that width. Both lower bounds hold on pyramids with width-six preparations. The point upper bound permits arbitrary preparation width.
+At retained width three each point query reduces to at most two 2-SAT instances. Deciding whether **any** parity is lost is nevertheless $\mathsf{NP}$-complete at that width. Both lower bounds hold on pyramids with width-six preparations. Deletion is NP-complete even with a full old image and a fixed first-bit selector before the download. The point upper bound permits arbitrary preparation width. [Full-old-image theorem](FullOldImage.md)
 
 | Retained width | One parity query | Is any parity lost? | Number of lost parities |
 | --- | --- | --- | --- |
@@ -70,7 +70,7 @@ Guard the first graph's edges by $\neg a_0$, its endpoint units by $\neg a_0\lor
 
 Use exterior sources for stage bits and occurrences, and the single-literal guard compiler for the edge clauses. Swapping the raw coordinates of $a$ supplies guard $\neg a_1$. To derive a mixed-guard unit with guard $\Gamma$, start at the first boundary child with the internal axioms whose negative parent pair at $a$ is exactly $\Gamma$. Cancel the exterior parent to get the two signed parity premises carrying $\Gamma$. Later on the boundary, strip the exterior parent before resolving against the guarded parent. The width drops to four and the guarded partner resolution raises it to at most five. At the sink eliminate both head bits, then strip the exterior parent with the unit's raw payload literal, and finally strip the boundary parent with the mixed guard. This gives $\Gamma\lor\ell$ by width-six preparation without $A$. The retained width is at most three.
 
-Fullness promised a full old image remains separate. The two hardness constructions use general old images or preexisting holes.
+The two hardness constructions above allow general old images or preexisting holes. For the full-old-image promise use the separate [interval-pair reduction](FullOldImage.md).
 
 ## Fixed-configuration reachability
 

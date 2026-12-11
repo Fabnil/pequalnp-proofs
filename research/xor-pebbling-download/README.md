@@ -16,6 +16,8 @@ The input to the point problem is the explicit graph, configuration $C$, a fresh
 
 [RetainedWidth.md](RetainedWidth.md) gives the sharp retained-width thresholds. At width three one exact parity query is NL-complete, while detecting any lost parity is NP-complete and counting the losses is #P-complete. Width two gives product boxes, and width four allows the next quantifier level.
 
+[FullOldImage.md](FullOldImage.md) shows that the width-three deletion test stays NP-complete even with a full old image, a fixed first-bit selector and polynomial-time raw counts at each queried parity. The same switch construction transfers the relative approximation complexity of counting independent sets.
+
 ## The graph at a fixed parity
 
 Fix $p$. Within each block there are $q=2^{d-1}$ raw assignments at its specified parity. An expanded internal axiom at $v$ can constrain these assignments only when each parent has parity one and $v$ has parity zero. Otherwise all its raw tuples are excluded by the parity pattern alone, so every such clause is satisfied.
@@ -67,6 +69,7 @@ Pebbling substitution-space arguments use semantic projection relations and do n
 
 - [HeightThreeClause.lean](HeightThreeClause.lean) checks a full width-six history from the height-three axioms to a guard with three distinct payload literals.
 - [PhaseNormalization.lean](PhaseNormalization.lean), [PyramidReferencePhase.lean](PyramidReferencePhase.lean), and [RetainedWidthDeletion.lean](RetainedWidthDeletion.lean) check the width drop, its pyramid hypothesis, and the loss criterion.
+- [IntervalPairSwitch.lean](IntervalPairSwitch.lean) checks the seven-clause switch, the explicit old lift and the equivalence with covering every gap. [IntervalCoverCounting.lean](IntervalCoverCounting.lean) checks that the clause cover and the vertex-cover assignments are in bijection.
 
 The text proves the size of the fixed-graph construction, the complexity classifications and the pyramid circuit bound. With the project's Lean toolchain and Mathlib cache, run the following from the repository root.
 
@@ -80,7 +83,7 @@ lake env bash -c '
   export LEAN_PATH="$2${LEAN_PATH:+:$LEAN_PATH}"
   for module in PebblingParityLocality XorPebbleColor MonotoneParityDownload \
       XorPebbleResolution PyramidRouting PyramidTransport SharedTail HeightOnePin \
-      PhaseNormalization PyramidReferencePhase RetainedWidthDeletion HeightThreeClause; do
+      PhaseNormalization PyramidReferencePhase RetainedWidthDeletion HeightThreeClause IntervalPairSwitch IntervalCoverCounting; do
     lean --root="$1" -o "$2/$module.olean" "$1/$module.lean"
   done
 ' check "$src" "$build"
