@@ -28,6 +28,12 @@ The input to the point problem is the explicit graph, configuration $C$, a fresh
 
 [RepeatedSignsFPT.md](RepeatedSignsFPT.md) gives a singly exponential search in the minimum number of pairs whose deletion prevents a signed literal from reaching two different surviving neighbors. This includes linear-time decision on directed raw paths with arbitrary pairing. [SubcubicSigning.md](SubcubicSigning.md) gives exact admissible ladders in the full raw path normal form and constant immersed witnesses in the directed-path case. [LeafPortSubstitution.md](LeafPortSubstitution.md) shows where a local replacement with one-occurrence ports fails.
 
+[FewOrientationSelector.md](FewOrientationSelector.md) compiles a shared witness selector, an ordered cut and sparse covering flags for full paired-XOR instances with few unanchored parity trees that have two or more used vertices. It includes a linear-size example with an exponential ordered clause frontier. [AffineSelectors.md](AffineSelectors.md) characterizes affine selectors by a forest and bounds the number of shared bits for local computation.
+
+[LowDegreeSelectors.md](LowDegreeSelectors.md) exhibits linear-size raw formulas with unique lifts and a sharp simultaneous agreement bound for arbitrary decoders of bounded algebraic degree. The bound transfers to the flags of a fixed sparse board. [LocalParityDecoders.md](LocalParityDecoders.md) gives a separate tight bound for adaptive input probes even when the full selector is affine.
+
+[SignedPhaseFlows.md](SignedPhaseFlows.md) gives an exact missing-phase certificate using weights in $\{0,1,2\}$ and shows where a routing reduction based on conservation fails. [FlowBalanceFrontier.md](FlowBalanceFrontier.md) separates unpinned balance from pinned unit balance and from inconsistent tight equations. [SignedLinkageAndFlows.md](SignedLinkageAndFlows.md) gives examples and hardness proofs for prescribed branches and weights. [CoherentPhaseGates.md](CoherentPhaseGates.md) gives tractable composition criteria and a two-source counterexample.
+
 [PreservationResolution.md](PreservationResolution.md) constructs safe width-three instances on N vertices whose direct loss CNF needs linear resolution width and clause space, and exponentially many resolution lines.
 
 [AlgebraicPreservation.md](AlgebraicPreservation.md) gives characteristic-dependent PC and SOS bounds on the cubic family and a different width-three loss CNF hard in PC over all fields. [LinearProofPreservation.md](LinearProofPreservation.md) transfers unrestricted binary-pigeonhole and bounded-depth parity lower bounds by affine projection.
@@ -98,13 +104,16 @@ Pebbling substitution-space arguments use semantic projection relations and do n
 
 - [LocalPhaseTurns.lean](LocalPhaseTurns.lean) checks the local opposite signs and minority port used in the fixed planar minor. [NoncrossingChordOrbit.lean](NoncrossingChordOrbit.lean), [ProtectedHandleMinimality.lean](ProtectedHandleMinimality.lean), [ForklessImmersion.lean](ForklessImmersion.lean), and [LeafPortSubstitution.lean](LeafPortSubstitution.lean) check the orbit, pruning, simultaneous-turn, and local substitution lemmas. [ParityRelay.lean](ParityRelay.lean) gives a reachability criterion for a relay network to admit a lift at every phase.
 
+- [BinaryProjectionSelector.lean](BinaryProjectionSelector.lean) checks the ordinary full-projection step used to recover inactive trees. [AffineClauseShape.lean](AffineClauseShape.lean) checks the restriction on binary clauses satisfied by affine images. [AndChainDegree.lean](AndChainDegree.lean) checks the unique conjunction lift and the agreement-set dimension bound. [AdaptiveParityBalance.lean](AdaptiveParityBalance.lean) checks adaptive character cancellation and the uniform error count.
+- [WeightedClauseBalance.lean](WeightedClauseBalance.lean) checks weighted tightness. [BalanceExchange.lean](BalanceExchange.lean) and [CoherentPhaseGates.lean](CoherentPhaseGates.lean) check the relevant cut, exchange, projection and wire identities.
+
 The text proves the size of the fixed-graph construction, the complexity classifications and the pyramid circuit bound. With the project's Lean toolchain and Mathlib cache, run the following from the repository root.
 
 ```sh
 src="$PWD/research/xor-pebbling-download"
 build="$(mktemp -d "$src/.lean-build.XXXXXX")"
 cd lean
-lake build PEqualNP.ProofComplexity.Helpers.Resolution PEqualNP.Defs.ProofComplexityLin
+lake build PEqualNP.ProofComplexity.Helpers.Resolution PEqualNP.Defs.ProofComplexityLin PEqualNP.Defs.ProofComplexity
 lake env bash -c '
   set -eu
   export LEAN_PATH="$2${LEAN_PATH:+:$LEAN_PATH}"
@@ -117,7 +126,9 @@ lake env bash -c '
       AvoidRepresentatives ParityRepresentativeReplacement DisjointClauseCounts PhaseUnitAmalgamation \
       PairedPhasePromises RawPathNormalForm UnaryPhaseComposition \
       ParityRelay LocalPhaseTurns NoncrossingChordOrbit ProtectedHandleMinimality \
-      ForklessImmersion LeafPortSubstitution; do
+      ForklessImmersion LeafPortSubstitution \
+      BinaryProjectionSelector AffineClauseShape AndChainDegree AdaptiveParityBalance \
+      WeightedClauseBalance BalanceExchange CoherentPhaseGates; do
     lean --root="$1" -o "$2/$module.olean" "$1/$module.lean"
   done
 ' check "$src" "$build"
