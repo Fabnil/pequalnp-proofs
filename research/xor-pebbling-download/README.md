@@ -34,6 +34,8 @@ The input to the point problem is the explicit graph, configuration $C$, a fresh
 
 [SignedPhaseFlows.md](SignedPhaseFlows.md) gives an exact missing-phase certificate using weights in $\{0,1,2\}$ and shows where a routing reduction based on conservation fails. [FlowBalanceFrontier.md](FlowBalanceFrontier.md) separates unpinned balance from pinned unit balance and from inconsistent tight equations. [SignedLinkageAndFlows.md](SignedLinkageAndFlows.md) gives examples and hardness proofs for prescribed branches and weights. [CoherentPhaseGates.md](CoherentPhaseGates.md) gives tractable composition criteria and a two-source counterexample.
 
+[ParityRelayFixedPhase.md](ParityRelayFixedPhase.md) gives both allowable root values at a fixed phase and checks the interface to the clause copies. It distinguishes the all-even recovery condition from extension at every phase. [Lean source](ParityRelayFixedPhase.lean)
+
 [PreservationResolution.md](PreservationResolution.md) constructs safe width-three instances on N vertices whose direct loss CNF needs linear resolution width and clause space, and exponentially many resolution lines.
 
 [AlgebraicPreservation.md](AlgebraicPreservation.md) gives characteristic-dependent PC and SOS bounds on the cubic family and a different width-three loss CNF hard in PC over all fields. [LinearProofPreservation.md](LinearProofPreservation.md) transfers unrestricted binary-pigeonhole and bounded-depth parity lower bounds by affine projection.
@@ -128,7 +130,7 @@ lake env bash -c '
       ParityRelay LocalPhaseTurns NoncrossingChordOrbit ProtectedHandleMinimality \
       ForklessImmersion LeafPortSubstitution \
       BinaryProjectionSelector AffineClauseShape AndChainDegree AdaptiveParityBalance \
-      WeightedClauseBalance BalanceExchange CoherentPhaseGates; do
+      WeightedClauseBalance BalanceExchange CoherentPhaseGates ParityRelayFixedPhase; do
     lean --root="$1" -o "$2/$module.olean" "$1/$module.lean"
   done
 ' check "$src" "$build"
