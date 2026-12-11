@@ -1,0 +1,19 @@
+'PEqualNP.Research.AliasStackCertificate.impossible_0_1_2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ impossible_0_1_2._native.bv_decide.ax_1_10]
+'PEqualNP.Research.AliasStackCertificate.impossible_0_1_3' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ impossible_0_1_3._native.bv_decide.ax_1_10]
+'PEqualNP.Research.AliasStackCertificate.impossible_0_2_3' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ impossible_0_2_3._native.bv_decide.ax_1_10]
+'PEqualNP.Research.AliasStackCertificate.impossible_1_2_3' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ impossible_1_2_3._native.bv_decide.ax_1_10]
+'PEqualNP.Research.AliasStackCertificate.high_projection_is_possible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
