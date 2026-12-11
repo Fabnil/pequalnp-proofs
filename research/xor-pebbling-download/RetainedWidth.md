@@ -6,7 +6,7 @@ At retained width three each point query reduces to at most two 2-SAT instances.
 
 | Retained width | One parity query | Is any parity lost? | Number of lost parities |
 | --- | --- | --- | --- |
-| At most two | Union of at most three product boxes | Logspace | Polynomial time |
+| At most two | Logspace via at most three product boxes | Logspace | Polynomial time |
 | At most three | $\mathsf{NL}$-complete | $\mathsf{NP}$-complete | $\#\mathsf P$-complete |
 | At most four | $\mathsf{NP}$-complete | $\Sigma_2^{\mathsf P}$-complete | |
 
@@ -20,7 +20,7 @@ For a query $p$, write $z_v=v_0$ and substitute $v_1=z_v\oplus p_v$. On the refe
 
 At the query $p$, fix $z_a=b$. A reference literal at $a$ is now true or is removed. A reference complementary pair on one block either stays complementary, making the clause true, or becomes equal and contracts to one literal. Every surviving clause strictly decreases in width. Rephasing, substitution, tautology deletion and contraction preserve truth on the chosen phase. The download admits only $b=1$ when $p_a=0$ and both phases when $p_a=1$. An empty normalized clause makes its phase infeasible. The old image allows both phases at every $p$. The normalization algorithm does not need the reference word.
 
-At width three normalization uses logspace. A 2-CNF with no empty clause is unsatisfiable exactly when its implication graph has a literal mutually reachable with its negation. Closure under complement gives the $\mathsf{NL}$ upper bound. Fixing any list of raw bits just adds unary constraints, allowing recovery of a lift in polynomial time by successive feasibility tests. [Implication graph test](https://doi.org/10.1016/0020-0190(79)90002-2) · [Logspace complement closure](https://doi.org/10.1137/0217058)
+At width three normalization uses logspace. A 2-CNF with no empty clause is unsatisfiable exactly when its implication graph has a literal mutually reachable with its negation. Closure under complement gives the $\mathsf{NL}$ upper bound. Fixing any list of raw bits just adds unary constraints, allowing recovery of a lift in polynomial time by successive feasibility tests. [Implication graph test](https://mathweb.ucsd.edu/~sbuss/CourseWeb/Math268_2007WS/2SAT.pdf) · [Logspace complement closure](https://people.cs.umass.edu/~immerman/pub/space.pdf)
 
 For $\mathsf{NL}$-hardness take a directed graph with terminals $s,t$. Form the Horn 2-CNF with units $U_s,\neg U_t$ and one implication $U_i\to U_j$ per edge. It is satisfiable exactly when $t$ is unreachable from $s$. Guard every clause by $\gamma=\neg a_0$, using the compiler with at most two payload literals and no input anchors, and query the all-zero parity vector. The guard allows all old parities. The new axiom forces $a_0=1$ on this query and leaves the Horn 2-CNF. The explicit pyramid and configuration can be written in logspace. Guarded 3-CNF gives the analogous $\mathsf{NP}$-hardness at width four.
 
@@ -80,7 +80,7 @@ Before the download choose $a_0=0$ and all switch first bits zero, so all pariti
 
 ## Raw and projected counts
 
-For a 2-CNF $F$ on $k$ first-bit data variables, retain its clauses guarded by $\gamma$. At all-zero parity the new raw lift count is $2^{N-1-k}\#F$, and the old count adds $2^{N-1}$ lifts from $a_0=0$. For projected counts also retain the anchors $\gamma\lor\neg x_1$ at the data blocks. Their first bits equal their parity bits on the active half, and the new image has size $2^{N-1}+2^{N-1-k}\#F$. Both constructions have a full old image. [Valiant on counting monotone 2-CNF models](https://doi.org/10.1137/0208032)
+For a 2-CNF $F$ on $k$ first-bit data variables, retain its clauses guarded by $\gamma$. At all-zero parity the new raw lift count is $2^{N-1-k}\#F$, and the old count adds $2^{N-1}$ lifts from $a_0=0$. For projected counts also retain the anchors $\gamma\lor\neg x_1$ at the data blocks. Their first bits equal their parity bits on the active half, and the new image has size $2^{N-1}+2^{N-1-k}\#F$. Both constructions have a full old image. In the anchored construction the number of lost parities is $2^{N-1-k}(2^k-\#F)$. Thus counting losses is also \#P-complete under the promise of a full old image, under metric reductions. [Valiant on counting monotone 2-CNF models](https://doi.org/10.1137/0208032)
 
 For a scaling reduction with full old and new images, duplicate each variable of a monotone 2-CNF into first-bit variables $X_i,Y_i$. Cross clauses express each original clause with one $X$ and one $Y$ literal and enforce $X_i=Y_i$. Put $Y_i$ at exterior sources $(0,k+i)$ and $X_i$ at exterior descendants $(2k,i)$, for $1\le i\le k$. A height of $3k+1$ suffices. Transport each signed $Y$ literal to its $X$ head and keep the corresponding sign of $Q_X$ with that $Y$ literal. At all-zero parity the clauses enforce the original formula and equalities. At other parities a clause becomes true or keeps the same first-bit requirement. All-one data first bits witness both full images. The old and new all-zero fiber counts are $2^{N-2k}\#F$ and $2^{N-2k-1}\#F$, respectively. Scaling preserves relative approximation.
 
