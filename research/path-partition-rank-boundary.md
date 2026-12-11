@@ -4,7 +4,7 @@ Use explicit layered words on a chain of width \(w\). Each layer is fixed or sel
 
 For every fixed \(w\ge4\), there is a safe family on \(N\) bits and \(O(N)\) layers, with every bit read exactly three times, in which every coherent cut computes an exponentially large DNNF function at one fixed address. Every individual map has rank at least \(w-1\), every prefix has rank at least \(w-2\), and the full word can have rank exactly \(w-2\) on every input. At rank at least \(w-1\) a polynomial-size OBDD suffices for the entire cut.
 
-Width three already suffices for an exponential FBDD lower bound at a forced probe with exactly three reads. Width two has polynomial-size FBDDs for an entire cut. Two reads per bit suffice for a polynomial-size FBDD at any forced probe of an explicit unary word.
+Width three already suffices for an exponential FBDD lower bound at a forced probe with exactly three reads. Width two has polynomial-size FBDDs for an entire cut. Two reads per bit suffice for a polynomial-size FBDD at any forced probe of an explicit unary word. There is always a polynomial-size DNNF cut in width three, even with a separate raw query location at each state of a layer and unrestricted repetition. [Width-three DNNF construction](width-three-safe-cut.md)
 
 ## Partition an expander into small paths in one pass and pairs in the other
 
