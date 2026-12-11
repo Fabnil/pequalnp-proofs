@@ -1,0 +1,51 @@
+# Polynomial cuts for triangular cubic words over odd fields
+
+Fix an odd prime \(p\). The raw state chain is the numerical order on \(s\) binary bits. The decoder is an explicit list of joint degree-at-most-three polynomials over \(\mathbb F_p\) in those bits and an \(m\)-bit numerical clock. On each legal clock, its output is Boolean, its letter is nondecreasing, row \(j\) reads only raw state bits through \(j\), and every fibre has at most two elements.
+
+Then an arbitrary interval product applied to a supplied state is computable deterministically in polynomial time in \(s,m\) and the explicit description length. The state count and the horizon can both be exponential. For a safe word with a polynomial-time terminal taboo test, this gives a polynomial-time canonical suffix cut. Full product rank one is allowed with no requirement of a constant letter. The statement extends to any fixed finite extension of \(\mathbb F_p\), since the squarefree coefficients of a Boolean-valued function on a binary cube belong to its prime subfield.
+
+## Insertion modes
+
+Split a legal clock interval into aligned full binary subcubes by fixing high clock bits. On one such cube, let \(A_j\) be the difference between the two possible values of output row \(j\) when its own raw bit is toggled from zero to one. Higher outputs are fixed during that toggle. Order implies that \(A_j\) is Boolean and that derivative one means the row copies its own bit. Its degree is at most two. 
+
+At a raw input with earliest reset at row \(j\), all extensions of its prefix through row \(j-1\) share this earliest reset and its prescribed output bit. Their input block has twice the size of their output block. Order and the two-point fibre cap imply that each output occurs twice, in consecutive order. Thus the letter inserts a bit at \(j\), shifts the lower bit string one place to the right, and drops its last bit. On a raw input with no reset the letter is the identity. In particular \(A_0=1,A_1,\ldots,A_s,A_{s+1}=0\) are pointwise decreasing. The disjoint mode predicates \(D_j=A_{j-1}-A_j\) are quadratic. The last index denotes identity. [Lean insertion lemma](BoundedClockInsertion.lean)
+
+A nonzero polynomial of degree at most two on the binary cube is nonzero on at least one quarter of it. For each fixing of the variables outside a maximal monomial, its coefficient remains unchanged, so some assignment of that monomial's variables witnesses nonvanishing. This proves the support bound by counting. Thus there are at most four nonzero modes, including identity if it occurs.
+
+For a supplied initial state, pin the prefix whose own derivatives are identically one in succession. This pins only invariant state bits. If all rows have been pinned the product is known. Otherwise let \(D_1\) denote the earliest of the remaining nonzero modes, with later nonzero modes denoted \(D_2,D_3,D_4\) in order where present. The new subscripts enumerate the nonzero modes. Mode \(D_1\) reads only the clock.
+
+## At most two bands need a symbolic trace
+
+The modes \(D_j\) after the first are affine in the unfixed state bits. Indeed their coefficients of quadratic state monomials are clock-independent, and the whole mode vanishes for every state at any clock with \(D_1=1\). Their linear state coefficients are affine functions of the raw clock.
+
+At a fixed clock, a nonconstant Boolean affine function over an odd field is a state literal. To see this, if two coefficients are nonzero, their values on the two corresponding unit vectors, after subtracting the value at zero, are both \(1\) or both \(-1\). The value at the double unit vector is then \(2\) or \(-1\), which is outside \(\{0,1\}\). Among our disjoint modes, a state literal therefore occurs alongside its complement on the same state bit, with every other mode zero at that clock. 
+
+Define a band to start at each nonzero insertion depth and end just above the next one, or at the last state bit. The invariant prefix is outside the bands. A band shifts exactly when the insertion occurs at or above its head. At a shift its entering bit is either the head reset value or the old bit immediately above it. Every such input to a band reads only the higher old bands and the clock.
+
+If any mode reads a state bit below the first band, such a dependency and its complementary literal must belong to \(D_3,D_4\) at each clock where its slope is nonzero. Mode \(D_2\) cannot read below the first band by triangularity. The support of the specified nonzero clock-affine slope has density at least one half. On that support every state slope of \(D_2\) vanishes. If \(D_2\) had any nonzero state slope then its support would also have density at least one half, disjoint from the first one. Together these two supports would exhaust the clock cube and force \(D_1\) to vanish everywhere. Hence \(D_2\) is clock-only in this case. Either all shifts depend solely on the first band and the clock, or the first two bands both have clock-only shift predicates.
+
+## Exact occurrence and endpoint evaluation
+
+A Boolean quadratic in the clock over a fixed odd field has a deterministic constant-width program reading its bits in numerical order. The four-variable coefficient identity for \(f^2=f\) decomposes its off-diagonal coefficients using two linear sums and one affine remainder. The program stores these sums and the two pivot bits. This existing clock lemma applies to the shifts of the first band and, in the second case above, to those of the second band. Their shift predicates are respectively \(D_1\) and \(D_1+D_2\).
+
+For such a shift predicate, the relation between a queried clock \(t\) and its \(h\)-th preceding shift \(u\), for \(h\le s\), has a polynomial-width synchronous program on the two address tracks. It counts up to \(h\) accepted addresses strictly between \(u\) and \(t\), using the constant-width shift program and two comparisons. Each valid \(u\) is unique. A band bit at offset \(h-1\) is either its initial value if fewer than \(h\) shifts preceded the query or its head input at this sampled shift. The absent-predecessor case is recognized by the same capped prefix count. The clock interval and terminal endpoint can be handled by numerical bounds and one extra bit. [Clock and ordinal-sampling lemmas](static-spatial-quadratic-cubic.md#clock-tools)
+
+Each first-band bit is consequently a sum of a polynomial number of terms. A term is a scalar times the indicator of a deterministic synchronous relation on the query address and a constant number of auxiliary address tracks. There is at most one accepting auxiliary tuple for each main address. The head value is an explicit cubic after pinning the invariant prefix, so expansion adds at most three bit factors per monomial. In the clock-only second-band case, substitute the first-band bit terms into the cubic head writes and combine their tracks with the second-band sample. Two nested samples and a fixed number of factors keep the track count bounded and the term and program counts polynomial. This gives a symbolic trace for both bands.
+
+Every remaining shift predicate reads only the bands with symbolic traces or, for a potential fourth band, advances at every slot. In fact four insertion bands require all four modes to insert, so the last band shifts unconditionally. With three bands and identity, the last band's predicate uses only earlier bands. Substitution into a quadratic shift predicate expands a polynomial number of terms on a constant number of tracks.
+
+To test occurrence on an interval, count auxiliary transitions over \(\mathbb F_p\) in each term and take the direct sum of the resulting matrix programs. Uniqueness makes each accepted main address contribute exactly that term's scalar. Propagate the linear span of the reachable row vectors under the two choices of each next main bit. The final linear functional vanishes on that span exactly when the combined polynomial vanishes at every address in the interval. This tests occurrence without cancellation across distinct main addresses. [Lean span recurrence](BooleanClockQuadratic.lean)
+
+Binary search yields the last at most \(s\) shifts of a given band, or all if fewer. At each such slot evaluate a head write using higher-band point queries. If there are at least as many shifts as bits in the band, all earlier contents have been displaced. The number of bands is at most four, so the resulting fixed-depth recursion is polynomial. Pass the terminal state between the aligned clock blocks. The suffix-safe cut tests whether this exact endpoint avoids the taboo set. Coherence follows from equality of suffix endpoints across each transition.
+
+## A variable spatial quadratic example
+
+For \(s\ge4\) choose four insertion depths \(1,2,3,4\) and clock bits \(u,v,z\). Their mode predicates are
+\[
+uv,\quad u(1-v),\quad (1-u)x_2,\quad (1-u)(1-x_2).
+\]
+Use head writes \(z,1,0,0\), respectively. Each mode reads only the state prefix above its head. If two inputs first differ at position \(j\), they agree on the insertion and head write whenever that insertion is at or above \(j\). Their differing bit then shifts one position to the right and can disappear only at the last row. If both insert later, their outputs still differ first at row \(j\). This proves order and the fibre cap. The row-three output is \(u x_2+(1-u)(1-x_2)x_3\), with clock-dependent coefficient \(u-1\) on \(x_2x_3\). Every row has joint degree at most three by the insertion formula.
+
+Choose \(u,v\) as complements of the two most significant clock bits, with \(z\) below them. An initial clock block of at least \(s\) slots can have \(u=v=1,z=0\), using ignored low clock bits. Repeatedly inserting zero at depth one synchronizes the whole chain there. Every individual letter still has fibres of size at most two. The example transfers the mode system of the characteristic-two theorem to odd characteristic while retaining both the state-quadratic variation and exact full rank one. [Characteristic-two theorem](bounded-fibre-triangular-cubic.md)
+
+The finite insertion and clock-span identities are checked in the linked Lean sources. The odd-field support argument, symbolic assembly and exact interval algorithm are written proofs.

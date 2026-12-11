@@ -1,0 +1,4 @@
+'PEqualNP.Research.OrderedRadixBand.radixThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.OrderedRadixBand.divisionDigit' depends on axioms: [propext]
+'PEqualNP.Research.OrderedRadixBand.thirdQuotientDigit' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.OrderedRadixBand.ternaryDigitPolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
