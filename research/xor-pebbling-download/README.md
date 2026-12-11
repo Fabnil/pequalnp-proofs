@@ -44,6 +44,8 @@ The input to the point problem is the explicit graph, configuration $C$, a fresh
 
 [ProtectedPhaseSupport.md](ProtectedPhaseSupport.md) matches the essential phases across all subconfigurations to distinct incident clauses while preserving a fixed raw output, with arbitrary clause width. A rank form treats several affine outputs. [IsolatedLossSpace.md](IsolatedLossSpace.md) gives a sharp lower bound for a download losing one point of an affine slice. The same XOR pyramids admit ordinary small-space refutations avoiding that event. The note also recovers the known whole-history variable-space transfer.
 
+[ForcedAffineObservables.md](ForcedAffineObservables.md) extends the sharp forced-degree bound to a fixed affine combination of raw outputs. [ConstantAffineSelectors.md](ConstantAffineSelectors.md) gives a simultaneous degree-\(O(r+1)\) selector when the affine orientation lists have constant cardinality, even if their directions vary. Its proof gives a linear-size raw vertex cover for all full-image instances.
+
 [SplitSwitchCycles.md](SplitSwitchCycles.md) tests for a missing phase by branching on ambiguous switches inside self-mate components. A separate reduction shows NP-completeness of searching for a regular contradictory split cycle even with one active pair. [TwoSeedClosure.md](TwoSeedClosure.md) treats a different restricted network where two simultaneous failures can be searched in polynomial time on acyclic graphs or with few internal choices per component.
 
 [SplitSwitchTorso.md](SplitSwitchTorso.md) prunes phase conflicts with dominators and gives a single-exponential algorithm in the treewidth of the remaining phase interface. [TwoBasinCore.md](TwoBasinCore.md) gives a polynomial-time test for the planar reverse choice digraph of single-output two-seed networks and characterizes markers forced into a basin.
@@ -129,6 +131,8 @@ Pebbling substitution-space arguments use semantic projection relations and do n
 
 - [HallPhaseSupport.lean](HallPhaseSupport.lean) checks the protected-output matching and the strict scope bound with an unpaired output. [PhaseMemoryProjection.lean](PhaseMemoryProjection.lean) checks the projection of individual proof steps and when a base axiom is redundant.
 
+- [ConstantModelCells.lean](ConstantModelCells.lean) checks the model-list cells and their codimension bound, and verifies the example with three different affine directions.
+
 The reduction to the two-tree case, the global forced-degree bound, and the algorithmic estimates have text proofs. With the project's Lean toolchain and Mathlib cache, run the following from the repository root.
 
 ```sh
@@ -154,7 +158,7 @@ lake env bash -c '
       OptionPackingRank LeafReachSelector SwitchMatchingConflict TwoSeedClosure \
       AntipodalClauses MedianCopy ProductCubeDegree NormalizedPhaseRows \
       BijunctiveTransversalObstruction BasinAttractor AffineForcedQuartic \
-      HallPhaseSupport PhaseMemoryProjection; do
+      HallPhaseSupport PhaseMemoryProjection ConstantModelCells; do
     lean --root="$1" -o "$2/$module.olean" "$1/$module.lean"
   done
 ' check "$src" "$build"
