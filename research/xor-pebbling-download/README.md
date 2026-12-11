@@ -10,6 +10,8 @@ The input to the point problem is the explicit graph, configuration $C$, a fresh
 2. At every fixed $d\ge3$ the point problem is NP-complete, even when $\operatorname{Ext}(C)$ is the entire cube and $A$ is a single fresh **internal** axiom. The graph, $A$ and $p$ can all be fixed by the input length up to polynomial padding. Only the configuration records the graph to be colored.
 3. In the hard family, the chosen $p$ survives exactly when the **entire** parity cube still extends after the download. In that family the full-extension question is also NP-complete.
 
+[DerivedPyramid.md](DerivedPyramid.md) removes the axiom-only restriction. With derived clauses, one exact source update is NP-complete already on an ordinary two-bit pyramid. The configuration can be prepared by width-six resolution without weakening, without ever loading the new source clause, and with a polynomial-length preparation certificate.
+
 ## The graph at a fixed parity
 
 Fix $p$. Within each block there are $q=2^{d-1}$ raw assignments at its specified parity. An expanded internal axiom at $v$ can constrain these assignments only when each parent has parity one and $v$ has parity zero. Otherwise all its raw tuples are excluded by the parity pattern alone, so every such clause is satisfied.
@@ -55,6 +57,8 @@ Pebbling substitution-space arguments use semantic projection relations and do n
 - [`PebblingParityLocality.lean`](PebblingParityLocality.lean) checks the exact elimination of active heads and the translation of a Boolean binary relation to two-literal clauses.
 - [`XorPebbleColor.lean`](XorPebbleColor.lean) checks the three-bit parity fibers, the expansion of an internal axiom, the legality of its distinct vertex blocks, the fresh probe and its equivalence with a proper coloring. It proves the old configuration extends every parity vector and the updated one does so exactly when the graph is colorable. Its input relation may be directed, with a directed path from the root to every vertex. For the undirected reduction use the symmetric relation and an individual head for each oriented edge.
 - [`MonotoneParityDownload.lean`](MonotoneParityDownload.lean) uses the project's clause objects to check the two-bit positive width-three reduction, the exact response at each parity vector, and axiom membership in the fixed satisfiable source formula.
+- [`XorPebbleResolution.lean`](XorPebbleResolution.lean) checks the exact guarded resolution inferences used to prepare the derived-clause configuration.
+- [`PyramidRouting.lean`](PyramidRouting.lean) checks the register moves, finite row bounds, and adjacent XOR swap used to compile a verifier into the pyramid.
 
 The text proves the size of the fixed-graph construction, the complexity classifications and the pyramid circuit bound. With the project's Lean toolchain and Mathlib cache, run the following from the repository root.
 
@@ -62,7 +66,8 @@ The text proves the size of the fixed-graph construction, the complexity classif
 src="$PWD/research/xor-pebbling-download"
 cd lean
 lake build PEqualNP.Defs.ProofComplexity
-for module in PebblingParityLocality XorPebbleColor MonotoneParityDownload; do
+for module in PebblingParityLocality XorPebbleColor MonotoneParityDownload \
+    XorPebbleResolution PyramidRouting; do
   lake env lean "$src/$module.lean"
 done
 ```
