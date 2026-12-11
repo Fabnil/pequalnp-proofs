@@ -69,6 +69,7 @@ Pebbling substitution-space arguments use semantic projection relations and do n
 - [`PyramidRouting.lean`](PyramidRouting.lean) checks the register moves, finite row bounds, and adjacent XOR swap used to compile a verifier into the pyramid.
 - [`SharedTail.lean`](SharedTail.lean), [`PyramidTransport.lean`](PyramidTransport.lean), and [`HeightOnePin.lean`](HeightOnePin.lean) check the one-bit projection formula, the exterior geometry, and the complete height-one certificate for fixing one raw input.
 
+- [HeightTwoParents.md](HeightTwoParents.md) lists the source downloads and all parent pivots in one height-two instance. [HeightTwoParents.lean](HeightTwoParents.lean) checks the 49-line prefix and the complete 66-line derivation.
 - [HeightThreeClause.lean](HeightThreeClause.lean) checks a full width-six history from the height-three axioms to a guard with three distinct payload literals.
 - [PhaseNormalization.lean](PhaseNormalization.lean), [PyramidReferencePhase.lean](PyramidReferencePhase.lean), and [RetainedWidthDeletion.lean](RetainedWidthDeletion.lean) check the width drop, its pyramid hypothesis, and the loss criterion.
 - [IntervalPairSwitch.lean](IntervalPairSwitch.lean) checks the seven-clause switch, the explicit old lift and the equivalence with covering every gap. [IntervalCoverCounting.lean](IntervalCoverCounting.lean) checks that the clause cover and the vertex-cover assignments are in bijection.
@@ -86,7 +87,7 @@ lake env bash -c '
   set -eu
   export LEAN_PATH="$2${LEAN_PATH:+:$LEAN_PATH}"
   for module in PebblingParityLocality XorPebbleColor MonotoneParityDownload \
-      XorPebbleResolution PyramidRouting PyramidTransport SharedTail HeightOnePin \
+      XorPebbleResolution PyramidRouting PyramidTransport SharedTail HeightOnePin HeightTwoParents \
       PhaseNormalization PyramidReferencePhase RetainedWidthDeletion HeightThreeClause IntervalPairSwitch IntervalCoverCounting \
       PairedImplicationPaths PyramidPacking ResolutionLiteralProjection; do
     lean --root="$1" -o "$2/$module.olean" "$1/$module.lean"
