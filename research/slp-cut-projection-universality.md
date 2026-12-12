@@ -240,13 +240,67 @@ three-idempotent family, with $O(N)$ address bits and
 $O(N\log(N+2))$ grammar productions.
 [Avishay Tal, Shrinkage of De Morgan Formulae from Quantum Query Complexity](https://eccc.weizmann.ac.il/report/2014/048/)
 
+## Counting accepted addresses
+
+Consider the following promise problem. The input consists of a safe
+grammar in this model, a state probe, and a subcube of the binary
+addresses specified by fixing any subset of the coordinates.
+Every address in the subcube has the same label in all coherent
+cuts, although the label can vary with the address. Count the
+addresses in the subcube whose common label is one.
+
+With at most two letters this count is computable in polynomial
+bit time. The two-letter proof constructs a cut described by at
+most two fixed address thresholds and finite state tests. The
+first and last letters and the total length are computed from
+the grammar. In the one-switch case, mark each production whose
+expansion contains the second letter. Descending to its first
+occurrence and adding the lengths of skipped children finds
+the switch in polynomial time. Counting addresses consistent
+with a given address subcube in the resulting OBDD is a bottom-up
+count, with powers of two for skipped free variables. By the
+promise its answer is common to all cuts.
+
+With the three fixed letters above, this problem is #P-complete
+under parsimonious reductions. Apply the circuit construction to
+the usual #CircuitSAT input. Its projected address domain is a
+subcube, and each assignment appears at exactly one address because
+each variable occupies a distinct coordinate. Both output values
+are forced there. Thus the construction preserves the count.
+Existence of an accepted address is NP-complete by the same
+reduction, and finding one recovers a satisfying assignment.
+
+For membership in #P, use the total extension that counts addresses
+at which the state reached from the start equals the probe. On a
+safe word the forward reachable singleton at each layer is a
+coherent cut, so this count agrees with the promise problem.
+An addressed prefix product is computable in polynomial time
+by the same descent used for suffixes. One can reject invalid
+length and safety inputs in polynomial time as well. Rank two
+can be checked on letters and adjacent pairs. If each adjacent
+product has rank two, each new letter is injective on the two-point
+image of the previous letter, so all longer products retain rank
+two. The set of adjacent pairs is computed bottom-up in the grammar.
+
+The promise matters for the two-letter bound. Counting just the
+forced-one addresses, with other addresses allowed to have free
+labels, is #P-hard already for $011,022$. Replace each bit of the
+compressed word by two copies of $011$ for a one and $022$ for a
+zero. Use one copy at the final bit. Start at $1$, forbid $0$,
+and query state $1$ at address $2T(x)+1$. The current letter has
+just sent the upper class to state $1$ or $2$, according to the
+bit. This preserves the assignment count, since exactly the
+reachable probes are forced to one. The zero probes can be
+included in the cut that keeps the whole upper class at each
+nonfinal layer, so these inputs need not satisfy the promise.
+
 [GreedyCircuitAddress.lean](GreedyCircuitAddress.lean) checks the
 gate arithmetic, the carry budget, separation, simulation, padding,
-and the address as a sum of distinct binary place values.
+the address as a sum of distinct binary place values, and
+injectivity on bounded register digits.
 [IdempotentCutAddresses.lean](IdempotentCutAddresses.lean) checks
 the classification, forbidden adjacent pairs, three-letter rank
 and forced label, and its composition with the register network.
 Both use [SparseWordAddresses.lean](SparseWordAddresses.lean).
 The bounded-fan-in circuit translation, grammar size accounting,
-two-letter OBDD compiler, and complexity reductions are proved
-in the text.
+two-letter OBDD compiler, and complexity reductions are proved in text.

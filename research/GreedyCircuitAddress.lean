@@ -83,6 +83,37 @@ theorem encode_succ (d : ℕ → ℕ) (i : ℕ) :
   unfold encode
   exact Finset.sum_range_succ _ _
 
+/-- Distinct bounded register settings have distinct projected addresses. -/
+theorem encode_injective {a b : ℕ → ℕ} {n : ℕ}
+    (ha : ∀ j < n, a j ≤ 2) (hb : ∀ j < n, b j ≤ 2)
+    (h : encode a n = encode b n) :
+    ∀ j < n, a j = b j := by
+  induction n with
+  | zero =>
+    intro j hj
+    omega
+  | succ n ih =>
+    have ha' (j) (hj : j < n) := ha j (by omega)
+    have hb' (j) (hj : j < n) := hb j (by omega)
+    have hal : encode a n < place n := by
+      have hle := encode_le a n ha'
+      have hsum := placeSum_eq n
+      omega
+    have hbl : encode b n < place n := by
+      have hle := encode_le b n hb'
+      have hsum := placeSum_eq n
+      omega
+    rw [encode_succ, encode_succ] at h
+    have hleft := congrArg (fun t : ℕ => t % place n) h
+    simp only [Nat.add_mul_mod_self_right, Nat.mod_eq_of_lt hal, Nat.mod_eq_of_lt hbl] at hleft
+    have hlast : a n = b n := by
+      apply Nat.eq_of_mul_eq_mul_right (by simp [place] : 0 < place n)
+      omega
+    intro j hj
+    by_cases he : j = n
+    · simpa [he] using hlast
+    · exact ih ha' hb' hleft j (by omega)
+
 structure Network where
   kind : ℕ → Kind
   wires : ℕ → ℕ → ℕ
