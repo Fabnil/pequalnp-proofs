@@ -194,6 +194,9 @@ satisfies it exactly for an accepting matrix evaluation.
 The new row test has \(j-1\) quantifier blocks and its
 innermost relation examines only a fixed number of bits
 selected by the gate index.
+If the index field has unused values, their local condition
+is true for a universal gate index and false for an
+existential gate index.
 
 The replay for \(j-1\) blocks uses \(j+2\) ordered states.
 Its stage and boundary flags are determined by a fixed
@@ -207,10 +210,12 @@ diagrams and a single graph per input length, with each
 instance mapped to its probe by setting all other address
 fields to fixed bits.
 
-The actual start and the absorbing forbidden state have
-distinct terminal images in the active chain. Add \(r-2\)
-fixed states above it to give width \(m\) and rank at least
-\(r\) without changing the forced probes. Thus the upper
+Each complete block fixes the two extremes of the active
+chain and its finalization sends every interior state to
+one of them. The active product has rank exactly two.
+Add \(r-2\) fixed states above the chain to give width
+\(m\) and product rank exactly \(r\) without changing
+the forced probes. Thus the upper
 bound at \(\Delta_{m-r}^P\) uses no per-input advice in this
 rank-promised class, and a read-once projection of every
 cut can realize any language at that level. The finite
