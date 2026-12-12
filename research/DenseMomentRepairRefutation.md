@@ -260,9 +260,22 @@ of flips is at least
 \]
 for sufficiently large \(L\).
 
-The conclusion concerns the number of changes from a
-parity initializer. A circuit-size lower bound would
-require another argument relating that distance to gates.
+## The same target has a small circuit representative
+
+Order the free cosets by the integer represented by any
+linear quotient address. Choose the baseline to be its most
+significant bit. On the fiber over \(x\), choose the final
+\(B/(2J)+u_x/J\) cosets in that order for \(b_1\).
+This implements exactly the specified number of coset changes
+from the baseline. A circuit computes the quotient address
+with \(O(n^2)\) two-input XOR gates. It compares this address
+to a hardwired threshold for each base point, then selects
+using equality to that base point. This costs \(O(n2^r)\)
+additional gates over a full two-input Boolean basis. Since
+\(r=12L+25\) and \(\log_2 n=7L+17\), the total is
+\(O(n^{19/7})\). This profile thus supplies a counterexample
+to a universal sparse repair around the prescribed initializer,
+while admitting a circuit far below the decoder size cap.
 
 ## Reproducing the finite checks
 
