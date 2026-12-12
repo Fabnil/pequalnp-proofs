@@ -89,6 +89,49 @@ theorem coherent_of_schedule {letters : ℕ → Letter Q r} {n : ℕ}
   intro t ht x hx
   exact hpost t ht _ (hpre t ht x hx)
 
+/-- Before the terminal layer, the greatest cut queries the current letter
+and excludes its kernel class for the forbidden track. -/
+def localSuffixCut (letters : ℕ → Letter Q r) (last : ℕ) (b : Fin r) (t : ℕ) :
+    Set Q :=
+  if t ≤ last then {x | (letters t).kernel x ≠ b}
+  else {x | x ≠ (letters last).output b}
+
+theorem localSuffixCut_is_greatest {letters : ℕ → Letter Q r} {last : ℕ}
+    (compatible : ∀ t, t + 1 ≤ last → Compatible (letters t) (letters (t + 1)))
+    (b : Fin r) {start : Q} (good : (letters 0).kernel start ≠ b) :
+    let C := localSuffixCut letters last b
+    Coherent letters (last + 1) C ∧ start ∈ C 0 ∧
+      (letters last).output b ∉ C (last + 1) ∧
+      ∀ D, Coherent letters (last + 1) D → (letters last).output b ∉ D (last + 1) →
+        ∀ t ≤ last + 1, D t ⊆ C t := by
+  dsimp only
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · intro t ht x hx
+    have hle : t ≤ last := by omega
+    have hne : (letters t).kernel x ≠ b := by simpa [localSuffixCut, hle] using hx
+    by_cases hnext : t + 1 ≤ last
+    · have hordinal := compatible t hnext ((letters t).kernel x)
+      simpa [localSuffixCut, hnext, Letter.apply, hordinal] using hne
+    · have heq : t = last := by omega
+      subst t
+      simp [localSuffixCut, Letter.apply]
+      exact fun h => hne ((letters last).increasing.injective h)
+  · simpa [localSuffixCut] using good
+  · simp [localSuffixCut]
+  · intro D hD outside t ht x hx
+    by_cases hle : t ≤ last
+    · simp [localSuffixCut, hle]
+      intro heq
+      have entry : b ∈ active letters D t := by
+        have step := hD t (by omega) x hx
+        simpa [active, Letter.apply, heq] using step
+      exact outside (active_forward hD (fun i hi => compatible i (by omega))
+        hle (Nat.lt_succ_self _) entry)
+    · have heq : t = last + 1 := by omega
+      subst t
+      simp [localSuffixCut]
+      exact fun e => outside (e ▸ hx)
+
 /-- Along a chain ending at a missing track, some probe reads its full
 Boolean input. Its index can depend on the cut, independently of the input. -/
 theorem some_probe_recovers {Input : Type*} {m : ℕ}

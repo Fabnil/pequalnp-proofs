@@ -208,3 +208,31 @@ The finite normal form, common-layer criterion, monotone
 activity and extraction from a chain are checked in Lean.
 The component criterion, compatible blocks, address
 projections and size consequences are proved in text.
+
+## The cost of reading the current letter
+
+Suppose the full-letter query $t\mapsto f_t$ is provided
+as a circuit, formula, or most-significant-bit-first OBDD
+of size $s$, over a fixed alphabet. One query already gives
+the greatest coherent cut. At any nonterminal address $t$,
+include precisely the states $x$ with $\kappa_{f_t}(x)\ne b$.
+At the terminal address include every state except the
+forbidden state. Compatibility retains the ordinal of the
+first transition on the rest of the suffix, so every omitted
+state runs to the forbidden state. Every included state stays
+included and the chosen start is included. The last address
+comparison and the fixed state lookup add $O(a+1)$ size.
+If a point-evaluation query supplies only one state's image,
+circuits and formulas can reconstruct the letter with a
+fixed number of copies. For OBDDs the corresponding product
+construction has polynomial size at fixed state-space width.
+[Checked greatest-cut lemma](RankTrackCuts.lean)
+
+Consequently any lower bound in this constant-rank,
+fixed-alphabet setting is also a lower bound for indexing
+the current letter in the same model, up to the above cost.
+The hard SLPs have a short shared description, but their
+indexed letters can already be hard in the fixed-order OBDD
+model. To force substantially harder cut labels while the
+transition query stays cheap requires a different rank
+assumption or a different way of giving the transitions.
