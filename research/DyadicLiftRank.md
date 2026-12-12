@@ -15,8 +15,18 @@ $$
 $$
 for all sufficiently large $n$, with absolute constants.
 For example $d=\lfloor n/\log_2 n\rfloor$ is allowed.
-The [edge-influence argument](GrowingDegreeRealRank.md) gives
-a better rate when $d$ is small.
+Three refinements give a choice of rates for the base of the
+geometric term and for the expected corank.
+
+| Argument | Rate | Degree range |
+|---|---|---|
+| [Edge influence](GrowingDegreeRealRank.md) | $O(d/\sqrt n)$ | $2\le d=o(\sqrt n)$ |
+| [Subspace derivatives](DyadicRankRate.md) | $O(\sqrt{dL/n})$ | $2\le d=o(n)$ |
+| [Preserving the parity mask](MaskedDyadicRank.md) | $O(dL/n)$ | $2^{20}\log_2 n\le d=o(n)$ |
+
+The proof below establishes the qualitative result using just
+independent derivative samples. The two faster dyadic bounds
+use this proof as a starting point.
 
 This addresses the sublinear range of the dimension-threshold
 question in [Anthony, Section 6](https://arxiv.org/html/2610.34378v2#S6)
@@ -235,6 +245,15 @@ $k\alpha/(1-2\alpha)>2^{1-k}$ this cost exceeds the information
 in a typical mask. Thus the present union estimate cannot even
 take an arbitrarily large fixed modulus exponent at a fixed
 positive degree fraction. This is a limitation of the proof.
+There is also a limitation to bounding the list by counting
+all biased words in the unmasked space. Each polynomial
+$x_1h(x_2,\ldots,x_n)$ with $\deg h\le d-1$ has bias
+$\Pr[h=0]$. At least half of the choices of $h$ have bias for
+this product at least $1/2$, by pairing $h$ with $1+h$.
+There are therefore at least
+$2^{\sum_{i=0}^{d-1}\binom{n-1}{i}-1}=2^{(\alpha+o(1))D}$
+such words. For sufficiently large fixed $k$ this global bound
+already costs more than the typical number of surviving bits.
 
 ## Verification scope
 
