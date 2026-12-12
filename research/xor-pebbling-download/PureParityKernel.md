@@ -1,0 +1,106 @@
+# A quadratic compression for finding a missing parity in a 2-CNF
+
+The input is a raw 2-CNF $D$ and disjoint pairs of its variables. The image consists of the bit vectors obtained by XOR inside each pair of a model of $D$. In a two-bit XOR pyramid, the retained clauses $\neg a_0\lor C$, for $C$ a clause of $D$, lose a parity upon downloading $a_0\lor a_1$ exactly when this image is incomplete. A variable with no prescribed partner can be paired with an otherwise unused variable, whose parity coordinate then extends both ways. [Pure guarded configurations](FullOldImage.md)
+
+First test $D$ for satisfiability. If it is unsatisfiable, every phase is missing. For satisfiable $D$, substitute a signed constant for every variable fixed in all models, and identify variables that are equal or complementary in all models. These tests are 2-SAT with added units, equality or disequality. Draw one signed parity edge between the quotient endpoints of every queried pair. The edge records $p_i=\epsilon_i\oplus x_u\oplus x_v$, with a possible constant endpoint $c$ satisfying $x_c=0$. This is a multigraph. A loop, parallel pair or longer cycle gives a dependency among the parity coordinates and an immediate missing parity. In the remaining case the graph is a forest. Let $k$ be its number of components without the constant vertex.
+
+**Theorem.** In polynomial time one can replace the instance by a raw 2-CNF on disjoint pairs with $O((k+1)^2)$ variables and clauses, preserving whether there is a missing parity. A missing witness for the reduced instance yields one for the original. There is a deterministic $2^{O(k+1)}\operatorname{poly}(L)$ algorithm for explicit input length $L$. Each missing parity is contained in an affine subspace of missing parities of codimension at most $2k+3$.
+
+The compression applies with unrestricted treewidth. Repeated copies can give arbitrarily large parity trees and dense binary constraints among their variables. A fixed number of unanchored trees still gives a constant-size reduced instance. The unrestricted paired decision problem remains open here.
+
+An unanchored tree with at most one port used in the formula can be eliminated before counting $k$. For every choice of its parity edges, its one used raw bit can take either value. Existentially forget that bit by resolving opposite pivot clauses and keeping clauses that avoid the pivot. This leaves a 2-CNF on the remaining ports and makes the loss set a product with the full cube on the discarded tree's parity edges. Empty trees can also be dropped. Thus $k$ in all the bounds can count only unanchored trees with at least two used ports, even when the formula has many existential auxiliary bits.
+
+## One Boolean orientation per parity tree
+
+Let $a$ be a reference assignment on quotient vertices with $a_c=0$ when there is a constant vertex. Each such $a$ induces a phase by the signed edge differences, and every phase of a forest is obtained this way. For a fixed phase, the lifts are exactly $x_v=a_v\oplus g_i$ on tree $i$, with a Boolean orientation $g_i$ for each tree. For the tree containing $c$ keep an explicit additional variable $g_0$ and a permanent unit $\neg g_0$ in the normalized formula. The constant can already have been simplified out of the raw clauses.
+
+For each potential normalized implication arc, record each raw clause and implication direction that produce it. Such an option specifies values of at most two reference bits, belonging to the trees at the arc endpoints. Retain both prescriptions for a unit obtained by merging two distinct raw literals. A raw unit needs at most one prescription, and the permanent anchor unit needs none. Discard options with contradictory prescriptions. There are $O((k+1)^2)$ ordered arcs on the signed tree variables.
+
+Every unsatisfiable 2-CNF without an empty clause has a simple directed implication cycle containing complementary literals. Apply Theorem 9.16 of Abbasizanjani and Kullmann to the normalized formula after omitting tautologies. The cycle uses each of the two literals for a tree variable at most once. Thus each tree supplies at most four endpoint incidences across all selected clause options. [Simple contradictory cycles](https://arxiv.org/pdf/2003.03639#page=62)
+
+## A constant menu for each implication
+
+Write a prescription $a_v=b$ as a token $(v,b)$, with opposite token $(v,1-b)$. For a family of sets of at most two tokens and a budget $q$, at most $2^{q+1}-1$ representatives suffice to preserve whether a member is disjoint from any specified forbidden set of size at most $q$.
+
+Choose a set $S$ in the family and keep it. When $q>0$, for each $s\in S$ recurse with budget $q-1$ on the members excluding $s$. Keep all returned representatives. If a forbidden set $B$ is disjoint from $S$, the selected set suffices. Otherwise choose $s\in S\cap B$. Any option avoiding $B$ lies in that subfamily. A representative there avoids $B\setminus\{s\}$ and excludes $s$. The recurrence for the number kept is at most $1+2(2^q-1)$, and construction takes polynomial time for constant $q$. An empty family needs no representatives.
+
+Apply this with $q=8$ to the options for each normalized arc. Keep the underlying raw clause of every chosen option. For a missing phase in the original instance, choose a reference assignment and a simple contradictory cycle, together with one valid option per arc. Replace the options one at a time. An option for an arc can conflict only with requirements on its two endpoint trees. Forbid the opposite tokens to every current requirement of the other arcs on those trees. There are at most eight such tokens by the incidence bound. The old option avoids the forbidden set, so a kept option avoids it too. The full set of current requirements stays consistent. A signing satisfying the final options gives a contradictory cycle in the retained formula. Its phase can differ from the one we started with.
+
+Conversely, a contradiction using the retained clauses contradicts the full quotient formula at the same signing. To compress the variables, keep only ports mentioned by retained clauses, plus the constant if needed. Use a star on the kept vertices of each tree. In an anchored tree retain $c$ and pin it to zero. A singleton free variable can use an otherwise unused partner. Omit empty trees. Give every star edge its own raw pair and equate copies of each shared endpoint with two binary clauses per link. This represents the same possible signings on kept ports with disjoint physical pairs. The number of ports, pairs and clauses is $O((k+1)^2)$, or $O((k+1)^2\log(k+2))$ bits under ordinary indexing. To lift a missing witness, recover a signing on the kept ports, extend it arbitrarily to omitted quotient vertices and evaluate the original signed parity edges.
+
+## Deterministic search and affine certificates
+
+A simple contradictory cycle uses at most $2(k+1)$ arcs, each reading at most two reference bits. If a bad signing exists, fixing at most $4(k+1)$ bits suffices to preserve a contradiction. An explicit universal set for this many coordinates contains an extension of each such partial signing. Testing its signings by 2-SAT gives the stated $2^{O(k+1)}\operatorname{poly}(L)$ algorithm. Enumerate all signings when there are fewer than $4(k+1)$ free reference coordinates. [Naor, Schulman and Srinivasan, Theorem 6](https://www.wisdom.weizmann.ac.il/~naor/PAPERS/splitters.pdf#page=7)
+
+For the codimension bound, fix the raw clauses and the chosen implication direction of each arc in a simple contradictory cycle. At a different reference signing, the source and target trees stay the same, although the literal signs can change. Require the arrival and departure signs to agree at each join of consecutive arcs. This is one affine equation per join on at most two reference bits of that tree. For two occurrences that gave a complementary pair, require opposite signs with one more equation. Together these equations define a nonempty affine subspace of reference space of codimension at most $2(k+1)+1$. Each signing in it gives a closed implication walk containing a complementary pair. Its image under the surjective forest-difference map has codimension at most the same bound. It includes the original missing phase. Each nontrivial equation in phase coordinates is a signed XOR along one path in the parity forest.
+
+A second bound uses the number $d_i$ of ports actually used by the formula in each tree. Fixing relative signs on the cycle's used ports is enough in a free tree, because a common sign flip merely exchanges its two gauge literals. Fix absolute signs on those ports in the anchored tree. Therefore the codimension is also at most
+
+$$
+\sum_{\text{unanchored }i}\max(0,\min(4,d_i)-1)
++\min(4,d_0),
+$$
+
+where $d_0=0$ when there is no anchored tree.
+
+The linear dependence of the codimension on $k$ is necessary. On pairs $(a_i,b_i)$ for $1\le i\le k$ use $a_1\lor b_1$, $\neg a_k\lor\neg b_k$, and $\neg b_i\lor a_{i+1}$ for $i<k$. The all-even phase is missing. For a phase with an odd coordinate, set both bits to one before the first odd coordinate, set its bits to $10$, then set each remaining second bit to zero and its first bit to its parity. There are no forced raw bits or signed identifications for $k\ge 2$, and only the zero phase is missing. Flipping one raw coordinate per chosen pair moves the singleton to any desired phase. A set of point queries chosen without inspecting the formula must therefore test every phase, even to distinguish an empty loss set from a singleton.
+
+## Why ordinary reachability does not settle the unrestricted case
+
+For the unquotiented instance, build the union of the raw implication arcs and the two switch matchings in each raw pair. The matchings join the two signs of one coordinate to the two signs of the other. Keep the base and switch tags distinct if both span the same directed arc. With no empty clause, a phase is missing for some choice of switches if and only if this union contains a **simple** directed cycle through complementary literals with no two cyclically consecutive switch arcs. In the forward direction a fixed-phase switch is a matching. Two consecutive switch arcs in a simple cycle would therefore form a two-cycle, whose literal vertices belong to different raw variables and are not complements. In the reverse direction any two arcs from opposite matchings of one block share a literal vertex. On a simple cycle they would be consecutive, so all switch requirements of the cycle agree.
+
+Allowing repeated vertices gives a false positive even with no fixed variables or signed equivalences in the base formula. Use pairs $(x,y),(u,v),(z,w)$ and clauses
+
+$$
+(\neg x\lor\neg u)\ (y\lor v)\ (u\lor z)\ (\neg w\lor x).
+$$
+
+For any parities on the first two pairs set $y=1$, choose $x$ to match the first parity, set $u=\neg x$, and choose $v$ to match the second. If $x=1$, set $z=1$ and choose $w$ to match the third parity. If $x=0$, set $w=0$ and choose $z$ to match it. Hence the image is full. Nevertheless the walk below contains $x$ and $\neg x$ with no consecutive switches. A subscript $S$ denotes a switch, and $B$ a base arc.
+
+$$
+x\xrightarrow{S}\bar y\xrightarrow{B}v\xrightarrow{S}u
+\xrightarrow{B}\bar x\xrightarrow{S}\bar y\xrightarrow{B}v\xrightarrow{S}\bar u
+\xrightarrow{B}z\xrightarrow{S}w\xrightarrow{B}x.
+$$
+
+A separate obstruction concerns reductions that use a phase to choose one outgoing implication. With a feasible all-off boundary at every phase, any collection of individually forceable outputs has a common phase that forces all of them. The proof handles arbitrary auxiliary pairs. [Routing obstruction](PhaseUnitAmalgamation.md) · [Compatible-path induction](PhaseUnitAmalgamation.lean)
+
+## Counting at zero free components
+
+The number of missing parities can already encode a $#\mathsf{P}$-hard count with $k=0$. Given a simple graph $H$, pair each vertex bit $x_v$ with a separate raw bit fixed to zero. For every edge $uv$ impose $\neg x_u\lor\neg x_v$. All the fixed bits collapse to $c$. The parity graph becomes one anchored star and the image is exactly the characteristic words of independent sets of $H$. Thus an exact count of missing words gives the number of independent sets by subtraction from $2^{|V(H)|}$. This separation between decision and counting concerns the parity-tree parameter. The clauses can still have arbitrarily large interaction treewidth. [Valiant, monotone 2-CNF model counting](https://doi.org/10.1137/0208032)
+
+## Deterministic relative approximation
+
+**Theorem.** For any rational $0<\varepsilon<1$, the number $B$ of missing phases has a deterministic estimate in $[(1-\varepsilon)B,(1+\varepsilon)B]$ in $2^{O((k+1)\log(k+2))}\operatorname{poly}(L,1/\varepsilon)$ time, including exact detection of $B=0$. The parameter is the number of free parity trees. For a cyclic quotient use any spanning forest with the same components. If it keeps $r$ of the $m$ edge coordinates, the count is $2^m-2^r+B_{\rm forest}$, since each forest phase has one extension satisfying all signed cycle equations. A contradictory raw formula contributes all phases.
+
+Use the equal-sized fibers of the forest difference map to average over independent uniform reference signs. Let $G$ be the implication graph on the $n\le 2(k+1)$ signed orientation variables, with both signs of each variable included. An arc $e$ is present exactly when some raw option's at most two reference prescriptions hold. For any family of arcs $U$, the event $Z_U=[G\cap U=\varnothing]$ is a 2-CNF on the reference signs. Its clauses negate each of the options for each arc in $U$. An always-present arc makes this event impossible.
+
+### A signed expansion into absence events
+
+The satisfiability indicator of $G$ is a sum of $M=2^{O(n\log(n+1))}$ signed terms $Z_U$. Use the signed height and rank cells from [the treewidth algorithm](ParityLossTreewidth.md#a-signed-certificate-for-one-fixed-phase) on the full orientation graph. Enumerate a partition of the signed vertices into distinct mate blocks, with no block containing a complementary literal pair. Give each block a canonical root. Enumerate the signed weak order of antisymmetric heights on the blocks and the two weak orders of positive ranks in each block, both rankings having only the root at zero. Forbid arcs that go backward in height or join distinct blocks of equal height. Every nonroot must have an arc to a lower-ranked vertex of its own block in the first ranking and an incoming arc from a lower-ranked vertex of its block in the second. The partition is then exactly the SCC partition. A contradictory graph has no accepted cells.
+
+If the graph is satisfiable, the accepted height cells partition a nonempty open convex region of dimension $q$, the number of mate pairs of components. Their alternating sum is $(-1)^q$. Each of the two rank sums in a block of size $s$ is $(-1)^{s-1}$ by the frontier recursion. The two rank sums multiply to one and the extra factor $(-1)^q$ cancels the height sign. Thus the signed sum of accepted cells is precisely the indicator. This uses the same height-cell subdivision argument and rank identity as before. [Rank identities in Lean](SignedShuffles.lean)
+
+For a fixed cell the requirement for each rank descent is $1-Z_{E_j}$, where $E_j$ is the set of candidate descent arcs. Its forbidden height arcs give another factor $Z_{U_0}$. Expanding $Z_{U_0}\prod_j(1-Z_{E_j})$ uses at most $2^{2n}$ terms, since there are at most two descents per vertex. Products of absence indicators merge their forbidden sets. The number of partitions and weak orders is $2^{O(n\log(n+1))}$, and the algorithm enumerates them without access to a phase. Taking one minus this sum gives the bad-phase indicator using the same bound.
+
+### Approximating an absence event
+
+To approximate the satisfying fraction of a 2-CNF to additive error $\eta$, first handle tautologies, contradictory empty clauses and duplicate literals. Greedily pack nontrivial clauses with disjoint variable sets until reaching $h=\lceil\log_{4/3}(1/\eta)\rceil$ clauses or obtaining a maximal packing. In the first case independently satisfying the packed clauses has probability at most $(3/4)^h\le\eta$, so output zero. Otherwise the union of the packed supports hits every clause and has size at most $2h$. Enumerate its assignments. Each remaining requirement is a constant or a unit, so each branch contributes zero or a known power of two. This gives the exact satisfying fraction in the second case and takes $\operatorname{poly}(L,1/\eta)$ time. [Trevisan's bounded-width counting algorithm](https://eccc.weizmann.ac.il/eccc-reports/2002/TR02-069/index.html) · [Disjoint support count in Lean](DisjointClauseCounts.lean)
+
+Approximate each of the $M$ signed terms with $\eta=\varepsilon\lambda/(2M)$ for $\lambda=2^{-(2k+3)}$. The absolute error of their sum is at most $\varepsilon\lambda/2$. The affine certificate above implies that every positive missing density is at least $\lambda$. An estimate below $\lambda/2$ therefore certifies zero. Otherwise the estimate multiplied by the cube size gives the relative error bound. The probabilities can be kept as dyadic rationals with polynomial bit length. Adding the exactly known count of inconsistent cycle phases preserves relative accuracy. Directly sampling reference assignments also gives a randomized relative estimate with $2^{O(k+1)}\operatorname{poly}(L,1/\varepsilon,\log(1/\delta))$ time and failure probability at most $\delta$.
+
+### Number of terms needed by the exact expansion
+
+A pointwise exact sum of arc-absence conjunctions for the indicator needs $2^{\Omega(k\log k)}$ terms in general. This holds even for one fixed pure formula with $O(k^2)$ clauses and pairs. Give each of $k$ logical orientation variables a star of ports, one independently signed via parity for each desired clause incidence. The port is paired with a raw copy of its star root, and copies of the same root are equated. Use a separate anchored star of ports for the optional units. A clause joins one logical port to one anchored port, with the latter's sign deciding whether the clause is a unit or tautological.
+
+Divide the port choices between two sides. The left has one clause per unordered pair of orientation variables. Choosing its signs according to a permutation $\pi$ gives the chain relation $R_\pi$ with $k+1$ threshold assignments. The right has two such clauses per pair and optional units. It can realize any subrelation $S\subseteq R_\sigma$ by repeating the chain implications except at adjacent positions where an omitted threshold requires the reverse implication too. Omit the all-zero or all-one threshold with the corresponding endpoint unit. All port signs on the two sides are independent, and the anchor unit is fixed. Thus satisfiability at the combined phase tests whether $R_\pi\cap S$ is nonempty.
+
+For the missing indicator, the alternating combination over the columns $S\subseteq R_\sigma$ gives $(1-1)^{|R_\sigma\setminus R_\pi|}$, which is one if $\pi=\sigma$ and zero otherwise. The matrix has rank at least $k!$. Each absence conjunction factors into a left term and a right term since the arcs from the two sides enter $G$ by union. It contributes rank at most one. The bound is for exact pointwise expansions of the indicator. [Boundary-rank argument](ParityLossTreewidth.md#boundary-rank)
+
+### Approximating the image itself at zero free components
+
+Already at $k=0$, a deterministic relative approximation of the number of surviving phases with tolerance $1/2$ would imply $\mathsf P=\mathsf{NP}$. Replace each vertex of an $n$-vertex graph $H$ by $n+3$ independent copies and each edge by the complete bipartite graph between its copies. If $b=2^{n+3}-1$, the number of independent sets of the expanded graph is $\sum_{S} b^{|S|}$, over independent sets $S$ of $H$. It lies between $b^{\alpha(H)}$ and $2^n b^{\alpha(H)}$, where $\alpha(H)$ is the maximum independent-set size. The intervals for the possible values of $\alpha(H)$ remain disjoint under a relative error of $1/2$ since $b>3\cdot 2^n$. Apply the anchored-star construction to the expanded graph and read off $\alpha(H)$ from the estimated image size. Thus the same zero-parameter class has a deterministic fully polynomial relative approximation scheme for missing phases and an NP-hard constant-accuracy approximation problem for surviving phases.
+
+## Lean verification
+
+[AvoidRepresentatives.lean](AvoidRepresentatives.lean) proves the bound and the avoidance guarantee for families of sets of size at most two. [ParityRepresentativeReplacement.lean](ParityRepresentativeReplacement.lean) proves that successive replacements preserve the existence of a globally consistent reference signing, using only the other requirements on the incident trees. It also verifies the bound on the forbidden set from the per-tree incidence bound. [DisjointClauseCounts.lean](DisjointClauseCounts.lean) proves the exact product of counts on disjoint supports, including the factor of three per disjoint binary clause. The quotient, the use of the contradictory-cycle theorem, the kernel reconstruction, the approximation algorithm and the running-time bounds are proved in the text.
