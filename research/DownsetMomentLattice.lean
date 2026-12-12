@@ -97,4 +97,20 @@ theorem integer_expansion (D : Finset (Finset α))
       · intro S _ hne
         simp [Ne.symm hne]
 
+
+/-- A signed combination of anchor columns at the subsets of S
+isolates the S-block of the cylinder moment vector. -/
+theorem cylinder_layer_isolation (R S : Finset α) (a : ℤ) :
+    (∑ T ∈ S.powerset, (-1 : ℤ) ^ (S \ T).card * (moment R T * a)) =
+      if R = S then a else 0 := by
+  calc
+    _ = (∑ T ∈ S.powerset, if R ⊆ T then (-1 : ℤ) ^ (S \ T).card else 0) * a := by
+      rw [Finset.sum_mul]
+      apply Finset.sum_congr rfl
+      intro T _
+      by_cases h : R ⊆ T <;> simp [moment, h]
+    _ = _ := by
+      rw [interval_sum]
+      split <;> simp
+
 end DownsetMomentLattice
