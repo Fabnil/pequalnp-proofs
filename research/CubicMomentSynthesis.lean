@@ -2361,7 +2361,3 @@ theorem matchLinearMomentM (k d : ℕ) (A : Finset (Fin k → Bool))
   exact ⟨u, ⟨C, hC.trans (linearMomentGateEnvelope k d hk hd).1, he⟩, hm⟩
 
 end MomentMatch
-
-#print axioms MomentMatch.matchFeatureCubicM
-#print axioms MomentMatch.matchDegreeCubicM
-#print axioms MomentMatch.matchLinearMomentM
