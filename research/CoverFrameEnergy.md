@@ -105,7 +105,9 @@ There is a reproducible [integral local witness](LocalShapeGramObstruction.md)
 with area 726 and second moment 1066 that passes (2), all common
 shape reweightings and two local projection optimizations on both
 sides. The [common-row argument](HOnlyPattern.md) rules out a
-global cover with precisely those shape counts, even without
+global cover with precisely those shape counts. The
+[three-mark argument](ProjectedArcPairs.md) excludes every mixture
+of the two small shapes for those two large shapes, even without
 maximality or a prescribed anchor. It uses that each rectangle
 has the same row set at all of its columns. This information is
 lost by the relaxation. The unrestricted fourteen-rectangle
@@ -117,6 +119,7 @@ Lean toolchain, Mathlib and Python 3.9 or later.
 ```sh
 python3 research/LocalShapeGramObstruction.py
 python3 research/HOnlyPattern.py
+python3 -B research/ProjectedArcPairs.py
 cd lean
 lake env lean ../research/CoverFrameEnergy.lean
 ```
