@@ -2,6 +2,20 @@
 
 **Theorem.** Fourteen nonincidence rectangles in $\operatorname{AG}(2,5)$ cannot cover all 600 nonincidences if two have shapes $10\times4$ and $10\times5$ and each of the remaining twelve has shape $5\times10$ or $6\times9$. This includes every mixture of the two small shapes, allowing repeated slots. The argument needs neither maximality nor a prescribed anchor. Other shape lists remain open.
 
+**Extension.** The first large slot may have any row count and
+at most four columns. The second may have any row count and at
+most four columns, or shape $10\times5$. The same exclusion holds.
+For a slot with at most four columns a point of degree three
+would require two fives with disjoint column sets, which the
+first local check excludes. A point in both distinguished slots
+cannot have degree three since the total supply is at most
+$4+5+10<24$. The only step using a lower bound on a distinguished
+row count is the five-six check for the slot with five columns.
+The five-line argument below bounds the row count of a small slot.
+The surplus calculation counts only the twelve small slots.
+Thus the proof below applies with exactly the same nine-line
+padding and the same finite check.
+
 ## Counting the available extra memberships
 
 Use the indexing and the first two local checks of [HOnlyPattern.md](HOnlyPattern.md). Write $B,D$ for the row sets of the $10\times4$ and $10\times5$ slots. Let $f$ count the $5\times10$ slots (fives). The other $12-f$ small slots are sixes. Assume coverage and let $d(p)$ count all memberships at $p$. Each point avoids 24 lines and a slot supplies at most ten, so $d(p)\ge3$.
