@@ -157,3 +157,62 @@ with the queried state. If \(\mathsf P=\mathsf{NP}\), the
 trajectory evaluator is uniform polynomial time and can
 be compiled for a supplied graph. This also proves the
 converse for uniform three-state synthesis.
+
+## The hierarchy under a rank promise
+
+Fix \(2\le r<m\). On safe graphs of width \(m\) with
+whole product rank at least \(r\), full-letter OBDDs in any
+fixed variable order give a uniform least-cut evaluator in
+\(\Delta_{m-r}^P\). Here
+\(\Delta_j^P=\mathsf P^{\Sigma_{j-1}^P}\), with
+\(\Delta_1^P=\mathsf P\).
+Every prefix has rank at least \(r\).
+Use the first and last nonidentity letters and the predecessor
+queries to remove one state from the prefix problem. These
+queries are polynomial-time for OBDDs by the interval argument
+above. The resulting transition evaluator is polynomial-time,
+uses \(m-1\) states, and retains the rank promise.
+The rank-bound theorem on that evaluator gives level
+\(\Delta_{(m-1)-r+1}^P\).
+[State removal and the rank bound](ordered-rank-upper.md)
+
+This level is attained by forced probes when \(m-r\ge2\).
+Put \(j=m-r\). Start with a \(\Delta_j^P\) language expressed
+as a last-qualifying-label problem with a \(\Pi_{j-2}^P\)
+row predicate, using the same ordered replay reduction.
+For \(j=2\), the gate-value extension of each row above
+gives a universal local-check block. For \(j>2\), append
+the matrix circuit's gate values to the innermost quantified
+assignment. If that block is existential, add a universal
+gate index requiring each consistency check and the output
+constraint. An accepting trace exists exactly for an accepting
+matrix evaluation. If that block is universal, add an
+existential index that exhibits either a failed consistency
+check or the required output bit. Every incorrect trace
+satisfies this condition, and the unique correct trace
+satisfies it exactly for an accepting matrix evaluation.
+The new row test has \(j-1\) quantifier blocks and its
+innermost relation examines only a fixed number of bits
+selected by the gate index.
+
+The replay for \(j-1\) blocks uses \(j+2\) ordered states.
+Its stage and boundary flags are determined by a fixed
+number of index fields, since \(j\) is fixed. A reverse-order
+OBDD reads the gate index before the quantified and instance
+bits. It remembers only the selected local bits and the
+zero or all-ones flags for those fields. In the reverse
+pass it interprets the row field in the opposite order.
+The construction therefore gives polynomial-size letter
+diagrams and a single graph per input length, with each
+instance mapped to its probe by setting all other address
+fields to fixed bits.
+
+The actual start and the absorbing forbidden state have
+distinct terminal images in the active chain. Add \(r-2\)
+fixed states above it to give width \(m\) and rank at least
+\(r\) without changing the forced probes. Thus the upper
+bound at \(\Delta_{m-r}^P\) uses no per-input advice in this
+rank-promised class, and a read-once projection of every
+cut can realize any language at that level. The finite
+replay and readout lemmas are in Lean. The representation
+bounds and complexity reductions are textual.
