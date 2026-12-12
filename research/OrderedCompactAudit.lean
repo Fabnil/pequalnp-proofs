@@ -1,0 +1,11 @@
+import OrderedDenseAdvice
+import OrderedDenseThreshold
+
+#print axioms PEqualNP.ResolutionCover.OrderedDenseAdvice.exceptional_embeddings
+#print axioms PEqualNP.ResolutionCover.OrderedDenseAdvice.OppositeShifts.row_preserves_low
+#print axioms PEqualNP.ResolutionCover.OrderedDenseAdvice.OppositeShifts.row_from_top
+#print axioms PEqualNP.ResolutionCover.OrderedDenseAdvice.OppositeShifts.forced_probe_paths
+#print axioms PEqualNP.ResolutionCover.OrderedDenseThreshold.scan_tables
+#print axioms PEqualNP.ResolutionCover.OrderedDenseThreshold.writer_lengths
+#print axioms PEqualNP.ResolutionCover.OrderedDenseThreshold.packed_compulsory_letters
+#print axioms PEqualNP.ResolutionCover.OrderedDenseThreshold.packed_safe_forced

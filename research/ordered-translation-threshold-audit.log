@@ -1,0 +1,19 @@
+'PEqualNP.Research.OrderedTranslationThreshold.plateauDown_distance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.OrderedTranslationThreshold.plateauUp_distance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.OrderedTranslationThreshold.downward_threshold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.OrderedTranslationThreshold.downward_threshold_explicit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.OrderedTranslationThreshold.upward_threshold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.OrderedTranslationThreshold.iterate_deleteEdge' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.OrderedTranslationThreshold.conjugate_plateauDown' depends on axioms: [propext]
+'PEqualNP.Research.OrderedTranslationThreshold.plateauUp_as_down' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.OrderedTranslationThreshold.anchors_fixed' depends on axioms: [propext, Quot.sound]

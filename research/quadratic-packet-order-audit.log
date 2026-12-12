@@ -1,0 +1,6 @@
+'PEqualNP.Research.QuadraticPacketOrder.firstBit_pad' depends on axioms: [propext]
+'PEqualNP.Research.QuadraticPacketOrder.copyPackets_firstBlock' depends on axioms: [propext]
+'PEqualNP.Research.QuadraticPacketOrder.rawPacketOrder' depends on axioms: [propext]
+'PEqualNP.Research.QuadraticPacketOrder.advance_fromProbe' does not depend on any axioms
+'PEqualNP.Research.QuadraticPacketOrder.closed_advance' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.QuadraticPacketOrder.traceStart_safeAndForced' depends on axioms: [propext, Quot.sound]

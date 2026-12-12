@@ -1,0 +1,11 @@
+'PEqualNP.Research.CubicGuardedTrace.code_signedStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.CubicGuardedTrace.init_exact' does not depend on any axioms
+'PEqualNP.Research.CubicGuardedTrace.idle_exact' does not depend on any axioms
+'PEqualNP.Research.CubicGuardedTrace.validation_exact' does not depend on any axioms
+'PEqualNP.Research.CubicGuardedTrace.execution_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.CubicGuardedTrace.validate_exact' depends on axioms: [propext]
+'PEqualNP.Research.CubicGuardedTrace.execute_disarmed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.CubicGuardedTrace.execute_unmatched' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.CubicGuardedTrace.candidate_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.CubicGuardedTrace.proposals_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.CubicGuardedTrace.preliminary_mover_sign' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,10 @@
+'PEqualNP.Research.OverwriteFourOrdinals.ordinalLetter_formula' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.OverwriteFourOrdinals.ordinalLetter_monotone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.OverwriteFourOrdinals.ordinalLetter_rank_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.OverwriteFourOrdinals.adjacent_rank_three' depends on axioms: [propext, Classical.choice, Quot.sound]

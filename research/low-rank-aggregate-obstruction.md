@@ -1,0 +1,31 @@
+# Bounded-rank aggregate tests must accept near a face
+
+Let \(F_i:\{0,1\}^B\to\mathbb Z^r\) be vector row summaries whose coordinates each have range length at most an integer \(W\ge1\). Let a sound test accept exactly when \(\sum_i F_i(X_i)\) belongs to a specified set of targets. Soundness means that an accepted table has no empty row. The targets and the postprocessing can be arbitrary. Define
+\[
+ q=(4rW+1)^r,\qquad
+ C_{r,W}=Wq\,r(\sqrt r W)^{r-1}.
+\]
+If \(m\ge2q\), and each coordinate summary has raw degree at most \(s<B\), then, under any independent common row law giving weight at least one half to the uniform nonzero law, its accepted probability is at most
+\[
+ (mW+1)^r\exp\!\left(C_{r,W}-\frac{(1-e^{-1})m}{2r}\cdot
+                             \frac{2^{B-s}-1}{2(2^B-1)}\right).
+\]
+For fixed rank, polynomial-in-\(B\) row ranges, \(s\le B/2\), and \(m\) of order \(2^B\), this is \(\exp(-\Omega_r(m2^{-s}))\). In particular it bounds sound tests formed from boundedly many additive integer summaries and arbitrary interactions among those summaries. An additive score can itself be included as an additional coordinate if it satisfies the same bounds.
+
+## A zero-sum erasure argument in several dimensions
+
+Fix one accepted target \(t\) and one table \(X\) realizing it. For any \(Y\), the differences \(a_i=F_i(Y_i)-F_i(X_i)\) are integer vectors of maximum coordinate norm at most \(W\). Let \(T=\sum_i a_i\). Append copies of \(-T/\ell\), where \(\ell=\lceil\|T\|_\infty/W\rceil\) if \(T\ne0\), and append nothing if \(T=0\). These added vectors bring the sum to zero. The [Steinitz lemma with the Grinberg–Sevastyanov bound](https://www.mathnet.ru/php/archive.phtml?jrnid=faa&option_lang=eng&paperid=1805&wshow=paper) gives an order with all partial sums bounded by \(rW\) in maximum coordinate norm. Removing the added vectors changes any partial sum by at most \(\|T\|_\infty\), because they have the same direction. If \(\|T\|_\infty\le rW\), the remaining partial sums lie in \([-2rW,2rW]^r\). As in the [scalar lemma](bounded-equality-obstruction.md), repeatedly remove the segment between any pair of equal partial sums. The leftover sequence has distinct integer partial sums and thus has at most \(q-1\) entries. No removed zero-sum segment can contain a zero row of \(Y\), since replacing those rows in \(X\) would preserve the accepted target. Consequently any \(Y\) whose target vector is within \(rW\) of \(t\) has fewer than \(q\) empty rows.
+
+Let \(K=\sum_i \operatorname{conv}(\operatorname{im}F_i)\). Fix a set \(S\) of \(q\) rows and let \(K_S\) be the same Minkowski sum with those rows fixed to their zero values. If \(t\in K_S\), then there is a table with these zeros and vector sum within \(rW\) of \(t\). Indeed, write \(t\) as rowwise convex combinations with the indicated rows fixed. In the linear system defining the decompositions, an extreme point has at most one positive coefficient per row plus \(r\) further positive coefficients. This follows because the positive-coefficient columns must be linearly independent, and the only equality constraints are the row mass equalities and \(r\) target coordinates. Thus at most \(r\) row combinations are fractional. Round each to any of its supporting row values, changing the aggregate in each coordinate by at most \(rW\). This contradicts the erasure argument. Hence \(t\notin K_S\).
+
+If \(K\) has full dimension and contains the maximum-coordinate-norm ball of radius \(Wq\) around \(t\), the last conclusion is impossible. For any linear functional, fixing \(S\) to zero decreases its support value by at most \(Wq\) times the sum of absolute values of its coefficients. The ball condition bounds the value at \(t\) below the unrestricted support value by at least that amount. Thus \(t\) satisfies all supporting inequalities of \(K_S\), proving \(t\in K_S\). The excluded ball condition implies the existence of a facet with outward normal \(\lambda\) for which the deficit of \(t\) from the supporting value is less than \(Wq\|\lambda\|_1\).
+
+## Either many rows vary in a facet direction or the dimension drops
+
+In ambient dimension \(d\le r\), choose a nonzero integer normal to that facet with \(\|\lambda\|_1\le r(\sqrt r W)^{r-1}\). The facet decomposes into the exposed row faces in the same direction. The within-face differences of their integer row values therefore span the \((d-1)\)-dimensional facet direction space. Choose \(d-1\) independent such differences. Their coordinates are bounded by \(W\), so their cofactor vector is a normal with the claimed bound by Hadamard's inequality. In dimension one the normals are \(\pm1\).
+
+If this normal varies on at least \(m/(2r)\) of the raw rows, each of those rows has a nonconstant integer feature \(\lambda\cdot F_i\) of degree at most \(s\). As in the scalar bound, its endpoint deficit has truncated mean at least \((2^{B-s}-1)/(2(2^B-1))\). At the specified target the total deficit is at most \(C_{r,W}\). The same exponential Markov estimate gives the bound for this one target, without the leading count of targets.
+
+Otherwise condition on the rows which vary in this direction. The remaining summaries lie in row-specific affine hyperplanes perpendicular to \(\lambda\). Project their common variation space onto a subset of the existing coordinates that is injective on it. This preserves the integer aggregate equality, row degree and coordinate range. It reduces the dimension by at least one. The same projection can be used at the start if the original Minkowski sum has lower affine dimension. A fiber that remains attainable after conditioning is still sound. Each reduction removes fewer than \(m/(2r)\) rows, so throughout the recursion at least \(m/2\ge q\) remain. Dimension zero cannot have any satisfying table, because erasing a remaining row would preserve the aggregate. Along every branch with satisfaction one therefore reaches the many-varying-rows case, with the same probability estimate under the product law on the unconditioned rows. Averaging over the conditioned values proves the bound for one target. Finally there are at most \((mW+1)^r\) reachable integer aggregate values. Summing over accepted targets gives the stated theorem.
+
+The Steinitz step is classical. The erasure argument, facet reduction and density bound are proved in text.

@@ -1,0 +1,4 @@
+'PEqualNP.Research.TwoOrderLeading.two_order_leading_iff' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.TwoOrderLeading.leading_word_iff_before_first_forced_one' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.TwoOrderLeading.leading_word_iff_no_forced_one' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.TwoOrderLeading.fixed_alpha_avoids_beta_iff' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,4 @@
+'PEqualNP.Research.ModularAffineBlocks.card_block_solutions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.ModularAffineBlocks.reduce_homogeneous_blocks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,6 @@
+'PEqualNP.Research.ApproximateEmptyCountGuard.rounded_count_guard' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.ApproximateEmptyCountGuard.complementary_comparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

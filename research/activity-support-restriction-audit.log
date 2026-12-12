@@ -1,0 +1,6 @@
+'PEqualNP.Research.ActivitySupportRestriction.outsidePivotVisibleOnSomeChild' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.ActivitySupportRestriction.everyCoreChildHasSmallerSupport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

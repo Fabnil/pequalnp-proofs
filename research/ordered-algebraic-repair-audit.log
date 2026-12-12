@@ -1,0 +1,10 @@
+'PEqualNP.Research.OrderedAlgebraicRepair.clause_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.OrderedAlgebraicRepair.reachable_mark_mem_span' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.OrderedAlgebraicRepair.small_model_of_span_nonzero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.OrderedAlgebraicRepair.small_model_of_polynomial_nonzero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

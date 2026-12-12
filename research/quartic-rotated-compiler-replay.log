@@ -1,0 +1,4 @@
+Ordered letter tables on the full physical chain: 384
+Arbitrary-padding expanded inputs: 2048
+Validation, execution, dummy and cross-pad cases: 384
+Guarded factors with complete challenge scans in a compiled word: 315

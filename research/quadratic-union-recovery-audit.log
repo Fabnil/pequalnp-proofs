@@ -1,0 +1,5 @@
+'PNP.QuadraticUnionRecovery.mem_union_and_translate_iff_mem_left' depends on axioms: [propext, Quot.sound]
+'PNP.QuadraticUnionRecovery.shifted_samples_iff_base_and_radical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PNP.QuadraticUnionRecovery.shifted_additive_on_isotropic' depends on axioms: [propext, Quot.sound]

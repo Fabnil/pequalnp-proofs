@@ -1,0 +1,5 @@
+'CubicCarryScheduleObstruction.strict_step_of_alternating_label' depends on axioms: [propext, Quot.sound]
+'CubicCarryScheduleObstruction.alternating_capacity' depends on axioms: [propext, Quot.sound]
+'CubicCarryScheduleObstruction.saturated_alternating_identity' depends on axioms: [propext, Quot.sound]
+'CubicCarryScheduleObstruction.too_many_carry_slices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicCarryScheduleObstruction.four_slices_cannot_extend' depends on axioms: [propext, Quot.sound]

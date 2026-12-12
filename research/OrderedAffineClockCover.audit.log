@@ -1,0 +1,11 @@
+'PEqualNP.Research.OrderedAffineClockCover.affine_crossing_preserves_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.OrderedAffineClockCover.clearance_of_reserved_slack' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.OrderedAffineClockCover.affine_certificate_diameter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.OrderedAffineClockCover.finite_cover_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.OrderedAffineClockCover.affine_cover_card' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,12 @@
+'PEqualNP.Research.CubicFeedHistory.padding_two_consumes_carry' does not depend on any axioms
+'PEqualNP.Research.CubicFeedHistory.compact_weight' depends on axioms: [propext]
+'PEqualNP.Research.CubicFeedHistory.preceding_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.CubicFeedHistory.complement_delimiter' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.CubicFeedHistory.final_word_views' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.CubicFeedHistory.sample_and_padding_bits' depends on axioms: [propext]
+'PEqualNP.Research.CubicFeedHistory.greatest_pivot_annihilation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.CubicFeedHistory.triangular_target_identified' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

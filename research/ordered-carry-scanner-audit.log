@@ -1,0 +1,16 @@
+'PEqualNP.Research.OrderedCarryScanner.carryChange' depends on axioms: [propext]
+'PEqualNP.Research.OrderedCarryScanner.ordered_small_tables' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.OrderedCarryScanner.rank_three_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.OrderedCarryScanner.finish_scan' depends on axioms: [propext]
+'PEqualNP.Research.OrderedCarryScanner.safe_and_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.OrderedCarryScanner.SingleChannel.ordered_small_tables' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.OrderedCarryScanner.SingleChannel.ordered_rank_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.OrderedCarryScanner.SingleChannel.finish_scan' depends on axioms: [propext]
+'PEqualNP.Research.OrderedCarryScanner.SingleChannel.checkClauses_result' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.OrderedCarryScanner.SingleChannel.safe_and_forced' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

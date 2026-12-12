@@ -1,0 +1,17 @@
+# Quadratic ordered letters stabilize in quadratically many steps
+
+Let \(f\) be a nondecreasing self-map of the full numerical chain \(0,\ldots,2^s-1\). Suppose each exact binary output bit has state degree at most two over a field. Every orbit stabilizes after at most \(2s(s+1)\) applications. Consequently a safe word obtained by repeating one such letter, or by joining an explicitly listed polynomial number of constant-letter stretches, has a uniform polynomial-time suffix-safe cut. Both the width and stretch lengths may be exponential, and the defect need not be small.
+
+## A dyadic block cannot hold a departing orbit for long
+
+The bit-dependence bound for low-degree ordered maps says that output rows at indices at least \(r\) ignore input bits strictly below \(r-1\). Thus for an aligned dyadic source block \(I=[a,a+2^r-1]\), with \(a\) a multiple of \(2^r\), the event \(f(x)\ge a+2^r\) depends only on which half of \(I\) contains \(x\). The reason is that the target boundary is aligned, so that event sees only the output rows at indices at least \(r\). The analogous exit-below event uses the same rows. For \(r=0\) the block is a singleton. [Bit-dependence bound](binary-degree-product-loss.md#direct-proof-of-the-one-letter-bound-and-its-clock-version)
+
+An orbit is either nondecreasing or nonincreasing, because its first comparison is preserved by every application of \(f\). Consider a nondecreasing orbit that visits \(I\) and eventually exits above it. Some point of \(I\) must map out, so its entire upper half maps out by the half-block property and monotonicity. The orbit visits that half at most once. If it visits the lower half, it eventually leaves that subblock above as well, even if it skips the upper half. Induction on \(r\) shows it visits \(I\) at most \(r+1\) times. The nonincreasing case mirrors the argument using the lower half.
+
+For an orbit from \(u\) whose eventual fixed state is \(v\), decompose the interval between \(u\) and \(v\), excluding \(v\), into at most \(2s\) aligned dyadic blocks. Each visited block must be left in the direction of travel. Each contributes at most \(s+1\) preterminal orbit entries, proving the bound. The fixed point need not be known to apply the algorithm: simulate up to that bound, stop when the state repeats consecutively, or earlier if the desired exponent is smaller.
+
+## Compile a long constant-letter stretch
+
+For one cut query, evaluate the suffix trajectory across the remaining stretches in order. For each stretch simulate at most \(2s(s+1)\) steps, or fewer if its remaining length is smaller. Once that step reaches a fixed point for the current letter, skip the rest of its stretch. Evaluate the supplied forbidden terminal predicate at the final state. Its complement is the canonical suffix-safe cut. On a safe graph it includes every allowed start and respects every transition.
+
+With degree \(d>2\), the same bit-dependence bound gives only a coarser version of this argument. For an aligned block of size \(2^r\) with \(r\ge d-1\), the exit test is constant on each of its \(2^{d-1}\) aligned subblocks of size \(2^{r-d+1}\). A departing orbit spends one visit in the final subblock and may pass through every preceding one. This gives the recurrence \(T(r)\le(2^{d-1}-1)T(r-d+1)+1\), with the symmetric statement for downward orbits and the trivial estimates for narrow blocks. The quadratic case has just one preceding subblock. The argument applies to repeated letters and does not bound general time-varying quadratic words.

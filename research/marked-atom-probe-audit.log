@@ -1,0 +1,12 @@
+'PEqualNP.Research.MarkedAtomProbe.transform_markedAtom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.MarkedAtomProbe.transform_markedAtom_zero_of_match' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.MarkedAtomProbe.exactMatch_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.MarkedAtomProbe.fewMatches_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.MarkedAtomProbe.singleton_atom_expansion_binomial_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.MarkedAtomProbe.singleton_atom_expansion_hereditary_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

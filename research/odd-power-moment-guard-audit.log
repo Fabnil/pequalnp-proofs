@@ -1,0 +1,6 @@
+'PEqualNP.Research.OddPowerMomentGuard.nonempty_finset_has_nonzero_odd_moment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.OddPowerMomentGuard.multiset_graph_last_sum_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,13 @@
+'PEqualNP.Research.QuarticPhaseRigidity.supported_at_two' does not depend on any axioms
+'PEqualNP.Research.QuarticPhaseRigidity.keep_sum_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.QuarticPhaseRigidity.copyCut_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.QuarticPhaseRigidity.copyCut_affine_difference' depends on axioms: [propext]
+'PEqualNP.Research.QuarticPhaseRigidity.copyCut_erases_or_copies' depends on axioms: [propext]
+'PEqualNP.Research.QuarticPhaseRigidity.carry_companions_mono' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.QuarticPhaseRigidity.carryHigh_affine_difference' depends on axioms: [propext]
+'PEqualNP.Research.QuarticPhaseRigidity.carryCut_affine_difference' depends on axioms: [propext]
+'PEqualNP.Research.QuarticPhaseRigidity.carryHigh_moves_one_hole' depends on axioms: [propext]
+'PEqualNP.Research.QuarticPhaseRigidity.shared_guard_difference' does not depend on any axioms
+'PEqualNP.Research.QuarticPhaseRigidity.extensive_reset_width' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,8 @@
+'PEqualNP.Research.CentralDoubleFacts.head_after_three' depends on axioms: [propext]
+'PEqualNP.Research.CentralDoubleFacts.late_change_coalesces' depends on axioms: [propext]
+'PEqualNP.Research.CentralDoubleFacts.early_change_head' depends on axioms: [propext]
+'PEqualNP.Research.CentralDoubleFacts.endpoint_rank_from_routes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.CentralDoubleFacts.ideal_phase_flip_retires' depends on axioms: [propext]
+'PEqualNP.Research.CentralDoubleFacts.fixed_control_switches_at_double' depends on axioms: [propext]

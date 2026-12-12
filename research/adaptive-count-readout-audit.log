@@ -1,0 +1,10 @@
+'PEqualNP.Research.AdaptiveCountReadout.eval_countIndicator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.AdaptiveCountReadout.degree_countIndicator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.AdaptiveCountReadout.Readout.eval_acceptancePolynomial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.AdaptiveCountReadout.Readout.degree_acceptancePolynomial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

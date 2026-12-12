@@ -1,0 +1,9 @@
+'PEqualNP.Research.ThreeAffineDetectorDegree.disjointSixNumerator' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.ThreeAffineDetectorDegree.intersectingSixNumerator' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.ThreeAffineDetectorDegree.disjointResidue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.ThreeAffineDetectorDegree.intersectingResidue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.ThreeAffineDetectorDegree.scoreSubstitution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

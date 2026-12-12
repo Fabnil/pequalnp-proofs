@@ -1,0 +1,12 @@
+'PEqualNP.Research.OrderedRankOneCore.same_shift_of_exact_span' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.OrderedRankOneCore.interior_displacement_eq_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.OrderedRankOneCore.interior_displacement_of_final_span' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.OrderedRankOneCore.or_probe_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.OrderedRankOneCore.or_product_cap' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.OrderedRankOneCore.nor_prefix_probe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.OrderedRankOneCore.nor_suffix_probe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.OrderedRankOneCore.nor_product' depends on axioms: [propext, Quot.sound]

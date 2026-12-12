@@ -1,0 +1,4 @@
+'PEqualNP.Research.ResidualClockMasks.decoration_affine_of_noCubic' depends on axioms: [propext]
+'PEqualNP.Research.ResidualClockMasks.fixed_decoration_slopes' depends on axioms: [propext]
+'PEqualNP.Research.ResidualClockMasks.forced_small_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.ResidualClockMasks.bridge_rank' depends on axioms: [propext, Classical.choice, Quot.sound]

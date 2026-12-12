@@ -1,0 +1,52 @@
+# Lifting a strict singleton compiler through real doubles
+
+Consider the canonical independent-overwrite model with \(w<M<2w\), where \(M\) is the least supported affine sign weight and \(\Delta=M-w\). The following two interfaces for strict singleton segments suffice for uniform polynomial endpoint evaluation with arbitrary later affine sign weights:
+
+1. A pointwise exact trajectory evaluator on a supplied binary clip of a strict singleton segment.
+2. A polynomial branch certificate for merger of a supplied pair and transport conditional on its survival, through a strict segment with literal low endpoints and a symbolic high plateau index. The branches retain affine constraints and boundedly many quadratic equations in the common parameters. The pair is given on the finite ordered route representatives at normalized checkpoints, with bounded explicit raw simulation to and from them.
+
+The outer reduction below proves its own interior slope bound from rank-three retention. A pointwise evaluator alone does not give the second, symbolic interface.
+
+## Inner slope bound forced by three actual survivors
+
+Decompose one plateau at \(H\) into run and residue fields \(b,r\):
+\[
+ J(RH+Mb+r)=q(H)+L(H)\cdot b+S(H)\cdot r+Q_0(b,r).
+\]
+Consider a full aligned interior cube of run indices \(b\), keeping one neighboring singleton at every endpoint needed for the normalized images. Fix \(S(H)\) and the plateau phase for the moment. Suppose three actual trajectories remain distinct all through this cube and its endpoint normalizations.
+
+For a run of sign \(e\), let \(a=1\) denote agreement of the first append from the uniform matching-control input with \(e\). Let \(b_E=1\) denote that the early route's terminal head is the opposite of \(e\), so after the next first step it does not join route \(K\) by a wrong-head reset. The early route starts from the uniform opposite-control state at layer \(\Delta\), so its terminal head is its append at slot \(\Delta\). Thus
+\[
+ a+b_E=J(\text{slot }0)+J(\text{slot }\Delta)+C+1 .
+\]
+This is an affine relative readout with no phase or scalar-origin dependence. Let \(\mathcal D\) require agreement of the first \(\Delta\) clock samples with their slot-zero value. This is an affine system in the run index. Route \(D\) is present exactly when \(\mathcal D\) and \(a=1\). If \(\mathcal D\) fails there is no \(D\), so rank at least three requires \(b_E=1\). If \(\mathcal D\) holds but \(a+b_E=0\), rank at least three requires both bits one. Otherwise the full image has only \(L,K\).
+
+If any row of \(\mathcal D\) fails on a nonempty affine face in the cube, choose the first such row in a fixed order and use the forced \(b_E=1\) there. If \(\mathcal D\) holds identically but \(a+b_E=0\) on a nonempty face, use \(a=1\) there. For fixed \(S(H)\) the relative bits have fixed affine equations on the low run address, because differences within a run eliminate \(q(H)+L(H)\cdot b\). Each chosen face has codimension at most one. Its target clock value has prescribed affine slopes, fixing \(L(H)\) on its free directions up to one binary extension. The clock's origin value does not affect the slope candidates. Choosing the first nonempty violating row leaves a constant-size list for fixed \(S(H)\) and phase.
+
+In the remaining case \(\mathcal D\) and \(a+b_E=1\) hold throughout. Each normalized image has at most three points and the actual survivors exhaust it. Every bridge preserves the sorted ordinal. For phase zero the full lists are \((D,K,L)\) when \(a=1\) and \((K,E,L)\) when \(a=0\). Phase one reverses the orders. Old \(K\) starts a virtual opposite-control trial in the next run at slot zero. Under \(\mathcal D\), it reaches \(E_{\rm next}\) iff \(a_{\rm next}+C=1\) and otherwise reaches \(L_{\rm next}\). In the receiving list \(E_{\rm next}\) is the middle point, with the name \(K_{\rm next}\) when \(a_{\rm next}=1\). For old phase zero and old \(a=1\), the middle old \(K\) must reach the receiving middle, so \(a_{\rm next}+C=1\). For old \(a=0\), the minimum old \(K\) must reach the receiving minimum \(L\), so \(a_{\rm next}+C=0\). The reflected phase gives the same rule. Thus \(a_{\rm next}=a+C\) along the cube. The bit \(a\) is affine in run parity, fixing the scalar's low slope. Its origin may vary.
+
+Use a full aligned quarter of the singleton runs in a long plateau, with at least one strict neighbor on each side. Its upper two inner bits are fixed. For fixed \(S(H)\), the preceding cases give a bounded list for the free coordinates of \(L(H)\). The two remaining coefficients add a factor of four. A plateau with bounded run count already has a bounded-size \(L(H)\) profile.
+
+## Exact macro checkpoints and local certificates
+
+If there is no second supported sign weight, use the pointwise strict singleton interface. Otherwise let that weight be \(R\ge2M\), and index its aligned plateaus by \(H\). Phase changes across every even \(H\to H+1\). Take a checkpoint at the end of the true double across each such boundary. Its ordered menu is the full raw image of the double, padded to three by repetitions. The [real-double guard](real-double-finite-slopes.md) proves its rank bound. It is listable without enumerating the raw chain: evaluate the \(2M\)-step word and use ordered binary search for each of its at most three output jumps.
+
+Index the macro ending at this checkpoint by \(i=H/2\). Between consecutive checkpoints there are at most two strict portions and bounded explicit edge runs, including a possible odd-boundary double. Beginning and ending short fragments needed to enter normalized strict checkpoints take \(O(M)\) letters. For every output use its least matching receiving menu ordinal. This makes an ordered three-state macro map that commutes with raw decoding, including aliased padded labels.
+
+For a bounded symbolic window, split the carries of its bounded shifts. Guess the edge affine profiles and their scalar samples. These samples lie in a bounded number of fixed run offsets and the profile dimension per plateau is \(O(\log M)\). Compute the double menus, edge maps and raw states entering the strict checkpoints. Join the strict pair transports and merger certificates. A transport only needs to be correct conditional on survival: an earlier merger persists, and surviving pairs match every declared transport. On a three-point menu, rank at most two is witnessed by an adjacent pair merger and rank one by both adjacent pair mergers. Retain common high parameters. This gives polynomial symbolic tests for individual low-rank macros and rank-one windows of bounded macro length, without requiring a symbolic output after a merger.
+
+## Reconstruct a long macro gap
+
+Call a rank-at-most-two macro a mark. Every unmarked macro is an identity on three ordinals. In a long gap between consecutive marks, choose a full aligned reference bin of \(i\)'s strictly inside the gap. Use a fixed margin. Choose the dyadic scale comparable to the distance so only boundedly many aligned bins meet the gap and its endpoints. At each \(H=2i\) in the reference bin the three actual input trajectories survive the entire macro. They traverse a complete \(M\)-run of sign \(e\) before the compulsory doubled \(f\)-run, and survive the double itself. They also survive a full inner quarter of the older plateau, for instance \([R/(4M),R/(2M))\) in run indices if the number of runs is large. Small plateaus already have bounded inner profile dimension.
+
+The real-double guard makes \(q(H)\) prescribed affine on the even reference face and confines \(S(H)\) to at most four vectors. The inner lemma confines \(L(H)\) to a constant-size union of constant-size lists. Since both are affine, each has bounded-dimensional affine image on this face. Their low varying columns already belong to the input coefficient matrix. Guess their origins from the known lists. The affine restriction on \(q\) pins its mixed slopes and eliminates its pure low quadratic on the even macro-index cube. A neighboring odd plateau \(2i+1\) uses a single fixed bit flip, so its ordinary profiles differ by fixed vectors and its scalar by one affine form.
+
+Carry-split the bounded shifts of high bin indices around the gap. Each copies the same free high bits. Mixed slopes and affine origins in neighboring bins therefore differ by fixed constants. Guess the boundedly many scalar origins and other affine offsets, retaining their equations on the shared high variables. The lower label of a macro unit now specifies both complete plateau clocks through only constantly many affine readouts. This reconstructs the full interior clock, as well as the edge samples.
+
+Any two consecutive unit labels now determine the exact macro table: use the pointwise strict interface on the reconstructed clock and simulate the seams explicitly. An affine dyadic grammar with first and last unit labels and internal macro summaries computes exact products and extrema in a fixed clipped lower interval. For an actual consecutive pair the left mark is last in its bin and the right mark first in its bin. After reconstruction those offsets are literal. Verify both endpoint maps, absence of intervening marks in the fixed gap, and the desired merger of the first mark's two-image by the second. Numerical bounds remain on the actual high and low addresses. The equations use boundedly many high quadratics, decidable by character expansion after affine elimination.
+
+## Recovery and scope
+
+A rank-one individual macro, or a pair of consecutive rank-two macros whose product is constant, is a reset. Use the bounded rank-one window certificate for short pairs and the reconstruction for distant ones. Find the latest ending checkpoint of any certified reset by binary bounds. Once its addresses are concrete, evaluate its constant output using the pointwise macro calculations, or the two concrete marked maps about an identity gap. Subsequent rank-two marks transport their two-image ordinal in order. With no reset, apply the first marked map to the input. The last mark decodes the ordinal. The pointwise strict interface and a bounded number of explicit seam runs evaluate the clipped raw ends.
+
+All enumerations are polynomial in \(w\), the explicit description and binary address length. The outer reduction is conditional only on the two strict singleton interfaces. The real-double guard, the interior slope bound, and the outer reconstruction hold for every \(0<\Delta<M/2\), including the narrow range \(\Delta\le M/4\).

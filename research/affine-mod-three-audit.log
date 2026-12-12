@@ -1,0 +1,4 @@
+'PEqualNP.Research.AffineModThree.two_power_squared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.AffineModThree.squared_cardinality_detects_nonempty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

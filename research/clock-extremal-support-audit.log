@@ -1,0 +1,6 @@
+'PEqualNP.Research.ClockExtremalSupport.evaluate_eq_top_coefficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.ClockExtremalSupport.minimal_nonzero_support_card' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

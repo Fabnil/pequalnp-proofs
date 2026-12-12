@@ -1,0 +1,4 @@
+'PEqualNP.Research.PacketEndpointHull.hull_step' depends on axioms: [propext]
+'PEqualNP.Research.PacketEndpointHull.hull_terminal' depends on axioms: [propext]
+'PEqualNP.Research.PacketEndpointHull.ordinary_right_twice_lower' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.PacketEndpointHull.reflected_left_after_right_lower' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,5 @@
+'PEqualNP.Research.CubicSecondRank.block_normalizes_up' depends on axioms: [propext]
+'PEqualNP.Research.CubicSecondRank.rejecting_block_keeps_high' depends on axioms: [propext]
+'PEqualNP.Research.CubicSecondRank.twice_up' depends on axioms: [propext]
+'PEqualNP.Research.CubicSecondRank.doubled_scan_all' depends on axioms: [propext]
+'PEqualNP.Research.CubicSecondRank.doubled_scan_rank' depends on axioms: [propext, Classical.choice, Quot.sound]

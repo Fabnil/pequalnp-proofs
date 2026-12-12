@@ -1,0 +1,2 @@
+'FreshHighFeedback.lowThreshold' depends on axioms: [propext]
+'FreshHighFeedback.oddThreshold' depends on axioms: [propext, Quot.sound]

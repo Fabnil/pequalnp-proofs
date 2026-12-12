@@ -1,0 +1,13 @@
+'PEqualNP.Research.QuarticFullImage.overflow_at_top' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.QuarticFullImage.fill_add_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.QuarticFullImage.fill_before_saturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.QuarticFullImage.fill_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.QuarticFullImage.shifted_register_fits' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.QuarticFullImage.carry_clears_upper_pair' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.QuarticFullImage.carry_clears_lower_pair' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.QuarticFullImage.second_image_absorbs_overflow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.QuarticFullImage.rank_after_full_projection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

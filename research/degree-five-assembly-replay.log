@@ -1,0 +1,5 @@
+arithmetic and idempotence cases: 1156
+validation sequences: 2048
+full-chain letter order checks: 160
+prefix retractions over all raw starts: 2048
+joint representative ANF degree: 5 in 18 variables

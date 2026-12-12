@@ -1,0 +1,6 @@
+'PEqualNP.Research.RankStableFold.image_kernel_of_rank_stable_involution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.RankStableFold.monotone_eq_of_image_eq_of_kernel_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

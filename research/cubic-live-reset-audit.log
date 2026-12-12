@@ -1,0 +1,11 @@
+'PEqualNP.Research.CubicLiveReset.low_closed' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.CubicLiveReset.word_two_steps_low' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.CubicLiveReset.reflected_left_resets' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.CubicLiveReset.reflection_formula' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.CubicLiveReset.positive_growth_last_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.CubicLiveReset.negative_growth_last_with_zero' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.CubicLiveReset.negative_growth_last_with_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.CubicLiveReset.forced_start_carry' does not depend on any axioms
+'PEqualNP.Research.CubicLiveReset.dummy_finishes_live_code' depends on axioms: [propext, Quot.sound]

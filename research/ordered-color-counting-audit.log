@@ -1,0 +1,6 @@
+'PEqualNP.Research.OrderedColorCounting.usableColors_card_add_internal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.OrderedColorCounting.mass_grows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.OrderedColorCounting.images_separated' depends on axioms: [propext]
+'PEqualNP.Research.OrderedColorCounting.mass_power_bound' depends on axioms: [propext, Quot.sound]

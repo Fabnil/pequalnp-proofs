@@ -1,0 +1,4 @@
+'PEqualNP.Research.StickyModeWindows.shortSpan_twoBlocks' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.StickyModeWindows.profileDeterminesWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.StickyModeWindows.modeFlipsAcrossRun' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.StickyModeWindows.mediumActiveFeedback' depends on axioms: [propext, Quot.sound]

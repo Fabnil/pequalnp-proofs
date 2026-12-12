@@ -1,0 +1,6 @@
+'PEqualNP.Research.ZeroMaskMomentTrade.alternating_binomial_moment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.ZeroMaskMomentTrade.correction_preserves_moment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

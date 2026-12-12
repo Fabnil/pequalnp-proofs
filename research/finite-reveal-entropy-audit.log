@@ -1,0 +1,3 @@
+'PEqualNP.Research.FiniteRevealEntropy.branch_log_loss_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.FiniteRevealEntropy.log_loss_mass_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.FiniteRevealEntropy.average_log_loss_le' depends on axioms: [propext, Classical.choice, Quot.sound]

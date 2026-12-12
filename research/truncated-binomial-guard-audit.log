@@ -1,0 +1,4 @@
+'PEqualNP.Research.TruncatedBinomialGuard.penalty_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.TruncatedBinomialGuard.sub_sum_penalty_pos_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

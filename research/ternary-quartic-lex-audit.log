@@ -1,0 +1,14 @@
+'PEqualNP.Research.TernaryQuarticLex.ao_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.TernaryQuarticLex.pad_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.TernaryQuarticLex.letters_are_ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.TernaryQuarticLex.validation_test_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.TernaryQuarticLex.validation_test_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.TernaryQuarticLex.scan_armed_at_latch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.TernaryQuarticLex.latch_reads_once' does not depend on any axioms
+'PEqualNP.Research.TernaryQuarticLex.entire_latch' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.TernaryQuarticLex.failed_candidate_normalizes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.TernaryQuarticLex.alternating_candidate_trajectory' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

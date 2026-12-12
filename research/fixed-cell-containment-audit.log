@@ -1,0 +1,7 @@
+'PEqualNP.Research.FixedCellContainment.deterministic_prefix_replay' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.FixedCellContainment.falling_factorial_density' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.FixedCellContainment.count_masks_containing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

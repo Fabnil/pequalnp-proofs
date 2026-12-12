@@ -1,0 +1,8 @@
+'PEqualNP.Research.OddRowCylinder.closure_iff_all_odd_completions' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.OddRowCylinder.complete_pair_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.OddRowCylinder.zero_row_iff_marked_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.OddRowCylinder.exists_nonzero_of_degree_sum_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

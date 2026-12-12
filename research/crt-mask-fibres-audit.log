@@ -1,0 +1,2 @@
+'CRTMaskFibres.attained_checkerboard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRTMaskFibres.card_le_mul_of_shared_fibres' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,7 @@
+'PEqualNP.Research.MovingWidthTwo.activePrefixOrdinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.MovingWidthTwo.inactivePairHasThirdPreimage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.MovingWidthTwo.supportAtLeastHalf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.MovingWidthTwo.atMostTwoHalfSupports' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.MovingWidthTwo.alternatingPairWitness' depends on axioms: [propext, Classical.choice, Quot.sound]

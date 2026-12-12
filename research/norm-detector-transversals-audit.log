@@ -1,0 +1,12 @@
+'PEqualNP.Research.NormDetectorTransversals.exists_nonzero_product_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.NormDetectorTransversals.product_fixed_of_permutation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.NormDetectorTransversals.row_column_scale_det' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.NormDetectorTransversals.row_column_scale_det_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

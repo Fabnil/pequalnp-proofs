@@ -1,0 +1,3 @@
+'AlignedStackReplay.height_eq_of_dvd_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlignedStackReplay.aligned_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlignedStackReplay.skip_full_aligned_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]

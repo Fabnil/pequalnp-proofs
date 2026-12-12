@@ -1,0 +1,10 @@
+'PEqualNP.Research.StrictCriticalPackets.alternatingFive_rank_le_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.StrictCriticalPackets.sharp_alternatingFour_fixed' depends on axioms: [propext]
+'PEqualNP.Research.StrictCriticalPackets.constantFour_rank_le_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.StrictCriticalPackets.constantFive_one_colour_rank_le_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

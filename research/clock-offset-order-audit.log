@@ -1,0 +1,9 @@
+'PEqualNP.Research.ClockOffsetOrder.maskFixedAtFirstDifference' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.ClockOffsetOrder.retainedPrefixDeterminesDeleted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.ClockOffsetOrder.buffer_recent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.ClockOffsetOrder.equalEmissionsFillBuffer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.ClockOffsetOrder.emissionReachesHead' depends on axioms: [propext, Classical.choice, Quot.sound]

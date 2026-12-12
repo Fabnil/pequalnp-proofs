@@ -1,0 +1,6 @@
+'PEqualNP.Research.SpectatorRankObstruction.high_rank_endpoints' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.SpectatorRankObstruction.clock_cube_has_half_rank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

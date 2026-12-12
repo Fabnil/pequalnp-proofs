@@ -1,0 +1,49 @@
+# Four persistent states with a fresh low bit and a time-varying quadratic decoder
+
+Let \(u\) have at most two bits, let the clock be binary, and consider the letters
+\[
+ (u,a)\longmapsto (\Phi_t(u,a),\tau(t)),
+\]
+where \(a\) is the least significant input bit. The map \(\Phi_t\) is ordered on the full numerical input chain, its output bits have joint degree at most two in state and time, and \(\tau\) is a quadratic Boolean clock polynomial. Suffix trajectories and suffix-safe cuts are computable in uniform polynomial time, with no rank or horizon bound. The result also applies to the coarse phase of a time-varying interior-overwrite graph whenever at most two persistent bits lie above its refreshed position. Together with the fine-phase inverse algorithm this gives a full compiler in that case. [Interior reduction](interior-overwrite-thresholds.md)
+
+Evaluate the first letter directly to account for the supplied initial low bit. For the other letters the old fresh bit is \(b(t)=\tau(t-1)\).
+
+## Letter classification
+
+For the two-bit upper register write its state as the integer \(x\in\{0,1,2,3\}\). The highest output bit \(M_t(x)\) ignores the fresh low bit by the ordered rectangular influence bound. The last output is \(A_t(x)b+B_t(x)\), with \(A_t\) affine in \(x\) and constant-in-\(x\) coefficient affine in \(t\). Its linear slope in \(x\) is independent of \(t\). As in the fresh-high proof, two active \(x\)'s in one fibre of \(M_t\) would reverse output order. If the slope is zero, all \(A_t\) vanish and the previous four-state joint-quadratic compiler applies. Otherwise every \(A_t\) has two active points and \(M_t\) is surjective, with one active point in each fibre. [Four-state compiler](quadratic-four-state-cut.md)
+
+If \(M_t\) has no state-quadratic term, surjectivity and order make it the highest bit of \(x\) for every \(t\). Within each value of that bit there is one active value \(p(t)\) of the other bit, affine in \(t\). The resulting two-state map is identity when \(b(t)=p(t)\) and resets to \(b(t)\) otherwise. Find the last reset by a shifted quadratic interval test. With only one persistent bit the same last-reset method applies directly to any ordered two-state effective maps, since the reset predicate is a Boolean expression in their two values, of bounded clock degree after splitting at the clock borrow.
+
+In the remaining case, \(M_t\) is AND or OR, selected by an affine time bit \(m(t)\) (zero for AND). The active pair of \(A_t\) has a fixed nonzero XOR difference \(\delta\in\{1,2,3\}\). Under AND its two elements are \(3\) and \(3-\delta\); under OR they are \(0\) and \(\delta\). This follows since the singleton fibre must be active. Within either fibre the last output bit is zero below the active point, \(b(t)\) at it, and one above it. Let \(A0,A1,O0,O1\) denote the four possible maps, with last digit \(b(t)\). These formulas determine all effective letters.
+
+For \(\delta=1\) or \(3\), exactly two of the maps have rank two. The rank-two times are a level set of
+\[
+ Z(t)=\tau(t-1)+m(t).
+\]
+At other times, the rank-three letter is determined by the affine bit \(m(t)\) alone. For \(\delta=2\), all four maps have rank three. They are the tables
+\[
+ (0,0,1,2),\quad (0,1,1,3),\quad (0,2,2,3),\quad (1,2,3,3).
+\]
+All these finite rank assertions and the pair test below are checked in Lean. [Lean](CoarseFourLetters.lean) · [Axiom audit](coarse-four-letters-audit.log)
+
+## Maximal runs of shifted quadratic marks
+
+The maximal-run search for scalar quadratic bits extends to a mark consisting of \(Z(t)\) and any fixed number of affine clock bits. It can search for a fixed number of simultaneous runs, with equality, adjacency, and interval constraints on their endpoints. Here a run is maximal for the specified tuple, with both neighboring times in the queried clock domain. [Scalar maximal-run search](binary-quadratic-four-state-product.md)
+
+For a run of length \(L\ge2\), choose block length \(B=2^{\lfloor\log_2 L\rfloor-1}\). It spans at most five aligned blocks and contains a full one. In the first block, if the run starts inside that block, the immediately preceding address is the last failure of the tuple test there. In the last block, an endpoint inside the block is the first failure there. Within a low-bit offset block, \(t-1\) either subtracts one from the offset, or, at offset zero, takes the last address of the preceding block. The nonzero offsets partition into linearly many subcubes according to their trailing zero count. On each subcube the free low bits of the shifted address are copied, with all other low bits fixed. The discrepancy of each tuple coordinate is a quadratic in these free low bits. Its first or last nonzero address is therefore within Hamming distance two of the appropriate subcube extreme. Enumerate these polynomial-size lists of offsets, with block boundaries and offset zero included. A run of length one can instead be tested by a bounded tuple pattern.
+
+After fixing offsets and relative block displacements, write the first block's high index as \(h\). Only a bounded number of blocks with high indices \(h+\delta\), for bounded integer \(\delta\), are needed, including the neighboring samples. Partition \(h\) by the carry or borrow cases for these shifts. In every resulting case, the free high bits appear unchanged in all sample addresses. Split each prescribed constant low interval into aligned subcubes, also refining by the low borrow partition. Evaluate all points with at most two active free low bits on each subcube. These samples enforce the required constant value throughout the subcube. Choose a failing coordinate and its value for each endpoint where the tuple must differ.
+
+All samples involving \(Z\) in one run have the same quadratic part in the remaining free high bits. Subtract a reference equation to leave affine equations and at most one quadratic. All affine-coordinate tests already give affine equations. For a fixed number of runs, use independent high variables for their cases. Their chosen endpoint expansions are affine in the appropriate high variables after the shift partitions, so endpoints can be equated with one another and constrained by binary bounds (using a first-difference partition for comparisons). There are polynomially many cases, with a constant number of quadratics in each. Gaussian elimination and quadratic character sums decide feasibility. [Quadratic block elimination](quadratic-block-elimination.md)
+
+## Find the last effective collision
+
+Between rank-two events, the ordinal in a two-element image is preserved whenever the intervening product and the next event separate the pair. A collision of that pair resets its ordinal to a known value. As a result, it suffices to find the last collision between consecutive events lying within the queried suffix. Without a collision, use the actual ordinal after the first event. Finish by decoding at the last event and applying the remaining letters.
+
+For \(\delta=1,3\), the intervals between consecutive rank-two letters are maximal runs of one value of \(Z\), or empty gaps. The maps on the gap depend on the affine bit \(m(t)\) alone. Compute their product by dyadic blocks: a full block product depends on its length and the one affine value contributed by its fixed high prefix. During maximal-run search the possible gap spans at most five macro blocks and their offsets are already fixed. Refine the case by a constant number of affine high-prefix values, one per macro block and endpoint. The entire gap product then follows from those values and the fixed low offsets, using the dyadic tables. The two event letters are likewise determined by their \(m\) bits, since \(Z\) is fixed there. Keep a case only if its product causes a collision. This determines the latest collision by binary interval search. The initial and final high-rank stretches are also evaluated with the dyadic tables.
+
+For \(\delta=2\), first apply one physical letter and encode the state by its ordinal in its three-element image. Between physical letters the induced map on the three ordinals has rank two or is the identity. Call a physical letter middle when \(Z=1\), and outer when \(Z=0\). The three-ordinal map is the identity exactly when both letters are middle, or when the next letter is outer and the \(m\) bit changes. To check this, a physical letter misses one value, and the next letter merges one neighboring pair. The ordinal transport is bijective exactly when the missing value belongs to the merged pair. The finite equivalence is the Lean pair test.
+
+Consequently an identity gap between consecutive rank-two events consists of at most one leading run of middle letters followed by at most one run of outer letters with alternating \(m\). Between middle and outer runs the \(m\) bit must change. A middle run is a maximal run of \(Z=1\); an outer run is a maximal run of \((Z,m+\mathrm{lsb}(t))=(0,c)\) for one bit \(c\). These maximality assertions follow from the event condition at each boundary and the absence of outer-to-middle identity edges. The rank-two event pair itself determines the oriented collision test on the two-point images, since every intermediate encoded letter is identity. Search using at most two constrained runs and fixed endpoint samples, or use a local triple if the events are adjacent. Impose the event conditions on both tested edges and the change of \(m\) at any internal switch. Rank-two resets and final decoding now use the preceding ordinal argument.
+
+This gives a polynomial-time evaluator with both the affine mode \(m(t)\) and the shifted quadratic fresh bit. The first-event and last-event searches use only the local rank predicates, each a bounded pattern. Lean checks the finite letters and rank-pair conditions. The shifted-run search, ordinal compiler, and interior-overwrite application are written proofs.

@@ -1,0 +1,4 @@
+'PrimePowerHammingSlice.choose_cast_at_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimePowerHammingSlice.extension_count_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimePowerHammingSlice.sum_slice_eq_empty_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimePowerHammingSlice.exists_nonzero_on_prime_power_slice' depends on axioms: [propext, Classical.choice, Quot.sound]

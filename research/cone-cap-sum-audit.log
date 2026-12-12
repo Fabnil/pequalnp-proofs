@@ -1,0 +1,2 @@
+'PEqualNP.Research.ConeCapSum.truncated_cone_signed_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.ConeCapSum.apex_extension_includes_chains' depends on axioms: [propext, Quot.sound]

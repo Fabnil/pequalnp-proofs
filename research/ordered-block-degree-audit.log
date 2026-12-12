@@ -1,0 +1,6 @@
+'PEqualNP.Research.OrderedBlockDegree.coeff_zero_of_low_weight_ball' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.OrderedBlockDegree.exists_large_support_of_cylinders' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

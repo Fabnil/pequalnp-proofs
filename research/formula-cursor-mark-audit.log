@@ -1,0 +1,10 @@
+'PEqualNP.Research.FormulaCursorMark.quotientSmall' depends on axioms: [propext]
+'PEqualNP.Research.FormulaCursorMark.coreBlockOrder' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.FormulaCursorMark.roundedMark_displacement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.FormulaCursorMark.roundedMark_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.FormulaCursorMark.roundedMark_core' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.FormulaCursorMark.eraseChildren' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.FormulaCursorMark.signedOffset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.FormulaCursorMark.finishSigned' depends on axioms: [propext, Classical.choice, Quot.sound]

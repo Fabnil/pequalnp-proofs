@@ -1,0 +1,4 @@
+'PEqualNP.Research.ShortRowCancellation.short_zero_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.ShortRowCancellation.short_signed_row_cancellation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

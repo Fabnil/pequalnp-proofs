@@ -1,0 +1,18 @@
+'PEqualNP.Research.WideCubicPhaseRows.classifyPrefix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.WideCubicPhaseRows.classifyPrefix._native.bv_decide.ax_1_16,
+ PEqualNP.Research.WideCubicPhaseRows.classifyPrefix._native.bv_decide.ax_1_21,
+ PEqualNP.Research.WideCubicPhaseRows.classifyPrefix._native.bv_decide.ax_1_26]
+'PEqualNP.Research.WideCubicPhaseRows.classifyOrdinary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.WideCubicPhaseRows.classifyOrdinary._native.bv_decide.ax_1_16,
+ PEqualNP.Research.WideCubicPhaseRows.classifyOrdinary._native.bv_decide.ax_1_21,
+ PEqualNP.Research.WideCubicPhaseRows.classifyOrdinary._native.bv_decide.ax_1_26]
+'PEqualNP.Research.WideCubicPhaseRows.classifyReflected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PEqualNP.Research.WideCubicPhaseRows.classifyReflected._native.bv_decide.ax_1_16,
+ PEqualNP.Research.WideCubicPhaseRows.classifyReflected._native.bv_decide.ax_1_21,
+ PEqualNP.Research.WideCubicPhaseRows.classifyReflected._native.bv_decide.ax_1_26]

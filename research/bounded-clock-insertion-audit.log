@@ -1,0 +1,2 @@
+'PEqualNP.Research.BoundedClockInsertion.ordered_halving' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.BoundedClockInsertion.two_merged_parents_reset' depends on axioms: [propext, Quot.sound]

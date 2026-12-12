@@ -1,0 +1,3 @@
+'PEqualNP.Research.BaselineProbeRestriction.restrict_to_constant_or_unary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

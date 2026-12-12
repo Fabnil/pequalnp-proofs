@@ -1,0 +1,11 @@
+'PEqualNP.Research.CubicOrderedSat.collect_polynomial' does not depend on any axioms
+'PEqualNP.Research.CubicOrderedSat.emit_polynomial' does not depend on any axioms
+'PEqualNP.Research.CubicOrderedSat.step_mono' does not depend on any axioms
+'PEqualNP.Research.CubicOrderedSat.prepare_forces' does not depend on any axioms
+'PEqualNP.Research.CubicOrderedSat.prepare_holds' does not depend on any axioms
+'PEqualNP.Research.CubicOrderedSat.scan_neutral' does not depend on any axioms
+'PEqualNP.Research.CubicOrderedSat.scan_error' does not depend on any axioms
+'PEqualNP.Research.CubicOrderedSat.scan_absorbing' does not depend on any axioms
+'PEqualNP.Research.CubicOrderedSat.emit_valid' does not depend on any axioms
+'PEqualNP.Research.CubicOrderedSat.emit_invalid' does not depend on any axioms
+'PEqualNP.Research.CubicOrderedSat.scan_pair' does not depend on any axioms

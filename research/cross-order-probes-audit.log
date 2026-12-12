@@ -1,0 +1,7 @@
+'PEqualNP.Research.CrossOrderProbes.probe_atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.CrossOrderProbes.probe_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.CrossOrderProbes.two_point_grid_detects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.CrossOrderProbes.atom_cover_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.CrossOrderProbes.separate_boolean_frequencies' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

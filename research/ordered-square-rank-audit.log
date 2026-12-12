@@ -1,0 +1,5 @@
+'PEqualNP.Research.OrderedSquareRank.step_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.OrderedSquareRank.image_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.OrderedSquareRank.card_image_square_add_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

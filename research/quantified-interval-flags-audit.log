@@ -1,0 +1,4 @@
+'PEqualNP.Research.QuantifiedIntervalFlags.intervalUpdate_monotone' depends on axioms: [propext]
+'PEqualNP.Research.QuantifiedIntervalFlags.fold_children_sticky' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

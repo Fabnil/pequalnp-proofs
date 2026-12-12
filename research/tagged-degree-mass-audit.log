@@ -1,0 +1,4 @@
+'PEqualNP.Research.TaggedDegreeMass.slice_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.TaggedDegreeMass.odd_subframe_support_disjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

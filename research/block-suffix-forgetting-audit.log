@@ -1,0 +1,2 @@
+'PEqualNP.Research.BlockSuffixForgetting.foldAgrees' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.BlockSuffixForgetting.suffixForgets' depends on axioms: [propext, Quot.sound]

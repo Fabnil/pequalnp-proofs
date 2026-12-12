@@ -1,0 +1,12 @@
+'PEqualNP.Research.QuadraticMomentTrade.reflect_preserves_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.QuadraticMomentTrade.reflect_preserves_dot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.QuadraticMomentTrade.reflected_parallelogram_is_boolean' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.QuadraticMomentTrade.reflected_origin_is_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,13 @@
+'PEqualNP.Research.MediumOverwriteCounterexample.doublePacket_fixedPoints' depends on axioms: [propext]
+'PEqualNP.Research.MediumOverwriteCounterexample.mixedPacket_fixedPoints' depends on axioms: [propext]
+'PEqualNP.Research.MediumOverwriteCounterexample.singletonPacket_fixedPoints' depends on axioms: [propext]
+'PEqualNP.Research.MediumOverwriteCounterexample.mixedPair_transfers' depends on axioms: [propext]
+'PEqualNP.Research.MediumOverwriteCounterexample.doublePacketBothColoursRankAtLeastThree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.MediumOverwriteCounterexample.mixedPacketBothColoursRankAtLeastThree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.MediumOverwriteCounterexample.singletonPacketBothColoursRankAtLeastFour' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

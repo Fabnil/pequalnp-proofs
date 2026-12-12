@@ -1,0 +1,10 @@
+'PEqualNP.Research.CubicTargetSigned.pad_fold' depends on axioms: [propext]
+'PEqualNP.Research.CubicTargetSigned.positive_scan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.CubicTargetSigned.negative_scan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.CubicTargetSigned.marker_separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.CubicTargetSigned.work_ordered_within_band' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.CubicTargetSigned.active_tail_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.CubicTargetSigned.halfcode_positive' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.CubicTargetSigned.halfcode_negative' depends on axioms: [propext, Quot.sound]

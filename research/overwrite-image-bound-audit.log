@@ -1,0 +1,6 @@
+'PEqualNP.Research.OverwriteImageBound.Clock.active_queue' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.OverwriteImageBound.Clock.uniform_prefix' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.OverwriteImageBound.Clock.early_injection' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.OverwriteImageBound.Clock.long_run_then_flip' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

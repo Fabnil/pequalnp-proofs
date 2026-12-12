@@ -1,0 +1,4 @@
+Both comparison ANFs have degree at most 3, and transfer has degree at most 2.
+Numerical formulas, full order and both inverses pass for payloads of 1-9 bits.
+Every adjacent move in both directions passes on 1-7 logical bits.
+All affine and quadratic weight divisibility cases pass on 1-4 clock bits.

@@ -1,0 +1,26 @@
+'PEqualNP.Research.CubicRawRankThreshold.upper_iter_low' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.CubicRawRankThreshold.upper_before_final_middle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.CubicRawRankThreshold.upper_after_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.CubicRawRankThreshold.upper_before_final_low' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.CubicRawRankThreshold.negative_from_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.CubicRawRankThreshold.positive_from_below_after_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.CubicRawRankThreshold.positive_from_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.CubicRawRankThreshold.positive_active_bridge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.CubicRawRankThreshold.negative_active_bridge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.CubicRawRankThreshold.late_positive_zero_iff' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.CubicRawRankThreshold.late_negative_one_iff' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.CubicRawRankThreshold.positive_overflow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.CubicRawRankThreshold.negative_underflow' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.CubicRawRankThreshold.clock_correction_table' does not depend on any axioms
+'PEqualNP.Research.CubicRawRankThreshold.correction_overrides' does not depend on any axioms
+'PEqualNP.Research.CubicRawRankThreshold.drift_iters' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.CubicRawRankThreshold.same_length_ramp' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.CubicRawRankThreshold.range_exact_two' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,3 @@
+'PEqualNP.Research.OppositeFlagScanner.letter_ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.OppositeFlagScanner.off_flag_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.OppositeFlagScanner.on_flag_images' depends on axioms: [propext, Classical.choice, Quot.sound]

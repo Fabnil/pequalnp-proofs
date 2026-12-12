@@ -1,0 +1,4 @@
+M=2: three distinct endpoints in all 4 slope/colour cases
+M=4: three distinct endpoints in all 8 slope/colour cases
+M=8: three distinct endpoints in all 16 slope/colour cases
+M=16: three distinct endpoints in all 32 slope/colour cases

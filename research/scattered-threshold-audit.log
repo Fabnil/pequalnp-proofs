@@ -1,0 +1,3 @@
+'PEqualNP.Research.ScatteredThreshold.mismatch_greater' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.ScatteredThreshold.mismatch_smaller' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.ScatteredThreshold.first_hit_aligned' depends on axioms: [propext]

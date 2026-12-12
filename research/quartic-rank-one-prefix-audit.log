@@ -1,0 +1,7 @@
+'PEqualNP.Research.QuarticRankOnePrefix.leftPrefix_ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.QuarticRankOnePrefix.leftUpperDelta' does not depend on any axioms
+'PEqualNP.Research.QuarticRankOnePrefix.leftLowDelta' does not depend on any axioms
+'PEqualNP.Research.QuarticRankOnePrefix.phase01_below_half' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.QuarticRankOnePrefix.carry_right_copy_below_half' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.QuarticRankOnePrefix.packet_prefix_collapses' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.QuarticRankOnePrefix.first_validation_flags' does not depend on any axioms

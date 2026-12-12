@@ -1,0 +1,12 @@
+'PEqualNP.Research.CubicFoldCapacity.three_runs_exceed_capacity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.CubicFoldCapacity.disjoint_affine_flags' depends on axioms: [propext]
+'PEqualNP.Research.CubicFoldCapacity.no_three_spaced_levels' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.CubicFoldCapacity.four_levels_form_complementary_pairs' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.CubicFoldCapacity.adjacent_folds_do_not_order' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.CubicFoldCapacity.two_adjacent_interactions_order' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

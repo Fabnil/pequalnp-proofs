@@ -1,0 +1,4 @@
+'PEqualNP.Research.SeparatorColorings.prescribed_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.SeparatorColorings.exists_coloring_card_ge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,3 @@
+'PEqualNP.Research.QuadraticFibreKernel.constantOnFibres_iff_kernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

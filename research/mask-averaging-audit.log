@@ -1,0 +1,4 @@
+'PEqualNP.Research.MaskAveraging.mean_retained_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.MaskAveraging.exists_mask_average_polynomial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

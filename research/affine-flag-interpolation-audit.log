@@ -1,0 +1,6 @@
+'PEqualNP.Research.AffineFlagInterpolation.nonempty_coeff_on_geometric_grid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.AffineFlagInterpolation.nonempty_degree_on_geometric_grid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

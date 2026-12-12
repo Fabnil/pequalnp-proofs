@@ -1,0 +1,7 @@
+'LowDegreeOrderedCut.five_ordered' depends on axioms: [propext]
+'LowDegreeOrderedCut.five_subphase' depends on axioms: [propext]
+'LowDegreeOrderedCut.five_absorbs' depends on axioms: [propext]
+'LowDegreeOrderedCut.four_ordered' depends on axioms: [propext]
+'LowDegreeOrderedCut.four_commit' depends on axioms: [propext]
+'LowDegreeOrderedCut.sharedFour_ordered' depends on axioms: [propext]
+'LowDegreeOrderedCut.sharedFour_subphase' depends on axioms: [propext]

@@ -1,0 +1,7 @@
+'PEqualNP.Research.QuarticRankThreshold.rightPacket_fits_half' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.QuarticRankThreshold.transfer_ordered' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.QuarticRankThreshold.anchor_does_not_advance' does not depend on any axioms
+'PEqualNP.Research.QuarticRankThreshold.terminal_emits_three_ones' does not depend on any axioms
+'PEqualNP.Research.QuarticRankThreshold.terminal_real_guard_zero' does not depend on any axioms
+'PEqualNP.Research.QuarticRankThreshold.final_dummy_canonical' does not depend on any axioms
+'PEqualNP.Research.QuarticRankThreshold.terminal_level_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,3 @@
+'OrderedRectangularInfluence.influenceBound' depends on axioms: [propext, Quot.sound]
+'OrderedRectangularInfluence.noReversalUp' does not depend on any axioms
+'OrderedRectangularInfluence.noReversalDown' does not depend on any axioms

@@ -1,0 +1,6 @@
+'PEqualNP.Research.CountForcedProbe.complementary_endpoint' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.CountForcedProbe.threshold_has_start' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.CountForcedProbe.threshold_probe_in_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.CountForcedProbe.threshold_forced_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.CountForcedProbe.equality_probe_in_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.CountForcedProbe.equality_forced_label' depends on axioms: [propext, Classical.choice, Quot.sound]

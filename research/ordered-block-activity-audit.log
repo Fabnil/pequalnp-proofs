@@ -1,0 +1,9 @@
+'PEqualNP.Research.OrderedBlockActivity.activePrefixesInFibre' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.OrderedBlockActivity.evenPrefixThirdJump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.OrderedBlockActivity.ternaryResidueMixedDifference' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.OrderedBlockActivity.affineFaceOneSlope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.OrderedBlockActivity.activityPolynomial_eq_indicator' depends on axioms: [propext, Quot.sound]

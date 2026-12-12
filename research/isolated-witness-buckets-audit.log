@@ -1,0 +1,11 @@
+'PEqualNP.Research.IsolatedWitnessBuckets.bucket_recovers_isolated_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.IsolatedWitnessBuckets.marked_zero_of_absent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.IsolatedWitnessBuckets.detectUnit_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.IsolatedWitnessBuckets.detectUnit_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.IsolatedWitnessBuckets.blend_when_threshold_zero' depends on axioms: [propext]
+'PEqualNP.Research.IsolatedWitnessBuckets.blend_when_threshold_one' depends on axioms: [propext]
+'PEqualNP.Research.IsolatedWitnessBuckets.blend_pos_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

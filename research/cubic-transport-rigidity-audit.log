@@ -1,0 +1,8 @@
+'PEqualNP.Research.CubicTransportRigidity.active_pairs_exhaust' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.CubicTransportRigidity.ordered_prefix_identity' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.CubicTransportRigidity.single_active_corner' does not depend on any axioms
+'PEqualNP.Research.CubicTransportRigidity.toggling_external_bit' does not depend on any axioms
+'PEqualNP.Research.CubicTransportRigidity.neighbors_cannot_halve' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.CubicTransportRigidity.affine_four_slot_cancellation' does not depend on any axioms
+'PEqualNP.Research.CubicTransportRigidity.masked_affine_slope' does not depend on any axioms
+'PEqualNP.Research.CubicTransportRigidity.rounding_coefficient' does not depend on any axioms

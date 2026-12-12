@@ -1,0 +1,3 @@
+'PEqualNP.Research.ClockStateMixedDifference.rectangle_separable' depends on axioms: [propext]
+'PEqualNP.Research.ClockStateMixedDifference.rectangle_independent_of_clock' depends on axioms: [propext]
+'PEqualNP.Research.ClockStateMixedDifference.rectangle_zero_from_one_fibre' depends on axioms: [propext]

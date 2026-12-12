@@ -1,0 +1,8 @@
+'PEqualNP.Research.OrderedAffinePivot.pivot_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.OrderedAffinePivot.pivot_le_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.OrderedAffinePivot.identity_or_overwrite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.OrderedAffinePivot.identity_rows_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.OrderedAffinePivot.compose_of_identity_row' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.OrderedAffinePivot.compose_depends_higher' depends on axioms: [propext, Classical.choice, Quot.sound]

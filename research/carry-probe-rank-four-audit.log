@@ -1,0 +1,10 @@
+'PEqualNP.Research.CarryProbeRankFour.prefix_sum_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.CarryProbeRankFour.carryMarker_iff' depends on axioms: [propext]
+'PEqualNP.Research.CarryProbeRankFour.scan_monotone' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.CarryProbeRankFour.scan_outputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.CarryProbeRankFour.scan_outputs_without_winner' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.CarryProbeRankFour.scan_middle_satisfies_iff' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.CarryProbeRankFour.reflected_monotone' depends on axioms: [propext]
+'PEqualNP.Research.CarryProbeRankFour.reflected_probe_safe_and_forced' depends on axioms: [propext, Quot.sound]

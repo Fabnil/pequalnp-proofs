@@ -1,0 +1,7 @@
+'PEqualNP.Research.AdaptiveRowLikelihood.ReadTree.transcript_eq_iff_consistent' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.AdaptiveRowLikelihood.transcript_weight_eq_prod' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.AdaptiveRowLikelihood.transcript_log_ratio_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

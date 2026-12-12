@@ -1,0 +1,15 @@
+'PEqualNP.Research.OrderedCoverStrengthening.first_missing_cover' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.OrderedCoverStrengthening.strengthened_implies_original' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.OrderedCoverStrengthening.original_implies_strengthened_of_forced' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.OrderedCoverStrengthening.strengthened_inter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.OrderedCoverStrengthening.active_group_progress' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

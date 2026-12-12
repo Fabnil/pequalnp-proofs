@@ -1,0 +1,5 @@
+'PEqualNP.Research.AffineLatchBoundary.advance_iff_scan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.AffineLatchBoundary.anfs_with_proper_monomials_cannot_spike' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.AffineLatchBoundary.full_scan' depends on axioms: [propext, Quot.sound]

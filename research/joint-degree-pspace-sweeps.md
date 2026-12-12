@@ -1,0 +1,56 @@
+# PSPACE-complete forced cuts with joint degree twelve
+
+There is a polynomial-time compiler from ordinary succinct ordered words with polynomial logical width to ordered words on a full binary numerical chain. In the compiled word every transition output bit has exact joint clock-and-state degree at most twelve over \(\mathbb F_2\). The clock bit length, state bit length and decoder description length are polynomial in the original description length and logical width. At fixed public time-block boundaries the compiler preserves the entire original word on its embedded states. It preserves safety and forced probe values. In particular the promised forced-label problem is PSPACE-complete, including for a single uniformly described graph per input length with the source input as a direct field of the probe clock. The compiled physical width is exponential in the original logical width.
+
+## Fixed maps on the full state domain
+
+Use \(s\) physical state bits and write \(\theta(j)\) for the integer with its top \(j\) bits equal to one and all lower bits zero, for \(0\le j\le s\). These thermometer codes occur in increasing numerical order. The monotone maps
+\[
+ U(x)=2^{s-1}+\lfloor x/2\rfloor,\qquad D(x)=\max(2x-2^s,0)
+\]
+shift the thermometer level by \(+1\) and \(-1\) with saturation. Their bit degrees are respectively one and at most two. For \(D\), output bit \(i\ge1\) is the input top bit times input bit \(i-1\), and output bit zero is zero. Both maps are total and nondecreasing on the entire numerical chain.
+
+For any fixed thermometer edge \((c,c+1)\) there are two monotone maps \(C_c^+\) and \(C_c^-\) of state degree at most two. Their restrictions to thermometer codes are idempotent, changing just one endpoint of this edge to the other. Use active bit \(i=s-c-1\), fix all higher bits, and multiply each lower bit by \(x_i\). For \(C_c^+\) set bit \(i\) to \(x_i\lor x_{i+1}\), with the boundary convention \(x_s=1\). For \(C_c^-\) set it to \(x_ix_{i-1}\), with \(x_{-1}=0\). For a fixed high prefix, the upward map collapses the lower half interval to one state and leaves the upper half unchanged. The downward map collapses the lower half to zero locally; in the upper half it subtracts \(2^i\) below the next internal midpoint and is identity thereafter. These are nondecreasing and stay in the same high block. Thus their order promise holds even on physical states outside the thermometer codes. [Quadratic local moves and their order](quadratic-state-ordered-pspace.md)
+
+## A periodic sweep rounds all scratch pairs
+
+Let \(W\) be a power of two, let \(E\ge2\) be a fixed offset, and take \(s\ge E+4W+4\). Represent a work state \(j\) and scratch bit \(b\) by thermometer level \(E+2j+b\). Use two fixed grids of \(W\) edges, with lower endpoints \(E+2j+\eta\), for \(0\le j<W\) and \(\eta\in\{0,1\}\). Choose a direction \(\sigma\in\{+,-\}\) and form the word
+\[
+ (U,U,C^\sigma_{E+2W+\eta},I)^W
+ \quad\text{followed by}\quad
+ (D,D,I,I)^W .
+\]
+At repetition \(r\in\{1,\ldots,W\}\), the two \(U\)'s translate every unmerged pair by \(2r\). Exactly the original pair with \(j=W-r\) is now at the fixed collapse edge. The pairs are disjoint and successive offsets differ by two. A pair that has already merged is strictly above this edge at every later collapse. Thus exactly one collapse is applied to each of the intended pairs, and the final \(2W\) downward shifts restore the offset. There is no saturation on these trajectories. For the shifted grid the single boundary level \(E\) outside the pairs also returns to itself, because its translate misses both endpoints of each shifted collapse. On the represented interval this is precisely parallel rounding of the chosen grid's pairs toward their designated endpoints.
+
+The sweep clock consists of a return bit, \(\log_2 W\) repetition bits and two low phase bits. The repetition bits are never inspected. In the first half the four low phases select \(U,U,C,I\); in the second half they select \(D,D,I,I\). This supplies the variable number of elementary pair merges with only three clock bits in a primitive selection. The whole sweep is idempotent on the represented pair grid.
+
+## Guard a work-state shift or the central edge
+
+Use work indices that stay strictly inside \([0,W-1]\). Represent the work state canonically by scratch zero between guarded macros. A macro has a fixed direction and a fixed kind, either shift the entire work index one step in that direction or collapse a single fixed work edge \((J,J+1)\) in that direction. A time-only Boolean predicate determines whether the macro should take effect. Instead of placing the predicate itself in the decoder, supply a binary gate trace as part of the clock and formulate every trace constraint and acceptance bit as a quadratic equation \(P_i=0\). The lower challenge clock \(r\) visits every Boolean vector of the matching length. Its failure bit is the cubic polynomial \(Q(r)=\sum_i r_iP_i\) over \(\mathbb F_2\). Some challenge fails exactly when the candidate trace is invalid or rejecting.
+
+Give an upward macro matched scratch one and a downward macro matched scratch zero. Use four successive phases, each providing a full challenge field and a full sweep field:
+
+1. Round every unshifted scratch pair to its matched endpoint. Repeat this same idempotent rounding for all challenge values.
+2. If \(Q(r)=1\), round every unshifted scratch pair to its mismatched endpoint, otherwise use identity for that entire sweep. These rounds leave the work indices unchanged. At the end all scratch values match if and only if every challenge passed.
+3. For a global shift, round the shifted grid in the desired direction. Upward rounding sends the odd scratch-one member of each shifted pair to the following even scratch-zero level, increasing its work index by one; the even member stays. Downward rounding sends the even scratch-zero member to the preceding odd scratch-one level, decreasing its work index by one; the odd member stays. For a central collapse use only the fixed physical thermometer collapse \(C^\sigma_{E+2J+1}\), on that same shifted edge. In both cases the mismatched scratch levels do not change work index, and the emission is idempotent, so it can be repeated for every challenge value.
+4. Round the unshifted pairs back to canonical scratch zero. This cleanup is a separate idempotent phase.
+
+The down emission and cleanup are kept in separate phases: their composite could move a state again if replayed. The central upward collapse moves a matched lower work state to the next block's even level; the central downward collapse moves a matched upper work state to the preceding block's odd level. Both actions leave all other work indices unchanged. No primitive ever tests a state-dependent guard. Each actual physical letter is one of a fixed set of the ordered quadratic-state primitives, or identity.
+
+## Locate the old elementary move by counted shifts
+
+For an original letter, evaluate its explicit table on its polynomial number \(m\) of logical states. Factor the ordered table into \(O(m^2)\) adjacent elementary collapses, using a uniform polynomial-time algorithm. One can first collapse each interval fibre to its first element using downward moves from its top. Next move the surviving representatives to their target outputs, with leftward moves in increasing fibre order and rightward moves in decreasing order, so these shifts do not hit another representative. Pad the whole factor sequence to a common power of two with identity slots. [Ordered factorization](quadratic-state-ordered-pspace.md)
+
+Put original logical state \(i\) at work index \(j=1+i\), and use center \(J=m\). For a nonidentity elementary slot with lower work edge \(j\), let \(\delta=J-j\). To perform that slot, translate the entire occupied work range up by \(\delta\), apply the selected central collapse, then translate down by \(\delta\). The possible work indices stay between \(1\) and \(2m\), so a power of two \(W\ge4m+8\) supplies ample room. For identity take \(\delta=0\) and skip both central collapses.
+
+This translate–collapse–translate operation uses no large-degree clock selectors. After the old time and padded factor slot put a two-bit outer phase selecting counted upward shifts, central up, central down or counted downward shifts. In every phase enumerate a bounded binary integer \(a\) and a candidate gate trace \(z\) in lexicographic order. The predicate in a shift phase accepts exactly for \(a<\delta\). For each such \(a\), the ordinary deterministic circuit computing the predicate has one accepting gate trace, hence certifies precisely one guarded unit shift. The two central phases accept only at \(a=0\) and only if the corresponding direction is the intended move. Their predicates and the shift predicate are one uniform polynomial-size Boolean circuit on old time, slot, outer phase and \(a\). Its gate equations supply the common cubic challenge. Each valid macro returns to canonical scratch zero, so enumerating invalid traces in any order has no effect.
+
+## Degree, model and transfer
+
+The new clock fields in order are old time, factor slot, outer phase, counted index \(a\), trace \(z\), guarded macro phase, challenge \(r\), return bit, repetition index and two low sweep phases. A legal old transition is expanded by exactly one common power-of-two factor. The decoder starts from identity and adds the differences of the fixed primitive maps in their selected phases. A term uses at most two outer phase bits, two guarded macro phase bits, one return bit and two sweep phase bits. A mismatch term has the additional factor \(Q\) of degree at most three. The state difference of a fixed primitive from identity has degree at most two. Thus the total joint degree is at most \(2+2+1+2+3+2=12\). No factor recognizes an individual repetition index, factor slot, trace or count in full. All test logic for those fields enters through the gate constraints of the cubic challenge.
+
+The lifted start states and forbidden finishes are the original ones with canonical coded states. The padded midpoint probe uses the original time with zero fields appended and the canonical coded probe state. All trajectories from those selected endpoints stay on the intended thermometer encodings, and the proof above proves exact agreement at every block boundary. This preserves safety, reachability forcing on positive probes and suffix forcing on negative probes. The full-chain order holds at every individual clock, including on physical states that are never reached. The approach applies to the one-graph-per-length ordered QBF compiler, whose probes wire the source input into the clock. The upper bound follows by evaluating the suffix from the queried state using polynomial space for one physical state, the clock counter and the ordinary transition decoder. [Ordered quantified probes](ordered-quantified-probes.md)
+
+The fixed primitives reuse the existing finite quadratic order proof. The sweep, guarded macro, counted translation and complexity transfer above are proved in text.
+
+[Lean sweep identity](TranslatedParitySweep.lean) · [Lean guarded shifts](OrderedSweepGuards.lean) · [Polynomial-width binary construction](joint-degree-pspace-binary.md)

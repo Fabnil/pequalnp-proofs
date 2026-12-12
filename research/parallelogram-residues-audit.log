@@ -1,0 +1,4 @@
+'ParallelogramResidues.every_pair_of_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParallelogramResidues.every_label_pattern_at_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParallelogramResidues.every_label_pattern_at_mixed_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParallelogramResidues.fourth_zero_of_relation' depends on axioms: [propext, Classical.choice, Quot.sound]

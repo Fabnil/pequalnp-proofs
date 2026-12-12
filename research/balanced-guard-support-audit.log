@@ -1,0 +1,15 @@
+'PEqualNP.Research.BalancedGuardSupport.one_le_support_weight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.BalancedGuardSupport.alternating_sum_multilinear_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.BalancedGuardSupport.alternating_sum_mul_expansions_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.BalancedGuardSupport.centered_guard_support_weight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.BalancedGuardSupport.normalized_centered_guard_support_mass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,4 @@
+'PEqualNP.Research.CountPatternProtocol.adjusted_product_count_has_local_views' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.CountPatternProtocol.three_thresholds_count_zero' depends on axioms: [propext, Quot.sound]

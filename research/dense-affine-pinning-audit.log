@@ -1,0 +1,3 @@
+'PEqualNP.Research.DenseAffinePinning.constant_of_more_than_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

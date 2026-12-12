@@ -1,0 +1,16 @@
+C=0, taps=000: 104 states, restoration=False
+C=0, taps=001: 112 states, restoration=False
+C=0, taps=010: 104 states, restoration=False
+C=0, taps=011: 104 states, restoration=False
+C=0, taps=100: 104 states, restoration=False
+C=0, taps=101: 104 states, restoration=False
+C=0, taps=110: 104 states, restoration=False
+C=0, taps=111: 104 states, restoration=False
+C=1, taps=000: 108 states, restoration=False
+C=1, taps=001: 108 states, restoration=False
+C=1, taps=010: 108 states, restoration=False
+C=1, taps=011: 216 states, restoration=True
+C=1, taps=100: 108 states, restoration=False
+C=1, taps=101: 108 states, restoration=False
+C=1, taps=110: 108 states, restoration=False
+C=1, taps=111: 108 states, restoration=False

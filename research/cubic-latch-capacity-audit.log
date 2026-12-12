@@ -1,0 +1,9 @@
+'PEqualNP.Research.CubicLatchCapacity.odd_low_merge_forces_different_high' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.CubicLatchCapacity.even_top_preserves_half_or_constant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.CubicLatchCapacity.three_ordered_blocks_separate_parities' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

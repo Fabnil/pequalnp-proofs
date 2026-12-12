@@ -1,0 +1,7 @@
+'PEqualNP.Research.ClippedDefectSpectrum.translated_overlap_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.ClippedDefectSpectrum.interior_probe_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.ClippedDefectSpectrum.probe_above_lower_clip' depends on axioms: [propext, Quot.sound]

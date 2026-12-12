@@ -1,0 +1,4 @@
+'PEqualNP.Research.AdaptiveSeparatorTail.comparison_continuation_le_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.AdaptiveSeparatorTail.weighted_tail' depends on axioms: [propext, Classical.choice, Quot.sound]

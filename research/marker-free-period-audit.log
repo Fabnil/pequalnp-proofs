@@ -1,0 +1,6 @@
+'PEqualNP.Research.MarkerFreePeriod.hasMarker_of_direction_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.MarkerFreePeriod.markerFree_has_period_codim_le_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

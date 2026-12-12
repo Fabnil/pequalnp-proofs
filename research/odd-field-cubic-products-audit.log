@@ -1,0 +1,8 @@
+'PEqualNP.Research.OddFieldCubicProducts.swap_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.OddFieldCubicProducts.repeated_columns_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.OddFieldCubicProducts.large_class_repeats' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.OddFieldCubicProducts.periodic_weight_fibres' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.OddFieldCubicProducts.run_empty' depends on axioms: [propext]
+'PEqualNP.Research.OddFieldCubicProducts.run_cons' depends on axioms: [propext, Quot.sound]

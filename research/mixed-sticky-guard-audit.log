@@ -1,0 +1,12 @@
+'PEqualNP.Research.MixedStickyGuard.guardB' does not depend on any axioms
+'PEqualNP.Research.MixedStickyGuard.guardG' does not depend on any axioms
+'PEqualNP.Research.MixedStickyGuard.guardEquality' does not depend on any axioms
+'PEqualNP.Research.MixedStickyGuard.equalityResetStaysInactive' does not depend on any axioms
+'PEqualNP.Research.MixedStickyGuard.derivativeBConstant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.MixedStickyGuard.derivativeGConstant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.MixedStickyGuard.derivativeEqualityConstant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.MixedStickyGuard.constantTailOnExceptionalQuadrant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,10 @@
+'PEqualNP.Research.OrderedShiftDefectPenalty.span_ge_width_forces_same' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.OrderedShiftDefectPenalty.intervalPenalty_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.OrderedShiftDefectPenalty.spanPenalty_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.OrderedShiftDefectPenalty.reaches_top_iff_rejectPenalty_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

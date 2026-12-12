@@ -1,0 +1,14 @@
+'PEqualNP.Research.ThresholdPeakSchedule.forward_reaches_threshold_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.ThresholdPeakSchedule.forward_height_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.ThresholdPeakSchedule.excursion_returns' depends on axioms: [propext]
+'PEqualNP.Research.ThresholdPeakSchedule.excursion_mirror_height' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.ThresholdPeakSchedule.excursion_height_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.ThresholdPeakSchedule.excursion_reaches_threshold_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,13 @@
+'PEqualNP.Research.ProgramSaturationObstruction.rising_prefix_subsingleton' depends on axioms: [propext]
+'PEqualNP.Research.ProgramSaturationObstruction.cubic_prefix_subsingleton' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.ProgramSaturationObstruction.coefficient_constant_below_saturation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.ProgramSaturationObstruction.card_varying_prefixes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.ProgramSaturationObstruction.affine_cube_zero_of_small_support' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

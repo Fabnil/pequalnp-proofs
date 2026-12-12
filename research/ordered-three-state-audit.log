@@ -1,0 +1,4 @@
+'PEqualNP.Research.OrderedThreeState.full_rank_eq_identity' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.OrderedThreeState.two_output_merge_iff' does not depend on any axioms
+'PEqualNP.Research.OrderedThreeState.preserves_two_ordinals' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.OrderedThreeState.product_identity_iff' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,6 @@
+'PEqualNP.Research.GraySubstitutionCore.splice_height_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.GraySubstitutionCore.splice_height_start' depends on axioms: [propext]
+'PEqualNP.Research.GraySubstitutionCore.splice_height_finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.GraySubstitutionCore.complement_height_band' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

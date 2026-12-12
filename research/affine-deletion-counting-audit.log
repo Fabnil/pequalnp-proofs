@@ -1,0 +1,6 @@
+'PEqualNP.Research.AffineDeletionCounting.card_nonempty_losses_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.AffineDeletionCounting.card_nonempty_losses_cover_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,7 @@
+'PEqualNP.Research.CubicSecondLevel.step_bits' depends on axioms: [propext]
+'PEqualNP.Research.CubicSecondLevel.step_mono' depends on axioms: [propext]
+'PEqualNP.Research.CubicSecondLevel.last_scalar' depends on axioms: [propext]
+'PEqualNP.Research.CubicSecondLevel.scanLow_boundary' depends on axioms: [propext]
+'PEqualNP.Research.CubicSecondLevel.block_update' depends on axioms: [propext]
+'PEqualNP.Research.CubicSecondLevel.terminal_pass' depends on axioms: [propext]
+'PEqualNP.Research.CubicSecondLevel.safe_probe' depends on axioms: [propext]

@@ -1,0 +1,22 @@
+'PEqualNP.Research.IdempotentTriangularRank.retaining_prefix_fixed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.IdempotentTriangularRank.nonconstant_block_prefix_fixed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.IdempotentTriangularRank.card_image_extend_blocks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.IdempotentTriangularRank.card_image_extend' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.IdempotentTriangularRank.card_word_at_protected_letter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.IdempotentTriangularRank.writeTail_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.IdempotentTriangularRank.mergeUpper_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.IdempotentTriangularRank.writeTail_idempotent' depends on axioms: [Quot.sound]
+'PEqualNP.Research.IdempotentTriangularRank.mergeUpper_idempotent' depends on axioms: [Quot.sound]
+'PEqualNP.Research.IdempotentTriangularRank.card_two_retractions_add_top' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

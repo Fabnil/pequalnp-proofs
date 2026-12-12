@@ -1,0 +1,5 @@
+'PEqualNP.Research.OrderedShiftEnvelope.clip_clip_eq_intersection' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.OrderedShiftEnvelope.shifted_eq_prefix_clip' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.OrderedShiftEnvelope.upper_cap_at_maximum' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.OrderedShiftEnvelope.shared_probe_iff' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.OrderedShiftEnvelope.shared_probe_suffix_top' depends on axioms: [propext, Quot.sound]

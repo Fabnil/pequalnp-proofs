@@ -1,0 +1,9 @@
+'PEqualNP.Research.WideCubicCarry.nae_polynomial' depends on axioms: [propext]
+'PEqualNP.Research.WideCubicCarry.and_certificate' does not depend on any axioms
+'PEqualNP.Research.WideCubicCarry.local_potential_divides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.WideCubicCarry.Frame.sweep_word' depends on axioms: [propext]
+'PEqualNP.Research.WideCubicCarry.Frame.sweep_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.WideCubicCarry.prebridge_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.WideCubicCarry.last_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.WideCubicCarry.marker_separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.WideCubicCarry.active_fibre' depends on axioms: [propext, Classical.choice, Quot.sound]

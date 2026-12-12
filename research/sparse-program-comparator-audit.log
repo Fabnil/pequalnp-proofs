@@ -1,0 +1,6 @@
+'SparseProgramComparator.program_monotone' depends on axioms: [propext, Quot.sound]
+'SparseProgramComparator.program_lt' depends on axioms: [propext, Quot.sound]
+'SparseProgramComparator.program_shared_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseProgramComparator.twin_fiber_suffix_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseProgramComparator.update_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseProgramComparator.sparse_scan' depends on axioms: [propext, Quot.sound]

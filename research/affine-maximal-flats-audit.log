@@ -1,0 +1,27 @@
+'PEqualNP.Research.AffineMaximalFlats.common_le_direction_of_maximum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.AffineMaximalFlats.joint_rank_le_common_add' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.AffineMaximalFlats.finrank_le_overlap_add_of_private' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.AffineMaximalFlats.quotient_hull_small_of_private' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.AffineMaximalFlats.natCard_nonempty_flats_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.AffineMaximalFlats.natCard_maximum_flats_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.AffineMaximalFlats.exists_fixed_mem_of_permuted_points' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.AffineMaximalFlats.perm_eq_one_of_prime_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.AffineMaximalFlats.natCard_maximum_flats_in_union_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

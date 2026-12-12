@@ -1,0 +1,11 @@
+import OrderedGuardedReplay
+
+#print axioms PEqualNP.ResolutionCover.OrderedReplayProbe.label_of_probe_paths
+#print axioms PEqualNP.ResolutionCover.OrderedReplayProbe.accepts_through_segment
+#print axioms PEqualNP.ResolutionCover.OrderedGrayGuards.run_slots_erased
+#print axioms PEqualNP.ResolutionCover.OrderedGrayGuards.truncated_guard
+#print axioms PEqualNP.ResolutionCover.OrderedGuardedReplay.sound_blocks_zero
+#print axioms PEqualNP.ResolutionCover.OrderedGuardedReplay.sound_blocks_has_cut
+#print axioms PEqualNP.ResolutionCover.OrderedGuardedReplay.exact_probe
+#print axioms PEqualNP.ResolutionCover.OrderedGuardedReplay.before_finish_rejected
+#print axioms PEqualNP.ResolutionCover.OrderedGuardedReplay.drop_implies_empty

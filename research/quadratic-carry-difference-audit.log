@@ -1,0 +1,5 @@
+'PEqualNP.Research.QuadraticCarryDifference.sliceDifference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.QuadraticCarryDifference.carrySlopeClockInvariant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.QuadraticCarryDifference.fourCornersNotTwo' depends on axioms: [propext]

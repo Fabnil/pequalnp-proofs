@@ -1,0 +1,4 @@
+'PEqualNP.Research.OrderedParityForcedCount.probe_parity' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.OrderedParityForcedCount.exists_coherent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.OrderedSingleStartScan.active_letters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.OrderedSingleStartScan.shared_probe' depends on axioms: [propext, Classical.choice, Quot.sound]

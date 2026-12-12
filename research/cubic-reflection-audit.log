@@ -1,0 +1,10 @@
+'PEqualNP.Research.CubicReflection.reflection_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.CubicReflection.select_reflected_or_original' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.CubicReflection.ordered_bit_second_difference' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PEqualNP.Research.CubicReflection.preparatory_leading_gate_coefficients' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
