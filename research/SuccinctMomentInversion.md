@@ -237,12 +237,51 @@ padding. In the character version simply ignore padding probes
 in the $z$-sum and use the new raw dimension for the constant
 correction. The witness substitution appends zeros.
 
+## 4. A uniform obstruction at logarithmic degree
+
+For the Desk scale $d=\lceil\log_2 N\rceil$, one can still rule
+out polynomial-time **uniform inversion** on a family of exact
+readers of polynomial size in $N$. Here the reader can depend
+on the particular input. The queried address can be fixed for
+every input of a length.
+
+Choose a deterministic language decidable in time
+$2^{O(\log^2 n)}$ but outside P by the time hierarchy theorem.
+Hardwire the $n$ input bits into the initial data circuit in the
+deterministic tableau. Use just the time and position fields as
+logical address, with $q=O(\log^2 n)$ bits in total. The local
+template has polynomial size in $n$ including the initial data.
+Implement the input lookup with identical wiring for each word
+of a length, changing only the values of pinned constants.
+The same output point then works throughout that length.
+
+Apply both size improvements in the indexed construction with
+chunk width $\lceil\log_2(n+2)\rceil$. Each pair of chunk axes
+has polynomially many states, and the degree is $d_0=O(\log n)$.
+The initial dimension $N_0$ is polynomial in $n$. To obtain
+the precise degree convention without requesting any new
+information, **first** add shared binary base axes if needed
+until their total base-axis count $d$ satisfies
+$2^d\ge N_0+2(d-d_0)$ and $2^d\ge n$. This still gives
+$d=O(\log n)$. Each added axis has two opposite signs, as in
+Section 2 of the construction. Now add zero padding to dimension
+$N=2^d$. The reader thus covers every requested order through
+exactly $\log_2 N$. The direct character reader works as well.
+
+Polynomial-time evaluation of the designated bit on these
+promised instances would decide the chosen language in P. The
+same contradiction holds for a polynomial-time compiler that
+outputs a representative circuit, since its output length and
+evaluation time would be polynomial. The argument uses no lower
+bound on the **existence** of nonuniform representatives.
+
 ## Scope
 
 No result above rules out polynomial-size unrestricted circuits
 for an explicit NP problem. Part 3 identifies the precise
-unrestricted witness issue for this class of readers. The degree
-after polynomial padding need not be logarithmic. The lower bound
+unrestricted witness issue for this class of readers. The
+EXP-completeness and witness lower bound need a larger degree
+than the separate uniform obstruction in Section 4. The lower bound
 for modular circuits does not refute an existential size budget
 in the number of **explicit** moments.
 
